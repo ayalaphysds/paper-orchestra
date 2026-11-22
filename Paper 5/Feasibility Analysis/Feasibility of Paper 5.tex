@@ -1,0 +1,331 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage[margin=0.76in,top=0.78in,bottom=0.78in]{geometry}
+\usepackage{amsmath,mathtools}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+
+% Palette
+\definecolor{navy}{HTML}{1B4F72}
+\definecolor{tealdark}{HTML}{145A32}
+\definecolor{greenbg}{HTML}{EAFAF1}
+\definecolor{reddark}{HTML}{922B21}
+\definecolor{redbg}{HTML}{FDEDEC}
+\definecolor{amberdark}{HTML}{7D6608}
+\definecolor{amberbg}{HTML}{FEF9E7}
+\definecolor{slate}{HTML}{34495E}
+\definecolor{lightgray}{HTML}{F4F6F7}
+\definecolor{bordergray}{HTML}{BDC3C7}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.55em}{}[\vspace{-0.4em}\color{bordergray}\rule{\linewidth}{0.6pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{slate}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3.5pt}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textsc{Paper 5 Feasibility Analysis — Gravitational Disturbances in Ring-Core Fibers}}
+\fancyhead[R]{\footnotesize\color{slate}November 2026}
+\fancyfoot[C]{\footnotesize\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Shorthand macros
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\neff}{n_{\mathrm{eff}}}
+
+\begin{document}
+
+% ==============================================================================
+% TITLE BANNER
+% ==============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{navy} Feasibility of Paper 5:}\\[4pt]
+  {\Large\bfseries\color{slate} A Study of How Gravitational Disturbances Affect Ring-Core Optical Fibers (RCFs)}\\[8pt]
+  {\small\color{slate}
+    \textbf{Prepared for:} Sebasti\'an Ayala \quad$|$\quad
+    \textbf{Baseline Formalism:} PVB Continuous Frames \& Step-Index RCFs (Papers~I--II)~\cite{AyalaPaperI,AyalaPaperII} \\[2pt]
+    \textbf{Literature Audit:} 88 documents screened in \emph{CODEX M\'AXIMA} (17 curated references downloaded; 4 flagged/excluded) \quad$|$\quad
+    \textbf{Date:} November 22, 2026
+  }
+\end{center}
+\vspace{4pt}
+
+% ==============================================================================
+% EXECUTIVE VERDICT BOX
+% ==============================================================================
+\noindent\fcolorbox{tealdark}{greenbg}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\vspace{3pt}
+\textbf{\color{tealdark}\large EXECUTIVE VERDICT: CONDITIONALLY HIGHLY FEASIBLE (\textsc{STRONG GO} FOR THEORY \& QUANTUM SENSING; \textsc{NO-GO} FOR LIGO-BAND GW DETECTION)}\\[4pt]
+\small
+The proposed topic---\emph{how gravitational disturbances affect ring-core optical fibers (RCFs)}---occupies a \textbf{genuine, high-impact white space} between three active literatures: (i)~covariant wave optics of single-mode fibers (SMFs) in curved spacetimes~\cite{Mieling2021,Mieling2023,MielingHudelist2025,Yu2025}, (ii)~free-space orbital angular momentum (OAM) photon interactions with gravitational waves and metric fluctuations~\cite{Wu2022,Wu2025}, and (iii)~RCF guided-mode photonics and perfect vortex beam (PVB) frames~\cite{RojasRojas2021,Canas2021,Villalba2023,AyalaPaperI,AyalaPaperII}.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=3pt]
+  \item \textbf{What Succeeds (High Impact, Publishable in \emph{PRA}/\emph{PRD}/\emph{PRR}/\emph{CQG}):} Extending covariant fiber wave optics from SMF ($m=\pm 1$) to step-index RCFs carrying OAM modes ($l=0\text{--}8$) yields \emph{four original, analytically provable results}: (1)~a \textbf{beat-length topological protection theorem} showing why inter-order audio-band GW transitions ($l\to l\pm 1, l\pm 2$) are suppressed by $(L_B/L)^2 \sim 10^{-13}\text{--}10^{-16}$ in RCFs relative to free space, while opening a $51\text{--}1312\,\mathrm{GHz}$ ultra-high-frequency GW (UHF-GW) phase-matching band; (2)~a \textbf{$38.5\times$ index-contrast amplification} ($\Delta_{\mathrm{RCF}}^2/\Delta_{\mathrm{SMF}}^2$) and resonant $k=\pm 2$ selection rule isolating the $l=+1\leftrightarrow -1$ sector from $|l|\ge 2$; (3)~generalized \textbf{curved-space orbital Rytov, gyrotropy, and redshift transport laws} for coiled RCFs; and (4)~an \textbf{experimentally accessible GRAVITES-class lab benchmark} ($L_{\mathrm{opt}}\approx 17\text{--}29\,\mathrm{km}$, $\Delta h = 10\,\mathrm{m} \Rightarrow \Delta\phi_g \approx 1.6\times 10^{-4}\,\mathrm{rad}$, $\mathrm{SNR}\approx 37$ against Ref.~\cite{Yu2025}'s demonstrated $4.42\times 10^{-6}\,\mathrm{rad}$ single-photon floor) seamlessly integrating PVB launch and dual-frame filtering from Papers~I--II.
+  \item \textbf{What Fails (Must Be Avoided to Pass Peer Review):} Framing Paper~5 as a \emph{compact tabletop RCF detector for astrophysical LIGO-band gravitational waves ($h\sim 10^{-21}$)} is quantitatively unviable: for a $10\,\mathrm{km}$ silica RCF, the GW phase shift ($\delta\psi_{\mathrm{GW}} \approx 3.0\times 10^{-11}\,\mathrm{rad}$) lies \textbf{5--7 orders of magnitude below} Wanser's fundamental room-temperature thermo-optic phase noise ($\approx 4.2\times 10^{-6}\,\mathrm{rad}/\sqrt{\mathrm{Hz}}$)~\cite{Wanser1992,Hilweg2022}. Similarly, direct GR potential shifts from earthquake prompt elasto-gravitational signals (PEGS, $\Delta g\sim 10^{-9}\text{--}10^{-8}\,\mathrm{m/s^2}$)~\cite{Eaton2026} are $\sim 10^{-13}\,\mathrm{rad}$, whereas \emph{indirect elastic/photoelastic crustal strains} ($\epsilon \sim 10^{-10}\text{--}10^{-6}$) dominate by $>12$ orders of magnitude and must be modeled separately from direct metric curvature.
+\end{itemize}
+\vspace{2pt}
+\end{minipage}}
+
+\vspace{4pt}
+
+% ==============================================================================
+% SECTION 1: LITERATURE TRIAGE
+% ==============================================================================
+\section{Systematic Triage of \emph{CODEX M\'AXIMA} and Critical Reference Audit}
+\label{sec:triage}
+
+All 88 documents in the \emph{CODEX M\'AXIMA} Google Drive repository were cataloged and screened against the target scope of Paper~5. Sixty-seven documents outside the intersection of gravitational perturbations, covariant fiber electrodynamics, and OAM/RCF photonics (e.g., traversable wormholes, closed timelike curves, time-travel ethics, general textbooks redundant with compact sources, and AI-writing guides) were excluded. Twenty-one candidate documents were downloaded and inspected in full technical detail; \textbf{17 peer-reviewed articles, reputable preprints, and dissertations} ($30.04\,\mathrm{MB}$ total) were vetted and placed in \texttt{Paper 5/References for Paper 5/} alongside the author's companion manuscripts (Papers~I--II)~\cite{AyalaPaperI,AyalaPaperII}. Table~\ref{tab:curated_refs} organizes these 19 working references across four foundational pillars.
+
+\begin{table}[t]
+\centering
+\caption{Curated reference library assembled in \texttt{Paper 5/References for Paper 5/} from \emph{CODEX M\'AXIMA} (17 PDFs) plus companion Papers~I--II (source bundles), organized by technical role in Paper~5.}
+\label{tab:curated_refs}
+\scriptsize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Pillar} & \textbf{Reference (Year)} & \textbf{Core Technical Contribution to Paper 5} \\
+\midrule
+\multirow{4}{*}{\textbf{I. Curved-Space Fiber Optics}}
+  & Mieling (2021)~\cite{Mieling2021} & Perturbative Maxwell solver for step-index SMF in plane GWs; phase ($\propto \bar{n}\omega z$), birefringence ($\propto \Delta^2\omega z$), and $k\in\{0,\pm 1,\pm 2\}$ sideband selection rules. \\
+  & Mieling (2022/2023)~\cite{Mieling2023} & Manifestly covariant Gupta--Bleuler quantization of step-index fibers in weak static PPN gravitational fields; QFTCS single-photon interferometry framework. \\
+  & Mieling \& Hudelist (2025)~\cite{MielingHudelist2025} & Perturbative wave optics of arbitrarily bent SMF in general stationary spacetimes: redshift, Sagnac, curved-space Rytov law, gyrotropy, inverse spin Hall effect. \\
+  & Yu \emph{et al.} (2025)~\cite{Yu2025} & Experimental 50-km single-photon fiber MZI (GRAVITES) reaching $4.42\times 10^{-6}\,\mathrm{rad}$ RMS ($0.01\text{--}5\,\mathrm{Hz}$), resolving simulated gravitational redshift at $0.1\,\mathrm{Hz}$. \\
+\midrule
+\multirow{2}{*}{\textbf{II. Gravity \& OAM}}
+  & Wu, Fan \& Chen (2025)~\cite{Wu2025} & Free-space Bessel-photon OAM transitions ($l\to l\pm 1, l\pm 2$) in plane GWs via Bogoliubov transformations; direct baseline to contrast against RCF-guided modes. \\
+  & Wu, Fan \& Chen (2022)~\cite{Wu2022} & Stochastic metric fluctuations degrading high-dimensional LG OAM entanglement; identifies $\abs{l_1}=\abs{j_1}$ ``safety islands'' directly analogous to RCF $\pm l$ doublets. \\
+\midrule
+\multirow{7}{*}{\textbf{III. RCF \& PVB Photonics}}
+  & Ayala Papers~I \& II (2026)~\cite{AyalaPaperI,AyalaPaperII} & Continuous PVB Hilbert-frame theory, exact step-index RCF Sturm--Liouville solver ($r_1=6\,\mu\mathrm{m}, r_2=9\,\mu\mathrm{m}, \Delta n=0.033$), $98.52\%$ launch, and dual-frame crosstalk filter. \\
+  & Villalba, Ayala \emph{et al.} (2023)~\cite{Villalba2023} & Experimental telecom PVB transmission over $300\,\mathrm{m}$ RCF ($+6.83\,\mathrm{dB}$ coupling gain over LG at $l=4$). \\
+  & Rojas-Rojas \emph{et al.} (2021)~\cite{RojasRojas2021} & RCF vector/LP modal dispersion $\neff(l)$ and optimal free-space OAM coupling benchmarks. \\
+  & Ca\~nas \emph{et al.} (2021)~\cite{Canas2021} & SPDC entangled-photon engineering for high-dimensional OAM transmission in RCFs. \\
+  & Alarc\'on Cuevas (2023)~\cite{Alarcon2023} & PhD thesis on all-fiber OAM generation, photonic lanterns, and all-in-fiber OAM sorting hardware. \\
+  & Allen \emph{et al.} (1992)~\cite{Allen1992}; Vaity \& Rusch (2015)~\cite{Vaity2015} & Foundational OAM and $2f$ Fourier Bessel--Gauss PVB generation formalisms. \\
+\midrule
+\multirow{4}{*}{\textbf{IV. Gravity Benchmarks \& GR}}
+  & Abbott \emph{et al.} (2016)~\cite{Abbott2016}; LIGO (2015)~\cite{LIGO2015} & Astrophysical GW benchmarks: GW150914 ($h\sim 10^{-21}, 35\text{--}250\,\mathrm{Hz}$) and Adv.~LIGO noise floor ($10^{-23}\,\mathrm{Hz}^{-1/2}$). \\
+  & Eaton, Gharti \& Tromp (2026)~\cite{Eaton2026} & Terrestrial transient earthquake gravity perturbations: PEGS ($\Delta g\sim 1\text{--}10\,\mathrm{nm/s^2}$) and PGSS ($\nabla\nabla\varphi$ gravity strain) for Tohoku/Maule megathrusts. \\
+  & Brown \emph{et al.} (2014)~\cite{Brown2014} & Quantum seismology: resonant quantum metrology of low-frequency vibrational/gravitational perturbations. \\
+  & Carroll (1997)~\cite{Carroll1997} & Standard linearized GR, TT gauge, Riemann curvature, and geodesic deviation reference ($1.5\,\mathrm{MB}$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph*{Critical Quality Audit (Four Screened Documents Flagged/Excluded).}
+A rigorous feasibility study must protect the manuscript against scientifically flawed or fringe citations that would trigger immediate rejection by APS (\emph{PRA}/\emph{PRD}/\emph{PRR}) or IOP (\emph{CQG}) referees. During deep technical inspection of \emph{CODEX M\'AXIMA}, four fiber/earthquake-gravity documents were identified as unsuitable as scientific foundations and were deliberately \emph{excluded} from \texttt{References for Paper 5} (Table~\ref{tab:excluded}).
+
+\begin{table}[htbp]
+\centering
+\caption{Audited \emph{CODEX M\'AXIMA} documents excluded from the Paper~5 reference bundle due to non-standard physics or critical analytical errors.}
+\label{tab:excluded}
+\scriptsize
+\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Document} & \textbf{Classification} & \textbf{Specific Technical Deficiency Identified Upon Inspection} \\
+\midrule
+Cahill (2007)~\cite{Cahill2007} & Fringe / Non-GR & Claims a $1\,\mathrm{m}$ desktop fiber interferometer detects ``flowing dynamical 3-space'' light-speed anisotropy contradicting Special and General Relativity. Citing it would be fatal in peer review. \\
+Hakimi \& Hakimi (2025)~\cite{Hakimi2025} & Critical Analytical Errors & (i)~Misapplies ADC oversampling gain ($67\,\mathrm{dB}$ / $50\,\mathrm{dB}$) to physical optical shot noise and RIN already integrated inside the $1\,\mathrm{kHz}$ signal band (oversampling reduces quantization noise only, not in-band optical shot noise), invalidating its claimed $h\sim 10^{-18}\to 10^{-23}$ jump; (ii)~omits the Sagnac frequency transfer function $\sin^2(\pi f_{\mathrm{GW}}\tau/2)$, which actually vanishes at $f_{\mathrm{GW}} = 1/\tau = 1\,\mathrm{kHz}$ for $L=200\,\mathrm{km}$. \\
+De Martini (2023)~\cite{DeMartini2023} & Major Factual \& Noise Omissions & Misquotes LIGO's observed peak strain by four orders of magnitude ($10^{-17}$ instead of $10^{-21}$); neglects accumulated EDFA amplified spontaneous emission (ASE) phase noise across 30 amplifier stages ($1500\,\mathrm{km}$) and losses/phase drift across $\sim 1.5\times 10^5$ glued $90^\circ$ coupling prisms. \\
+Al Amin \emph{et al.} (2015)~\cite{AlAmin2015} & Speculative Sketch & 4-page CS workshop proposal for satellite earthquake prediction lacking covariant electrodynamics, quantitative gravitational phase derivations, or realistic detector noise budgets. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\FloatBarrier
+% ==============================================================================
+% SECTION 2: GAP ANALYSIS
+% ==============================================================================
+\section{Scientific Gap Analysis: Why Ring-Core Fibers Are an Open Frontier}
+\label{sec:gap}
+
+Close reading of the curated literature reveals an unmistakable structural gap that directly motivates Paper~5:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt,topsep=3pt]
+  \item \textbf{Covariant fiber optics is currently restricted to single-mode fibers ($m = \pm 1$, $l = 0$).} Mieling~\cite{Mieling2021} explicitly restricts his GW boundary-value analysis to SMFs carrying only the fundamental $m = \pm 1$ ($\mathrm{HE}_{11}$) polarization doublet, and explicitly identifies the neglect of elastic/photoelastic fiber deformations as an open problem (Sec.~10). Likewise, Mieling and Hudelist~\cite{MielingHudelist2025} (Sec.~V) state explicitly that extending their curved-spacetime perturbative transport framework to \emph{fibers with richer transverse cross sections} is a key next frontier.
+  \item \textbf{Gravity--OAM interaction studies are currently restricted to free-space waves.} Wu, Fan, and Chen~\cite{Wu2022,Wu2025} model OAM photons in gravitational waves and stochastic metric fluctuations strictly as free-space Bessel or Laguerre--Gaussian beams in vacuum, where transverse wavenumbers $k_\perp$ form a continuum and different azimuthal orders $l, l\pm 1, l\pm 2$ share an \emph{identical} dispersion relation $E = \sqrt{k_3^2 + k_\perp^2}$. Neither dielectric boundary conditions, nor discrete inter-modal dispersion $\Delta\beta_{l,l'}$, nor waveguide photoelasticity have been analyzed for OAM modes.
+  \item \textbf{RCF and PVB photonics are currently restricted to flat spacetime.} The Chilean/Link\"oping/Ayala RCF program~\cite{RojasRojas2021,Canas2021,Villalba2023,Alarcon2023,AyalaPaperI,AyalaPaperII} has established exact Sturm--Liouville RCF eigenmode solvers, $98.52\%$ PVB launch efficiencies, all-fiber OAM sorters, and discrete PVB dual-frame crosstalk filtering, while commercial/research low-loss RCFs have now reached $18\text{--}100\,\mathrm{km}$ single-span transmission at $0.2\text{--}0.4\,\mathrm{dB/km}$~\cite{Zhu2018}. Yet no work has placed an RCF into curved spacetime or under gravitational perturbations.
+\end{enumerate}
+
+Bridging these three domains is \textbf{conceptually natural, mathematically well-posed, and directly synergistic} with the author's Papers~I--II.
+
+% ==============================================================================
+% SECTION 3: FIRST-PRINCIPLES QUANTITATIVE PHYSICS & SCALING ANALYSIS
+% ==============================================================================
+\section{First-Principles Quantitative Physics and Scaling Analysis}
+\label{sec:physics}
+
+To ground feasibility in exact waveguide numbers rather than qualitative heuristics, we solved the exact scalar Sturm--Liouville boundary-value problem from Paper~II~\cite{AyalaPaperII} for the benchmark step-index RCF matched to Villalba \emph{et al.}~\cite{Villalba2023}: inner core radius $r_1 = 6.0\,\mu\mathrm{m}$, outer core radius $r_2 = 9.0\,\mu\mathrm{m}$, silica cladding index $n_{\mathrm{clad}} = 1.444$, core contrast $\Delta n = 0.033$ ($n_1 = 1.477$, relative contrast $\Delta = \Delta n/n_1 = 2.234\%$), and vacuum telecom wavelength $\lambda = 1550\,\mathrm{nm}$ ($k_0 = 4.0537\times 10^6\,\mathrm{m}^{-1}$). The resulting fundamental radial modes ($l = 0\text{--}8$), inter-modal beat lengths $L_B = 2\pi/\abs{\beta_l - \beta_{l+\Delta l}}$, and perpendicular-incidence phase-matching frequencies $f_{\mathrm{res}}(\perp) = c\abs{\Delta\beta}/(2\pi \neff)$ are compiled in Table~\ref{tab:rcf_modes} and plotted in Fig.~\ref{fig:physics}(a).
+
+\begin{table}[t]
+\centering
+\caption{Exact Sturm--Liouville guided modes ($l = 0\text{--}8$) of the benchmark step-index RCF ($r_1=6.0\,\mu\mathrm{m}$, $r_2=9.0\,\mu\mathrm{m}$, $n_{\mathrm{clad}}=1.444$, $\Delta n = 0.033$, $\lambda = 1550\,\mathrm{nm}$), inter-modal beat lengths $L_B$, and perpendicular-incidence UHF-GW resonant phase-matching frequencies $f_{\mathrm{res}}(\perp)$.}
+\label{tab:rcf_modes}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{ccccccc}
+\toprule
+OAM $l$ & $\neff(l)$ & $\beta_l\;(\mathrm{m}^{-1})$ & $L_B(l,l{+}1)\;(\mathrm{mm})$ & $f_{\mathrm{res}}^{(+1)}(\perp)\;(\mathrm{GHz})$ & $L_B(l,l{+}2)\;(\mathrm{mm})$ & $f_{\mathrm{res}}^{(+2)}(\perp)\;(\mathrm{GHz})$ \\
+\midrule
+0 & 1.4677700 & 5{,}949{,}852.0 & 3.986 & 51.24 & 1.001 & 204.08 \\
+1 & 1.4673811 & 5{,}948{,}275.9 & 1.336 & 152.89 & 0.504 & 405.15 \\
+2 & 1.4662212 & 5{,}943{,}574.0 & 0.810 & 252.47 & 0.340 & 601.16 \\
+3 & 1.4643074 & 5{,}935{,}815.8 & 0.586 & 349.15 & 0.259 & 790.74 \\
+4 & 1.4616640 & 5{,}925{,}100.6 & 0.464 & 442.39 & 0.211 & 972.98 \\
+5 & 1.4583208 & 5{,}911{,}548.4 & 0.387 & 531.80 & 0.179 & 1{,}147.14 \\
+6 & 1.4543111 & 5{,}895{,}294.2 & 0.334 & 617.03 & 0.157 & 1{,}312.28 \\
+7 & 1.4496716 & 5{,}876{,}487.1 & 0.296 & 697.47 & --- & --- \\
+8 & 1.4444439 & 5{,}855{,}295.9 & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Gravitational Waves in RCFs: Selection Rules, Beat-Length Protection, and Resonant Channels}
+
+In transverse-traceless (TT) gauge, a weak plane gravitational wave $g_{\mu\nu} = \eta_{\mu\nu} + h_{\mu\nu}^{\mathrm{TT}}$ decomposed in the cylindrical coordinates $(r,\phi,z)$ of an RCF excites azimuthal harmonics $e^{ik\phi}$ with $k \in \{0, \pm 1, \pm 2\}$~\cite{Mieling2021,Wu2025}. Applying Mieling's perturbative Maxwell formalism to our RCF spectrum uncovers \textbf{three sharp physical phenomena absent from both SMF and free-space OAM treatments}:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt,topsep=3pt]
+  \item \textbf{Beat-Length Topological Protection Against Audio-Band Inter-Order OAM Transitions:} In free space~\cite{Wu2025}, Bessel modes $J_l(k_\perp r)$ and $J_{l\pm 1}(k_\perp r)$ are degenerate, so GW-induced transition amplitudes grow secularly with $L$ ($P_{l\pm 1} \propto L^2$). In an RCF, however, adjacent OAM orders are separated by $\Delta\neff \in [3.89\times 10^{-4}, 5.23\times 10^{-3}]$, yielding millimeter-scale beat lengths $L_B \in [0.16, 3.99]\,\mathrm{mm}$ (Table~\ref{tab:rcf_modes}). For any low-frequency GW ($\omega_g/c \ll \abs{\Delta\beta}$), phase mismatch destroys coherent accumulation past $L_B$, multiplying the transition probability by $\mathrm{sinc}^2(\Delta\beta L/2) \lesssim (L_B/\pi L)^2$. Over $L = 10\,\mathrm{km}$, inter-order transitions are suppressed by \textbf{13--16 orders of magnitude} relative to a degenerate channel (giving $P_{1\to 2} \sim 6.6\times 10^{-43}$ at $h = 10^{-21}$). Conversely, this proves that \emph{RCF modal dispersion strongly shields guided OAM channels against low-frequency stochastic spacetime fluctuations} compared to free-space links~\cite{Wu2022}.
+  \item \textbf{Resonant $k = \pm 2$ Selection Rule and $38.5\times$ Index-Contrast Enhancement:} Exact cylindrical Maxwell eigenstates carry total angular momentum $m = l + s$ ($\mathrm{HE}_{l+1,1}$ for $s = +\mathrm{sgn}(l)$, $\mathrm{EH}_{l-1,1}$ for $s = -\mathrm{sgn}(l)$). Because a first-order spin-2 GW shifts $m \to m + k$ with $\abs{k} \le 2$, resonant $m \leftrightarrow -m$ back-conversion ($\Delta\beta = 0$) is allowed \emph{strictly} for $m = +1 \leftrightarrow -1$ ($l=0$ polarization flip, generalizing Ref.~\cite{Mieling2021}), while in the weakly guiding/LP regime $k = -2$ also couples the degenerate $l = +1 \leftrightarrow -1$ OAM doublet (in full vector theory, coupling $\mathrm{HE}_{2,1}$ [$m=\pm 2$] to $\mathrm{TE}_{01}/\mathrm{TM}_{01}$ [$m=0$], detuned only by the small spin-orbit splitting $\Delta\neff^{\mathrm{SO}}$). Crucially, Mieling's resonant coupling prefactor scales as $\Delta^2$~\cite{Mieling2021}: because RCFs require high index contrast to lift vector-mode degeneracy ($\Delta_{\mathrm{RCF}} = 2.234\%$ vs.\ $\Delta_{\mathrm{SMF}} = 0.36\%$), the quadrupole coupling strength is boosted by $\Delta_{\mathrm{RCF}}^2 / \Delta_{\mathrm{SMF}}^2 = \mathbf{38.5\times}$ (and by $>10^3\times$ in air-core RCFs!). Meanwhile, all modes with $\abs{l} \ge 2$ ($\abs{m} \ge 3$) require $\abs{\Delta m} \ge 6$ to reach $-m$ and are \textbf{strictly protected at $\mathcal{O}(h)$ against resonant spin-2 topological charge reversal}.
+  \item \textbf{Ultra-High-Frequency GW (UHF-GW) Phase-Matching Window:} Exact phase matching $\omega_g \abs{n_g - \cos\theta}/c = \abs{\Delta\beta_{l,l+\Delta l}}$ restores secular $\propto L$ inter-order OAM transitions at frequencies $f_{\mathrm{res}}(\perp) \in [51.2\,\mathrm{GHz}, 1.31\,\mathrm{THz}]$ (Table~\ref{tab:rcf_modes}; tunable lower via long-period gratings of pitch $\Lambda = L_B$). While strain amplitudes in this band remain far too small for direct laboratory detection, deriving the exact RCF phase-matching conditions provides a clean theoretical contribution to the active UHF-GW electrodynamics literature.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_rcf_dispersion_gw_regimes.pdf}
+\caption{First-principles feasibility diagnostics for the benchmark step-index RCF ($r_1=6.0\,\mu\mathrm{m}$, $r_2=9.0\,\mu\mathrm{m}$, $n_{\mathrm{clad}}=1.444$, $\Delta n = 0.033$, $\lambda = 1550\,\mathrm{nm}$). (a)~Exact Sturm--Liouville effective indices $\neff(l)$ ($l=0\text{--}8$, left axis) and resulting millimeter-scale beat lengths $L_B(l,l{+}1)$ and $L_B(l,l{+}2)$ (right axis), demonstrating strong audio-band suppression of free-space OAM transitions~\cite{Wu2025} alongside a $51\text{--}1312\,\mathrm{GHz}$ UHF-GW resonance band. (b)~Log--log comparison of gravitational phase shifts and coupling amplitudes versus RCF length $L$ against Wanser's room-temperature silica thermo-optic noise floor ($300\,\mathrm{K}$, $1\,\mathrm{Hz}$ BW)~\cite{Wanser1992} and the demonstrated $50$-km single-photon RMS floor of Yu \emph{et al.}~\cite{Yu2025} ($4.42\times 10^{-6}\,\mathrm{rad}$). The green star marks an experimentally feasible GRAVITES-class RCF operating point ($L = 25\,\mathrm{km} \in L_{\mathrm{opt}}^{\mathrm{RCF}}$, $\Delta h = 10\,\mathrm{m}$, $\mathrm{SNR}\approx 37$), whereas LIGO-band astrophysical GWs ($h=10^{-21}$) sit 5--7 orders of magnitude below the thermal floor.}
+\label{fig:physics}
+\end{figure}
+
+\subsection{Static/Quasi-Static Gravity (GRAVITES Regime) and Curved-Space Coiled-RCF Transport}
+
+In stark contrast to astrophysical GWs, \textbf{terrestrial gravitational potential shifts in long-baseline RCF interferometers are experimentally accessible today}. Extending Eq.~(1) of Yu \emph{et al.}~\cite{Yu2025} and Eq.~(36c) of Mieling and Hudelist~\cite{MielingHudelist2025} to guided OAM order $l$, a vertical arm height offset $\Delta h$ between two RCF spools of length $L$ induces the general-relativistic redshift phase shift
+\begin{equation}
+  \Delta\phi_g(l) = \frac{2\pi\,\neff(l)\,g\,\Delta h\,L}{\lambda c^2},
+  \qquad
+  \delta\Delta\phi_g(l_1,l_2) = \frac{2\pi\,\bigl[\neff(l_1)-\neff(l_2)\bigr]\,g\,\Delta h\,L}{\lambda c^2}.
+  \label{eq:rcf_redshift}
+\end{equation}
+Accounting for fiber attenuation $\alpha_{\mathrm{Np}} = (\ln 10/10)\alpha_{\mathrm{dB/km}}$, the shot-noise-limited phase SNR scales as $L\exp(-\alpha_{\mathrm{Np}}L/2)$ and peaks at the optimal fiber length $L_{\mathrm{opt}} = 2/\alpha_{\mathrm{Np}}$ ($8.69\,\mathrm{dB}$ total fiber loss, $13.5\%$ transmission):
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item For SMF-grade loss ($0.18\,\mathrm{dB/km}$), $L_{\mathrm{opt}} = 48.3\,\mathrm{km}$ (matching GRAVITES's $50\,\mathrm{km}$ spools~\cite{Yu2025}).
+  \item For state-of-the-art low-loss RCFs ($0.30\text{--}0.50\,\mathrm{dB/km}$, already demonstrated over $18\text{--}100\,\mathrm{km}$ spans~\cite{Zhu2018}), $L_{\mathrm{opt}} = 17.4\text{--}29.0\,\mathrm{km}$. At $L = 25\,\mathrm{km}$ and $\Delta h = 10\,\mathrm{m}$ (a multi-story lab shaft or vertical tower), Eq.~\eqref{eq:rcf_redshift} gives $\Delta\phi_g(0) = \mathbf{1.62\times 10^{-4}\,\mathrm{rad}}$---an \textbf{$\mathrm{SNR} \approx 36.7$} relative to Yu \emph{et al.}'s demonstrated $4.42\times 10^{-6}\,\mathrm{rad}$ single-photon RMS sensitivity [Fig.~\ref{fig:physics}(b), green star]!
+  \item Remarkably, the \textbf{inter-modal differential gravitational redshift} between $l = 0$ and $l = 8$ reaches $\delta\Delta\phi_g(0,8) = 2.58\times 10^{-6}\,\mathrm{rad}$ at $L = 25\,\mathrm{km}$ ($5.16\times 10^{-6}\,\mathrm{rad}$ at $50\,\mathrm{km}$, $\Delta h = 10\,\mathrm{m}$), directly comparable to the $4.42\times 10^{-6}\,\mathrm{rad}$ single-photon floor! This opens a concrete quantum-information test: probing \emph{mode-dependent relativistic dephasing of high-dimensional OAM superpositions and entangled qudits} $\sum_l c_l \ket{l,-l}$~\cite{Canas2021,AyalaPaperII} while using Paper~II's PVB launch ($98.52\%$ uniform coupling across $l=0\text{--}8$) to eliminate mode-dependent insertion-loss side channels.
+\end{itemize}
+
+Furthermore, extending Mieling and Hudelist's curved-space transport equations~\cite{MielingHudelist2025} from SMF ($m=\pm 1$) to coiled RCFs ($m = l + s$) predicts an \textbf{orbital-angular-momentum-enhanced Rytov/Berry phase} ($\propto (l+s)\int\tau\,ds$), an \textbf{orbital gravitational Faraday/gyrotropy coupling}, and an \textbf{inverse orbital Hall effect (IOHE)} driven by the combined bending-gravity vector $z_\alpha = \nu_\alpha + D_\alpha\zeta/\zeta$ and Weyl tensor $W_{\alpha s\beta s}$. Quantitatively, however, Paper~5 must explicitly acknowledge the scale hierarchy: for a $10\,\mathrm{cm}$ spool, geometric curvature $\nu = 10\,\mathrm{m}^{-1}$ overwhelms transverse gravitational acceleration $g/c^2 = 1.09\times 10^{-16}\,\mathrm{m}^{-1}$ by 17 orders of magnitude, and Earth's tidal curvature is $R_{0r0r} \sim g/(c^2 R_E) = 1.71\times 10^{-23}\,\mathrm{m}^{-2}$. Thus, curved-space orbital Hall terms are strictly theoretical benchmarks unless amplified by elastic/mechanical coupling.
+
+\subsection{Direct Metric vs.\ Indirect Elasto-Optic, Tidal, and Earthquake (PEGS) Disturbances}
+
+A decisive insight for Paper~5 is distinguishing \textbf{direct metric perturbations} (Maxwell equations in $g_{\mu\nu}$) from \textbf{indirect elasto-optic and geometric perturbations} (stress-induced refractive-index anisotropy $\delta n_{ij} = -\frac{1}{2}n^3 p_{ijkl}\epsilon_{kl}$ and core-boundary ellipticity $r_{1,2}(\phi) = r_{1,2}[1+\epsilon_2\cos(2\phi)]$)~\cite{Mieling2021,MielingHudelist2025}. Table~\ref{tab:budget} summarizes the full 16-order-of-magnitude signal-versus-noise hierarchy.
+
+\begin{table}[t]
+\centering
+\caption{Quantitative signal-versus-noise budget for gravitational and elasto-gravitational disturbances in the benchmark step-index RCF ($\lambda = 1550\,\mathrm{nm}$, $L = 10\,\mathrm{km}$ unless noted).}
+\label{tab:budget}
+\scriptsize
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.0cm}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Disturbance / Noise Source} & \textbf{Physical Coupling} & \textbf{Amplitude} & \textbf{RCF Phase / Amp.} & \textbf{Feasibility Assessment} \\
+\midrule
+\rowcolor{greenbg}
+Static/Modulated Redshift ($\Delta h{=}10\,\mathrm{m}$, $L{=}25\,\mathrm{km}$) & Direct GR lapse $\zeta$ & $g\Delta h/c^2 \approx 1.1\times 10^{-15}$ & $\Delta\phi_g = 1.62\times 10^{-4}\,\mathrm{rad}$ & \textbf{Feasible now} ($\mathrm{SNR}\approx 37$ vs.\ Ref.~\cite{Yu2025}). \\
+\rowcolor{greenbg}
+Inter-Modal Redshift ($l{=}0$ vs $8$, $\Delta h{=}10\,\mathrm{m}$, $50\,\mathrm{km}$) & Direct GR + $\Delta\neff(l)$ & $\Delta\neff \approx 2.33\times 10^{-2}$ & $\delta\Delta\phi_g = 5.16\times 10^{-6}\,\mathrm{rad}$ & \textbf{Borderline / Near-term} (at Ref.~\cite{Yu2025} floor). \\
+Earth-Rotation Sagnac ($R_{\mathrm{spool}}{=}0.1\,\mathrm{m}$) & Direct shift $\xi_i$ & $\Omega_E = 7.29\times 10^{-5}\,\mathrm{rad/s}$ & $9.86\times 10^{-4}\,\mathrm{rad}$ & \textbf{Easily measurable} (calibration baseline). \\
+Solid Earth Tides ($\epsilon \sim 10^{-8}$) & Indirect elastic/photoel. & $\epsilon \approx 10^{-8}$ & $4.64\times 10^{2}\,\mathrm{rad}$ & \textbf{Dominant indirect signal} (couples $k=\pm 2$ ellipticity). \\
+Seismic $P$-wave ($M_w 7\text{--}9$, $\epsilon \sim 10^{-6}$) & Indirect crustal strain & $\epsilon \approx 10^{-6}$ & $4.64\times 10^{4}\,\mathrm{rad}$ & \textbf{Huge indirect signal} (DAS / OAM-mode sensing). \\
+\midrule
+\rowcolor{amberbg}
+Wanser Thermo-Optic Floor ($300\,\mathrm{K}$, $100\,\mathrm{Hz}$) & Silica $dn/dT$ diffusion & $\sqrt{S_\phi}$ ($1\,\mathrm{Hz}$ BW) & $4.23\times 10^{-6}\,\mathrm{rad}/\sqrt{\mathrm{Hz}}$ & \textbf{Fundamental barrier} ($1.4\times 10^5\times$ above GW). \\
+\rowcolor{amberbg}
+Yu \emph{et al.} (2025) Single-Photon Floor ($50\,\mathrm{km}$) & Shot noise ($160\,\mathrm{h}$) & $0.01\text{--}5\,\mathrm{Hz}$ RMS & $4.42\times 10^{-6}\,\mathrm{rad}$ & \textbf{Current lab state of the art} ($15\,\mathrm{dB}$ loss). \\
+\midrule
+\rowcolor{redbg}
+Earthquake PEGS ($\Delta g \sim 10\,\mathrm{nm/s^2}$, $\Delta h{=}10\,\mathrm{m}$) & Direct GR potential & $\Delta g\Delta h/c^2 \approx 10^{-24}$ & $\sim 6.6\times 10^{-14}\,\mathrm{rad}$ & \textbf{Unmeasurable via direct GR} (needs crustal coupling). \\
+\rowcolor{redbg}
+Astrophysical GW (GW150914, $h{=}10^{-21}$) & Direct TT metric $A_{zz}$ & $h = 10^{-21}$ & $2.97\times 10^{-11}\,\mathrm{rad}$ & \textbf{No-Go} ($10^5\text{--}10^7\times$ below thermal/acoustic noise). \\
+\rowcolor{redbg}
+GW OAM Coupling ($l{=}{+}1\leftrightarrow {-}1$ / $1\to 2$) & Direct TT $k=\pm 2, \pm 1$ & $h = 10^{-21}$ & $6.1\times 10^{-15}$ / $8.1\times 10^{-22}$ & \textbf{Theory benchmark only} ($P\sim 10^{-29}$ / $10^{-43}$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Crucially, both a transverse-traceless GW metric perturbation ($h_+\cos 2\phi + h_\times\sin 2\phi$) and a transverse tidal/seismic quadrupole elastic deformation ($\epsilon_2\cos 2\phi$) share the \textbf{exact same $k = \pm 2$ azimuthal tensor structure}! Unifying direct metric coupling and indirect photoelastic/boundary ellipticity into a single effective RCF perturbation Hamiltonian simultaneously resolves Mieling's open elasto-optical problem~\cite{Mieling2021} and explains why terrestrial elasto-gravitational disturbances (solid Earth tides, microseisms, and PEGS-induced crustal strain~\cite{Eaton2026}) act as both a realistic calibration/sensing target and the primary environmental background in laboratory RCF gravity tests.
+
+% ==============================================================================
+% SECTION 4: COMPARATIVE FEASIBILITY MATRIX & RECOMMENDED SCOPE
+% ==============================================================================
+\section{Comparative Feasibility Matrix and Recommended Scope for Paper 5}
+\label{sec:tracks}
+
+Because ``gravitational disturbances in RCFs'' can be framed in four very different ways, we evaluated four candidate research tracks across five objective criteria (Fig.~\ref{fig:roadmap}): \emph{Theoretical Novelty}, \emph{Analytical Tractability}, \emph{Experimental Plausibility}, \emph{Synergy with Papers~I--II}, and \emph{Peer-Review Viability}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_feasibility_roadmap.pdf}
+\caption{Comparative feasibility heatmap across the four candidate research tracks for Paper~5 (scored 0--10 based on the literature gap analysis in Sec.~\ref{sec:gap} and quantitative scaling budget in Sec.~\ref{sec:physics}). Tracks~A and~B represent high-viability, high-impact pathways; Track~D is ruled out quantitatively.}
+\label{fig:roadmap}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt,topsep=3pt]
+  \item \textbf{\color{tealdark}Track A — RECOMMENDED PRIMARY SCOPE (Score 8.9/10; Target: \emph{Phys.\ Rev.\ A}, \emph{Phys.\ Rev.\ D}, or \emph{Class.\ Quantum Grav.}):} \emph{``Perturbative Wave Optics and Orbital Angular Momentum Dynamics of Ring-Core Fibers in Gravitational Fields and Weak Gravitational Waves.''} A rigorous theoretical and numerical manuscript that generalizes Mieling (2021, 2023) and Mieling \& Hudelist (2025) from SMF to three-region step-index RCFs, establishing: (i)~the exact beat-length protection theorem and $k=\pm 2$ selection rules (highlighting the $38.5\times$ $\Delta^2$ boost, $l=+1\leftrightarrow -1$ mixing vs.\ $\abs{l}\ge 2$ protection, and the $51\text{--}1312\,\mathrm{GHz}$ UHF-GW resonance window); (ii)~coupled direct-metric and indirect photoelastic/ellipticity perturbation tensors; (iii)~curved-space gravitational redshift, inter-modal dispersion, and orbital Rytov transport laws; and (iv)~a realistic GRAVITES-class RCF quantum interferometry and PVB dual-frame crosstalk-filtering benchmark building directly on Papers~I--II.
+  \item \textbf{\color{tealdark}Track B — STRONG ALTERNATIVE (Score 8.7/10; Target: \emph{Phys.\ Rev.\ Applied} or \emph{Optica Quantum}):} \emph{``High-Dimensional OAM Quantum Interferometry in Ring-Core Fibers for Laboratory Gravitational Redshift Tests.''} Focuses tightly on the experimentally accessible $17\text{--}30\,\mathrm{km}$ PVB-launched RCF interferometer ($\Delta h = 10\,\mathrm{m}$, $\mathrm{SNR}\approx 37$), analyzing high-dimensional OAM qudit Bell--CHSH preservation and gravitational dephasing in the spirit of Yu \emph{et al.}~\cite{Yu2025} and Ca\~nas \emph{et al.}~\cite{Canas2021}.
+  \item \textbf{\color{amberdark}Track C — VIABLE APPLIED ALTERNATIVE (Score 8.0/10; Target: \emph{J.\ Lightwave Technol.} or \emph{Opt.\ Express}):} \emph{``Modal Sensitivity of Ring-Core Fibers to Elasto-Gravitational, Tidal, and Seismic Crustal Strains.''} Exploits the high sensitivity of RCF $l=\pm 1$ vs.\ $\abs{l}\ge 2$ modes to indirect photoelastic and boundary-ellipticity strains (strongly relevant to Chilean geophysical monitoring and PEGS-associated crustal deformation~\cite{Eaton2026}), while transparently separating crustal mechanics from direct spacetime curvature.
+  \item \textbf{\color{reddark}Track D — NOT RECOMMENDED / NO-GO (Score 3.9/10):} \emph{``Compact Tabletop RCF Detector for LIGO-Band Astrophysical Gravitational Waves.''} Quantitatively ruled out by Wanser thermo-optic noise, environmental acoustic/seismic fiber coupling, and millimeter-scale beat-length suppression. Any claim along this line would face justified rejection.
+\end{itemize}
+
+% ==============================================================================
+% SECTION 5: TECHNICAL RISKS & EXECUTION ROADMAP
+% ==============================================================================
+\section{Key Technical Risks, Mitigations, and 4-Phase Execution Roadmap}
+\label{sec:roadmap}
+
+Executing \textbf{Track~A} (or a Track~A+B synthesis) is fully tractable with analytical theory and Python/SciPy numerical verification (requiring no new laboratory hardware), provided four specific technical pitfalls are managed proactively:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2.5pt,topsep=3pt]
+  \item \textbf{Vector Spin-Orbit Splitting ($\mathrm{HE}_{l+1,1}$ vs.\ $\mathrm{EH}_{l-1,1}$) in High-Contrast RCFs:} While Paper~II used the scalar weakly guiding Helmholtz equation ($\Delta = 2.234\%$), exact GW polarization/OAM selection rules depend on total angular momentum $m = l + s$ and on the spin-orbit splitting $\Delta\neff^{\mathrm{SO}}$ between $\mathrm{HE}_{2,1}$ and $\mathrm{TE}_{01}/\mathrm{TM}_{01}$. \emph{Mitigation:} Upgrade the Paper~II Sturm--Liouville solver to the exact three-region vector Maxwell boundary-value solver ($8\times 8$ continuity matrix in $(E_z, H_z)$ at $r=r_1, r_2$, or $16\times 16$ block-sparse matrix in Mieling's Gupta--Bleuler four-potential representation~\cite{Mieling2023,MielingHudelist2025}).
+  \item \textbf{Fiber Imperfections and Random Modal Crosstalk Over Multi-Kilometer Spans:} Real coiled RCFs exhibit random ellipticity, microbending, and $\sim -20$ to $-30\,\mathrm{dB}$ inter-group crosstalk over $18\text{--}100\,\mathrm{km}$~\cite{Zhu2018}. \emph{Mitigation:} Explicitly model stochastic core-ellipticity crosstalk alongside gravitational perturbations, and show how Paper~II's single-OAM discrete PVB dual-frame projector $P_{\mathrm{PVB},l_0}$ and $N\times N$ zero-forcing equalization suppress environmental azimuthal leakage.
+  \item \textbf{Conflating Direct GR Curvature with Indirect Elastic Strain:} Referees in \emph{CQG}/\emph{PRD} strictly scrutinize coordinate artifacts and unmodeled elastic fiber response. \emph{Mitigation:} Adopt Mieling's gauge-invariant Fermi/Bishop coordinate formalism~\cite{MielingHudelist2025} and explicitly decompose total perturbation into $\mathcal{H}_{\mathrm{eff}} = \mathcal{H}_{\mathrm{metric}}(g_{\mu\nu}) + \mathcal{H}_{\mathrm{elasto}}(\epsilon_{ij}, p_{ijkl})$, reporting their exact numerical ratio in every regime.
+  \item \textbf{Avoiding Overclaiming Experimental Detectability:} \emph{Mitigation:} Present Table~\ref{tab:budget} and Fig.~\ref{fig:physics}(b) upfront in Paper~5, clearly delineating \emph{currently testable lab regimes} (GRAVITES-class redshift, Sagnac, and tidal/seismic elasto-optic calibration) from \emph{fundamental theoretical regimes} (astrophysical and UHF gravitational waves).
+\end{enumerate}
+
+\subsection{Actionable 4-Phase Execution Plan for Paper 5}
+\begin{description}[leftmargin=1.4em,itemsep=2pt,topsep=2pt,style=nextline]
+  \item[\textbf{Phase 1 — Exact 3-Region Vector RCF Solver (Weeks 1--2):}] Implement and verify the exact full-vector step-index RCF eigensolver ($\mathrm{HE}_{l+1,1}$, $\mathrm{EH}_{l-1,1}$, $\mathrm{TE}_{01}$, $\mathrm{TM}_{01}$) for $r_1 = 6\,\mu\mathrm{m}, r_2 = 9\,\mu\mathrm{m}, \Delta n = 0.033$, computing exact $\neff(l,s)$, group indices $n_g(l,s)$, spin-orbit splittings $\Delta\neff^{\mathrm{SO}}$, and PVB coupling overlaps $\eta_{l,s}$ against Paper~II.
+  \item[\textbf{Phase 2 — Perturbative Curved-Spacetime \& GW Coupled-Mode Theory (Weeks 3--5):}] Generalize Mieling~\cite{Mieling2021} and Mieling--Hudelist~\cite{MielingHudelist2025} to the 3-region RCF geometry. Derive closed-form and numerically evaluated overlap integrals for: (a)~TT-gauge GW phase shift $c_1(l,s)$, quadrupole coupling $c_2(l,s)\Delta^2$, beat-length suppression, and UHF-GW phase-matching curves; (b)~curved-space redshift, Sagnac, orbital Rytov, and gyrotropy coefficients; and (c)~coupled photoelastic/core-ellipticity perturbation matrices.
+  \item[\textbf{Phase 3 — Quantum OAM Interferometry \& Noise-Budget Simulations (Weeks 6--7):}] Apply the Gupta--Bleuler quantized RCF modes~\cite{Mieling2023} to a $17\text{--}30\,\mathrm{km}$ PVB-launched GRAVITES-class Mach--Zehnder interferometer carrying high-dimensional OAM states ($\ket{\Psi} = \sum_l c_l\ket{l,-l}$)~\cite{Canas2021,Yu2025}. Quantify relativistic dephasing, Bell--CHSH visibility, Wanser thermo-optic noise, and PVB dual-frame crosstalk suppression~\cite{AyalaPaperII}.
+  \item[\textbf{Phase 4 — Manuscript Drafting, Verification, and APS Submission (Weeks 8--9):}] Produce 50-digit / high-precision verification tables and publication figures following the same Human-in-the-Loop (HITL) scientific protocol and open-code standard established in Papers~I--II, targeting \emph{Physical Review A} or \emph{Physical Review Research} (with \emph{Classical and Quantum Gravity} as strong secondary venue).
+\end{description}
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\bibliographystyle{unsrtnat}
+\setlength{\bibsep}{2pt}
+{\footnotesize
+\bibliography{references_p5}
+}
+
+\end{document}

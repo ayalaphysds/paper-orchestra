@@ -1,0 +1,1483 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.85in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\usepackage{bm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+
+% Colors
+\definecolor{navy}{HTML}{1B4F72}
+\definecolor{crimson}{HTML}{922B21}
+\definecolor{forest}{HTML}{145A32}
+\definecolor{slate}{HTML}{34495E}
+\definecolor{softblue}{HTML}{EBF5FB}
+\definecolor{softgreen}{HTML}{EAFAF1}
+\definecolor{softamber}{HTML}{FEF9E7}
+\definecolor{amberborder}{HTML}{B7950B}
+
+% Custom tcolorbox environments (all breakable across pages)
+\newtcolorbox{targeteq}[1]{
+  breakable,
+  enhanced,
+  lines before break=2,
+  colback=softblue,
+  colframe=navy,
+  fonttitle=\bfseries\small,
+  title={Target Result from V1: #1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=8pt,after skip=8pt
+}
+
+\newtcolorbox{pencheck}[1][Pen-and-Paper Sanity Check]{
+  breakable,
+  enhanced,
+  lines before break=2,
+  colback=softgreen,
+  colframe=forest,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=8pt,after skip=8pt
+}
+
+\newtcolorbox{auditbox}[1][Symbolic \& Sign-Consistency Audit of V1]{
+  breakable,
+  enhanced,
+  lines before break=2,
+  colback=softamber,
+  colframe=amberborder,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=8pt,after skip=8pt
+}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{slate}\textit{Paper 5 (V1.1) --- Complete Pen-and-Paper Mathematical Walkthrough}}
+\fancyhead[R]{\footnotesize\color{slate}\textit{S. Ayala}}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Macros matching V1
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}{\partial}
+\newcommand{\vone}[1]{\textbf{[V1 Eq.~(#1)]}}
+
+% Section styling
+\numberwithin{equation}{section}
+
+\title{\vspace{-1.0cm}\textbf{\Large Complete Pen-and-Paper Mathematical Walkthrough of Paper 5 (V1)}\\[0.35em]
+\large\textit{Zero-Skipped-Steps Derivations of Equations (1)--(30) and (A1)--(A4):\\
+Perturbative Wave Optics and OAM Mode Dynamics of Ring-Core Fibers in Gravitational Fields and Weak Gravitational Waves}}
+\author{Sebasti\'an Ayala\thanks{\texttt{ayala.phys.ds@gmail.com}; ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}}
+\date{Version 1.1 --- November 22, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent This companion manual provides a self-contained, line-by-line, pen-and-paper derivation of \emph{every single numbered equation}---Eqs.~(1)--(30) and Appendix Eqs.~(A1)--(A4)---appearing in Version~1 of Paper~5 (\texttt{Paper 5/V1/main\_paper5\_pra.pdf}). No algebraic manipulation, sign convention, unit conversion, azimuthal Fourier integral, tensor index contraction, boundary-layer regularization, or eigenvalue calculation is skipped. Every symbolic identity is independently audited via \texttt{verify\_walkthrough\_identities.py} (SymPy~1.14), and worked numerical substitutions reproduce the benchmark tables of V1 directly by hand.
+\end{abstract}
+
+\tableofcontents
+\vspace{0.6em}
+
+\section*{Equation-by-Equation Cross-Reference Map and Sign Audit}
+\addcontentsline{toc}{section}{Equation-by-Equation Cross-Reference Map and Sign Audit}
+
+Table~\ref{tab:eq_map} indexes all $34$ numbered equations of Version~1 to the exact section of this walkthrough where each equation is derived from first principles.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{V1 Equations} & \textbf{Physical Content} & \textbf{Walkthrough Section} \\
+\midrule
+Eq.~(A1), Eq.~(1) & Cylindrical Maxwell curl system, Bessel ODE, $8\times 8$ matrix $\mathbf{M}_m$, mirror symmetry & Sec.~\ref{sec:ch1_maxwell}--\ref{sec:ch1_matrix} \\
+Eq.~(2), Eq.~(3) & Poynting power normalization $P_\mu = \pi\mathcal{P}_\mu$ and circular OAM--spin projection & Sec.~\ref{sec:ch1_power_circ} \\
+Eq.~(4), Eq.~(5) & Vector physical PVB field, exact $L^2$ norm, coupling $\eta_{\mathrm{PVB}}$, mode area $A_{\mathrm{eff}}$ & Sec.~\ref{sec:ch1_pvb} \\
+Eq.~(6), Eq.~(7) & Inclined TT-GW tensor $\mathbf{A}$ and Gordon--Pleba\'nski constitutive tensors & Sec.~\ref{sec:ch2_tt}--\ref{sec:ch2_plebanski} \\
+Eqs.~(8)--(9) & Unconjugated/conjugate Lorentz reciprocity theorem and coupled-mode ODE & Sec.~\ref{sec:ch2_reciprocity} \\
+Eqs.~(A2)--(A3), (10)--(15) & Cylindrical rotation $\mathbf{R}(\phi)\mathbf{h}^{\mathrm{TT}}\mathbf{R}(\phi)^{\mathsf{T}}$ and $k = 0, \pm 2, \pm 1$ integrals & Sec.~\ref{sec:ch2_harmonics}--\ref{sec:ch2_c1c2c1} \\
+Eqs.~(16)--(17) & Selection rules, audio-band beat suppression, and UHF-GW phase matching & Sec.~\ref{sec:ch3_selection}--\ref{sec:ch3_uhf} \\
+Eq.~(18) & Bulk silica photoelastic tensor, EM duality cancellation, and $184\times$ $\mathrm{EH}_{11}^\pm$ immunity & Sec.~\ref{sec:ch4_pe}--\ref{sec:ch4_immunity} \\
+Eq.~(A4), Eq.~(19) & Boundary-layer derivation of Johnson \emph{et al.}\ (2002) moving-boundary integral & Sec.~\ref{sec:ch4_johnson} \\
+Eqs.~(20)--(22) & Spatial diffeomorphism pullback, ellipse strain, and mechanical-rigidity oscillator & Sec.~\ref{sec:ch4_diffeo} \\
+Eqs.~(23)--(25) & Stationary weak-field metric, Killing frequency redshift, dispersive sign inversion & Sec.~\ref{sec:ch5_redshift} \\
+Eq.~(26), Eq.~(27) & Attenuation-optimal length $L_{\mathrm{opt}}$, Sagnac check, and Wanser thermo-optic ASD & Sec.~\ref{sec:ch5_lopt}--\ref{sec:ch5_wanser} \\
+Eq.~(28) & Marcuse stochastic coupled-power rate $h_{\mu\nu}$ and two-mode master equation & Sec.~\ref{sec:ch6_marcuse} \\
+Eqs.~(29)--(30) & Symmetric two-arm Kraus channel, Horodecki tensor $T_{ij}$, and PVB CHSH bounds & Sec.~\ref{sec:ch6_horodecki} \\
+\bottomrule
+\end{tabular}
+\caption{Complete index mapping every numbered equation in V1 to its zero-skipped-steps derivation in V1.1.}
+\label{tab:eq_map}
+\end{table}
+
+\begin{auditbox}[Symbolic \& Sign-Consistency Audit of V1 (Caught by Pen-and-Paper Check)]
+Performing every step below by hand and verifying it symbolically in \texttt{verify\_walkthrough\_identities.py} confirmed that \textbf{all main theorems, physical formulas [Eqs.~(1)--(5), (7)--(30), (A1), (A3)--(A4)], Python solvers, and every table/figure value in V1 are 100\% exact}. The pen-and-paper audit caught two purely typographical sign slips in intermediate display expressions of V1, both documented explicitly here so you never get stuck reconciling signs on paper:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{V1 Eq.~(6) entry $A_{23}=A_{32}$:} For GW wavevector $\mathbf{k}_g = (\omega_g/c)(\sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}})$, the transversality condition $k^j A_{yj} = h_\times\cos\theta\sin\theta + A_{yz}\cos\theta = 0$ uniquely requires $A_{yz} = A_{zy} = -h_\times\sin\theta$ (V1 Eq.~(6) omitted the minus sign on $h_\times\sin\theta$, even though V1 Eq.~(14)'s angular amplitude $v_{\pm 1} = h_{xz}^{\mathrm{TT}} \mp i h_{yz}^{\mathrm{TT}} = -(h_+\cos\theta \mp i h_\times)\sin\theta$ already used the exact negative sign $A_{yz} = -h_\times\sin\theta$!).
+\item \textbf{V1 Appendix Eq.~(A2) azimuthal exponents:} In the cylindrical rotation $\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}(\phi) = \mathbf{R}(\phi)\mathbf{h}^{\mathrm{TT}}\mathbf{R}(\phi)^{\mathsf{T}}$, the coefficient $q_{+2} = \frac{1}{2}(h_{xx}-h_{yy}) - i h_{xy}$ multiplies $e^{+2i\phi}\mathbf{T}^{(+2)}$ (not $e^{-2i\phi}$) and $v_{+1} = h_{xz} - i h_{yz}$ multiplies $e^{+i\phi}\mathbf{T}^{(+1)}$ (not $e^{-i\phi}$), so the azimuthal integral yields $\int_0^{2\pi} e^{i(m_\nu - m_\mu + k)\phi}\,\dd\phi = 2\pi\delta_{m_\mu - m_\nu, k}$, matching Theorem~1 [Eqs.~(10)--(15)] and \texttt{grav\_perturbation\_physics.py} identically.
+\end{enumerate}
+\end{auditbox}
+
+\paragraph*{Conventions and Unit Systems.}
+Throughout V1, monochromatic complex fields carry space--time dependence
+\begin{equation}
+\bm{\mathcal{E}}(r,\phi,z,t) = \operatorname{Re}\!\left[\mathbf{E}(r,\phi)\,e^{i(\beta z + m\phi - \omega t)}\right], \qquad
+\bm{\mathcal{H}}(r,\phi,z,t) = \operatorname{Re}\!\left[\mathbf{H}(r,\phi)\,e^{i(\beta z + m\phi - \omega t)}\right],
+\label{eq:monochromatic_conv}
+\end{equation}
+with $\omega = c k_0 = 2\pi c/\lambda$, spacetime metric signature $(-,+,+,+)$, and vacuum impedance $Z_0 = \sqrt{\mu_0/\varepsilon_0}$. To keep radial matrices dimensionless and uncluttered, V1 uses \emph{natural electromagnetic units} ($c = \varepsilon_0 = \mu_0 = 1$, hence $Z_0 = 1$ and $\omega = k_0$) when evaluating mode fields and dimensionless overlap integrals, restoring SI units explicitly whenever physical observables are formed. In every section below, we perform the derivation in SI first (or track $Z_0$ explicitly) and show the exact substitution $\varepsilon_0 = \mu_0 = c = 1$ so you can check dimensional homogeneity on every single line.
+
+% ==============================================================================
+\section{Exact Three-Region Full-Vector Ring-Core Fiber Eigenmodes}
+\label{sec:ch1}
+% ==============================================================================
+
+\subsection{From Maxwell's Curl Equations in Cylindrical Coordinates to Transverse Fields [V1 Eq.~(A1)]}
+\label{sec:ch1_maxwell}
+
+\begin{targeteq}{V1 Eq.~(A1) --- Transverse Cylindrical Fields from $(E_z, \widetilde{H}_z)$}
+With $H_z = i\widetilde{H}_z$ and natural units $c = \varepsilon_0 = \mu_0 = 1$, in each homogeneous region ($\kappa^2 = k_0^2 n^2 - \beta^2$):
+\begin{align*}
+E_r &= \frac{i}{\kappa^2}\!\left(\beta E_z' - \frac{m k_0}{r}\widetilde{H}_z\right), &
+E_\phi &= \frac{1}{\kappa^2}\!\left(-\frac{m\beta}{r}E_z + k_0\widetilde{H}_z'\right), \\
+H_r &= \frac{1}{\kappa^2}\!\left(-\beta\widetilde{H}_z' + \frac{m k_0 n^2}{r}E_z\right), &
+H_\phi &= \frac{i}{\kappa^2}\!\left(-\frac{m\beta}{r}\widetilde{H}_z + k_0 n^2 E_z'\right).
+\end{align*}
+\end{targeteq}
+
+\noindent\textbf{Step 1: Source-free time-harmonic Maxwell's equations.}
+Inside each homogeneous, isotropic, non-magnetic dielectric region of constant refractive index $n \in \{n_1, n_2\}$, the time-domain Maxwell curl equations in SI units are $\nabla\times\bm{\mathcal{E}} = -\mu_0 \pd_t\bm{\mathcal{H}}$ and $\nabla\times\bm{\mathcal{H}} = \varepsilon_0 n^2 \pd_t\bm{\mathcal{E}}$. Substituting $\pd_t \to -i\omega$ gives
+\begin{equation}
+\nabla \times \mathbf{E} = i\omega\mu_0 \mathbf{H}, \qquad \nabla \times \mathbf{H} = -i\omega\varepsilon_0 n^2 \mathbf{E}.
+\label{eq:maxwell_freq_si}
+\end{equation}
+Setting natural units $c = \varepsilon_0 = \mu_0 = 1$ (so $\omega = k_0$, or equivalently rescaling $\mathbf{H}_{\mathrm{nat}} = Z_0 \mathbf{H}_{\mathrm{SI}}$ with $Z_0 = \sqrt{\mu_0/\varepsilon_0}$ and $\omega\mu_0 = k_0 Z_0$, $\omega\varepsilon_0 = k_0/Z_0$) turns Eq.~\eqref{eq:maxwell_freq_si} into
+\begin{equation}
+\nabla \times \mathbf{E} = i k_0 \mathbf{H}, \qquad \nabla \times \mathbf{H} = -i k_0 n^2 \mathbf{E}.
+\label{eq:maxwell_freq_nat}
+\end{equation}
+
+\noindent\textbf{Step 2: Write out the curl in cylindrical coordinates $(r,\phi,z)$.}
+For any vector field $\mathbf{V}(r,\phi,z) = (V_r(r)\hat{\mathbf{r}} + V_\phi(r)\hat{\boldsymbol{\phi}} + V_z(r)\hat{\mathbf{z}})e^{i(\beta z + m\phi)}$, we replace $\pd_\phi \to i m$ and $\pd_z \to i\beta$, and write $V' \equiv \dd V/\dd r$:
+\begin{equation}
+\nabla \times \mathbf{V}
+= \left(\frac{1}{r}\frac{\pd V_z}{\pd\phi} - \frac{\pd V_\phi}{\pd z}\right)\hat{\mathbf{r}}
++ \left(\frac{\pd V_r}{\pd z} - \frac{\pd V_z}{\pd r}\right)\hat{\boldsymbol{\phi}}
++ \frac{1}{r}\left(\frac{\pd(r V_\phi)}{\pd r} - \frac{\pd V_r}{\pd\phi}\right)\hat{\mathbf{z}}.
+\end{equation}
+Applying this to $\mathbf{E}$ and $\mathbf{H}$ in Eq.~\eqref{eq:maxwell_freq_nat} produces six scalar equations (the common phase $e^{i(\beta z + m\phi)}$ cancels out of every term):
+\begin{align}
+\text{(Faraday-$r$):}\qquad & \frac{i m}{r} E_z - i\beta E_\phi = i k_0 H_r, \label{eq:far_r}\\
+\text{(Faraday-$\phi$):}\qquad & i\beta E_r - E_z' = i k_0 H_\phi, \label{eq:far_phi}\\
+\text{(Faraday-$z$):}\qquad & \frac{1}{r}(r E_\phi)' - \frac{i m}{r} E_r = i k_0 H_z, \label{eq:far_z}\\
+\text{(Amp\`ere-$r$):}\qquad & \frac{i m}{r} H_z - i\beta H_\phi = -i k_0 n^2 E_r, \label{eq:amp_r}\\
+\text{(Amp\`ere-$\phi$):}\qquad & i\beta H_r - H_z' = -i k_0 n^2 E_\phi, \label{eq:amp_phi}\\
+\text{(Amp\`ere-$z$):}\qquad & \frac{1}{r}(r H_\phi)' - \frac{i m}{r} H_r = -i k_0 n^2 E_z. \label{eq:amp_z}
+\end{align}
+
+\noindent\textbf{Step 3: Solve the four algebraic transverse equations \eqref{eq:far_r}, \eqref{eq:far_phi}, \eqref{eq:amp_r}, \eqref{eq:amp_phi} for $(E_r, E_\phi, H_r, H_\phi)$.}
+Notice they decouple into two independent $2\times 2$ linear pairs: $(E_r, H_\phi)$ from \eqref{eq:far_phi} \& \eqref{eq:amp_r}, and $(E_\phi, H_r)$ from \eqref{eq:far_r} \& \eqref{eq:amp_phi}!
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Pair 1: $(E_r, H_\phi)$.} From Eq.~\eqref{eq:far_phi}, solve for $H_\phi$:
+\begin{equation}
+H_\phi = \frac{1}{i k_0}(i\beta E_r - E_z') = \frac{\beta}{k_0}E_r + \frac{i}{k_0}E_z'.
+\label{eq:Hphi_sub}
+\end{equation}
+Substitute Eq.~\eqref{eq:Hphi_sub} into Eq.~\eqref{eq:amp_r}:
+\begin{align}
+\frac{i m}{r} H_z - i\beta\left(\frac{\beta}{k_0} E_r + \frac{i}{k_0}E_z'\right) &= -i k_0 n^2 E_r \nonumber\\
+\implies \frac{i m}{r} H_z - \frac{i\beta^2}{k_0} E_r + \frac{\beta}{k_0} E_z' &= -i k_0 n^2 E_r \nonumber\\
+\implies i\left(k_0 n^2 - \frac{\beta^2}{k_0}\right) E_r &= -\frac{\beta}{k_0} E_z' - \frac{i m}{r} H_z.
+\end{align}
+Multiply both sides by $k_0/i = -i k_0$ and define the transverse wavenumber squared $\kappa^2 \equiv k_0^2 n^2 - \beta^2$:
+\begin{equation}
+\kappa^2 E_r = i\beta E_z' - \frac{m k_0}{r} H_z = i\left(\beta E_z' + \frac{i m k_0}{r} H_z\right).
+\label{eq:Er_raw}
+\end{equation}
+Now substitute Eq.~\eqref{eq:Er_raw} back into Eq.~\eqref{eq:Hphi_sub}:
+\begin{align}
+H_\phi &= \frac{\beta}{k_0 \kappa^2}\left(i\beta E_z' - \frac{m k_0}{r}H_z\right) + \frac{i}{k_0}E_z' \nonumber\\
+&= \frac{i}{k_0 \kappa^2}\underbrace{(\beta^2 + \kappa^2)}_{=\,k_0^2 n^2} E_z' - \frac{m\beta}{\kappa^2 r} H_z
+= \frac{i}{\kappa^2}\left(\frac{i m\beta}{r}H_z + k_0 n^2 E_z'\right).
+\label{eq:Hphi_raw}
+\end{align}
+
+\item \emph{Pair 2: $(E_\phi, H_r)$.} From Eq.~\eqref{eq:far_r}, divide by $i k_0$:
+\begin{equation}
+H_r = \frac{m}{k_0 r} E_z - \frac{\beta}{k_0} E_\phi.
+\label{eq:Hr_sub}
+\end{equation}
+Substitute Eq.~\eqref{eq:Hr_sub} into Eq.~\eqref{eq:amp_phi}:
+\begin{align}
+i\beta\left(\frac{m}{k_0 r}E_z - \frac{\beta}{k_0}E_\phi\right) - H_z' &= -i k_0 n^2 E_\phi \nonumber\\
+\implies i\left(k_0 n^2 - \frac{\beta^2}{k_0}\right) E_\phi &= -\frac{i m\beta}{k_0 r}E_z + H_z'.
+\end{align}
+Multiply by $k_0/i = -i k_0$:
+\begin{equation}
+\kappa^2 E_\phi = -\frac{m\beta}{r}E_z - i k_0 H_z' = i\left(\frac{i m\beta}{r}E_z - k_0 H_z'\right).
+\label{eq:Ephi_raw}
+\end{equation}
+Substitute Eq.~\eqref{eq:Ephi_raw} back into Eq.~\eqref{eq:Hr_sub}:
+\begin{align}
+H_r &= \frac{m}{k_0 r}E_z - \frac{\beta}{k_0 \kappa^2}\left(-\frac{m\beta}{r}E_z - i k_0 H_z'\right) \nonumber\\
+&= \frac{m}{k_0 \kappa^2 r}\underbrace{(\kappa^2 + \beta^2)}_{=\,k_0^2 n^2}E_z + \frac{i\beta}{\kappa^2}H_z'
+= \frac{i}{\kappa^2}\left(\beta H_z' - \frac{i m k_0 n^2}{r}E_z\right).
+\label{eq:Hr_raw}
+\end{align}
+\end{itemize}
+
+\noindent\textbf{Step 4: Introduce the real-valued substitution $H_z = i\widetilde{H}_z$ to obtain \vone{A1}.}
+Look at the factors of $i$ in Eqs.~\eqref{eq:Er_raw}--\eqref{eq:Hr_raw}: $E_z$ is paired with $i H_z$ everywhere! Defining $H_z \equiv i\widetilde{H}_z$ (so $H_z' = i\widetilde{H}_z'$, $i H_z = -\widetilde{H}_z$, and $-i H_z' = +\widetilde{H}_z'$) converts Eqs.~\eqref{eq:Er_raw}, \eqref{eq:Ephi_raw}, \eqref{eq:Hr_raw}, and \eqref{eq:Hphi_raw} directly into \vone{A1}:
+\begin{align}
+E_r &= \frac{i}{\kappa^2}\left(\beta E_z' - \frac{m k_0}{r}\widetilde{H}_z\right) && \text{(pure imaginary)}, \nonumber\\
+E_\phi &= \frac{1}{\kappa^2}\left(-\frac{m\beta}{r}E_z + k_0 \widetilde{H}_z'\right) && \text{(pure real)}, \nonumber\\
+H_r &= \frac{1}{\kappa^2}\left(-\beta \widetilde{H}_z' + \frac{m k_0 n^2}{r}E_z\right) && \text{(pure real)}, \nonumber\\
+H_\phi &= \frac{i}{\kappa^2}\left(-\frac{m\beta}{r}\widetilde{H}_z + k_0 n^2 E_z'\right) && \text{(pure imaginary)}.
+\label{eq:A1_derived}
+\end{align}
+Because $E_z$, $\widetilde{H}_z$, $E_\phi$, and $H_\phi/i$ are \emph{all strictly real} whenever $(E_z, \widetilde{H}_z)$ are real radial functions, the entire $8\times 8$ boundary-continuity matrix becomes purely real!
+
+% ------------------------------------------------------------------------------
+\subsection{Longitudinal Bessel Equations, Piecewise Solutions [V1 Eq.~(1)], and Explicit \texorpdfstring{$8\times 8$}{8x8} Matrix}
+\label{sec:ch1_matrix}
+
+\begin{targeteq}{V1 Eq.~(1) --- Three-Region Longitudinal Ansatz and $8\times 8$ Continuity System}
+With $p = k_0\sqrt{n_1^2 - n_{\mathrm{eff}}^2}$ (core) and $q = k_0\sqrt{n_{\mathrm{eff}}^2 - n_2^2}$ (claddings):
+\[
+E_z(r) = \begin{cases} A_1 I_{\abs{m}}(qr)/I_{\abs{m}}(qr_1), & r < r_1, \\ B_1 J_{\abs{m}}(pr) + B_2 Y_{\abs{m}}(pr), & r_1 \le r \le r_2, \\ C_1 K_{\abs{m}}(qr)/K_{\abs{m}}(qr_2), & r > r_2, \end{cases}
+\qquad
+\widetilde{H}_z(r) = \begin{cases} A_2 I_{\abs{m}}(qr)/I_{\abs{m}}(qr_1), & r < r_1, \\ B_3 J_{\abs{m}}(pr) + B_4 Y_{\abs{m}}(pr), & r_1 \le r \le r_2, \\ C_2 K_{\abs{m}}(qr)/K_{\abs{m}}(qr_2), & r > r_2. \end{cases}
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Substitute \vone{A1} into the longitudinal curl equations \eqref{eq:far_z} and \eqref{eq:amp_z}.}
+Plug $E_r$ and $E_\phi$ from Eq.~\eqref{eq:A1_derived} into Eq.~\eqref{eq:far_z}, $\frac{1}{r}(r E_\phi)' - \frac{i m}{r} E_r = i k_0(i\widetilde{H}_z) = -k_0 \widetilde{H}_z$:
+\begin{align}
+\frac{1}{r}\frac{\dd}{\dd r}\!\left[\frac{r}{\kappa^2}\left(-\frac{m\beta}{r}E_z + k_0 \widetilde{H}_z'\right)\right] - \frac{i m}{r}\cdot\frac{i}{\kappa^2}\left(\beta E_z' - \frac{m k_0}{r}\widetilde{H}_z\right) &= -k_0 \widetilde{H}_z \nonumber\\
+\implies \frac{1}{\kappa^2}\left(-\frac{m\beta}{r} E_z' + \frac{k_0}{r}(r\widetilde{H}_z')' + \frac{m\beta}{r} E_z' - \frac{m^2 k_0}{r^2}\widetilde{H}_z\right) &= -k_0 \widetilde{H}_z.
+\end{align}
+Look how cleanly the $-\frac{m\beta}{r}E_z'$ and $+\frac{m\beta}{r}E_z'$ terms cancel identically! Multiplying by $\kappa^2/k_0$ yields the exact Bessel ODE for $\widetilde{H}_z(r)$:
+\begin{equation}
+\widetilde{H}_z''(r) + \frac{1}{r}\widetilde{H}_z'(r) + \left(\kappa^2 - \frac{m^2}{r^2}\right)\widetilde{H}_z(r) = 0.
+\label{eq:bessel_Ht}
+\end{equation}
+Doing the exact same substitution of $H_r$ and $H_\phi$ from Eq.~\eqref{eq:A1_derived} into Eq.~\eqref{eq:amp_z}, $\frac{1}{r}(r H_\phi)' - \frac{i m}{r}H_r = -i k_0 n^2 E_z$:
+\begin{align}
+\frac{i}{\kappa^2}\left(-\frac{m\beta}{r}\widetilde{H}_z' + \frac{k_0 n^2}{r}(r E_z')'\right) - \frac{i m}{\kappa^2 r}\left(-\beta\widetilde{H}_z' + \frac{m k_0 n^2}{r}E_z\right) &= -i k_0 n^2 E_z \nonumber\\
+\implies E_z''(r) + \frac{1}{r} E_z'(r) + \left(\kappa^2 - \frac{m^2}{r^2}\right) E_z(r) &= 0.
+\label{eq:bessel_Ez}
+\end{align}
+
+\noindent\textbf{Step 2: Apply guided-mode boundary conditions ($n_2 < n_{\mathrm{eff}} < n_1$) in each of the three regions.}
+Since $\beta = k_0 n_{\mathrm{eff}}$:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Region 1 (inner cladding, $0 \le r < r_1$, $n = n_2$):} $\kappa^2 = k_0^2(n_2^2 - n_{\mathrm{eff}}^2) = -q^2 < 0$, with $q \equiv k_0\sqrt{n_{\mathrm{eff}}^2 - n_2^2} > 0$. Setting $u = qr$ turns Eqs.~\eqref{eq:bessel_Ht}--\eqref{eq:bessel_Ez} into the \emph{modified Bessel equation} $u^2 y'' + u y' - (u^2 + m^2)y = 0$, whose general solution is $c_1 I_{\abs{m}}(qr) + c_2 K_{\abs{m}}(qr)$. Since $K_{\abs{m}}(qr) \to \infty$ as $r \to 0^+$, physical regularity at the origin requires $c_2 = 0$. Dividing by the constant $I_{\abs{m}}(qr_1)$ normalizes the field to $A_1, A_2$ at $r = r_1$ without altering the linear span.
+\item \emph{Region 2 (ring core, $r_1 \le r \le r_2$, $n = n_1$):} $\kappa^2 = k_0^2(n_1^2 - n_{\mathrm{eff}}^2) = +p^2 > 0$, with $p \equiv k_0\sqrt{n_1^2 - n_{\mathrm{eff}}^2} > 0$. Setting $u = pr$ yields the \emph{ordinary Bessel equation} $u^2 y'' + u y' + (u^2 - m^2)y = 0$. Because $r = 0$ is \emph{excluded} from the annulus $[r_1, r_2]$, both $J_{\abs{m}}(pr)$ and the Neumann function $Y_{\abs{m}}(pr)$ are regular and must be retained! This is the crucial difference from a two-region SMF (where $Y_{\abs{m}}$ is discarded).
+\item \emph{Region 3 (outer cladding, $r > r_2$, $n = n_2$):} Again $\kappa^2 = -q^2 < 0$. As $r \to \infty$, $I_{\abs{m}}(qr) \sim e^{+qr}/\sqrt{2\pi qr}$ diverges exponentially while $K_{\abs{m}}(qr) \sim \sqrt{\pi/(2qr)}\,e^{-qr}$ decays evanescently. Finite guided power requires retaining only $K_{\abs{m}}(qr)$, normalized by $K_{\abs{m}}(qr_2)$.
+\end{itemize}
+This yields \vone{1} identically!
+
+\noindent\textbf{Step 3: Write out all 8 rows of the real continuity matrix $\mathbf{M}_m(n_{\mathrm{eff}})\mathbf{x} = \mathbf{0}$.}
+At any cylindrical dielectric boundary ($r = r_1$ or $r = r_2$) with no free surface current, Maxwell's tangential boundary conditions require continuity of $E_z$, $\widetilde{H}_z$, $E_\phi$, and $H_\phi/i$. Define the logarithmic derivatives at the two interfaces (evaluated without numerical overflow using exponentially scaled modified Bessel functions $I_\nu^e(x) = e^{-x}I_\nu(x)$ and $K_\nu^e(x) = e^{+x}K_\nu(x)$ via the recurrence identities $I_\nu'(x) = \frac{1}{2}[I_{\nu-1}(x)+I_{\nu+1}(x)]$ and $K_\nu'(x) = -\frac{1}{2}[K_{\nu-1}(x)+K_{\nu+1}(x)]$):
+\begin{equation}
+f_1' \equiv \left.\frac{\dd}{\dd r}\frac{I_{\abs{m}}(qr)}{I_{\abs{m}}(qr_1)}\right|_{r_1} = q\frac{I_{\abs{m}-1}^e(qr_1) + I_{\abs{m}+1}^e(qr_1)}{2 I_{\abs{m}}^e(qr_1)}, \qquad
+f_3' \equiv \left.\frac{\dd}{\dd r}\frac{K_{\abs{m}}(qr)}{K_{\abs{m}}(qr_2)}\right|_{r_2} = -q\frac{K_{\abs{m}-1}^e(qr_2) + K_{\abs{m}+1}^e(qr_2)}{2 K_{\abs{m}}^e(qr_2)},
+\end{equation}
+and abbreviate $J_a \equiv J_{\abs{m}}(p r_a)$, $Y_a \equiv Y_{\abs{m}}(p r_a)$, $J_a' \equiv p J_{\abs{m}}'(p r_a)$, $Y_a' \equiv p Y_{\abs{m}}'(p r_a)$ for $a \in \{1,2\}$. Setting $\mathbf{x} = (A_1, A_2, B_1, B_2, B_3, B_4, C_1, C_2)^{\mathsf{T}}$, matching Region~1 minus Region~2 $= 0$ at $r_1$ (rows 1--4) and Region~2 minus Region~3 $= 0$ at $r_2$ (rows 5--8) using Eq.~\eqref{eq:A1_derived} gives:
+\begin{align}
+\text{Row 1 } [E_z(r_1)]:\quad & A_1 - J_1 B_1 - Y_1 B_2 = 0, \label{eq:M_row1}\\
+\text{Row 2 } [\widetilde{H}_z(r_1)]:\quad & A_2 - J_1 B_3 - Y_1 B_4 = 0, \label{eq:M_row2}\\
+\text{Row 3 } [E_\phi(r_1)]:\quad & \frac{m\beta}{q^2 r_1}A_1 - \frac{k_0 f_1'}{q^2}A_2 + \frac{m\beta}{p^2 r_1}(J_1 B_1 + Y_1 B_2) - \frac{k_0}{p^2}(J_1' B_3 + Y_1' B_4) = 0, \label{eq:M_row3}\\
+\text{Row 4 } [H_\phi(r_1)/i]:\quad & -\frac{k_0 n_2^2 f_1'}{q^2}A_1 + \frac{m\beta}{q^2 r_1}A_2 - \frac{k_0 n_1^2}{p^2}(J_1' B_1 + Y_1' B_2) + \frac{m\beta}{p^2 r_1}(J_1 B_3 + Y_1 B_4) = 0, \label{eq:M_row4}\\
+\text{Row 5 } [E_z(r_2)]:\quad & J_2 B_1 + Y_2 B_2 - C_1 = 0, \label{eq:M_row5}\\
+\text{Row 6 } [\widetilde{H}_z(r_2)]:\quad & J_2 B_3 + Y_2 B_4 - C_2 = 0, \label{eq:M_row6}\\
+\text{Row 7 } [E_\phi(r_2)]:\quad & -\frac{m\beta}{p^2 r_2}(J_2 B_1 + Y_2 B_2) + \frac{k_0}{p^2}(J_2' B_3 + Y_2' B_4) - \frac{m\beta}{q^2 r_2}C_1 + \frac{k_0 f_3'}{q^2}C_2 = 0, \label{eq:M_row7}\\
+\text{Row 8 } [H_\phi(r_2)/i]:\quad & \frac{k_0 n_1^2}{p^2}(J_2' B_1 + Y_2' B_2) - \frac{m\beta}{p^2 r_2}(J_2 B_3 + Y_2 B_4) + \frac{k_0 n_2^2 f_3'}{q^2}C_1 - \frac{m\beta}{q^2 r_2}C_2 = 0. \label{eq:M_row8}
+\end{align}
+(In \texttt{rcf\_vector\_solver.py}, rows 3, 4, 7, 8 are multiplied by $k_0$ so all entries are dimensionless $\mathcal{O}(1)$.)
+
+\begin{pencheck}[Two Instant Structural Consequences of Rows 1--8]
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Exact $m = 0$ decoupling ($\mathrm{TE}_{01}$ and $\mathrm{TM}_{01}$):} Set $m = 0$ in Eqs.~\eqref{eq:M_row1}--\eqref{eq:M_row8}. Every term coupling $\{A_1, B_1, B_2, C_1\}$ ($E_z$) to $\{A_2, B_3, B_4, C_2\}$ ($\widetilde{H}_z$) carries a factor of $m$ and vanishes identically! Rows $\{2, 3, 6, 7\}$ form a $4\times 4$ pure-TE system ($E_z \equiv 0$, only $H_z, E_\phi, H_r \neq 0$), and rows $\{1, 4, 5, 8\}$ form a $4\times 4$ pure-TM system ($H_z \equiv 0$, only $E_z, E_r, H_\phi \neq 0$).
+\item \textbf{Exact mirror degeneracy ($m \mapsto -m$):} Replace $m \mapsto -m$ and simultaneously flip the sign of the magnetic amplitudes $(A_2, B_3, B_4, C_2) \mapsto (-A_2, -B_3, -B_4, -C_2)$ while keeping $(A_1, B_1, B_2, C_1)$ fixed. Check every single row above: Rows~1 \&~5 are unchanged; Rows~2 \&~6 flip overall sign ($0 = 0$); Row~3 flips overall sign (since $m A_1$ and $A_2$ both flip); Row~4 is completely unchanged (since $A_1$ is fixed and $m A_2 = (-m)(-A_2)$ is unchanged); same for Rows~7 \&~8! Therefore $\beta(-m) = \beta(+m)$ identically, and Eq.~\eqref{eq:A1_derived} gives:
+\[
+E_r(-m) = +E_r(+m), \qquad E_\phi(-m) = -E_\phi(+m), \qquad H_r(-m) = -H_r(+m), \qquad H_\phi(-m) = +H_\phi(+m).
+\]
+\end{enumerate}
+\end{pencheck}
+
+% ------------------------------------------------------------------------------
+\subsection{Power Normalization [V1 Eq.~(2)] and Circular Polarization Decomposition [V1 Eq.~(3)]}
+\label{sec:ch1_power_circ}
+
+\begin{targeteq}{V1 Eqs.~(2)--(3) --- Power Normalization and Spin--Orbit Decomposition}
+\[
+P_\mu = \frac{1}{2}\operatorname{Re}\int_{\mathbb{R}^2}(\mathbf{E}_\mu \times \mathbf{H}_\mu^*)\cdot\hat{\mathbf{z}}\,\dd^2\mathbf{r} = \pi\mathcal{P}_\mu, \qquad
+\mathbf{E}_{\mu,\perp}(r,\phi) = \frac{E_{\mu r} - i E_{\mu\phi}}{\sqrt{2}}\,e^{i(m-1)\phi}\hat{\mathbf{e}}_+ + \frac{E_{\mu r} + i E_{\mu\phi}}{\sqrt{2}}\,e^{i(m+1)\phi}\hat{\mathbf{e}}_-.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Time-averaged Poynting flux $\to$ \vone{2}.}
+Write the real physical fields $\bm{\mathcal{E}} = \frac{1}{2}(\mathbf{E} e^{-i\omega t} + \mathbf{E}^* e^{+i\omega t})$ and $\bm{\mathcal{H}} = \frac{1}{2}(\mathbf{H} e^{-i\omega t} + \mathbf{H}^* e^{+i\omega t})$. Forming the instantaneous Poynting vector $\bm{\mathcal{S}}(t) = \bm{\mathcal{E}}\times\bm{\mathcal{H}}$ gives
+\begin{equation}
+\bm{\mathcal{S}}(t) = \frac{1}{4}\left[\mathbf{E}\times\mathbf{H}\,e^{-2i\omega t} + \mathbf{E}^*\times\mathbf{H}^*\,e^{+2i\omega t} + \mathbf{E}\times\mathbf{H}^* + \mathbf{E}^*\times\mathbf{H}\right].
+\end{equation}
+Time-averaging over an optical cycle eliminates the $e^{\pm 2i\omega t}$ terms, and $\mathbf{E}^*\times\mathbf{H} = (\mathbf{E}\times\mathbf{H}^*)^*$ yields $\langle\bm{\mathcal{S}}\rangle_t = \frac{1}{2}\operatorname{Re}(\mathbf{E}\times\mathbf{H}^*)$. Integrating the axial component over the transverse plane $\dd^2\mathbf{r} = r\,\dd r\,\dd\phi$ for a mode whose radial amplitudes carry $e^{i m\phi}$ (so $e^{i m\phi} e^{-i m\phi} = 1$ cancels out of $\mathbf{E}_\mu\times\mathbf{H}_\mu^*$!):
+\begin{align}
+P_\mu &= \frac{1}{2}\operatorname{Re}\int_0^{2\pi}\dd\phi \int_0^\infty \big[(E_{\mu r}\hat{\mathbf{r}} + E_{\mu\phi}\hat{\boldsymbol{\phi}})\times(H_{\mu r}^*\hat{\mathbf{r}} + H_{\mu\phi}^*\hat{\boldsymbol{\phi}})\big]\cdot\hat{\mathbf{z}}\,r\,\dd r \nonumber\\
+&= \frac{1}{2}(2\pi)\operatorname{Re}\int_0^\infty (E_{\mu r} H_{\mu\phi}^* - E_{\mu\phi} H_{\mu r}^*)\,r\,\dd r = \pi\mathcal{P}_\mu,
+\end{align}
+where we used $\hat{\mathbf{r}}\times\hat{\boldsymbol{\phi}} = +\hat{\mathbf{z}}$ and $\hat{\boldsymbol{\phi}}\times\hat{\mathbf{r}} = -\hat{\mathbf{z}}$. Setting $\mathcal{P}_\mu = 1$ fixes $P_\mu = \pi$, which is \vone{2}! Notice also from Eq.~\eqref{eq:A1_derived} that $E_r$ and $H_\phi$ are pure imaginary while $E_\phi$ and $H_r$ are pure real, so both $E_{\mu r} H_{\mu\phi}^*$ and $E_{\mu\phi} H_{\mu r}^*$ are \emph{already strictly real}.
+
+\noindent\textbf{Step 2: Project $\mathbf{E}_{\mu,\perp}(r,\phi)$ onto Cartesian circular unit vectors $\hat{\mathbf{e}}_\pm$ $\to$ \vone{3}.}
+Recall the standard Cartesian--cylindrical triad relations
+\begin{equation}
+\hat{\mathbf{r}} = \cos\phi\,\hat{\mathbf{x}} + \sin\phi\,\hat{\mathbf{y}}, \qquad
+\hat{\boldsymbol{\phi}} = -\sin\phi\,\hat{\mathbf{x}} + \cos\phi\,\hat{\mathbf{y}},
+\label{eq:cyl_triad}
+\end{equation}
+and the orthonormal Cartesian circular polarization basis $\hat{\mathbf{e}}_\pm \equiv (\hat{\mathbf{x}} \pm i\hat{\mathbf{y}})/\sqrt{2}$, satisfying $\hat{\mathbf{e}}_a^* \cdot \hat{\mathbf{e}}_b = \delta_{ab}$. First verify V1's inline identity linking $\hat{\mathbf{e}}_\pm$ to $(\hat{\mathbf{r}}, \hat{\boldsymbol{\phi}})$:
+\begin{align}
+\frac{\hat{\mathbf{r}} \pm i\hat{\boldsymbol{\phi}}}{\sqrt{2}}
+&= \frac{(\cos\phi \mp i\sin\phi)\hat{\mathbf{x}} + (\sin\phi \pm i\cos\phi)\hat{\mathbf{y}}}{\sqrt{2}}
+= \frac{e^{\mp i\phi}\hat{\mathbf{x}} \pm i e^{\mp i\phi}\hat{\mathbf{y}}}{\sqrt{2}}
+= e^{\mp i\phi}\,\hat{\mathbf{e}}_\pm \nonumber\\
+&\implies \hat{\mathbf{e}}_\pm = e^{\pm i\phi}\frac{\hat{\mathbf{r}} \pm i\hat{\boldsymbol{\phi}}}{\sqrt{2}}.
+\end{align}
+Inverting $\hat{\mathbf{r}} \pm i\hat{\boldsymbol{\phi}} = \sqrt{2}\,e^{\mp i\phi}\hat{\mathbf{e}}_\pm$ by adding and subtracting the $+$ and $-$ equations gives
+\begin{equation}
+\hat{\mathbf{r}} = \frac{1}{\sqrt{2}}\left(e^{-i\phi}\hat{\mathbf{e}}_+ + e^{+i\phi}\hat{\mathbf{e}}_-\right), \qquad
+\hat{\boldsymbol{\phi}} = \frac{1}{i\sqrt{2}}\left(e^{-i\phi}\hat{\mathbf{e}}_+ - e^{+i\phi}\hat{\mathbf{e}}_-\right)
+= \frac{1}{\sqrt{2}}\left(-i e^{-i\phi}\hat{\mathbf{e}}_+ + i e^{+i\phi}\hat{\mathbf{e}}_-\right).
+\label{eq:rphi_to_epm}
+\end{equation}
+Now substitute Eq.~\eqref{eq:rphi_to_epm} directly into $\mathbf{E}_{\mu,\perp}(r,\phi) = \big(E_{\mu r}(r)\hat{\mathbf{r}} + E_{\mu\phi}(r)\hat{\boldsymbol{\phi}}\big)e^{i m\phi}$:
+\begin{align}
+\mathbf{E}_{\mu,\perp}(r,\phi)
+&= e^{i m\phi}\left[E_{\mu r}\frac{e^{-i\phi}\hat{\mathbf{e}}_+ + e^{+i\phi}\hat{\mathbf{e}}_-}{\sqrt{2}} + E_{\mu\phi}\frac{-i e^{-i\phi}\hat{\mathbf{e}}_+ + i e^{+i\phi}\hat{\mathbf{e}}_-}{\sqrt{2}}\right] \nonumber\\
+&= \frac{E_{\mu r} - i E_{\mu\phi}}{\sqrt{2}}\,e^{i(m-1)\phi}\hat{\mathbf{e}}_+ + \frac{E_{\mu r} + i E_{\mu\phi}}{\sqrt{2}}\,e^{i(m+1)\phi}\hat{\mathbf{e}}_-,
+\label{eq:V1_eq3_derived}
+\end{align}
+which is \vone{3}! Look at the angular-momentum quantum numbers of the two terms:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item The $\hat{\mathbf{e}}_+$ ($s = +1$) component carries azimuthal phase $e^{i(m-1)\phi}$, so its OAM charge is $l_+ = m - 1$, giving $l_+ + s = (m - 1) + 1 = m$.
+\item The $\hat{\mathbf{e}}_-$ ($s = -1$) component carries azimuthal phase $e^{i(m+1)\phi}$, so its OAM charge is $l_- = m + 1$, giving $l_- + s = (m + 1) - 1 = m$.
+\end{itemize}
+Furthermore, applying our mirror-symmetry rule ($E_r \mapsto +E_r, E_\phi \mapsto -E_\phi$) maps $(E_r - i E_\phi) \mapsto (E_r + i E_\phi)$, confirming that $m \mapsto -m$ flips \emph{both} $l \mapsto -l$ and $s \mapsto -s$. In particular, for $\mathrm{EH}_{11}^+$ ($m = +1$), the dominant component is $(l = +2, s = -1)$ ($99.456\%$ of transverse electric energy) while the minority spin--orbit component is $(l = 0, s = +1)$ ($0.544\%$).
+
+% ------------------------------------------------------------------------------
+\subsection{Vector Perfect Vortex Beam (PVB) Coupling and Effective Area [V1 Eqs.~(4)--(5)]}
+\label{sec:ch1_pvb}
+
+\begin{targeteq}{V1 Eqs.~(4)--(5) --- Circular Physical PVB Launch Efficiency}
+\[
+\bm{\psi}_{l,R,s}^{\mathrm{PVB}}(r,\phi) = \mathcal{N}_{l,R}^{-1} e^{i l\phi}\exp\!\left(-\frac{r^2+R^2}{w^2}\right) I_{\abs{l}}\!\left(\frac{2Rr}{w^2}\right)\hat{\mathbf{e}}_s, \qquad
+\eta_{\mathrm{PVB}}(\mu) = \frac{\abs{\int_{\mathbb{R}^2}\mathbf{E}_{\mu,\perp}^*\cdot\bm{\psi}_{l,R,s}^{\mathrm{PVB}}\,\dd^2\mathbf{r}}^2}{\int_{\mathbb{R}^2}\abs{\mathbf{E}_{\mu,\perp}}^2\,\dd^2\mathbf{r}}.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Exact $L^2(\mathbb{R}^2)$ normalization constant $\mathcal{N}_{l,R}$.}
+Using Gradshteyn--Ryzhik formula 6.633.2 (Weber's second exponential integral, $\int_0^\infty x e^{-a x^2} I_\nu(bx) I_\nu(cx)\,\dd x = \frac{1}{2a}\exp(\frac{b^2+c^2}{4a}) I_\nu(\frac{bc}{2a})$) with $a = 2/w^2$ and $b = c = 2R/w^2$:
+\begin{align}
+\mathcal{N}_{l,R}^2
+&= \int_0^{2\pi}\dd\phi \int_0^\infty r\,\dd r\,\exp\!\left(-\frac{2(r^2+R^2)}{w^2}\right) I_{\abs{l}}^2\!\left(\frac{2Rr}{w^2}\right) \nonumber\\
+&= 2\pi e^{-2R^2/w^2} \cdot \frac{w^2}{4}\exp\!\left(\frac{2(4R^2/w^4)}{8/w^2}\right) I_{\abs{l}}\!\left(\frac{4R^2/w^4}{4/w^2}\right)
+= \frac{\pi w^2}{2}\,e^{-R^2/w^2}\,I_{\abs{l}}\!\left(\frac{R^2}{w^2}\right).
+\end{align}
+Thus $\int_{\mathbb{R}^2}\abs{\bm{\psi}_{l,R,s}^{\mathrm{PVB}}}^2\,\dd^2\mathbf{r} = 1$, establishing \vone{4}. For numerical overflow safety at large $2Rr/w^2$, we factor out the exponential growth via
+\begin{equation}
+e^{-(r^2+R^2)/w^2} I_{\abs{l}}\!\left(\frac{2Rr}{w^2}\right) = e^{-(r-R)^2/w^2} I_{\abs{l}}^e\!\left(\frac{2Rr}{w^2}\right),
+\end{equation}
+as implemented in \texttt{grav\_perturbation\_physics.py}.
+
+\noindent\textbf{Step 2: Overlap integral and mode-area reduction $\to$ \vone{5}.}
+Substituting Eq.~\eqref{eq:V1_eq3_derived} and \vone{4} into the Hilbert-space power projection $\eta_{\mathrm{PVB}}(\mu) = \abs{\braket{\mathbf{E}_{\mu,\perp}}{\bm{\psi}_{l,R,s}^{\mathrm{PVB}}}}^2 / (\norm{\mathbf{E}_{\mu,\perp}}^2 \norm{\bm{\psi}_{l,R,s}^{\mathrm{PVB}}}^2)$ with $\norm{\bm{\psi}_{l,R,s}^{\mathrm{PVB}}}^2 = 1$ gives \vone{5}. Evaluating the azimuthal integral selects only the circular component matching $s$:
+\begin{equation}
+\int_0^{2\pi}\mathbf{E}_{\mu,\perp}^*\cdot\bm{\psi}_{l,R,s}^{\mathrm{PVB}}\,\dd\phi
+= 2\pi\delta_{m-s,l}\,\mathcal{N}_{l,R}^{-1} \left(\frac{E_{\mu r} - i s E_{\mu\phi}}{\sqrt{2}}\right)^* f_{\mathrm{PVB}}(r),
+\end{equation}
+and the $2\pi$ factors cancel between numerator $(2\pi)^2$ and denominator $(2\pi)\cdot(2\pi)$ (one $2\pi$ inside $\mathcal{N}_{l,R}^2$ and one inside $\int\abs{\mathbf{E}_{\mu,\perp}}^2\,\dd^2\mathbf{r} = 2\pi\int_0^\infty (\abs{E_{\mu r}}^2 + \abs{E_{\mu\phi}}^2)r\,\dd r$). For $\mathrm{TE}_{01}$ ($E_r = 0$, $m = 0$) and $\mathrm{TM}_{01}$ ($E_\phi = 0$, $m = 0$), $\abs{(E_r \mp i E_\phi)/\sqrt{2}}^2 = \frac{1}{2}(\abs{E_r}^2 + \abs{E_\phi}^2)$, immediately explaining why circular PVBs couple at $\approx 50\%$ ($49.66\%$ and $49.62\%$ in V1 Table~I)! Finally, by rotational symmetry of $\abs{\mathbf{E}_{\mu,\perp}}^2 = \abs{E_{\mu r}}^2 + \abs{E_{\mu\phi}}^2$, the effective mode area reduces to
+\begin{equation}
+A_{\mathrm{eff}}(\mu) = \frac{\left(\int_{\mathbb{R}^2}\abs{\mathbf{E}_{\mu,\perp}}^2\,\dd^2\mathbf{r}\right)^2}{\int_{\mathbb{R}^2}\abs{\mathbf{E}_{\mu,\perp}}^4\,\dd^2\mathbf{r}}
+= 2\pi\,\frac{\left[\int_0^\infty (\abs{E_{\mu r}}^2 + \abs{E_{\mu\phi}}^2) r\,\dd r\right]^2}{\int_0^\infty (\abs{E_{\mu r}}^2 + \abs{E_{\mu\phi}}^2)^2 r\,\dd r}.
+\end{equation}
+
+% ==============================================================================
+\section{Covariant Coupled-Mode Theory in Weak Gravitational Waves}
+\label{sec:ch2}
+% ==============================================================================
+
+\subsection{Inclined Transverse-Traceless Gravitational-Wave Tensor [V1 Eq.~(6)]}
+\label{sec:ch2_tt}
+
+\begin{targeteq}{V1 Eq.~(6) --- Spatial TT-GW Amplitude Matrix in the Fiber Frame (Sign-Audited)}
+For a plane GW with wavevector $\mathbf{k}_g = (\omega_g/c)(\sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}})$:
+\[
+\mathbf{A} = \begin{pmatrix}
+h_+ \cos^2\theta & h_\times \cos\theta & -h_+ \sin\theta\cos\theta \\
+h_\times \cos\theta & -h_+ & -h_\times \sin\theta \\
+-h_+ \sin\theta\cos\theta & -h_\times \sin\theta & h_+ \sin^2\theta
+\end{pmatrix}.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Start in the wave-aligned (primed) TT frame.}
+In the canonical TT frame $(x',y',z')$ where the GW propagates along $+\hat{\mathbf{z}}'$, the metric perturbation has zero temporal components ($h'_{0\alpha} = 0$) and a purely transverse, traceless spatial matrix:
+\begin{equation}
+\mathbf{A}' = \begin{pmatrix} h_+ & h_\times & 0 \\ h_\times & -h_+ & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+\mathbf{k}'_g = \frac{\omega_g}{c}\begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}.
+\end{equation}
+
+\noindent\textbf{Step 2: Rotate by polar angle $\theta$ about the $y$ axis into the fiber frame $(x,y,z)$.}
+Choose the orthogonal rotation matrix $\mathbf{R}_y(\theta)$ mapping the unit propagation vector $\hat{\mathbf{z}}' = (0,0,1)^{\mathsf{T}}$ onto $\hat{\mathbf{k}}_g = (\sin\theta, 0, \cos\theta)^{\mathsf{T}}$:
+\begin{equation}
+\mathbf{R}_y(\theta) = \begin{pmatrix}
+\cos\theta & 0 & \sin\theta \\
+0 & 1 & 0 \\
+-\sin\theta & 0 & \cos\theta
+\end{pmatrix}, \qquad
+\mathbf{R}_y(\theta)^{\mathsf{T}} = \begin{pmatrix}
+\cos\theta & 0 & -\sin\theta \\
+0 & 1 & 0 \\
+\sin\theta & 0 & \cos\theta
+\end{pmatrix}.
+\end{equation}
+Check $\mathbf{R}_y(\theta)(0,0,1)^{\mathsf{T}} = (\sin\theta, 0, \cos\theta)^{\mathsf{T}}$ and $\mathbf{R}_y \mathbf{R}_y^{\mathsf{T}} = \mathbf{I}_3$. Now compute the tensor transformation $\mathbf{A} = \mathbf{R}_y(\theta)\mathbf{A}'\mathbf{R}_y(\theta)^{\mathsf{T}}$ explicitly in two matrix multiplications:
+\begin{align}
+\mathbf{A}'\mathbf{R}_y(\theta)^{\mathsf{T}}
+&= \begin{pmatrix} h_+ & h_\times & 0 \\ h_\times & -h_+ & 0 \\ 0 & 0 & 0 \end{pmatrix}
+\begin{pmatrix} \cos\theta & 0 & -\sin\theta \\ 0 & 1 & 0 \\ \sin\theta & 0 & \cos\theta \end{pmatrix}
+= \begin{pmatrix}
+h_+\cos\theta & h_\times & -h_+\sin\theta \\
+h_\times\cos\theta & -h_+ & -h_\times\sin\theta \\
+0 & 0 & 0
+\end{pmatrix},
+\end{align}
+and multiplying on the left by $\mathbf{R}_y(\theta)$ gives
+\begin{align}
+\mathbf{A} &= \begin{pmatrix} \cos\theta & 0 & \sin\theta \\ 0 & 1 & 0 \\ -\sin\theta & 0 & \cos\theta \end{pmatrix}
+\begin{pmatrix}
+h_+\cos\theta & h_\times & -h_+\sin\theta \\
+h_\times\cos\theta & -h_+ & -h_\times\sin\theta \\
+0 & 0 & 0
+\end{pmatrix}
+= \begin{pmatrix}
+h_+ \cos^2\theta & h_\times \cos\theta & -h_+ \sin\theta\cos\theta \\
+h_\times \cos\theta & -h_+ & -h_\times \sin\theta \\
+-h_+ \sin\theta\cos\theta & -h_\times \sin\theta & h_+ \sin^2\theta
+\end{pmatrix}.
+\label{eq:A_exact_walkthrough}
+\end{align}
+
+\begin{pencheck}[Explicit Traceless and Transversality Verification]
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Traceless:} $\operatorname{Tr}(\mathbf{A}) = h_+\cos^2\theta - h_+ + h_+\sin^2\theta = h_+(\cos^2\theta + \sin^2\theta - 1) = 0$. \checkmark
+\item \emph{Transverse ($\mathbf{A}\hat{\mathbf{k}}_g = \mathbf{0}$):}
+\begin{align*}
+(\mathbf{A}\hat{\mathbf{k}}_g)_x &= h_+\cos^2\theta\sin\theta - h_+\sin\theta\cos^2\theta = 0, \\
+(\mathbf{A}\hat{\mathbf{k}}_g)_y &= h_\times\cos\theta\sin\theta + A_{yz}\cos\theta = 0 \iff A_{yz} = -h_\times\sin\theta, \\
+(\mathbf{A}\hat{\mathbf{k}}_g)_z &= -h_+\sin^2\theta\cos\theta + h_+\sin^2\theta\cos\theta = 0. \quad \checkmark
+\end{align*}
+Notice why the minus sign in $A_{yz} = -h_\times\sin\theta$ is mandatory: it also reproduces $v_{\pm 1} = A_{xz} \mp i A_{yz} = -h_+\sin\theta\cos\theta \mp i(-h_\times\sin\theta) = -(h_+\cos\theta \mp i h_\times)\sin\theta$ in \vone{14}!
+\end{enumerate}
+\end{pencheck}
+
+% ------------------------------------------------------------------------------
+\subsection{Gordon--Pleba\'nski Covariant Constitutive Relations in TT Gauge [V1 Eq.~(7)]}
+\label{sec:ch2_plebanski}
+
+\begin{targeteq}{V1 Eq.~(7) --- Effective Anisotropic Constitutive Relations at $\mathcal{O}(h)$}
+\[
+D^i = \varepsilon_0 n^2(\mathbf{r})\left(\delta^{ij} - h^{\mathrm{TT},ij}\right) E_j, \qquad
+B^i = \mu_0 \left(\delta^{ij} - h^{\mathrm{TT},ij}\right) H_j.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Covariant Maxwell equations in an isotropic curved-space dielectric.}
+In any spacetime with metric $g_{\alpha\beta}$ (signature $(-,+,+,+)$, determinant $g = \det(g_{\alpha\beta}) < 0$) and dielectric medium of refractive index $n(\mathbf{r})$ moving with four-velocity $u^\alpha$ ($g_{\alpha\beta}u^\alpha u^\beta = -1$), the homogeneous and inhomogeneous Maxwell equations are
+\begin{equation}
+\pd_{[\alpha} F_{\beta\gamma]} = 0, \qquad \pd_\beta\!\left(\sqrt{-g}\,H^{\alpha\beta}\right) = 0,
+\label{eq:cov_maxwell}
+\end{equation}
+where Gordon's covariant constitutive law (Gordon~1923) relates the excitation tensor $H^{\alpha\beta}$ to the field-strength tensor $F_{\mu\nu}$ via the optical metric $\gamma^{\alpha\beta} = g^{\alpha\beta} - (n^2 - 1)u^\alpha u^\beta$:
+\begin{equation}
+H^{\alpha\beta} = \frac{1}{\mu_0}\,\gamma^{\alpha\mu}\gamma^{\beta\nu} F_{\mu\nu}.
+\label{eq:gordon_law}
+\end{equation}
+
+\noindent\textbf{Step 2: Specialize to TT gauge with a medium at rest ($u^\alpha = \delta^\alpha_0$).}
+In TT coordinates, the metric and its exact first-order inverse are
+\begin{equation}
+g_{00} = -1, \qquad g_{0i} = 0, \qquad g_{ij} = \delta_{ij} + h_{ij}^{\mathrm{TT}},
+\end{equation}
+\begin{equation}
+g^{00} = -1, \qquad g^{0i} = 0, \qquad g^{ij} = \delta^{ij} - h^{\mathrm{TT},ij} + \mathcal{O}(h^2).
+\end{equation}
+Compute the determinant using Jacobi's identity $\det(\mathbf{I} + \mathbf{h}) = 1 + \operatorname{Tr}(\mathbf{h}) + \mathcal{O}(h^2)$:
+\begin{equation}
+-g = -\det(g_{\alpha\beta}) = \det(g_{ij}) = 1 + \delta^{ij}h_{ij}^{\mathrm{TT}} + \mathcal{O}(h^2) = 1 + \mathcal{O}(h^2) \implies \sqrt{-g} = 1 + \mathcal{O}(h^2)!
+\label{eq:det_g_tt}
+\end{equation}
+Compute Gordon's optical metric components $\gamma^{\alpha\beta} = g^{\alpha\beta} - (n^2 - 1)\delta^\alpha_0 \delta^\beta_0$:
+\begin{equation}
+\gamma^{00} = -1 - (n^2 - 1) = -n^2, \qquad \gamma^{0i} = 0, \qquad \gamma^{ij} = g^{ij} = \delta^{ij} - h^{\mathrm{TT},ij} + \mathcal{O}(h^2).
+\label{eq:gamma_tt}
+\end{equation}
+
+\noindent\textbf{Step 3: Identify Pleba\'nski's flat-space vector fields $(\mathbf{E}, \mathbf{B}, \mathbf{D}, \mathbf{H})$.}
+Define the Cartesian 3-vector components from the covariant $F_{\mu\nu}$ and contravariant tensor density $\sqrt{-g}\,H^{\alpha\beta}$ (with $x^0 = c t$, $\varepsilon_0\mu_0 = 1/c^2$):
+\begin{equation}
+E_i \equiv c F_{i0}, \qquad B^i \equiv \frac{1}{2}\epsilon^{ijk} F_{jk}, \qquad
+D^i \equiv \frac{1}{c}\sqrt{-g}\,H^{0i}, \qquad H_i \equiv \frac{1}{2}\epsilon_{ijk}\sqrt{-g}\,H^{jk},
+\end{equation}
+where $\epsilon^{ijk} = \epsilon_{ijk}$ is the flat Levi-Civita symbol ($\epsilon_{123} = +1$). With these exact definitions, the curved-space Maxwell equations \eqref{eq:cov_maxwell} become \emph{identically} the ordinary flat-space Cartesian Maxwell equations $\nabla\times\mathbf{E} = -\pd_t\mathbf{B}$, $\nabla\cdot\mathbf{B} = 0$, $\nabla\times\mathbf{H} = +\pd_t\mathbf{D}$, $\nabla\cdot\mathbf{D} = 0$! Now evaluate $D^i$ and $H_i$ using Eqs.~\eqref{eq:gordon_law}, \eqref{eq:det_g_tt}, and \eqref{eq:gamma_tt}:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Electric displacement $D^i$:}
+\begin{align}
+D^i &= \frac{1}{c}\sqrt{-g}\,\frac{1}{\mu_0}\gamma^{00}\gamma^{ij} F_{0j}
+= \frac{1}{c\mu_0}\left(1\right)(-n^2)\left(\delta^{ij} - h^{\mathrm{TT},ij}\right)\!\left(-\frac{E_j}{c}\right) + \mathcal{O}(h^2) \nonumber\\
+&= \underbrace{\frac{1}{\mu_0 c^2}}_{=\,\varepsilon_0} n^2 \left(\delta^{ij} - h^{\mathrm{TT},ij}\right) E_j + \mathcal{O}(h^2).
+\label{eq:D_pleb_derived}
+\end{align}
+\item \emph{Magnetic induction $B^i$ from $H_i$:} Inverting $B^k = \frac{1}{2}\epsilon^{klm}F_{lm}$ gives $F_{mn} = \epsilon_{mnk} B^k$. Plugging into $H_i$:
+\begin{equation}
+H_i = \frac{1}{2\mu_0}\sqrt{-g}\,\epsilon_{ijk} g^{jm} g^{kn} \epsilon_{mnl} B^l.
+\end{equation}
+Use the exact $3\times 3$ cofactor identity for any invertible $3\times 3$ matrix $g^{ab}$:
+\begin{equation}
+\frac{1}{2}\epsilon_{ijk} g^{jm} g^{kn} \epsilon_{mnl} = \det(g^{ab})\,g_{il} = \frac{1}{\det(g_{ab})}\,g_{il}.
+\end{equation}
+Check this identity directly at $\mathcal{O}(h)$: for $i = l = 1$, $g^{22}g^{33} - (g^{23})^2 = (1-h_{22})(1-h_{33}) = 1 - h_{22} - h_{33} = 1 + h_{11} = g_{11}$ (using tracelessness $h_{11}+h_{22}+h_{33}=0$!), and for $i = 1, l = 2$, $-(g^{21}g^{33} - g^{23}g^{31}) = -(-h_{12}) = +h_{12} = g_{12}$! Thus, since $\sqrt{-g}/\det(g_{ab}) = 1/\sqrt{\det g_{ab}} = 1 + \mathcal{O}(h^2)$:
+\begin{equation}
+H_i = \frac{1}{\mu_0} g_{il} B^l = \frac{1}{\mu_0}\left(\delta_{il} + h_{il}^{\mathrm{TT}}\right) B^l + \mathcal{O}(h^2)
+\implies B^i = \mu_0\left(\delta^{ij} - h^{\mathrm{TT},ij}\right) H_j + \mathcal{O}(h^2).
+\label{eq:B_pleb_derived}
+\end{equation}
+\end{itemize}
+Equations~\eqref{eq:D_pleb_derived} and \eqref{eq:B_pleb_derived} prove \vone{7} identically! Note the profound physical feature: the gravitational perturbations $\delta\mathbf{D} = -\varepsilon_0 n^2 \mathbf{h}^{\mathrm{TT}}\mathbf{E}$ and $\delta\mathbf{B} = -\mu_0 \mathbf{h}^{\mathrm{TT}}\mathbf{H}$ enter with the \emph{exact same} relative tensor $-\mathbf{h}^{\mathrm{TT}}$!
+
+% ------------------------------------------------------------------------------
+\subsection{Covariant Lorentz-Reciprocity Coupled-Mode Equation [V1 Eqs.~(8)--(9)]}
+\label{sec:ch2_reciprocity}
+
+\begin{targeteq}{V1 Eqs.~(8)--(9) --- General Coupled-Mode System and Hermitian Coupling Integral}
+\[
+\frac{\dd a_\mu}{\dd z} = i\sum_\nu \kappa_{\mu\nu}^{\mathrm{GW}}(z,t)\,e^{i(\beta_\nu - \beta_\mu)z} a_\nu(z), \qquad
+\kappa_{\mu\nu}^{\mathrm{GW}} = -\frac{\omega}{4\sqrt{P_\mu P_\nu}}\int_{\mathbb{R}^2}\left[\varepsilon_0 n^2 \mathbf{E}_\mu^*\cdot(\mathbf{h}^{\mathrm{TT}}\mathbf{E}_\nu) + \mu_0 \mathbf{H}_\mu^*\cdot(\mathbf{h}^{\mathrm{TT}}\mathbf{H}_\nu)\right]\dd^2\mathbf{r}.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Unperturbed versus perturbed Maxwell curl equations.}
+Let $(\widetilde{\mathbf{E}}_\mu, \widetilde{\mathbf{H}}_\mu) = (\mathbf{E}_\mu(r,\phi), \mathbf{H}_\mu(r,\phi))e^{i\beta_\mu z}$ be an exact unperturbed eigenmode ($\mathbf{h}^{\mathrm{TT}} = \mathbf{0}$) at optical frequency $\omega$, and let $(\mathbf{E}, \mathbf{H})$ be the perturbed wavefield inside the GW ($\omega_g \ll \omega$, so $\pd_t \to -i\omega$ to leading order):
+\begin{align}
+\nabla\times\widetilde{\mathbf{E}}_\mu &= +i\omega\mu_0 \widetilde{\mathbf{H}}_\mu, &
+\nabla\times\widetilde{\mathbf{H}}_\mu &= -i\omega\varepsilon_0 n^2 \widetilde{\mathbf{E}}_\mu, \label{eq:rec_unpert}\\
+\nabla\times\mathbf{E} &= +i\omega(\mu_0 \mathbf{H} + \delta\mathbf{B}), &
+\nabla\times\mathbf{H} &= -i\omega(\varepsilon_0 n^2 \mathbf{E} + \delta\mathbf{D}), \label{eq:rec_pert}
+\end{align}
+with $\delta\mathbf{D} = -\varepsilon_0 n^2 \mathbf{h}^{\mathrm{TT}}\mathbf{E}$ and $\delta\mathbf{B} = -\mu_0 \mathbf{h}^{\mathrm{TT}}\mathbf{H}$ from \vone{7}. Take the complex conjugate of Eq.~\eqref{eq:rec_unpert}:
+\begin{equation}
+\nabla\times\widetilde{\mathbf{E}}_\mu^* = -i\omega\mu_0 \widetilde{\mathbf{H}}_\mu^*, \qquad
+\nabla\times\widetilde{\mathbf{H}}_\mu^* = +i\omega\varepsilon_0 n^2 \widetilde{\mathbf{E}}_\mu^*.
+\label{eq:rec_conj}
+\end{equation}
+
+\noindent\textbf{Step 2: Apply the vector divergence identity $\nabla\cdot(\mathbf{F}\times\mathbf{G}) = \mathbf{G}\cdot(\nabla\times\mathbf{F}) - \mathbf{F}\cdot(\nabla\times\mathbf{G})$.}
+Evaluate $\nabla\cdot\big(\widetilde{\mathbf{E}}_\mu^*\times\mathbf{H} + \mathbf{E}\times\widetilde{\mathbf{H}}_\mu^*\big)$ using Eqs.~\eqref{eq:rec_pert} and \eqref{eq:rec_conj}:
+\begin{align}
+\nabla\cdot\!\left(\widetilde{\mathbf{E}}_\mu^*\times\mathbf{H} + \mathbf{E}\times\widetilde{\mathbf{H}}_\mu^*\right)
+&= \mathbf{H}\cdot(\nabla\times\widetilde{\mathbf{E}}_\mu^*) - \widetilde{\mathbf{E}}_\mu^*\cdot(\nabla\times\mathbf{H})
+ + \widetilde{\mathbf{H}}_\mu^*\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\widetilde{\mathbf{H}}_\mu^*) \nonumber\\
+&= \mathbf{H}\cdot(-i\omega\mu_0\widetilde{\mathbf{H}}_\mu^*) - \widetilde{\mathbf{E}}_\mu^*\cdot[-i\omega(\varepsilon_0 n^2\mathbf{E} + \delta\mathbf{D})] \nonumber\\
+&\quad + \widetilde{\mathbf{H}}_\mu^*\cdot[+i\omega(\mu_0\mathbf{H} + \delta\mathbf{B})] - \mathbf{E}\cdot(+i\omega\varepsilon_0 n^2\widetilde{\mathbf{E}}_\mu^*).
+\end{align}
+All four unperturbed terms cancel in pairs: $-i\omega\mu_0\mathbf{H}\cdot\widetilde{\mathbf{H}}_\mu^* + i\omega\mu_0\widetilde{\mathbf{H}}_\mu^*\cdot\mathbf{H} = 0$ and $+i\omega\varepsilon_0 n^2\widetilde{\mathbf{E}}_\mu^*\cdot\mathbf{E} - i\omega\varepsilon_0 n^2\mathbf{E}\cdot\widetilde{\mathbf{E}}_\mu^* = 0$! Only the perturbation terms survive:
+\begin{equation}
+\nabla\cdot\!\left(\widetilde{\mathbf{E}}_\mu^*\times\mathbf{H} + \mathbf{E}\times\widetilde{\mathbf{H}}_\mu^*\right)
+= i\omega\left(\widetilde{\mathbf{E}}_\mu^*\cdot\delta\mathbf{D} + \widetilde{\mathbf{H}}_\mu^*\cdot\delta\mathbf{B}\right).
+\label{eq:lorentz_diff}
+\end{equation}
+
+\noindent\textbf{Step 3: Integrate over the infinite transverse cross section $\mathbb{R}^2$.}
+Split $\nabla = \nabla_\perp + \hat{\mathbf{z}}\pd_z$. By the 2D divergence theorem, $\int_{\mathbb{R}^2}\nabla_\perp\cdot(\cdots)\,\dd^2\mathbf{r} = \lim_{R\to\infty}\oint_{r=R}(\cdots)\cdot\hat{\mathbf{r}}\,R\,\dd\phi = 0$, because every guided mode decays exponentially as $K_{\abs{m}}(qr) \sim e^{-qr}/\sqrt{r}$. Hence Eq.~\eqref{eq:lorentz_diff} reduces to
+\begin{equation}
+\frac{\pd}{\pd z}\int_{\mathbb{R}^2}\left(\widetilde{\mathbf{E}}_\mu^*\times\mathbf{H} + \mathbf{E}\times\widetilde{\mathbf{H}}_\mu^*\right)\cdot\hat{\mathbf{z}}\,\dd^2\mathbf{r}
+= i\omega\int_{\mathbb{R}^2}\left(\widetilde{\mathbf{E}}_\mu^*\cdot\delta\mathbf{D} + \widetilde{\mathbf{H}}_\mu^*\cdot\delta\mathbf{B}\right)\dd^2\mathbf{r}.
+\label{eq:lorentz_int}
+\end{equation}
+
+\noindent\textbf{Step 4: Proof of mode power orthogonality.}
+Set $\delta\mathbf{D} = \delta\mathbf{B} = \mathbf{0}$ and insert another unperturbed forward mode $(\mathbf{E}_\nu, \mathbf{H}_\nu)e^{i\beta_\nu z}$ into Eq.~\eqref{eq:lorentz_int}:
+\begin{equation}
+i(\beta_\nu - \beta_\mu)e^{i(\beta_\nu - \beta_\mu)z} \int_{\mathbb{R}^2}\left(\mathbf{E}_\mu^*\times\mathbf{H}_\nu + \mathbf{E}_\nu\times\mathbf{H}_\mu^*\right)\cdot\hat{\mathbf{z}}\,\dd^2\mathbf{r} = 0.
+\end{equation}
+For $\beta_\nu \neq \beta_\mu$, the integral vanishes identically! For degenerate mirror modes ($\beta_\nu = \beta_\mu$, $m_\nu = -m_\mu \neq 0$), the azimuthal integral $\int_0^{2\pi} e^{i(m_\nu - m_\mu)\phi}\,\dd\phi = 0$ also makes it vanish! For $\mu = \nu$, $\mathbf{E}_\mu^*\times\mathbf{H}_\mu + \mathbf{E}_\mu\times\mathbf{H}_\mu^* = 2\operatorname{Re}(\mathbf{E}_\mu\times\mathbf{H}_\mu^*)$, so by \vone{2}:
+\begin{equation}
+\int_{\mathbb{R}^2}\left(\mathbf{E}_\mu^*\times\mathbf{H}_\nu + \mathbf{E}_\nu\times\mathbf{H}_\mu^*\right)\cdot\hat{\mathbf{z}}\,\dd^2\mathbf{r} = 4 P_\mu \delta_{\mu\nu}.
+\label{eq:mode_ortho}
+\end{equation}
+
+\noindent\textbf{Step 5: Expand in power-normalized amplitudes and read off \vone{8} and \vone{9}.}
+Expand the perturbed field in power-normalized amplitudes $a_\nu(z)$ via
+\begin{equation}
+\mathbf{E}(r,\phi,z) = \sum_\nu \frac{a_\nu(z)}{\sqrt{P_\nu}}\,\mathbf{E}_\nu(r,\phi)\,e^{i\beta_\nu z}, \qquad
+\mathbf{H}(r,\phi,z) = \sum_\nu \frac{a_\nu(z)}{\sqrt{P_\nu}}\,\mathbf{H}_\nu(r,\phi)\,e^{i\beta_\nu z}
+\label{eq:modal_expansion}
+\end{equation}
+(so total power is $\sum_\nu \abs{a_\nu(z)}^2$, ensuring unitarity $\dd(\sum_\nu\abs{a_\nu}^2)/\dd z = 0$!). Substitute Eq.~\eqref{eq:modal_expansion} and $\widetilde{\mathbf{E}}_\mu^* = \mathbf{E}_\mu^* e^{-i\beta_\mu z}$ into Eq.~\eqref{eq:lorentz_int}:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Left-hand side:} Using Eq.~\eqref{eq:mode_ortho} (note $e^{i(\beta_\nu - \beta_\mu)z} \delta_{\mu\nu} = \delta_{\mu\nu}$!),
+\begin{equation}
+\text{LHS} = \frac{\dd}{\dd z}\sum_\nu \frac{a_\nu(z)}{\sqrt{P_\nu}}\,e^{i(\beta_\nu-\beta_\mu)z} (4 P_\mu \delta_{\mu\nu}) = 4\sqrt{P_\mu}\,\frac{\dd a_\mu}{\dd z}.
+\end{equation}
+\item \emph{Right-hand side:} Substitute $\delta\mathbf{D} = -\varepsilon_0 n^2\mathbf{h}^{\mathrm{TT}}\mathbf{E}$ and $\delta\mathbf{B} = -\mu_0\mathbf{h}^{\mathrm{TT}}\mathbf{H}$:
+\begin{equation}
+\text{RHS} = -i\omega\sum_\nu \frac{a_\nu(z)}{\sqrt{P_\nu}}\,e^{i(\beta_\nu-\beta_\mu)z} \int_{\mathbb{R}^2}\left[\varepsilon_0 n^2 \mathbf{E}_\mu^*\cdot(\mathbf{h}^{\mathrm{TT}}\mathbf{E}_\nu) + \mu_0 \mathbf{H}_\mu^*\cdot(\mathbf{h}^{\mathrm{TT}}\mathbf{H}_\nu)\right]\dd^2\mathbf{r}.
+\end{equation}
+\end{itemize}
+Dividing both sides by $4\sqrt{P_\mu}$ yields \vone{8} and \vone{9} identically! Because $\mathbf{h}^{\mathrm{TT}}$ is real symmetric, $\kappa_{\nu\mu}^{\mathrm{GW}} = (\kappa_{\mu\nu}^{\mathrm{GW}})^*$ (strictly Hermitian), guaranteeing exact optical power conservation $\frac{\dd}{\dd z}\sum_\mu \abs{a_\mu}^2 = 0$.
+
+% ------------------------------------------------------------------------------
+\subsection{Exact Cylindrical Harmonic Decomposition of \texorpdfstring{$\mathbf{h}^{\mathrm{TT}}$}{h\^{}TT} [V1 Eqs.~(A2)--(A3)]}
+\label{sec:ch2_harmonics}
+
+\begin{targeteq}{V1 Eqs.~(A2)--(A3) --- Finite Azimuthal Fourier Expansion of $\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}(\phi)$ (Sign-Audited)}
+\[
+\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}(\phi) = h_{zz}^{\mathrm{TT}}\,\mathbf{T}^{(0)}
++ \tfrac{1}{2}q_{+2} e^{+2i\phi}\mathbf{T}^{(+2)} + \tfrac{1}{2}q_{-2} e^{-2i\phi}\mathbf{T}^{(-2)}
++ \tfrac{1}{2}v_{+1} e^{+i\phi}\mathbf{T}^{(+1)} + \tfrac{1}{2}v_{-1} e^{-i\phi}\mathbf{T}^{(-1)},
+\]
+with $\mathbf{T}^{(0)} = \operatorname{diag}(-\frac{1}{2}, -\frac{1}{2}, 1)$,
+$\mathbf{T}^{(\pm 2)} = \begin{pmatrix} 1 & \pm i & 0 \\ \pm i & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$,
+$\mathbf{T}^{(\pm 1)} = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & \pm i \\ 1 & \pm i & 0 \end{pmatrix}$.
+\end{targeteq}
+
+\noindent\textbf{Step 1: Construct the Cartesian-to-cylindrical rotation matrix $\mathbf{R}(\phi)$.}
+From Eq.~\eqref{eq:cyl_triad}, the components of any vector $\mathbf{V}$ transform as $\mathbf{V}_{\mathrm{cyl}} = \mathbf{R}(\phi)\mathbf{V}_{\mathrm{cart}}$, where
+\begin{equation}
+\mathbf{R}(\phi) = \begin{pmatrix} \cos\phi & \sin\phi & 0 \\ -\sin\phi & \cos\phi & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+\end{equation}
+Accordingly, the symmetric traceless tensor $\mathbf{h}^{\mathrm{TT}}$ (with $h_{xx} + h_{yy} = -h_{zz}$) transforms as $\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}(\phi) = \mathbf{R}(\phi)\mathbf{h}^{\mathrm{TT}}\mathbf{R}(\phi)^{\mathsf{T}}$.
+
+\noindent\textbf{Step 2: Multiply out every entry of $\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}} = \mathbf{R}(\phi)\mathbf{h}^{\mathrm{TT}}\mathbf{R}(\phi)^{\mathsf{T}}$ explicitly.}
+Writing $c \equiv \cos\phi$, $s \equiv \sin\phi$ and dropping the superscript $\mathrm{TT}$ for readability:
+\begin{align}
+h_{rr} &= h_{xx} c^2 + 2 h_{xy} c s + h_{yy} s^2
+= \frac{h_{xx} + h_{yy}}{2} + \frac{h_{xx} - h_{yy}}{2}\cos 2\phi + h_{xy}\sin 2\phi, \\
+h_{\phi\phi} &= h_{xx} s^2 - 2 h_{xy} c s + h_{yy} c^2
+= \frac{h_{xx} + h_{yy}}{2} - \frac{h_{xx} - h_{yy}}{2}\cos 2\phi - h_{xy}\sin 2\phi, \\
+h_{r\phi} = h_{\phi r} &= -(h_{xx} - h_{yy}) c s + h_{xy}(c^2 - s^2)
+= -\frac{h_{xx} - h_{yy}}{2}\sin 2\phi + h_{xy}\cos 2\phi, \\
+h_{rz} = h_{zr} &= h_{xz}\cos\phi + h_{yz}\sin\phi, \\
+h_{\phi z} = h_{z\phi} &= -h_{xz}\sin\phi + h_{yz}\cos\phi, \\
+h_{zz}^{\mathrm{cyl}} &= h_{zz}.
+\end{align}
+
+\noindent\textbf{Step 3: Substitute Euler's formulas and group by $e^{i k\phi}$ ($k = 0, \pm 1, \pm 2$).}
+Recall $\cos\alpha = \frac{1}{2}(e^{i\alpha} + e^{-i\alpha})$ and $\sin\alpha = \frac{1}{2i}(e^{i\alpha} - e^{-i\alpha}) = -\frac{i}{2}(e^{i\alpha} - e^{-i\alpha})$, and use $\frac{1}{2}(h_{xx}+h_{yy}) = -\frac{1}{2}h_{zz}$. Define the complex angular amplitudes
+\begin{equation}
+q_{\pm 2} \equiv \frac{h_{xx} - h_{yy}}{2} \mp i h_{xy}, \qquad v_{\pm 1} \equiv h_{xz} \mp i h_{yz}.
+\label{eq:qv_defs}
+\end{equation}
+Now rewrite each component line by line:
+\begin{align}
+h_{rr} &= -\frac{1}{2}h_{zz} + \frac{h_{xx}-h_{yy}}{4}(e^{2i\phi} + e^{-2i\phi}) - \frac{i h_{xy}}{2}(e^{2i\phi} - e^{-2i\phi}) \nonumber\\
+&= -\frac{1}{2}h_{zz} + \frac{1}{2}q_{+2}\,e^{+2i\phi} + \frac{1}{2}q_{-2}\,e^{-2i\phi}, \\
+h_{\phi\phi} &= -\frac{1}{2}h_{zz} - \frac{1}{2}q_{+2}\,e^{+2i\phi} - \frac{1}{2}q_{-2}\,e^{-2i\phi}, \\
+h_{r\phi} &= -\frac{h_{xx}-h_{yy}}{2}\left(-\frac{i}{2}\right)(e^{2i\phi} - e^{-2i\phi}) + \frac{h_{xy}}{2}(e^{2i\phi} + e^{-2i\phi}) \nonumber\\
+&= \frac{i}{2}\left(\frac{h_{xx}-h_{yy}}{2} - i h_{xy}\right)e^{+2i\phi} - \frac{i}{2}\left(\frac{h_{xx}-h_{yy}}{2} + i h_{xy}\right)e^{-2i\phi} \nonumber\\
+&= \frac{1}{2}q_{+2}(+i)\,e^{+2i\phi} + \frac{1}{2}q_{-2}(-i)\,e^{-2i\phi}, \\
+h_{rz} &= \frac{h_{xz}}{2}(e^{i\phi} + e^{-i\phi}) - \frac{i h_{yz}}{2}(e^{i\phi} - e^{-i\phi})
+= \frac{1}{2}v_{+1}\,e^{+i\phi} + \frac{1}{2}v_{-1}\,e^{-i\phi}, \\
+h_{\phi z} &= -h_{xz}\left(-\frac{i}{2}\right)(e^{i\phi} - e^{-i\phi}) + \frac{h_{yz}}{2}(e^{i\phi} + e^{-i\phi})
+= \frac{1}{2}v_{+1}(+i)\,e^{+i\phi} + \frac{1}{2}v_{-1}(-i)\,e^{-i\phi}.
+\end{align}
+Assembling all six entries into $3\times 3$ matrix form produces \vone{A2} and \vone{A3} identically!
+
+\noindent\textbf{Step 4: Evaluate $q_{\pm 2}$ and $v_{\pm 1}$ explicitly for the inclined GW matrix \eqref{eq:A_exact_walkthrough}.}
+\begin{align}
+q_{\pm 2} &= \frac{A_{xx} - A_{yy}}{2} \mp i A_{xy} = \frac{h_+\cos^2\theta - (-h_+)}{2} \mp i h_\times\cos\theta = \frac{1}{2}h_+(1 + \cos^2\theta) \mp i h_\times\cos\theta, \\
+v_{\pm 1} &= A_{xz} \mp i A_{yz} = -h_+\sin\theta\cos\theta \mp i(-h_\times\sin\theta) = -(h_+\cos\theta \mp i h_\times)\sin\theta.
+\end{align}
+Both match V1 Eqs.~(12) and (14) identically!
+
+% ------------------------------------------------------------------------------
+\subsection{Azimuthal Integration and Exact Radial Integrals [V1 Eqs.~(10)--(15)]}
+\label{sec:ch2_c1c2c1}
+
+\begin{targeteq}{V1 Eqs.~(10)--(15) --- Exact Harmonics $c_1(\mu)$, $\mathcal{C}_{\mu\nu}^{\mathrm{GW},(2)}$, and $\mathcal{C}_{\mu\nu}^{\mathrm{GW},(1)}$}
+Selection rule $\Delta m \equiv m_\mu - m_\nu = k \in \{0, \pm 1, \pm 2\}$, with $\delta\beta_\mu^{\mathrm{GW}} = \frac{1}{2}c_1(\mu)h_{zz}^{\mathrm{TT}} k_0$, $\kappa_{\mu\nu}^{\mathrm{GW},(\pm 2)} = q_{\pm 2} k_0 \mathcal{C}_{\mu\nu}^{\mathrm{GW},(2)}$, and $\kappa_{\mu\nu}^{\mathrm{GW},(\pm 1)} = v_{\pm 1} k_0 \mathcal{C}_{\mu\nu}^{\mathrm{GW},(1)}$.
+\end{targeteq}
+
+\noindent\textbf{Step 1: Convert \vone{9} to natural units ($c=\varepsilon_0=\mu_0=1$, $\omega = k_0$, $P_\mu = P_\nu = \pi\mathcal{P} = \pi$).}
+Write $\mathbf{E}_\mu(r,\phi) = \mathbf{e}_\mu(r)e^{i m_\mu\phi}$ and $\mathbf{H}_\mu(r,\phi) = \mathbf{h}_\mu(r)e^{i m_\mu\phi}$ in cylindrical components, where $\mathbf{E}_\mu^* \propto e^{-i m_\mu\phi}$ and $\mathbf{E}_\nu \propto e^{+i m_\nu\phi}$. Substituting $\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}(\phi)$ from Sec.~\ref{sec:ch2_harmonics} into \vone{9} gives
+\begin{equation}
+\kappa_{\mu\nu}^{\mathrm{GW}} = -\frac{k_0}{4\pi}\int_0^{2\pi}\dd\phi\,e^{i(m_\nu - m_\mu)\phi}\int_0^\infty r\,\dd r\,\left[n^2\mathbf{e}_\mu^\dagger \mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}(\phi)\mathbf{e}_\nu + \mathbf{h}_\mu^\dagger \mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}(\phi)\mathbf{h}_\nu\right].
+\label{eq:kappa_cyl_master}
+\end{equation}
+For each harmonic term $e^{i k\phi}$ ($k \in \{0, +2, -2, +1, -1\}$), the azimuthal integral evaluates to
+\begin{equation}
+\int_0^{2\pi} e^{i(m_\nu - m_\mu + k)\phi}\,\dd\phi = 2\pi\,\delta_{m_\mu - m_\nu,\,k}!
+\label{eq:az_sel}
+\end{equation}
+The prefactor combines cleanly: $-\frac{k_0}{4\pi}(2\pi) = -\frac{k_0}{2}$! Now inspect each harmonic individually:
+
+\begin{enumerate}[leftmargin=1.5em]
+\item \textbf{Diagonal harmonic $k = 0$ ($\mu = \nu$) $\to$ \vone{10} and \vone{11}:}
+With $\mathbf{T}^{(0)} = \operatorname{diag}(-\frac{1}{2}, -\frac{1}{2}, 1)$ and coefficient $h_{zz}^{\mathrm{TT}} = h_+\sin^2\theta$:
+\begin{align}
+\mathbf{u}^\dagger \mathbf{T}^{(0)} \mathbf{u} &= -\frac{1}{2}(\abs{u_r}^2 + \abs{u_\phi}^2) + \abs{u_z}^2.
+\end{align}
+Substituting into Eq.~\eqref{eq:kappa_cyl_master} with prefactor $-\frac{k_0}{2}$ (notice the double minus sign on transverse terms!):
+\begin{align}
+\delta\beta_\mu^{\mathrm{GW}} = \kappa_{\mu\mu}^{\mathrm{GW}}
+&= -\frac{k_0}{2} h_{zz}^{\mathrm{TT}} \int_0^\infty \left[n^2\left(-\tfrac{1}{2}(\abs{E_{\mu r}}^2+\abs{E_{\mu\phi}}^2)+\abs{E_{\mu z}}^2\right) - \tfrac{1}{2}(\abs{H_{\mu r}}^2+\abs{H_{\mu\phi}}^2) + \abs{H_{\mu z}}^2\right] r\,\dd r \nonumber\\
+&= +\frac{1}{2} h_{zz}^{\mathrm{TT}} k_0 \underbrace{\int_0^\infty \left[\tfrac{1}{2}n^2(\abs{E_{\mu r}}^2+\abs{E_{\mu\phi}}^2) + \tfrac{1}{2}(\abs{H_{\mu r}}^2+\abs{H_{\mu\phi}}^2) - n^2\abs{E_{\mu z}}^2 - \abs{H_{\mu z}}^2\right] r\,\dd r}_{\equiv\, c_1(\mu)}.
+\end{align}
+This proves \vone{10} and \vone{11} identically!
+
+\begin{pencheck}[Plane-Wave Limit of $c_1(\mu)$]
+For a plane wave in a bulk medium of index $n$: $E_z = H_z = 0$, $\abs{H_\perp} = n\abs{E_\perp}$, and $\mathcal{P} = \int E_r H_\phi^* r\,\dd r = n\int \abs{E_\perp}^2 r\,\dd r = 1$. Then \vone{11} gives
+\[
+c_1 = \int \left[\tfrac{1}{2}n^2\abs{E_\perp}^2 + \tfrac{1}{2}(n^2\abs{E_\perp}^2)\right] r\,\dd r = n^2 \int \abs{E_\perp}^2 r\,\dd r = n \cdot \mathcal{P} = n!
+\]
+For a guided mode, why is $c_1(\mu) < n_{\mathrm{eff}}(\mu)$? Because $E_z, H_z \neq 0$ enter \vone{11} with a \emph{negative} sign! As $\abs{l}$ increases from $0$ to $8$, the helical wavevector tilts away from $\hat{\mathbf{z}}$, increasing $\abs{E_z}^2, \abs{H_z}^2$ and driving $c_1 - n_{\mathrm{eff}}$ from $-5.733\times 10^{-3}$ to $-2.815\times 10^{-2}$ (V1 Table~I).
+\end{pencheck}
+
+\item \textbf{Quadrupole harmonic $k = \pm 2$ ($m_\mu - m_\nu = \pm 2$) $\to$ \vone{12} and \vone{13}:}
+The term in $\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}$ is $\frac{1}{2} q_{\pm 2} e^{\pm 2i\phi} \mathbf{T}^{(\pm 2)}$. Multiply out the Hermitian quadratic form explicitly:
+\begin{align}
+Q_{\pm 2}(\mathbf{u}, \mathbf{v}) \equiv \mathbf{u}^\dagger \mathbf{T}^{(\pm 2)} \mathbf{v}
+&= \begin{pmatrix} u_r^* & u_\phi^* & u_z^* \end{pmatrix}
+\begin{pmatrix} 1 & \pm i & 0 \\ \pm i & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}
+\begin{pmatrix} v_r \\ v_\phi \\ v_z \end{pmatrix} \nonumber\\
+&= u_r^*(v_r \pm i v_\phi) + u_\phi^*(\pm i v_r - v_\phi)
+= u_r^* v_r - u_\phi^* v_\phi \pm i(u_r^* v_\phi + u_\phi^* v_r).
+\label{eq:Qpm2_derived}
+\end{align}
+Combining $-\frac{k_0}{2}$ (from Eq.~\eqref{eq:az_sel}) with the $\frac{1}{2}$ in front of $q_{\pm 2}$ yields prefactor $-\frac{1}{4}$:
+\begin{equation}
+\kappa_{\mu\nu}^{\mathrm{GW},(\pm 2)} = q_{\pm 2}\,k_0\,\underbrace{\left(-\frac{1}{4}\int_0^\infty\left[n^2 Q_{\pm 2}(\mathbf{E}_\mu,\mathbf{E}_\nu) + Q_{\pm 2}(\mathbf{H}_\mu,\mathbf{H}_\nu)\right] r\,\dd r\right)}_{\equiv\,\mathcal{C}_{\mu\nu}^{\mathrm{GW},(2)}},
+\end{equation}
+which proves \vone{12} and \vone{13} identically!
+
+\item \textbf{Oblique-incidence harmonic $k = \pm 1$ ($m_\mu - m_\nu = \pm 1$) $\to$ \vone{14} and \vone{15}:}
+The term in $\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}$ is $\frac{1}{2} v_{\pm 1} e^{\pm i\phi} \mathbf{T}^{(\pm 1)}$. Multiplying out explicitly:
+\begin{align}
+Q_{\pm 1}(\mathbf{u}, \mathbf{v}) \equiv \mathbf{u}^\dagger \mathbf{T}^{(\pm 1)} \mathbf{v}
+&= \begin{pmatrix} u_r^* & u_\phi^* & u_z^* \end{pmatrix}
+\begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & \pm i \\ 1 & \pm i & 0 \end{pmatrix}
+\begin{pmatrix} v_r \\ v_\phi \\ v_z \end{pmatrix} \nonumber\\
+&= u_r^* v_z \pm i u_\phi^* v_z + u_z^*(v_r \pm i v_\phi)
+= (u_r^* v_z + u_z^* v_r) \pm i(u_\phi^* v_z + u_z^* v_\phi).
+\end{align}
+Combining $-\frac{k_0}{2} \times \frac{1}{2} = -\frac{k_0}{4}$ yields \vone{14} and \vone{15} identically!
+\end{enumerate}
+
+% ==============================================================================
+\section{Selection Rules, Beat-Length Suppression, and UHF-GW Phase Matching}
+\label{sec:ch3}
+% ==============================================================================
+
+\subsection{Proof of Uniqueness of Resonant \texorpdfstring{$m = \pm 1$}{m = +/-1} Doublets}
+\label{sec:ch3_selection}
+
+For two distinct modes $\mu \neq \nu$ of a step-index RCF to couple resonantly with zero phase mismatch ($\Delta\beta_{\mu\nu} = \beta_\mu - \beta_\nu = 0$), they must be exact mirror partners: $m_\mu = -m_\nu$ with $\abs{m_\mu} = \abs{m_\nu} \ge 1$. Their angular-momentum difference is therefore
+\begin{equation}
+\abs{\Delta m} = \abs{m_\mu - m_\nu} = \abs{m_\mu - (-m_\mu)} = 2\abs{m_\mu}.
+\end{equation}
+By the exact selection rule $\Delta m \in \{0, \pm 1, \pm 2\}$ of Eq.~\eqref{eq:az_sel}, $\mathcal{O}(h)$ coupling requires $\abs{\Delta m} \le 2$, hence
+\begin{equation}
+2\abs{m_\mu} \le 2 \iff \abs{m_\mu} \le 1.
+\end{equation}
+Since $m = 0$ modes ($\mathrm{TE}_{01}$ and $\mathrm{TM}_{01}$) are non-degenerate ($\beta(\mathrm{TE}_{01}) \neq \beta(\mathrm{TM}_{01})$), the \emph{only} degenerate mirror doublets satisfying $\abs{m} = 1$ are:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item $\mathrm{HE}_{11}^\pm$ ($m = \pm 1$: dominant $l = 0, s = \pm 1$; pure polarization flip $\Delta l = 0, \Delta s = \mp 2$),
+\item $\mathrm{EH}_{11}^\pm$ ($m = \pm 1$: dominant $l = \pm 2, s = \mp 1$; simultaneous OAM and spin flip $\Delta l = \mp 4, \Delta s = \pm 2$).
+\end{itemize}
+Every higher mode has $\abs{m} \ge 2 \implies 2\abs{m} \ge 4 > 2$ and is therefore strictly immune to resonant $\mathcal{O}(h)$ mirror reversal!
+
+\subsection{Integration of the Two-Mode Coupled-Mode ODE: Audio Band [V1 Eq.~(16)]}
+\label{sec:ch3_beat}
+
+\begin{targeteq}{V1 Eq.~(16) --- Audio-Band Beat-Length Suppression Factor}
+\[
+P_{\mu\nu}^{\max}(L) = \abs{\frac{2\kappa_{\mu\nu}^{\mathrm{GW}}}{\Delta\beta_{\mu\nu}}}^2 \sin^2\!\left(\frac{\Delta\beta_{\mu\nu} L}{2}\right), \qquad
+\mathcal{S}_{\mu\nu}(L) = \left(\frac{L_B}{\pi L}\right)^2.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: First-order perturbation integration of \vone{8}.}
+Inject unit power into mode $\nu$ at $z = 0$: $a_\nu(0) = 1$, $a_\mu(0) = 0$ ($\mu \neq \nu$). Because $\kappa_{\mu\nu}^{\mathrm{GW}} = \mathcal{O}(h) \ll \Delta\beta_{\mu\nu}$, set $a_\nu(z) \approx 1$ on the right-hand side of \vone{8} (first-order Born approximation). In the audio GW band ($\omega_g \ll c\Delta\beta_{\mu\nu}/\bar{n}_g$), the GW strain is quasi-static over the optical transit time $\tau = \bar{n}_g L/c$, so $\kappa_{\mu\nu}^{\mathrm{GW}}$ is constant in $z$. Defining $\Delta\beta \equiv \beta_\mu - \beta_\nu \neq 0$:
+\begin{align}
+a_\mu(L) &= i\kappa_{\mu\nu}^{\mathrm{GW}} \int_0^L e^{-i\Delta\beta\,z}\,\dd z
+= i\kappa_{\mu\nu}^{\mathrm{GW}} \left[\frac{e^{-i\Delta\beta\,z}}{-i\Delta\beta}\right]_0^L
+= \frac{\kappa_{\mu\nu}^{\mathrm{GW}}}{\Delta\beta}\left(1 - e^{-i\Delta\beta L}\right) \nonumber\\
+&= \frac{\kappa_{\mu\nu}^{\mathrm{GW}}}{\Delta\beta}\,e^{-i\Delta\beta L/2}\underbrace{\left(e^{+i\Delta\beta L/2} - e^{-i\Delta\beta L/2}\right)}_{=\,2i\sin(\Delta\beta L/2)}
+= i\,\frac{2\kappa_{\mu\nu}^{\mathrm{GW}}}{\Delta\beta}\,e^{-i\Delta\beta L/2}\sin\!\left(\frac{\Delta\beta L}{2}\right).
+\label{eq:born_amp}
+\end{align}
+Taking the squared modulus gives the transferred modal power:
+\begin{equation}
+P_{\mu\nu}(L) = \abs{a_\mu(L)}^2 = \abs{\frac{2\kappa_{\mu\nu}^{\mathrm{GW}}}{\Delta\beta}}^2 \sin^2\!\left(\frac{\Delta\beta L}{2}\right) \le \abs{\frac{2\kappa_{\mu\nu}^{\mathrm{GW}}}{\Delta\beta}}^2.
+\end{equation}
+
+\noindent\textbf{Step 2: Compare against resonant free-space growth ($\Delta\beta \to 0$) $\to$ \vone{16}.}
+In free space ($\Delta\beta \to 0$), $\sin(\Delta\beta L/2)/(\Delta\beta/2) \to L$, giving secular quadratic growth $P_{\mu\nu}^{\mathrm{free}}(L) = \abs{\kappa_{\mu\nu}^{\mathrm{GW}}}^2 L^2$. Taking the ratio of the waveguide envelope maximum to the free-space power and substituting the beat length $L_B \equiv 2\pi/\abs{\Delta\beta}$ (so $\abs{\Delta\beta} = 2\pi/L_B$):
+\begin{equation}
+\mathcal{S}_{\mu\nu}(L) \equiv \frac{\abs{2\kappa_{\mu\nu}^{\mathrm{GW}}/\Delta\beta}^2}{\abs{\kappa_{\mu\nu}^{\mathrm{GW}}}^2 L^2}
+= \left(\frac{2}{\abs{\Delta\beta} L}\right)^2 = \left(\frac{2}{(2\pi/L_B) L}\right)^2 = \left(\frac{L_B}{\pi L}\right)^2,
+\end{equation}
+which proves \vone{16}! For example, for $\mathrm{HE}_{11}^+ \to \mathrm{HE}_{31}^+$ ($L_B = 1.00\,\mathrm{mm} = 1.00\times 10^{-3}\,\mathrm{m}$) over $L = 10\,\mathrm{km} = 10^4\,\mathrm{m}$: $\mathcal{S} = [1.00\times 10^{-3}/(\pi \times 10^4)]^2 = 1.01\times 10^{-15}$, matching V1 Table~III!
+
+\subsection{Relativistic Traveling-Wave Phase-Matching Condition [V1 Eq.~(17)]}
+\label{sec:ch3_uhf}
+
+\begin{targeteq}{V1 Eq.~(17) --- UHF-GW Traveling-Wave Resonance Frequency}
+\[
+f_{\mathrm{res}}(\theta) = \frac{c\,\abs{\beta_\mu - \beta_\nu}}{2\pi\,\abs{\bar{n}_g - \cos\theta}}, \qquad \bar{n}_g = \frac{1}{2}(n_{g,\mu} + n_{g,\nu}).
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Evaluate the GW phase along the propagating optical wavepacket worldline.}
+A plane GW with wavevector $\mathbf{k}_g = (\omega_g/c)(\sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}})$ evaluated along the fiber axis ($x = y = 0$) varies as
+\begin{equation}
+h^{\mathrm{TT}}(z,t) \propto \cos\!\left(\omega_g t - k_{g,z} z + \varphi_0\right)
+= \frac{1}{2}e^{i(\omega_g t - k_{g,z} z + \varphi_0)} + \frac{1}{2}e^{-i(\omega_g t - k_{g,z} z + \varphi_0)},
+\end{equation}
+where $k_{g,z} = (\omega_g/c)\cos\theta$. An optical wavepacket launched at $t = t_0$ travels along the fiber at mean group velocity $v_g = c/\bar{n}_g$, so it arrives at axial coordinate $z$ at laboratory time
+\begin{equation}
+t(z) = t_0 + \frac{\bar{n}_g}{c}\,z.
+\label{eq:worldline}
+\end{equation}
+(Equivalently, in frequency space, coupling from $(\omega,\beta_\nu)$ to sideband $(\omega \pm \omega_g, \beta_\mu(\omega\pm\omega_g))$ satisfies energy--momentum conservation $\beta_\mu(\omega\pm\omega_g) - \beta_\nu(\omega) = \pm k_{g,z}$; Taylor-expanding $\beta_\mu(\omega\pm\omega_g) \approx \beta_\mu(\omega) \pm (\pd\beta_\mu/\pd\omega)\omega_g = \beta_\mu(\omega) \pm (\bar{n}_g/c)\omega_g$ produces the exact same equation!)
+
+\noindent\textbf{Step 2: Set the net spatial phase slope in \vone{8} to zero.}
+Substituting Eq.~\eqref{eq:worldline} into the GW phase factor gives
+\begin{equation}
+\omega_g t(z) - k_{g,z} z = \omega_g t_0 + \frac{\omega_g}{c}\left(\bar{n}_g - \cos\theta\right) z.
+\end{equation}
+Inserting this into the coupled-mode integrand $e^{i(\beta_\nu - \beta_\mu)z} e^{\pm i[\omega_g t(z) - k_{g,z}z]}$ of \vone{8}, secular linear amplitude growth ($a_\mu(L) \propto L$) occurs when the total exponent is stationary in $z$:
+\begin{equation}
+(\beta_\nu - \beta_\mu) \pm \frac{\omega_g}{c}\left(\bar{n}_g - \cos\theta\right) = 0
+\implies \omega_g = \frac{c\,\abs{\beta_\mu - \beta_\nu}}{\abs{\bar{n}_g - \cos\theta}}.
+\end{equation}
+Dividing by $2\pi$ ($f_{\mathrm{res}} = \omega_g/(2\pi)$) yields \vone{17} identically!
+
+\begin{pencheck}[Worked Numerical Substitution for Two Key UHF-GW Resonances]
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Lowest microwave spin--orbit resonance ($\mathrm{EH}_{11}^+ \to \mathrm{HE}_{31}^+$):} From V1 Table~I, $\Delta\beta = k_0\Delta n_{\mathrm{eff}} = (4.05367\times 10^6)(2.0827\times 10^{-5}) = 84.425\,\mathrm{m}^{-1}$ and $\bar{n}_g = \frac{1}{2}(1.48080 + 1.48079) = 1.48080$.
+\begin{align*}
+f_{\mathrm{res}}(\perp, \theta=\pi/2) &= \frac{(2.99792\times 10^8)(84.425)}{2\pi(1.48080 - 0)} = 2.720\times 10^9\,\mathrm{Hz} = 2.72\,\mathrm{GHz}, \\
+f_{\mathrm{res}}(\text{coll.}, \theta=0) &= \frac{(2.99792\times 10^8)(84.425)}{2\pi(1.48080 - 1)} = 8.378\times 10^9\,\mathrm{Hz} = 8.38\,\mathrm{GHz}.
+\end{align*}
+\item \emph{Strongest oblique millimeter-wave channel ($\mathrm{HE}_{81}^+ \to \mathrm{HE}_{91}^+$):} $\Delta\beta = 21{,}286.2\,\mathrm{m}^{-1}$, $\bar{n}_g = 1.49846$:
+\[
+f_{\mathrm{res}}(\perp) = \frac{(2.99792\times 10^8)(21{,}286.2)}{2\pi(1.49846)} = 677.79\,\mathrm{GHz}.
+\]
+Both reproduce V1 Table~III to every digit!
+\end{enumerate}
+\end{pencheck}
+
+% ==============================================================================
+\section{Unified Elasto-Gravitational Theory, Photoelastic Immunity, and Exact Diffeomorphism Cancellation}
+\label{sec:ch4}
+% ==============================================================================
+
+\subsection{Bulk Silica Photoelasticity Under Quadrupole Transverse Strain [V1 Eq.~(18)]}
+\label{sec:ch4_pe}
+
+\begin{targeteq}{V1 Eq.~(18) --- Exact Bulk Photoelastic Quadrupole Coupling}
+For pure transverse shear strain $\epsilon_{xx} = +\epsilon_2$, $\epsilon_{yy} = -\epsilon_2$, $\epsilon_{zz} = 0$, $\kappa_{\mu\nu}^{\mathrm{PE}} = \epsilon_2 k_0 \mathcal{C}_{\mu\nu}^{\mathrm{PE}}$ with
+\[
+\mathcal{C}_{\mu\nu}^{\mathrm{PE}} = -\frac{1}{4}\int_0^\infty n^4(r)\,(p_{11} - p_{12})\,Q_{\pm 2}(\mathbf{E}_\mu,\mathbf{E}_\nu)\,r\,\dd r.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Relate the permittivity perturbation $\delta\varepsilon_{ij}$ to the strain tensor $\epsilon_{kl}$.}
+In linear photoelasticity, strain perturbs the \emph{inverse} relative dielectric tensor $\eta_{ij} \equiv (\varepsilon_r^{-1})_{ij} = n^{-2}\delta_{ij}$ according to Pockels' law:
+\begin{equation}
+\Delta(\varepsilon_r^{-1})_{ij} = p_{ijkl}\epsilon_{kl}.
+\label{eq:pockels}
+\end{equation}
+Differentiating the matrix identity $\bm{\varepsilon}_r \bm{\varepsilon}_r^{-1} = \mathbf{I}$ gives $(\delta\bm{\varepsilon}_r)\bm{\varepsilon}_r^{-1} + \bm{\varepsilon}_r\,\Delta(\bm{\varepsilon}_r^{-1}) = \mathbf{0}$, so
+\begin{equation}
+\delta\bm{\varepsilon}_r = -\bm{\varepsilon}_r\,\Delta(\bm{\varepsilon}_r^{-1})\,\bm{\varepsilon}_r.
+\end{equation}
+For an unperturbed isotropic medium ($\varepsilon_{r,ij} = n^2\delta_{ij}$), this simplifies immediately to
+\begin{equation}
+\delta\varepsilon_{r,ij} = -n^4\,\Delta(\varepsilon_r^{-1})_{ij} = -n^4 p_{ijkl}\epsilon_{kl}.
+\label{eq:delta_eps_iso}
+\end{equation}
+
+\noindent\textbf{Step 2: Evaluate $p_{ijkl}\epsilon_{kl}$ in isotropic fused silica.}
+In any isotropic solid, the fourth-rank photoelastic tensor depends on only two independent constants ($p_{11} = 0.121$, $p_{12} = 0.270$ in fused silica at $1550\,\mathrm{nm}$, with $p_{44} = \frac{1}{2}(p_{11} - p_{12}) = -0.0745$):
+\begin{equation}
+p_{ijkl} = p_{12}\,\delta_{ij}\delta_{kl} + \frac{p_{11} - p_{12}}{2}\left(\delta_{ik}\delta_{jl} + \delta_{il}\delta_{jk}\right).
+\end{equation}
+Contracting with any symmetric strain tensor $\epsilon_{kl} = \epsilon_{lk}$ gives
+\begin{equation}
+p_{ijkl}\epsilon_{kl} = p_{12}\,\delta_{ij}\operatorname{Tr}(\bm{\epsilon}) + (p_{11} - p_{12})\epsilon_{ij}.
+\end{equation}
+Now specialize to our pure quadrupole transverse strain $\epsilon_{xx} = +\epsilon_2$, $\epsilon_{yy} = -\epsilon_2$, $\epsilon_{zz} = 0$, $\epsilon_{xy} = \epsilon_{xz} = \epsilon_{yz} = 0$. Since $\operatorname{Tr}(\bm{\epsilon}) = \epsilon_2 - \epsilon_2 + 0 = 0$, the isotropic $p_{12}$ trace term vanishes identically! Substituting into Eq.~\eqref{eq:delta_eps_iso} gives the constitutive perturbations:
+\begin{equation}
+\delta D^i = \varepsilon_0\,\delta\varepsilon_{r}^{ij} E_j = -\varepsilon_0 n^4(p_{11} - p_{12})\epsilon^{ij} E_j, \qquad \delta B^i = 0.
+\label{eq:delta_D_pe}
+\end{equation}
+
+\noindent\textbf{Step 3: Rotate $\bm{\epsilon}$ into cylindrical coordinates and apply Lorentz reciprocity $\to$ \vone{18}.}
+Compare the strain tensor $\bm{\epsilon} = \operatorname{diag}(+\epsilon_2, -\epsilon_2, 0)$ with the TT-GW tensor $\mathbf{h}^{\mathrm{TT}}$ of Sec.~\ref{sec:ch2_harmonics}: setting $h_{xx} = +\epsilon_2, h_{yy} = -\epsilon_2$ (and all other entries zero) gives $q_{\pm 2}^{\mathrm{strain}} = \frac{1}{2}(\epsilon_2 - (-\epsilon_2)) = \epsilon_2$ and $h_{zz} = v_{\pm 1} = 0$! Therefore, rotating $\bm{\epsilon}$ via $\mathbf{R}(\phi)\bm{\epsilon}\mathbf{R}(\phi)^{\mathsf{T}}$ yields directly from \vone{A2}:
+\begin{equation}
+\bm{\epsilon}_{\mathrm{cyl}}(\phi) = \frac{1}{2}\epsilon_2 e^{+2i\phi}\mathbf{T}^{(+2)} + \frac{1}{2}\epsilon_2 e^{-2i\phi}\mathbf{T}^{(-2)}.
+\end{equation}
+Substituting Eq.~\eqref{eq:delta_D_pe} (noting $\delta\mathbf{B} = \mathbf{0}$!) into the Lorentz-reciprocity integral \eqref{eq:lorentz_int} (with natural units $\varepsilon_0 = 1$, $\omega = k_0$, $P_\mu = P_\nu = \pi$) and integrating over $\phi \in [0,2\pi)$ for $m_\mu - m_\nu = \pm 2$:
+\begin{align}
+\kappa_{\mu\nu}^{\mathrm{PE}}
+&= \frac{k_0}{4\pi}\int_{\mathbb{R}^2}\mathbf{E}_\mu^*\cdot\delta\mathbf{D}_\nu\,\dd^2\mathbf{r}
+= -\frac{k_0}{4\pi}\int_0^{2\pi}\dd\phi\,e^{i(m_\nu - m_\mu)\phi}\left(\frac{\epsilon_2}{2}e^{\pm 2i\phi}\right)\int_0^\infty n^4(p_{11}-p_{12})\,\mathbf{e}_\mu^\dagger \mathbf{T}^{(\pm 2)}\mathbf{e}_\nu\,r\,\dd r \nonumber\\
+&= \epsilon_2 k_0\underbrace{\left(-\frac{1}{4}\int_0^\infty n^4(r)\,(p_{11} - p_{12})\,Q_{\pm 2}(\mathbf{E}_\mu,\mathbf{E}_\nu)\,r\,\dd r\right)}_{\equiv\,\mathcal{C}_{\mu\nu}^{\mathrm{PE}}},
+\end{align}
+which proves \vone{18} identically! Note the sign: because $p_{11} - p_{12} = -0.149 < 0$, the prefactor $-n^4(p_{11}-p_{12}) = +0.149\,n^4 > 0$.
+
+% ------------------------------------------------------------------------------
+\subsection{Pen-and-Paper Proof of Electromagnetic Duality Cancellation and \texorpdfstring{$184\times$ $\mathrm{EH}_{11}^\pm$}{184x EH11+/-} Photoelastic Immunity}
+\label{sec:ch4_immunity}
+
+Why does $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}}$ shrink to $\mathcal{O}(\Delta^2)$ in $\mathrm{HE}_{11}^\pm$ while $\mathcal{C}_{\mathrm{PE}} \approx +0.237$ stays $\mathcal{O}(1)$---and why does $\mathcal{C}_{\mathrm{PE}}$ suddenly plunge by $184\times$ (down to $0.00129$) in $\mathrm{EH}_{11}^\pm$? Both mysteries are solved in \textbf{three lines of exact algebra}!
+
+\noindent\textbf{Step 1: Express $Q_{\pm 2}(\mathbf{u}, \mathbf{v})$ directly in Cartesian circular amplitudes $(u_+, u_-)$.}
+From Eq.~\eqref{eq:V1_eq3_derived}, define the radial circular amplitudes $u_+ \equiv (u_r - i u_\phi)/\sqrt{2}$ and $u_- \equiv (u_r + i u_\phi)/\sqrt{2}$. Take complex conjugates:
+\begin{equation}
+u_+^* = \frac{u_r^* + i u_\phi^*}{\sqrt{2}}, \qquad u_-^* = \frac{u_r^* - i u_\phi^*}{\sqrt{2}}.
+\end{equation}
+Now form the two cross-helicity products $2 u_+^* v_-$ and $2 u_-^* v_+$:
+\begin{align}
+2 u_+^* v_- &= (u_r^* + i u_\phi^*)(v_r + i v_\phi) = u_r^* v_r - u_\phi^* v_\phi + i(u_r^* v_\phi + u_\phi^* v_r) = Q_{+2}(\mathbf{u},\mathbf{v}), \label{eq:Qp2_circ}\\
+2 u_-^* v_+ &= (u_r^* - i u_\phi^*)(v_r - i v_\phi) = u_r^* v_r - u_\phi^* v_\phi - i(u_r^* v_\phi + u_\phi^* v_r) = Q_{-2}(\mathbf{u},\mathbf{v})! \label{eq:Qm2_circ}
+\end{align}
+Look how transparent Eq.~\eqref{eq:Qm2_circ} is: the $\Delta m = -2$ operator $Q_{-2}(\mathbf{u}, \mathbf{v})$ \emph{exclusively} couples the $s = +1$ circular component $v_+$ of the initial mode $\nu$ to the $s = -1$ circular component $u_-$ of the final mode $\mu$!
+
+\noindent\textbf{Step 2: Proof of $\mathcal{O}(1)$ electromagnetic duality cancellation in \vone{13}.}
+For any forward-propagating paraxial wave in a medium of index $n$, Maxwell's equations give $\mathbf{H}_\perp = n\,\hat{\mathbf{z}}\times\mathbf{E}_\perp + \mathcal{O}(\Delta)$. Since $\hat{\mathbf{z}}\times\hat{\mathbf{x}} = \hat{\mathbf{y}}$ and $\hat{\mathbf{z}}\times\hat{\mathbf{y}} = -\hat{\mathbf{x}}$, the action of $\hat{\mathbf{z}}\times$ on the circular basis vectors is
+\begin{equation}
+\hat{\mathbf{z}}\times\hat{\mathbf{e}}_\pm = \frac{\hat{\mathbf{y}} \mp i\hat{\mathbf{x}}}{\sqrt{2}} = \mp i\,\frac{\hat{\mathbf{x}} \pm i\hat{\mathbf{y}}}{\sqrt{2}} = \mp i\,\hat{\mathbf{e}}_\pm.
+\end{equation}
+Hence the circular magnetic amplitudes satisfy $H_+ = -i n E_+ + \mathcal{O}(\Delta)$ and $H_- = +i n E_- + \mathcal{O}(\Delta)$. Taking the complex conjugate of $H_{\mu,-}$ gives $H_{\mu,-}^* = -i n E_{\mu,-}^* + \mathcal{O}(\Delta)$! Substituting into Eq.~\eqref{eq:Qm2_circ}:
+\begin{equation}
+Q_{-2}(\mathbf{H}_\mu, \mathbf{H}_\nu) = 2 H_{\mu,-}^* H_{\nu,+} = 2(-i n E_{\mu,-}^*)(-i n E_{\nu,+}) + \mathcal{O}(\Delta)
+= \underbrace{(-i)^2}_{=\,-1} n^2 \cdot 2 E_{\mu,-}^* E_{\nu,+} + \mathcal{O}(\Delta) = -n^2 Q_{-2}(\mathbf{E}_\mu, \mathbf{E}_\nu) + \mathcal{O}(\Delta)!
+\label{eq:em_duality_cancel}
+\end{equation}
+(Notice the contrast with diagonal energy, where $H_+^* H_+ = (+in)(-in)\abs{E_+}^2 = +n^2\abs{E_+}^2$ \emph{adds} instead of canceling!) Thus, in the gravitational metric integral \vone{13}, $n^2 Q_{-2}(\mathbf{E}_-, \mathbf{E}_+) + Q_{-2}(\mathbf{H}_-, \mathbf{H}_+)$ cancels identically at $\mathcal{O}(1)$ (and in fact through $\mathcal{O}(\Delta)$ once the longitudinal fields are eliminated, leaving $\mathcal{C}_{\mathrm{GW}}^{(2)} = c_2\Delta^2$). By contrast, bulk photoelasticity \vone{18} lacks a magnetic term ($\delta\mathbf{B} = \mathbf{0}$), so $Q_{-2}(\mathbf{E}_-, \mathbf{E}_+)$ survives uncanceled at $\mathcal{O}(1)$ in $\mathrm{HE}_{11}^\pm$!
+
+\noindent\textbf{Step 3: Proof of the exact $184\times$ photoelastic immunity of $\mathrm{EH}_{11}^\pm$.}
+Apply Eq.~\eqref{eq:Qm2_circ} directly to $\nu = \mathrm{EH}_{11}^+$ ($m = +1$) and $\mu = \mathrm{EH}_{11}^-$ ($m = -1$):
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item In $\mathrm{HE}_{11}^\pm$: $E_{\mathrm{HE}_{11}^+,+}$ ($l=0, s=+1$) is the \emph{dominant} ($99.40\%$) component of $\mathrm{HE}_{11}^+$, and $E_{\mathrm{HE}_{11}^-,-}$ ($l=0, s=-1$) is the \emph{dominant} ($99.40\%$) component of $\mathrm{HE}_{11}^-$. Thus $Q_{-2}(\mathbf{E}_{\mathrm{HE}_{11}^-}, \mathbf{E}_{\mathrm{HE}_{11}^+}) = 2(\text{dominant})^*(\text{dominant}) \sim \mathcal{O}(1)$, giving $\mathcal{C}_{\mathrm{PE}}(\mathrm{HE}_{11}) \approx \frac{1}{2} n_{\mathrm{eff}}^3 \abs{p_{11}-p_{12}} \approx \frac{1}{2}(1.468)^3(0.149) = 0.236$ (exact numerical value: $0.23701$!).
+\item In $\mathrm{EH}_{11}^\pm$: the dominant ($99.456\%$) component of $\mathrm{EH}_{11}^+$ is $E_-$ ($l = +2, s = -1$), while $E_+$ ($l = 0, s = +1$) is the \emph{minority} spin--orbit component carrying only energy fraction $f_{\min} = 1 - 0.994557 = 0.005443$! By mirror symmetry, in $\mathrm{EH}_{11}^-$, the dominant component is $E_+$ ($l = -2, s = +1$) while $E_-$ ($l = 0, s = -1$) is \emph{also} the minority component with energy fraction $f_{\min} = 0.005443$!
+\end{itemize}
+Therefore, Eq.~\eqref{eq:Qm2_circ} pairs \textbf{minority with minority}:
+\begin{equation}
+\frac{\mathcal{C}_{\mathrm{PE}}(\mathrm{EH}_{11}^\pm)}{\mathcal{C}_{\mathrm{PE}}(\mathrm{HE}_{11}^\pm)}
+\approx \frac{\int \abs{E_{\mathrm{EH}_{11}^+,+}}^2 r\,\dd r}{\int \abs{E_{\mathrm{HE}_{11}^+,+}}^2 r\,\dd r}
+\approx \frac{f_{\min}(\mathrm{EH}_{11})}{1 - f_{\min}(\mathrm{HE}_{11})} = \frac{0.005443}{0.99400} = 5.476\times 10^{-3} = \frac{1}{182.6}!
+\end{equation}
+Compare this back-of-the-envelope pen-and-paper ratio ($182.6\times$) against the exact three-region numerical integral in V1 Table~II ($0.23701/0.0012909 = 183.6\times$): they agree to $0.5\%$!
+
+% ------------------------------------------------------------------------------
+\subsection{Boundary-Layer Derivation of Johnson's Moving-Boundary Integral [V1 Eqs.~(A4) \& (19)]}
+\label{sec:ch4_johnson}
+
+\begin{targeteq}{V1 Eqs.~(A4) and (19) --- Exact Moving-Boundary Core-Ellipticity Coupling}
+For radial boundary deformation $\delta r_a(\phi) = r_a \epsilon_2\cos(2\phi)$ at $r_a \in \{r_1, r_2\}$:
+\[
+\kappa_{\mu\nu}^{\mathrm{geom}} = \frac{\omega}{4\sqrt{P_\mu P_\nu}}\sum_{a=1}^2 \int_0^{2\pi}\delta r_a(\phi)\,r_a\Big[\Delta\varepsilon_a(\mathbf{E}_{\mu,\parallel}^*\cdot\mathbf{E}_{\nu,\parallel}) - \Delta(\varepsilon_a^{-1}) D_{\mu r}^* D_{\nu r}\Big]_{r=r_a}\dd\phi,
+\]
+yielding $\kappa_{\mu\nu}^{\mathrm{geom}} = \epsilon_2 k_0 \mathcal{C}_{\mu\nu}^{\mathrm{geom}}$ with Eq.~(19).
+\end{targeteq}
+
+\noindent\textbf{Step 1: Why naive step-function perturbation fails at a moving dielectric boundary.}
+Suppose a sharp dielectric interface at $r = r_a$ separating $\varepsilon_{\mathrm{in}}^{(a)}$ ($r < r_a$) from $\varepsilon_{\mathrm{out}}^{(a)}$ ($r > r_a$) shifts outward by $\delta r_a(\phi)$. Naively writing $\delta\varepsilon(r,\phi) = (\varepsilon_{\mathrm{in}}^{(a)} - \varepsilon_{\mathrm{out}}^{(a)})\,\delta r_a(\phi)\,\delta(r - r_a)$ and inserting into $\int \mathbf{E}_\mu^*\cdot(\delta\varepsilon\,\mathbf{E}_\nu)\,\dd^2\mathbf{r}$ fails for the \emph{normal} component $E_r$: because $D_r = \varepsilon E_r$ is continuous across $r = r_a$, $E_r = D_r/\varepsilon$ has a step discontinuity right on top of the Dirac delta $\delta(r - r_a)$, making the product $\delta(r - r_a) E_{\mu r}^* E_{\nu r}$ mathematically ill-defined!
+
+\noindent\textbf{Step 2: Regularize the interface over a thin smoothing width $s \to 0^+$ (Johnson \emph{et al.}~2002).}
+Replace the step function at $r_a$ by a smooth transition profile $\varepsilon_s(r) = \varepsilon_{\mathrm{in}}^{(a)} + (\varepsilon_{\mathrm{out}}^{(a)} - \varepsilon_{\mathrm{in}}^{(a)})\,\theta_s(r - r_a)$, where $\theta_s(\xi)$ ramps smoothly from $0$ (for $\xi < -s/2$) to $1$ (for $\xi > +s/2$) with derivative $\theta_s'(\xi) = \delta_s(\xi)$ normalized to $\int_{-s/2}^{s/2}\delta_s(\xi)\,\dd\xi = 1$. Shifting the boundary outward to $r_a + \delta r_a(\phi)$ shifts the permittivity to first order in $\delta r_a$ by
+\begin{equation}
+\delta\varepsilon_s(r,\phi) = \varepsilon_s(r - \delta r_a) - \varepsilon_s(r) = -\frac{\dd\varepsilon_s}{\dd r}\,\delta r_a(\phi).
+\label{eq:deps_smooth}
+\end{equation}
+Now split $\mathbf{E} = \mathbf{E}_\parallel + E_r\hat{\mathbf{r}}$, where $\mathbf{E}_\parallel = E_\phi\hat{\boldsymbol{\phi}} + E_z\hat{\mathbf{z}}$ and $D_r = \varepsilon_s(r) E_r$ are \emph{smooth and slowly varying} across the thin transition layer $\abs{r - r_a} \le s/2$ (remaining finite and equal to their boundary values $\mathbf{E}_\parallel(r_a), D_r(r_a)$ as $s \to 0^+$!):
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Tangential contribution ($\mathbf{E}_\parallel$):} Directly integrate Eq.~\eqref{eq:deps_smooth} across the layer:
+\begin{align}
+\int_{r_a-s/2}^{r_a+s/2} \delta\varepsilon_s(r,\phi)\,\mathbf{E}_{\mu,\parallel}^*\cdot\mathbf{E}_{\nu,\parallel}\,r\,\dd r
+&\xrightarrow{s\to 0^+} r_a\,\delta r_a(\phi)\,\big(\mathbf{E}_{\mu,\parallel}^*\cdot\mathbf{E}_{\nu,\parallel}\big)_{r_a} \int_{r_a-s/2}^{r_a+s/2}\left(-\frac{\dd\varepsilon_s}{\dd r}\right)\dd r \nonumber\\
+&= r_a\,\delta r_a(\phi)\,\big(\varepsilon_{\mathrm{in}}^{(a)} - \varepsilon_{\mathrm{out}}^{(a)}\big)\,\big(\mathbf{E}_{\mu,\parallel}^*\cdot\mathbf{E}_{\nu,\parallel}\big)_{r_a}!
+\label{eq:john_tan}
+\end{align}
+\item \emph{Normal contribution ($D_r$):} Substitute $E_r = D_r/\varepsilon_s(r)$ \emph{before} taking $s \to 0^+$, and apply the exact chain-rule identity $-\frac{1}{\varepsilon_s^2}\frac{\dd\varepsilon_s}{\dd r} = +\frac{\dd}{\dd r}(\varepsilon_s^{-1})$!
+\begin{align}
+\int_{r_a-s/2}^{r_a+s/2} \delta\varepsilon_s(r,\phi)\,E_{\mu r}^* E_{\nu r}\,r\,\dd r
+&= \int_{r_a-s/2}^{r_a+s/2} \left(-\frac{\dd\varepsilon_s}{\dd r}\,\delta r_a(\phi)\right)\frac{D_{\mu r}^* D_{\nu r}}{\varepsilon_s^2(r)}\,r\,\dd r \nonumber\\
+&\xrightarrow{s\to 0^+} r_a\,\delta r_a(\phi)\,(D_{\mu r}^* D_{\nu r})_{r_a} \int_{r_a-s/2}^{r_a+s/2} \frac{\dd}{\dd r}\!\left(\frac{1}{\varepsilon_s(r)}\right)\dd r \nonumber\\
+&= r_a\,\delta r_a(\phi)\,\Big((\varepsilon_{\mathrm{out}}^{(a)})^{-1} - (\varepsilon_{\mathrm{in}}^{(a)})^{-1}\Big)\,(D_{\mu r}^* D_{\nu r})_{r_a} \nonumber\\
+&= -r_a\,\delta r_a(\phi)\,\Big((\varepsilon_{\mathrm{in}}^{(a)})^{-1} - (\varepsilon_{\mathrm{out}}^{(a)})^{-1}\Big)\,(D_{\mu r}^* D_{\nu r})_{r_a}!
+\label{eq:john_norm}
+\end{align}
+\end{itemize}
+Look how the minus sign in front of $\Delta(\varepsilon_a^{-1}) D_{\mu r}^* D_{\nu r}$ drops out automatically from $-\varepsilon_s^{-2}\dd\varepsilon_s = +\dd(\varepsilon_s^{-1})$! Inserting the sum of Eqs.~\eqref{eq:john_tan} and \eqref{eq:john_norm} over both interfaces $a \in \{1,2\}$ into the Lorentz-reciprocity formula $\kappa_{\mu\nu}^{\mathrm{geom}} = \frac{\omega}{4\sqrt{P_\mu P_\nu}}\int_{\mathbb{R}^2}\mathbf{E}_\mu^*\cdot(\delta\varepsilon\,\mathbf{E}_\nu)\,\dd^2\mathbf{r}$ proves \vone{A4} identically!
+
+\noindent\textbf{Step 3: Perform the azimuthal integral for $\delta r_a(\phi) = r_a \epsilon_2\cos(2\phi)$ $\to$ \vone{19}.}
+Write $\delta r_a(\phi) = \frac{1}{2} r_a \epsilon_2 (e^{+2i\phi} + e^{-2i\phi})$, note that the fields carry $e^{i(m_\nu - m_\mu)\phi} = e^{\mp 2i\phi}$ for $m_\mu - m_\nu = \pm 2$, and set natural units ($\omega = k_0$, $P_\mu = P_\nu = \pi$, $\varepsilon_0 = 1$):
+\begin{equation}
+\int_0^{2\pi} \frac{1}{2}\left(e^{+2i\phi} + e^{-2i\phi}\right)e^{\mp 2i\phi}\,\dd\phi = \frac{1}{2}(2\pi) = \pi.
+\end{equation}
+The factor $\pi$ cancels $P_\mu = \pi$ in $\frac{k_0}{4\pi}$, leaving $\frac{1}{4}\epsilon_2 k_0$ times the radial boundary sum at $r_1, r_2$, which proves \vone{19} identically!
+
+% ------------------------------------------------------------------------------
+\subsection{Proof of Exact Diffeomorphism Boundary Cancellation [V1 Eqs.~(20)--(22)] and Acoustic Crossover}
+\label{sec:ch4_diffeo}
+
+\begin{targeteq}{V1 Eqs.~(20)--(22) --- Proposition~1: Exact Diffeomorphism Boundary-Cancellation Theorem}
+\[
+\mathcal{C}_{\mathrm{geom}} = 2\,\mathcal{C}_{\mathrm{GW}}^{(2)}, \qquad
+\kappa_{\mathrm{tot}}^{\mathrm{rigid}} = k_0\!\left(\mathcal{C}_{\mathrm{GW}}^{(2)} h + \mathcal{C}_{\mathrm{geom}}\epsilon_2^{\mathrm{rigid}}\right) = k_0\!\left(\mathcal{C}_{\mathrm{GW}}^{(2)} - \frac{1}{2}\mathcal{C}_{\mathrm{geom}}\right)h = 0.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Explicit Jacobian pullback of the flat Euclidean metric.}
+Start in primed coordinates $(x', y', z')$ with the flat Euclidean metric $\dd\ell^2 = \dd x'^2 + \dd y'^2 + \dd z'^2$ and a \emph{strictly circular, unstressed} step-index fiber whose dielectric interfaces lie at exact circles $x'^2 + y'^2 = r_a^2$ ($a \in \{1,2\}$). Now introduce new coordinates $(x,y,z)$ via the infinitesimal volume-preserving diffeomorphism
+\begin{equation}
+x' = \left(1 + \frac{h}{2}\right)x, \qquad y' = \left(1 - \frac{h}{2}\right)y, \qquad z' = z.
+\end{equation}
+Differentiating gives $\dd x' = (1 + \frac{h}{2})\dd x$, $\dd y' = (1 - \frac{h}{2})\dd y$, $\dd z' = \dd z$. Square and expand to $\mathcal{O}(h)$:
+\begin{align}
+\dd\ell^2 &= \left(1 + \frac{h}{2}\right)^2 \dd x^2 + \left(1 - \frac{h}{2}\right)^2 \dd y^2 + \dd z^2 \nonumber\\
+&= (1 + h)\,\dd x^2 + (1 - h)\,\dd y^2 + \dd z^2 + \mathcal{O}(h^2).
+\end{align}
+Thus, in $(x,y,z)$ coordinates, the metric perturbation is \emph{identically} $h_{xx}^{\mathrm{TT}} = +h$, $h_{yy}^{\mathrm{TT}} = -h$, $h_{zz}^{\mathrm{TT}} = 0$, $h_{xy}^{\mathrm{TT}} = 0$ (matching a perpendicular-incidence plus-polarized TT-GW with $q_{\pm 2} = \frac{1}{2}(h - (-h)) = +h$)!
+
+\noindent\textbf{Step 2: Map the circular interfaces $x'^2 + y'^2 = r_a^2$ into polar coordinates $(r,\phi)$ of $(x,y)$.}
+Substitute $x = r\cos\phi$ and $y = r\sin\phi$ into $x'^2 + y'^2 = r_a^2$:
+\begin{align}
+r_a^2 &= (1 + h)r^2\cos^2\phi + (1 - h)r^2\sin^2\phi + \mathcal{O}(h^2) \nonumber\\
+&= r^2\Big[(\cos^2\phi + \sin^2\phi) + h(\cos^2\phi - \sin^2\phi)\Big] + \mathcal{O}(h^2) \nonumber\\
+&= r^2\left[1 + h\cos(2\phi)\right] + \mathcal{O}(h^2).
+\end{align}
+Solve for $r(\phi)$ using the binomial expansion $(1 + u)^{-1/2} = 1 - \frac{1}{2}u + \mathcal{O}(u^2)$:
+\begin{equation}
+r(\phi) = \frac{r_a}{\sqrt{1 + h\cos(2\phi)}} + \mathcal{O}(h^2) = r_a\!\left[1 - \frac{h}{2}\cos(2\phi)\right] + \mathcal{O}(h^2).
+\end{equation}
+Comparing against $\delta r_a(\phi) = r_a \epsilon_2\cos(2\phi)$ identifies the exact coordinate boundary strain:
+\begin{equation}
+\epsilon_2^{\mathrm{rigid}} = -\frac{h}{2}!
+\label{eq:eps2_rigid}
+\end{equation}
+
+\noindent\textbf{Step 3: Invoke diffeomorphism invariance of Maxwell's equations $\to$ \vone{21}--\vone{22}.}
+Because $(x',y',z') \to (x,y,z)$ is a pure coordinate relabeling of an unperturbed, unstressed circular cylinder (zero physical strain, hence $\mathcal{C}_{\mathrm{PE}}$ is \emph{not} excited!), the eigenvalues $\beta_\mu$ of the $m = \pm 1$ doublet cannot split at $\mathcal{O}(h)$, so the total off-diagonal coupling in $(x,y,z)$ coordinates must vanish identically:
+\begin{equation}
+\kappa_{\mathrm{tot}}^{\mathrm{rigid}} = k_0\!\left(\mathcal{C}_{\mathrm{GW}}^{(2)}\cdot h + \mathcal{C}_{\mathrm{geom}}\cdot\epsilon_2^{\mathrm{rigid}}\right) = k_0\!\left(\mathcal{C}_{\mathrm{GW}}^{(2)} - \frac{1}{2}\mathcal{C}_{\mathrm{geom}}\right)h \equiv 0 \implies \mathcal{C}_{\mathrm{geom}} = 2\,\mathcal{C}_{\mathrm{GW}}^{(2)}!
+\end{equation}
+This proves \vone{21} and \vone{22} in complete generality for any radially stratified step-index waveguide (SMF or multi-ring RCF), confirmed to $7$ significant digits in V1 Table~II!
+
+\noindent\textbf{Step 4: Driven acoustic oscillator model for the audio vs.\ UHF-GW frequency crossover.}
+In a real elastic silica cylinder exposed to a monochromatic GW $h(t) = h_0 e^{-i\omega_g t}$, let $\epsilon_{\mathrm{phys}}(t)$ denote the physical proper quadrupole strain of the cross section, related to the TT-coordinate boundary shift $\epsilon_2^{\mathrm{TT}}(t)$ by $\epsilon_{\mathrm{phys}} = \epsilon_2^{\mathrm{TT}} + \frac{1}{2}h$ (check: $\epsilon_{\mathrm{phys}} = 0 \iff \epsilon_2^{\mathrm{TT}} = -h/2$, the rigid limit; $\epsilon_2^{\mathrm{TT}} = 0 \iff \epsilon_{\mathrm{phys}} = +h/2$, the free-falling limit!). In the fiber's proper detector frame, the GW exerts a tidal quadrupole acceleration $-\frac{1}{2}\ddot{h} = +\frac{1}{2}\omega_g^2 h$ against the radial elastic restoring frequency $\omega_{\mathrm{mech}} \approx 2\pi v_s/(2r_2) \approx 2\pi\times 330\,\mathrm{MHz}$ (with $v_s \approx 5.9\,\mathrm{km/s}$, $r_2 = 9.0\,\mu\mathrm{m}$):
+\begin{equation}
+\ddot{\epsilon}_{\mathrm{phys}} + \omega_{\mathrm{mech}}^2 \epsilon_{\mathrm{phys}} = \frac{1}{2}\ddot{h}
+\implies \left(-\omega_g^2 + \omega_{\mathrm{mech}}^2\right)\epsilon_{\mathrm{phys}} = -\frac{1}{2}\omega_g^2 h
+\implies \epsilon_{\mathrm{phys}} = \frac{\frac{1}{2}\omega_g^2}{\omega_g^2 - \omega_{\mathrm{mech}}^2}\,h.
+\label{eq:oscillator_cross}
+\end{equation}
+Inspect the two asymptotic limits of Eq.~\eqref{eq:oscillator_cross}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Audio / LIGO band ($\omega_g \ll \omega_{\mathrm{mech}}$):} $\epsilon_{\mathrm{phys}} \approx -\frac{1}{2}(\omega_g/\omega_{\mathrm{mech}})^2 h \implies \epsilon_2^{\mathrm{TT}} = -\frac{1}{2}h + \mathcal{O}[(\omega_g/\omega_{\mathrm{mech}})^2 h]$. By \vone{22}, the direct metric coupling cancels identically, leaving only tiny elastic strain $\sim (100\,\mathrm{Hz}/330\,\mathrm{MHz})^2 h \approx 10^{-13} h$ (or $\sim 10^{-11} h$ using cladding resonance $47\,\mathrm{MHz}$)!
+\item \emph{UHF-GW band ($\omega_g \gg \omega_{\mathrm{mech}}$):} $\epsilon_{\mathrm{phys}} \to +\frac{1}{2}h \implies \epsilon_2^{\mathrm{TT}} = \epsilon_{\mathrm{phys}} - \frac{1}{2}h \to 0$! The dielectric boundaries stay fixed in TT coordinates, so $\kappa_{\mathrm{geom}}^{\mathrm{TT}} \to 0$ and the full metric coupling $\mathcal{C}_{\mu\nu}^{\mathrm{GW}}$ activates completely across our entire $2.72\,\mathrm{GHz}\text{--}1.28\,\mathrm{THz}$ RCF resonance comb!
+\end{itemize}
+
+% ==============================================================================
+\section{Curved-Space Dispersive Redshift, Shot-Noise Optimization, and Wanser Thermo-Optic Noise}
+\label{sec:ch5}
+% ==============================================================================
+
+\subsection{General-Relativistic Dispersive Redshift and Sign Inversion [V1 Eqs.~(23)--(25)]}
+\label{sec:ch5_redshift}
+
+\begin{targeteq}{V1 Eqs.~(23)--(25) --- Dispersive Gravitational Redshift and Inter-Modal Sign Flip}
+\begin{align*}
+\beta_\mu(\omega_{\mathrm{loc}})L &= \beta_\mu(\omega_0)L - \frac{2\pi n_g(\mu)}{\lambda}\frac{gh}{c^2}L, \\
+\Delta\phi_g(\mu) &= \frac{2\pi n_g(\mu)\,g\,\Delta h\,L}{\lambda c^2}, \qquad
+\delta\Delta\phi_g(\mu_1,\mu_2) = \frac{2\pi[n_g(\mu_1) - n_g(\mu_2)]\,g\,\Delta h\,L}{\lambda c^2}.
+\end{align*}
+\end{targeteq}
+
+\noindent\textbf{Step 1: Proper frequency shift via the stationary Killing vector.}
+Near Earth's surface ($\Phi_g(h) = g h \ll c^2$, $g = 9.80665\,\mathrm{m/s}^2$), the static weak-field metric in isotropic laboratory coordinates $(t, x, y, h)$ is
+\begin{equation}
+\dd s^2 = -\left(1 + \frac{2 g h}{c^2}\right)c^2\,\dd t^2 + \left(1 - \frac{2 g h}{c^2}\right)\left(\dd x^2 + \dd y^2 + \dd h^2\right) + \mathcal{O}\!\left(\frac{g^2 h^2}{c^4}\right).
+\label{eq:weak_static_metric}
+\end{equation}
+Because the metric is independent of coordinate time $t$, $\xi^\alpha = (\pd_t)^\alpha = (1,0,0,0)$ is an exact timelike Killing vector, so the coordinate frequency $\omega_0 = -k_\alpha \xi^\alpha$ of a continuous-wave laser (or single-photon Fourier component) is strictly conserved throughout the entire fiber interferometer! However, a stationary observer (and the silica atoms of a horizontal fiber spool held at height $h$) measures proper time $\dd\tau = \sqrt{-g_{00}(h)}\,\dd t = \sqrt{1 + 2gh/c^2}\,\dd t \approx (1 + gh/c^2)\,\dd t$. Consequently, the \emph{local proper optical frequency} seen by the dielectric waveguide at height $h$ is
+\begin{equation}
+\omega_{\mathrm{loc}}(h) = \omega_0\,\frac{\dd t}{\dd\tau} = \frac{\omega_0}{\sqrt{1 + 2gh/c^2}} = \omega_0\!\left(1 - \frac{g h}{c^2}\right) + \mathcal{O}\!\left(\frac{g^2 h^2}{c^4}\right).
+\label{eq:omega_loc_redshift}
+\end{equation}
+
+\noindent\textbf{Step 2: First-order Taylor expansion of the optical phase $\beta_\mu(\omega_{\mathrm{loc}})L$ $\to$ \vone{23}.}
+Along a horizontal spool of fixed proper length $L$ at constant height $h$, the fiber's local refractive index $n(\omega_{\mathrm{loc}})$ and core radii $(r_1, r_2)$ are fixed in its local proper rest frame, so the local wavenumber of mode $\mu$ is simply the flat-space dispersion relation $\beta_\mu(\omega)$ evaluated at $\omega_{\mathrm{loc}}(h)$! Taylor-expanding $\beta_\mu(\omega_{\mathrm{loc}})$ around $\omega_0$ using $\delta\omega = \omega_{\mathrm{loc}} - \omega_0 = -\omega_0 g h/c^2$:
+\begin{align}
+\beta_\mu(\omega_{\mathrm{loc}})\,L
+&= \left[\beta_\mu(\omega_0) + \left.\frac{\pd\beta_\mu}{\pd\omega}\right|_{\omega_0}\delta\omega + \mathcal{O}(\delta\omega^2)\right]L \nonumber\\
+&= \beta_\mu(\omega_0) L - \left.\frac{\pd\beta_\mu}{\pd\omega}\right|_{\omega_0}\omega_0\frac{g h}{c^2}L.
+\end{align}
+Now substitute the exact definition of the waveguide group index, $n_g(\mu) \equiv c\,\pd\beta_\mu/\pd\omega$ (so $\pd\beta_\mu/\pd\omega = n_g(\mu)/c$), together with $\omega_0/c = k_0 = 2\pi/\lambda$:
+\begin{equation}
+\beta_\mu(\omega_{\mathrm{loc}})\,L = \beta_\mu(\omega_0)L - \frac{n_g(\mu)}{c}\,\omega_0\,\frac{g h}{c^2}L = \beta_\mu(\omega_0)L - \frac{2\pi n_g(\mu)}{\lambda}\frac{g h}{c^2}L,
+\end{equation}
+which is \vone{23}! Notice why the phase index $n_{\mathrm{eff}}(\mu)$ does \emph{not} appear here: writing $\beta_\mu(\omega) = n_{\mathrm{eff}}(\mu,\omega)\,\omega/c$, the product rule gives $\pd\beta_\mu/\pd\omega = [n_{\mathrm{eff}} + \omega\,\pd n_{\mathrm{eff}}/\pd\omega]/c = n_g/c$; ignoring the waveguide dispersion derivative $\omega\,\pd n_{\mathrm{eff}}/\pd\omega$ is the naive non-dispersive error!
+
+\noindent\textbf{Step 3: Arm subtraction and inter-modal subtraction $\to$ \vone{24} and \vone{25}.}
+Subtracting the phase of the lower arm ($h_1$) from the upper arm ($h_2 = h_1 + \Delta h$) cancels $\beta_\mu(\omega_0)L$ and gives the magnitude of the gravitational phase shift \vone{24}:
+\begin{equation}
+\Delta\phi_g(\mu) = \beta_\mu(\omega_{\mathrm{loc}}(h_1))L - \beta_\mu(\omega_{\mathrm{loc}}(h_2))L = \frac{2\pi n_g(\mu)\,g\,\Delta h\,L}{\lambda c^2}.
+\end{equation}
+Subtracting two co-propagating OAM modes $\mu_1$ and $\mu_2$ yields \vone{25}:
+\begin{equation}
+\delta\Delta\phi_g(\mu_1,\mu_2) \equiv \Delta\phi_g(\mu_1) - \Delta\phi_g(\mu_2) = \frac{2\pi[n_g(\mu_1) - n_g(\mu_2)]\,g\,\Delta h\,L}{\lambda c^2}.
+\end{equation}
+
+\begin{pencheck}[Worked Arithmetic: Exact Sign Inversion at $L = 50\,\mathrm{km}, \Delta h = 10\,\mathrm{m}$]
+First evaluate the universal gravitational prefactor at $\lambda = 1.55\times 10^{-6}\,\mathrm{m}$, $g = 9.80665\,\mathrm{m/s}^2$, $c = 2.99792458\times 10^8\,\mathrm{m/s}$, $\Delta h = 10.0\,\mathrm{m}$, $L = 5.0\times 10^4\,\mathrm{m}$:
+\[
+\mathcal{K}_g \equiv \frac{2\pi g\,\Delta h\,L}{\lambda c^2}
+= \frac{2\pi(9.80665)(10.0)(5.0\times 10^4)}{(1.55\times 10^{-6})(8.9875518\times 10^{16})}
+= \frac{3.08085\times 10^7}{1.39307\times 10^{11}} = 2.21155\times 10^{-4}\,\mathrm{rad}.
+\]
+Now multiply $\mathcal{K}_g$ by the exact indices of $\mathrm{HE}_{11}^+$ ($l=0$) and $\mathrm{HE}_{91}^+$ ($l=8$) from V1 Table~I:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item Single-mode $\mathrm{HE}_{11}^+$ ($n_g = 1.4791303$): $\Delta\phi_g(\mathrm{HE}_{11}) = 1.4791303 \times 2.21155\times 10^{-4} = 3.2712\times 10^{-4}\,\mathrm{rad}$ ($\mathrm{SNR} = 327.12/4.42 = 74.0$ at $50\,\mathrm{km}$; half as much, $1.6356\times 10^{-4}\,\mathrm{rad}$ and $\mathrm{SNR} = 37.0$, at $L = 25\,\mathrm{km}$!).
+\item Naive non-dispersive difference ($\Delta n_{\mathrm{eff}} = 1.4676637 - 1.4442611 = +0.0234026$):
+$\delta\Delta\phi_g^{\mathrm{naive}}(0,8) = (+0.0234026)(2.21155\times 10^{-4}) = +5.176\,\mu\mathrm{rad}$.
+\item Exact dispersive GR difference ($\Delta n_g = 1.4791303 - 1.5005486 = -0.0214183$):
+$\delta\Delta\phi_g(0,8) = (-0.0214183)(2.21155\times 10^{-4}) = -4.737\,\mu\mathrm{rad}$!
+\end{itemize}
+Every digit matches V1 Fig.~3(b) and Table~IV!
+\end{pencheck}
+
+% ------------------------------------------------------------------------------
+\subsection{Attenuation-Optimal Interferometer Length [V1 Eq.~(26)] and Sagnac Check}
+\label{sec:ch5_lopt}
+
+\begin{targeteq}{V1 Eq.~(26) --- Shot-Noise-Optimal Fiber Arm Length}
+\[
+L_{\mathrm{opt}} = \frac{2}{\alpha_{\mathrm{Np}}} = \frac{20}{(\ln 10)\,\alpha_{\mathrm{dB}}}.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Convert attenuation from $\mathrm{dB/km}$ to $\mathrm{Np/km}$.}
+Optical power decays exponentially along length $L$ as $P(L) = P_0 e^{-\alpha_{\mathrm{Np}} L} = P_0 \cdot 10^{-\alpha_{\mathrm{dB}} L/10}$. Taking natural logarithms gives
+\begin{equation}
+\alpha_{\mathrm{Np}} = \frac{\ln 10}{10}\,\alpha_{\mathrm{dB}} \approx 0.2302585\,\alpha_{\mathrm{dB}}.
+\end{equation}
+
+\noindent\textbf{Step 2: Maximize shot-noise-limited $\mathrm{SNR}(L)$ with respect to $L$.}
+If $N_0$ photons enter the interferometer, the expected number of detected photons after length $L$ is $N(L) = N_0 e^{-\alpha_{\mathrm{Np}} L}$. At the standard quantum limit (shot noise), the phase uncertainty is $\sigma_\phi(L) = 1/\sqrt{N(L)} = N_0^{-1/2} e^{+\alpha_{\mathrm{Np}} L/2}$, while the gravitational redshift signal grows linearly as $\Delta\phi_g(L) = C_g L$. Therefore:
+\begin{equation}
+\mathrm{SNR}(L) = \frac{\Delta\phi_g(L)}{\sigma_\phi(L)} = C_g \sqrt{N_0}\,L\,e^{-\alpha_{\mathrm{Np}} L/2}.
+\end{equation}
+Set the derivative with respect to $L$ to zero:
+\begin{equation}
+\frac{\dd}{\dd L}\!\left(L\,e^{-\alpha_{\mathrm{Np}} L/2}\right) = \left(1 - \frac{\alpha_{\mathrm{Np}} L}{2}\right)e^{-\alpha_{\mathrm{Np}} L/2} = 0
+\implies L_{\mathrm{opt}} = \frac{2}{\alpha_{\mathrm{Np}}} = \frac{20}{(\ln 10)\,\alpha_{\mathrm{dB}}},
+\end{equation}
+proving \vone{26}! (Check second derivative: $-\frac{\alpha_{\mathrm{Np}}}{2} e^{-1} < 0$, confirming a strict global maximum!) Plugging in $\alpha_{\mathrm{dB}} = 0.18, 0.30, 0.50\,\mathrm{dB/km}$ gives $L_{\mathrm{opt}} = 48.25, 28.95, 17.37\,\mathrm{km}$ (noting $20/\ln 10 = 8.68589$).
+
+\noindent\textbf{Step 3: Unidirectional Sagnac shift arithmetic check (V1 Sec.~V.B).}
+For a unidirectional spool of length $L = 25\,\mathrm{km}$ and radius $R_{\mathrm{sp}} = 0.20\,\mathrm{m}$ ($N_{\mathrm{turns}} = L/(2\pi R_{\mathrm{sp}})$), the total enclosed area is $A = N_{\mathrm{turns}}\pi R_{\mathrm{sp}}^2 = L R_{\mathrm{sp}}/2 = 2500\,\mathrm{m}^2$. At latitude $\varphi = 45^\circ$ ($\Omega_\oplus = 7.292116\times 10^{-5}\,\mathrm{rad/s}$), Earth's Sagnac phase shift is
+\begin{equation}
+\Delta\phi_{\mathrm{Sag}} = \frac{4\pi\,\Omega_\oplus\sin(45^\circ)\,A}{\lambda c}
+= \frac{4\pi(7.292116\times 10^{-5})(0.707107)(2500)}{(1.55\times 10^{-6})(2.997925\times 10^8)} = 3.49\times 10^{-3}\,\mathrm{rad},
+\end{equation}
+which cancels identically when each spool is counter-wound with zero net enclosed area ($A_{\mathrm{net}} = 0$).
+
+% ------------------------------------------------------------------------------
+\subsection{First-Principles Derivation of Wanser's Silica Thermo-Optic Floor [V1 Eq.~(27)]}
+\label{sec:ch5_wanser}
+
+\begin{targeteq}{V1 Eq.~(27) --- Fundamental Silica Thermo-Optic Phase Noise Spectral Density}
+\[
+S_\phi^{\mathrm{th}}(f) = \frac{\pi k_B T^2 L}{\kappa_{\mathrm{th}} \lambda^2}\left(\frac{\dd n}{\dd T} + n\alpha_L\right)^2 \ln\!\left[\frac{k_{\max,\mathrm{eff}}^4 + (2\pi f/D_{\mathrm{th}})^2}{k_{\min}^4 + (2\pi f/D_{\mathrm{th}})^2}\right].
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Link optical phase fluctuations to spontaneous temperature fluctuations $\delta T(\mathbf{r},t)$.}
+A local temperature fluctuation $\delta T(\mathbf{r},t)$ in a silica fiber shifts both the refractive index ($\dd n/\dd T$) and the local path length via thermal expansion ($n\alpha_L$, where $\alpha_L$ is the linear thermal expansion coefficient), perturbing the optical phase along length $L$ by
+\begin{equation}
+\delta\phi(t) = \frac{2\pi}{\lambda}\left(\frac{\dd n}{\dd T} + n\alpha_L\right) \int_0^L \dd z \int_{\mathbb{R}^2} I_0(\mathbf{r}_\perp)\,\delta T(\mathbf{r}_\perp, z, t)\,\dd^2\mathbf{r}_\perp,
+\label{eq:wanser_phase}
+\end{equation}
+where $I_0(\mathbf{r}_\perp)$ is the normalized transverse mode intensity ($\int I_0\,\dd^2\mathbf{r}_\perp = 1$).
+
+\noindent\textbf{Step 2: Equipartition and Lorentzian diffusion spectrum of $\delta T(\mathbf{q}, \omega)$.}
+Spontaneous temperature fluctuations obey the 3D heat diffusion equation $\pd_t\,\delta T - D_{\mathrm{th}}\nabla^2\delta T = 0$, where $D_{\mathrm{th}} = \kappa_{\mathrm{th}}/(\rho c_p)$ is thermal diffusivity. For each spatial Fourier mode $\mathbf{q} = (\mathbf{q}_\perp, q_z)$ in a quantization volume $V$, the relaxation rate is $\Gamma(\mathbf{q}) = D_{\mathrm{th}} q^2$, so the autocorrelation decays exponentially:
+\begin{equation}
+\langle \delta\widetilde{T}(\mathbf{q}, \tau)\,\delta\widetilde{T}^*(\mathbf{q}, 0)\rangle = \langle\abs{\delta\widetilde{T}(\mathbf{q})}^2\rangle\,e^{-D_{\mathrm{th}} q^2 \abs{\tau}}.
+\end{equation}
+By the statistical-mechanics equipartition theorem for entropy/temperature fluctuations in volume $V$, $\langle\abs{\delta\widetilde{T}(\mathbf{q})}^2\rangle = \frac{k_B T^2}{\rho c_p V} = \frac{k_B T^2 D_{\mathrm{th}}}{\kappa_{\mathrm{th}} V}$. Taking the two-sided temporal Fourier transform ($\int_{-\infty}^\infty e^{-\Gamma\abs{\tau}} e^{i\omega\tau}\,\dd\tau = \frac{2\Gamma}{\Gamma^2 + \omega^2}$) yields the exact two-sided thermal spectral density
+\begin{equation}
+S_T^{(2\text{-sided})}(\mathbf{q}, \omega) = \frac{k_B T^2 D_{\mathrm{th}}}{\kappa_{\mathrm{th}} V}\cdot \frac{2 D_{\mathrm{th}} q^2}{(D_{\mathrm{th}} q^2)^2 + \omega^2} = \frac{2 k_B T^2}{\kappa_{\mathrm{th}} V}\cdot \frac{q^2}{q^4 + (\omega/D_{\mathrm{th}})^2}.
+\end{equation}
+Integrating over all cyclic frequencies $f = \omega/(2\pi) \in (-\infty,\infty)$ recovers the exact variance identically:
+\begin{equation}
+\int_{-\infty}^\infty S_T^{(2\text{-sided})}(\mathbf{q}, 2\pi f)\,\dd f
+= \int_{-\infty}^\infty \frac{\dd\omega}{2\pi}\, S_T^{(2\text{-sided})}(\mathbf{q}, \omega)
+= \frac{k_B T^2 D_{\mathrm{th}}}{\kappa_{\mathrm{th}} V}.
+\end{equation}
+
+\noindent\textbf{Step 3: Perform the transverse $\mathbf{q}_\perp$ integral to recover \vone{27}.}
+Because the axial integration $\int_0^L e^{i q_z z}\,\dd z$ selects $q_z \approx 0$ ($\int_{-\infty}^\infty \frac{\dd q_z}{2\pi}\abs{\int_0^L e^{i q_z z}\,\dd z}^2 = L$, so $q \approx q_\perp$), substituting into Eq.~\eqref{eq:wanser_phase} and replacing $\frac{1}{V}\sum_{\mathbf{q}} \to \int\frac{\dd^2\mathbf{q}_\perp}{(2\pi)^2}\int\frac{\dd q_z}{2\pi}$ gives the two-sided cyclic-frequency phase PSD (approximating the mode form factor $\abs{\widetilde{I}_0(q_\perp)}^2 \approx 1$ up to the effective transverse cutoff $k_{\max,\mathrm{eff}}$ and applying the outer cladding boundary cutoff $k_{\min} = 2.405/a_{\mathrm{clad}}$):
+\begin{align}
+S_\phi^{\mathrm{th}}(f)
+&= \left(\frac{2\pi}{\lambda}\right)^2 \left(\frac{\dd n}{\dd T} + n\alpha_L\right)^2 L \int_{k_{\min}}^{k_{\max,\mathrm{eff}}} \frac{2\pi q_\perp\,\dd q_\perp}{(2\pi)^2}\cdot \frac{2 k_B T^2}{\kappa_{\mathrm{th}}}\frac{q_\perp^2}{q_\perp^4 + (2\pi f/D_{\mathrm{th}})^2}.
+\end{align}
+Evaluate the radial $q_\perp$ integral explicitly via the substitution $u = q_\perp^4$ ($\dd u = 4 q_\perp^3\,\dd q_\perp \implies q_\perp^3\,\dd q_\perp = \frac{1}{4}\dd u$):
+\begin{equation}
+\int_{k_{\min}}^{k_{\max,\mathrm{eff}}} \frac{q_\perp^3\,\dd q_\perp}{q_\perp^4 + (2\pi f/D_{\mathrm{th}})^2}
+= \frac{1}{4}\int_{k_{\min}^4}^{k_{\max,\mathrm{eff}}^4} \frac{\dd u}{u + (2\pi f/D_{\mathrm{th}})^2}
+= \frac{1}{4}\ln\!\left[\frac{k_{\max,\mathrm{eff}}^4 + (2\pi f/D_{\mathrm{th}})^2}{k_{\min}^4 + (2\pi f/D_{\mathrm{th}})^2}\right].
+\label{eq:wanser_log_int}
+\end{equation}
+Collecting every algebraic prefactor yields
+\begin{equation}
+\left(\frac{2\pi}{\lambda}\right)^2 \cdot \frac{2\pi}{(2\pi)^2} \cdot \frac{2 k_B T^2}{\kappa_{\mathrm{th}}} \cdot \frac{1}{4}
+= \frac{4\pi^2}{\lambda^2} \cdot \frac{1}{2\pi} \cdot \frac{k_B T^2}{2\kappa_{\mathrm{th}}}
+= \frac{\pi k_B T^2}{\kappa_{\mathrm{th}}\lambda^2},
+\end{equation}
+which produces \vone{27} identically! (Remark: For a one-sided PSD defined strictly over $f > 0$, $S_\phi^{(1\text{-sided})}(f) = 2 S_\phi^{\mathrm{th}}(f)$, multiplying the amplitude spectral density $\sqrt{S_\phi}$ by $\sqrt{2}$ and making the thermal barrier against LIGO-band GW detection even tighter; V1 adopts Wanser's exact single-pass two-sided cyclic-frequency form \vone{27}.)
+
+\begin{pencheck}[Worked Numerical Plug-In for Wanser RCF Floor vs.\ GW150914]
+At $L = 10^4\,\mathrm{m}$, $T = 300\,\mathrm{K}$, $f = 100\,\mathrm{Hz}$, $\lambda = 1.55\times 10^{-6}\,\mathrm{m}$, $\kappa_{\mathrm{th}} = 1.37\,\mathrm{W/(m\,K)}$, $D_{\mathrm{th}} = 0.82\times 10^{-6}\,\mathrm{m}^2/\mathrm{s}$, $\dd n/\dd T + n\alpha_L = 1.06\times 10^{-5}\,\mathrm{K}^{-1}$:
+\begin{align*}
+\text{Prefactor} &= \frac{\pi (1.38065\times 10^{-23})(300)^2(10^4)}{(1.37)(1.55\times 10^{-6})^2}(1.06\times 10^{-5})^2 \\
+&= \frac{3.9035\times 10^{-14}}{3.2914\times 10^{-12}}(1.1236\times 10^{-10}) = 1.3326\times 10^{-12}\,\mathrm{rad}^2/\mathrm{Hz}.
+\end{align*}
+With $k_{\min} = 2.405/(62.5\times 10^{-6}) = 3.848\times 10^4\,\mathrm{m}^{-1}$, $k_{\max,\mathrm{eff}} = 2/(1.72\times 10^{-6}\sqrt{1.978}) = 8.268\times 10^5\,\mathrm{m}^{-1}$, and $2\pi f/D_{\mathrm{th}} = 7.662\times 10^8\,\mathrm{m}^{-2}$:
+\[
+\ln\!\left[\frac{(8.268\times 10^5)^4 + (7.662\times 10^8)^2}{(3.848\times 10^4)^4 + (7.662\times 10^8)^2}\right] = \ln\!\left(\frac{4.673\times 10^{23}}{2.192\times 10^{18} + 5.871\times 10^{17}}\right) \approx \ln(1.68\times 10^5) = 12.033.
+\]
+Hence $S_\phi^{\mathrm{th}} = (1.3326\times 10^{-12})(12.033) = 1.6034\times 10^{-11}\,\mathrm{rad}^2/\mathrm{Hz} \implies \sqrt{S_\phi^{\mathrm{th}}} = 4.004\times 10^{-6}\,\mathrm{rad}/\sqrt{\mathrm{Hz}}$!
+Compare against GW150914 ($h = 10^{-21}$, $L = 10^4\,\mathrm{m}$, $\mathrm{HE}_{11}$ $c_1 = 1.46193$, $k_0 = 4.05367\times 10^6\,\mathrm{m}^{-1}$):
+\[
+\delta\psi_{\mathrm{GW}} = \frac{1}{2} c_1 h k_0 L = 0.5(1.46193)(10^{-21})(4.05367\times 10^6)(10^4) = 2.963\times 10^{-11}\,\mathrm{rad},
+\]
+which is $4.004\times 10^{-6}/(2.963\times 10^{-11}) = 1.351\times 10^5\times$ below Wanser's thermal floor!
+\end{pencheck}
+
+% ==============================================================================
+\section{Stochastic Quadrupole Strain Decoherence and Exact Horodecki Bell--CHSH Protection}
+\label{sec:ch6}
+% ==============================================================================
+
+\subsection{Marcuse's Stochastic Coupled-Power Rate and Two-Mode Master Equation [V1 Eq.~(28)]}
+\label{sec:ch6_marcuse}
+
+\begin{targeteq}{V1 Eq.~(28) --- Coupled-Power Transfer Rate and Mode-Leakage Probability}
+\[
+h_{\mu\nu} = \left(k_0\abs{\mathcal{C}_{\mu\nu}^{\mathrm{elasto}}}\right)^2 \frac{2\sigma_{\epsilon_2}^2 L_c}{1 + (\Delta\beta_{\mu\nu} L_c)^2}, \qquad
+P_{\mathrm{leak}}(\mu\to\nu; L) = \frac{1}{2}\left[1 - \exp(-2 h_{\mu\nu} L)\right].
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Stochastic two-mode coupled-mode equation.}
+Under a stationary, zero-mean random quadrupole strain $\epsilon_2(z)$ along the fiber with exponential autocorrelation
+\begin{equation}
+R_\epsilon(z - z') \equiv \langle \epsilon_2(z)\,\epsilon_2(z')\rangle = \sigma_{\epsilon_2}^2 \exp\!\left(-\frac{\abs{z - z'}}{L_c}\right),
+\label{eq:exp_autocorr}
+\end{equation}
+the total elasto-geometric coupling between modes $\mu$ and $\nu$ is $\kappa_{\mu\nu}(z) = K_{\mu\nu}\,\epsilon_2(z)$, where $K_{\mu\nu} \equiv k_0\mathcal{C}_{\mu\nu}^{\mathrm{elasto}} = k_0(\mathcal{C}_{\mu\nu}^{\mathrm{PE}} + \mathcal{C}_{\mu\nu}^{\mathrm{geom}})$. With $\Delta\beta \equiv \beta_\mu - \beta_\nu$, the coupled-mode ODEs \vone{8} read
+\begin{equation}
+\frac{\dd a_\mu}{\dd z} = i K_{\mu\nu}\epsilon_2(z)\,e^{-i\Delta\beta\,z} a_\nu(z), \qquad
+\frac{\dd a_\nu}{\dd z} = i K_{\mu\nu}^*\epsilon_2(z)\,e^{+i\Delta\beta\,z} a_\mu(z).
+\label{eq:stoch_cmt}
+\end{equation}
+
+\noindent\textbf{Step 2: Coarse-grained second-order Picard iteration for modal power $P_\mu(z) = \langle\abs{a_\mu(z)}^2\rangle$.}
+Integrate Eq.~\eqref{eq:stoch_cmt} over a mesoscopic step $\Delta z$ satisfying $L_c \ll \Delta z \ll h_{\mu\nu}^{-1}$ (many correlation lengths, but small fractional power transfer). Expand $a_\mu(z+\Delta z)$ to second order in $K$:
+\begin{align}
+a_\mu(z + \Delta z) &= a_\mu(z) + i K_{\mu\nu} a_\nu(z)\int_z^{z+\Delta z}\epsilon_2(z_1) e^{-i\Delta\beta z_1}\,\dd z_1 \nonumber\\
+&\quad - \abs{K_{\mu\nu}}^2 a_\mu(z)\int_z^{z+\Delta z}\dd z_1 \int_z^{z_1}\dd z_2\,\epsilon_2(z_1)\epsilon_2(z_2) e^{-i\Delta\beta(z_1 - z_2)} + \mathcal{O}(K^3).
+\end{align}
+Compute $\langle\abs{a_\mu(z+\Delta z)}^2\rangle - \langle\abs{a_\mu(z)}^2\rangle$ using $\langle\epsilon_2\rangle = 0$ and statistical independence of the slowly varying powers $P_\mu(z), P_\nu(z)$ from the local strain fluctuations on $[z, z+\Delta z]$ (plus random-phase cancellation of $\langle a_\mu^* a_\nu\rangle$):
+\begin{align}
+\Delta P_\mu &= \abs{K_{\mu\nu}}^2 P_\nu(z) \int_z^{z+\Delta z}\dd z_1 \int_z^{z+\Delta z}\dd z_2\,R_\epsilon(z_1 - z_2)\,e^{-i\Delta\beta(z_1 - z_2)} \nonumber\\
+&\quad - \abs{K_{\mu\nu}}^2 P_\mu(z)\cdot 2\operatorname{Re}\int_z^{z+\Delta z}\dd z_1 \int_z^{z_1}\dd z_2\,R_\epsilon(z_1 - z_2)\,e^{-i\Delta\beta(z_1 - z_2)}.
+\end{align}
+Notice that because $R_\epsilon(z_1 - z_2)$ is real and even, symmetrizing the triangular region $z_2 \le z_1$ gives the exact double-integral identity
+\begin{equation}
+2\operatorname{Re}\int_z^{z+\Delta z}\dd z_1 \int_z^{z_1}\dd z_2\,R_\epsilon(z_1-z_2)e^{-i\Delta\beta(z_1-z_2)}
+= \int_z^{z+\Delta z}\dd z_1\int_z^{z+\Delta z}\dd z_2\,R_\epsilon(z_1-z_2)e^{-i\Delta\beta(z_1-z_2)}.
+\end{equation}
+Changing variables to $u = z_1 - z_2$ and $\bar{z} = \frac{1}{2}(z_1 + z_2)$ and extending the $u$-integral to $(-\infty,\infty)$ for $\Delta z \gg L_c$ yields
+\begin{equation}
+\int_z^{z+\Delta z}\dd z_1\int_z^{z+\Delta z}\dd z_2\,R_\epsilon(z_1-z_2)e^{-i\Delta\beta(z_1-z_2)}
+\approx \Delta z \int_{-\infty}^{\infty} R_\epsilon(u)\,e^{-i\Delta\beta u}\,\dd u \equiv \Delta z\,S_\epsilon(\Delta\beta)!
+\end{equation}
+
+\noindent\textbf{Step 3: Evaluate the Fourier transform $S_\epsilon(\Delta\beta)$ explicitly $\to$ \vone{28}.}
+Substitute Eq.~\eqref{eq:exp_autocorr} and split into $u \ge 0$ and $u < 0$:
+\begin{align}
+S_\epsilon(\Delta\beta)
+&= \sigma_{\epsilon_2}^2\int_{-\infty}^\infty e^{-\abs{u}/L_c} e^{-i\Delta\beta u}\,\dd u
+= 2\sigma_{\epsilon_2}^2\int_0^\infty e^{-u/L_c}\cos(\Delta\beta u)\,\dd u \nonumber\\
+&= 2\sigma_{\epsilon_2}^2 \operatorname{Re}\int_0^\infty e^{-(1/L_c + i\Delta\beta)u}\,\dd u
+= 2\sigma_{\epsilon_2}^2 \operatorname{Re}\!\left(\frac{1}{1/L_c + i\Delta\beta}\right) \nonumber\\
+&= 2\sigma_{\epsilon_2}^2 \frac{1/L_c}{(1/L_c)^2 + \Delta\beta^2}
+= \frac{2\sigma_{\epsilon_2}^2 L_c}{1 + (\Delta\beta L_c)^2}.
+\end{align}
+Dividing $\Delta P_\mu$ by $\Delta z$ gives Marcuse's coupled-power master equations with transfer rate \vone{28}:
+\begin{equation}
+\frac{\dd P_\mu}{\dd z} = h_{\mu\nu}(P_\nu - P_\mu), \qquad
+\frac{\dd P_\nu}{\dd z} = h_{\mu\nu}(P_\mu - P_\nu), \qquad
+h_{\mu\nu} = \left(k_0\abs{\mathcal{C}_{\mu\nu}^{\mathrm{elasto}}}\right)^2 \frac{2\sigma_{\epsilon_2}^2 L_c}{1 + (\Delta\beta_{\mu\nu} L_c)^2}.
+\label{eq:master_ode}
+\end{equation}
+
+\noindent\textbf{Step 4: Solve the master ODE \eqref{eq:master_ode} exactly.}
+Adding the two equations gives $\frac{\dd}{\dd z}(P_\mu + P_\nu) = 0 \implies P_\mu(z) + P_\nu(z) = 1$ (launching unit power into mode $\mu$ at $z = 0$: $P_\mu(0) = 1, P_\nu(0) = 0$). Subtracting them gives
+\begin{equation}
+\frac{\dd}{\dd z}(P_\mu - P_\nu) = -2 h_{\mu\nu}(P_\mu - P_\nu) \implies P_\mu(z) - P_\nu(z) = e^{-2 h_{\mu\nu} z}.
+\end{equation}
+Solving $P_\mu + P_\nu = 1$ and $P_\mu - P_\nu = e^{-2 h_{\mu\nu} z}$ simultaneously yields the survival probability $P_\mu(L) = \frac{1}{2}(1 + e^{-2h_{\mu\nu}L})$ and exact mode-leakage probability
+\begin{equation}
+P_{\mathrm{leak}}(\mu\to\nu; L) = P_\nu(L) = \frac{1}{2}\left[1 - \exp(-2 h_{\mu\nu} L)\right].
+\end{equation}
+Notice the equilibrium limit $h_{\mu\nu} L \gg 1 \implies P_{\mathrm{leak}} \to \frac{1}{2}$ (complete $50/50$ equipartition between the two modes, seen as the flat $0.500$ plateau of $\mathrm{HE}_{11}^\pm$ in V1 Fig.~4(a)!).
+
+% ------------------------------------------------------------------------------
+\subsection{Symmetric Two-Arm Quantum Channel and Exact Horodecki Bell--CHSH Bounds [V1 Eqs.~(29)--(30)]}
+\label{sec:ch6_horodecki}
+
+\begin{targeteq}{V1 Eqs.~(29)--(30) --- Exact Unfiltered and PVB-Filtered Two-Arm Bell--CHSH Parameters}
+\[
+S_{\mathrm{unfilt}}^{(2)} = \sqrt{(t_1^2 + t_2^2)^2 + 4 t_1^2 t_2^2}, \qquad
+S_{\mathrm{PVB}}^{(2)} = 2\sqrt{1 + \mathcal{V}_{\mathrm{filt}}^2}, \qquad \mathcal{V}_{\mathrm{filt}} = \frac{2 t_1 t_2}{t_1^2 + t_2^2}.
+\]
+\end{targeteq}
+
+\noindent\textbf{Step 1: Construct the exact single-arm Kraus quantum channel.}
+Label the two logical qubit modes on each arm by $\ket{0} \equiv \ket{\mu_1^\pm}$ ($\mu_1 \in \{\mathrm{EH}_{11}, \mathrm{HE}_{11}\}$) and $\ket{1} \equiv \ket{\mathrm{HE}_{51}^\pm}$, and label the orthogonal leaked states outside the logical qubit space by $\ket{\ell_0} \equiv \ket{\mu_1^\mp}$ and $\ket{\ell_1} \equiv \ket{\mathrm{HE}_{31}^\pm}$. Each $25\,\mathrm{km}$ RCF arm acts as a trace-preserving mode-leakage channel $\mathcal{E}(\rho) = \sum_{a=0}^2 K_a \rho K_a^\dagger$ with three Kraus operators:
+\begin{equation}
+K_0 = \sqrt{t_1}\,\ket{0}\bra{0} + \sqrt{t_2}\,\ket{1}\bra{1}, \qquad
+K_1 = \sqrt{p_1}\,\ket{\ell_0}\bra{0}, \qquad
+K_2 = \sqrt{p_2}\,\ket{\ell_1}\bra{1},
+\end{equation}
+where $t_1 = 1 - p_1 = 1 - P_{\mathrm{leak}}(\mu_1)$ and $t_2 = 1 - p_2 = 1 - P_{\mathrm{leak}}(\mathrm{HE}_{51})$. Check exact trace preservation:
+\begin{equation}
+K_0^\dagger K_0 + K_1^\dagger K_1 + K_2^\dagger K_2 = (t_1 + p_1)\ket{0}\bra{0} + (t_2 + p_2)\ket{1}\bra{1} = \ket{0}\bra{0} + \ket{1}\bra{1} = \mathbb{I}_{\mathrm{log}}. \quad \checkmark
+\end{equation}
+
+\noindent\textbf{Step 2: Apply the symmetric two-arm channel $\mathcal{E}_A \otimes \mathcal{E}_B$ to the Bell state $\ket{\Psi} = \frac{1}{\sqrt{2}}(\ket{00} + \ket{11})$.}
+Compute the $9$ terms $(K_a\otimes K_b)\ket{\Psi}$ explicitly ($a, b \in \{0,1,2\}$):
+\begin{align}
+(K_0\otimes K_0)\ket{\Psi} &= \frac{1}{\sqrt{2}}\left(t_1\ket{00} + t_2\ket{11}\right), \\
+(K_1\otimes K_0)\ket{\Psi} &= \sqrt{\frac{p_1 t_1}{2}}\ket{\ell_0, 0}, &
+(K_0\otimes K_1)\ket{\Psi} &= \sqrt{\frac{t_1 p_1}{2}}\ket{0, \ell_0}, &
+(K_1\otimes K_1)\ket{\Psi} &= \frac{p_1}{\sqrt{2}}\ket{\ell_0, \ell_0}, \\
+(K_2\otimes K_0)\ket{\Psi} &= \sqrt{\frac{p_2 t_2}{2}}\ket{\ell_1, 1}, &
+(K_0\otimes K_2)\ket{\Psi} &= \sqrt{\frac{t_2 p_2}{2}}\ket{1, \ell_1}, &
+(K_2\otimes K_2)\ket{\Psi} &= \frac{p_2}{\sqrt{2}}\ket{\ell_1, \ell_1},
+\end{align}
+while $(K_1\otimes K_2)\ket{\Psi} = (K_2\otimes K_1)\ket{\Psi} = 0$! Therefore the full output density matrix is a strictly orthogonal sum of the coherent logical branch $\rho_{\mathrm{log}}$ and incoherent leaked branches $\rho_{\mathrm{leak}}$:
+\begin{equation}
+\rho_{\mathrm{out}} = \underbrace{\frac{1}{2}\begin{pmatrix} t_1^2 & 0 & 0 & t_1 t_2 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ t_1 t_2 & 0 & 0 & t_2^2 \end{pmatrix}}_{\equiv\,\rho_{\mathrm{log}}\text{ in }\{\ket{00},\ket{01},\ket{10},\ket{11}\}} + \rho_{\mathrm{leak}},
+\label{eq:rho_out_twoarm}
+\end{equation}
+with logical survival probability $P_{\mathrm{surv}} = \operatorname{Tr}(\rho_{\mathrm{log}}) = \frac{1}{2}(t_1^2 + t_2^2)$ and $\operatorname{Tr}(\rho_{\mathrm{leak}}) = 1 - \frac{1}{2}(t_1^2 + t_2^2)$.
+
+\noindent\textbf{Step 3: Compute all 9 entries of Horodecki's correlation tensor $T_{ij}$ for the unfiltered receiver $\to$ \vone{29}.}
+By the Horodecki theorem (Horodecki \emph{et al.}~1995), the maximum Bell--CHSH expectation value achievable over all local dichotomic settings $\mathbf{a}, \mathbf{a}', \mathbf{b}, \mathbf{b}'$ is
+\begin{equation}
+S_{\max}(\rho) = 2\sqrt{u_1 + u_2},
+\label{eq:horodecki_thm}
+\end{equation}
+where $u_1 \ge u_2 \ge u_3 \ge 0$ are the eigenvalues of $M = T^{\mathsf{T}} T$ and $T_{ij} = \operatorname{Tr}[\rho\,(\sigma_i\otimes\sigma_j)]$ ($i,j \in \{x,y,z\}$). In an unfiltered receiver, leaked photons trigger uncorrelated $\pm 1$ outcomes ($\langle A(\mathbf{a})\rangle_{\mathrm{leak}} = 0$), so $\rho_{\mathrm{leak}}$ contributes \emph{zero} to $T_{ij}$ and $T_{ij}^{\mathrm{unfilt}} = \operatorname{Tr}[\rho_{\mathrm{log}}(\sigma_i\otimes\sigma_j)]$. Recall the $4\times 4$ Kronecker products:
+\begin{equation}
+\sigma_x\otimes\sigma_x = \begin{pmatrix} 0&0&0&1 \\ 0&0&1&0 \\ 0&1&0&0 \\ 1&0&0&0 \end{pmatrix}, \quad
+\sigma_y\otimes\sigma_y = \begin{pmatrix} 0&0&0&-1 \\ 0&0&1&0 \\ 0&1&0&0 \\ -1&0&0&0 \end{pmatrix}, \quad
+\sigma_z\otimes\sigma_z = \begin{pmatrix} 1&0&0&0 \\ 0&-1&0&0 \\ 0&0&-1&0 \\ 0&0&0&1 \end{pmatrix}.
+\end{equation}
+Multiplying against $\rho_{\mathrm{log}}$ in Eq.~\eqref{eq:rho_out_twoarm} and taking traces:
+\begin{align}
+T_{xx}^{\mathrm{unfilt}} &= \frac{1}{2}(t_1 t_2 + t_1 t_2) = +t_1 t_2, \\
+T_{yy}^{\mathrm{unfilt}} &= \frac{1}{2}(-t_1 t_2 - t_1 t_2) = -t_1 t_2, \\
+T_{zz}^{\mathrm{unfilt}} &= \frac{1}{2}(t_1^2 + t_2^2),
+\end{align}
+while every off-diagonal element ($T_{xy}, T_{xz}, T_{yz}$, etc.) vanishes identically! Thus $T^{\mathrm{unfilt}} = \operatorname{diag}\!\big(t_1 t_2, -t_1 t_2, \frac{1}{2}(t_1^2 + t_2^2)\big)$, and $M^{\mathrm{unfilt}} = (T^{\mathrm{unfilt}})^{\mathsf{T}} T^{\mathrm{unfilt}}$ has exact eigenvalues:
+\begin{equation}
+\lambda_1 = \frac{(t_1^2 + t_2^2)^2}{4}, \qquad \lambda_2 = t_1^2 t_2^2, \qquad \lambda_3 = t_1^2 t_2^2.
+\end{equation}
+Since $(t_1^2 + t_2^2)^2/4 - t_1^2 t_2^2 = (t_1^2 - t_2^2)^2/4 \ge 0$ (AM--GM inequality), the two largest eigenvalues are ALWAYS $u_1 = \frac{1}{4}(t_1^2 + t_2^2)^2$ and $u_2 = t_1^2 t_2^2$! Substituting into Eq.~\eqref{eq:horodecki_thm}:
+\begin{equation}
+S_{\mathrm{unfilt}}^{(2)} = 2\sqrt{\frac{(t_1^2 + t_2^2)^2}{4} + t_1^2 t_2^2} = \sqrt{(t_1^2 + t_2^2)^2 + 4 t_1^2 t_2^2},
+\end{equation}
+which proves \vone{29} identically!
+
+\noindent\textbf{Step 4: Apply the single-OAM discrete PVB dual-frame projector $\hat{P}_{\mathrm{PVB}}$ $\to$ \vone{30}.}
+Applying the logical subspace projector $\hat{P}_{\mathrm{PVB}} \otimes \hat{P}_{\mathrm{PVB}}$ at Alice and Bob strictly annihilates $\rho_{\mathrm{leak}}$ ($\hat{P}_{\mathrm{PVB}}\ket{\ell_0} = \hat{P}_{\mathrm{PVB}}\ket{\ell_1} = 0$) and renormalizes $\rho_{\mathrm{log}}$ by $P_{\mathrm{surv}} = \frac{1}{2}(t_1^2 + t_2^2)$, yielding the pure post-selected state
+\begin{equation}
+\rho_{\mathrm{filt}} = \frac{\rho_{\mathrm{log}}}{\operatorname{Tr}(\rho_{\mathrm{log}})} = \ket{\Psi_{\mathrm{filt}}}\bra{\Psi_{\mathrm{filt}}}, \qquad
+\ket{\Psi_{\mathrm{filt}}} = \frac{t_1\ket{00} + t_2\ket{11}}{\sqrt{t_1^2 + t_2^2}}.
+\end{equation}
+Dividing $T^{\mathrm{unfilt}}$ by $\operatorname{Tr}(\rho_{\mathrm{log}}) = \frac{1}{2}(t_1^2 + t_2^2)$ immediately yields the filtered correlation tensor:
+\begin{equation}
+T^{\mathrm{filt}} = \operatorname{diag}\!\left(\mathcal{V}_{\mathrm{filt}},\; -\mathcal{V}_{\mathrm{filt}},\; 1\right), \qquad
+\mathcal{V}_{\mathrm{filt}} \equiv \frac{2 t_1 t_2}{t_1^2 + t_2^2} \le 1.
+\end{equation}
+The two largest eigenvalues of $(T^{\mathrm{filt}})^{\mathsf{T}} T^{\mathrm{filt}}$ are $u_1 = 1$ and $u_2 = \mathcal{V}_{\mathrm{filt}}^2$, so Eq.~\eqref{eq:horodecki_thm} gives
+\begin{equation}
+S_{\mathrm{PVB}}^{(2)} = 2\sqrt{1 + \mathcal{V}_{\mathrm{filt}}^2}, \qquad \mathcal{V}_{\mathrm{filt}} = \frac{2 t_1 t_2}{t_1^2 + t_2^2},
+\end{equation}
+proving \vone{30} identically!
+
+\begin{pencheck}[Worked Numerical Verification at Tidal ($\sigma_{\epsilon_2}=10^{-8}$) and Seismic ($\sigma_{\epsilon_2}=10^{-7}$) Strain]
+At $L = 25\,\mathrm{km}$, $L_c = 1.0\,\mathrm{m}$, the protected mode has $p_2 \le 2.60\times 10^{-10} \implies t_2 \approx 1.000000$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+\item \textbf{Unprotected $\mathrm{HE}_{11}/\mathrm{HE}_{51}$ at tidal strain $\sigma_{\epsilon_2} = 10^{-8}$:} $p_1 = 0.49995 \implies t_1 \approx 0.50005$, $t_1^2 \approx 0.25005$:
+\begin{align*}
+S_{\mathrm{unfilt}}^{(2)} &= \sqrt{(0.25005 + 1)^2 + 4(0.25005)} = \sqrt{2.56283} = 1.6009 < 2 \quad (\text{Bell violation lost}), \\
+\mathcal{V}_{\mathrm{filt}} &= \frac{2(0.50005)}{1.25005} = 0.80005 \implies S_{\mathrm{PVB}}^{(2)} = 2\sqrt{1 + (0.80005)^2} = 2\sqrt{1.64008} = 2.5613 > 2 \quad (\text{restored}).
+\end{align*}
+\item \textbf{Photoelastically immune $\mathrm{EH}_{11}/\mathrm{HE}_{51}$ at severe seismic strain $\sigma_{\epsilon_2} = 10^{-7}$:} $p_1 = 0.035781 \implies t_1 = 0.964219$, $t_1^2 = 0.929718$:
+\begin{align*}
+S_{\mathrm{unfilt}}^{(2)} &= \sqrt{(0.929718 + 1)^2 + 4(0.929718)} = \sqrt{3.72381 + 3.71887} = \sqrt{7.44268} = 2.7281, \\
+\mathcal{V}_{\mathrm{filt}} &= \frac{2(0.964219)}{1.929718} = 0.999337 \implies S_{\mathrm{PVB}}^{(2)} = 2\sqrt{1 + (0.999337)^2} = 2.82749!
+\end{align*}
+\end{enumerate}
+Every single digit matches V1 Sec.~V.C and \texttt{verified\_metrics.json} identically.
+\end{pencheck}
+
+\end{document}

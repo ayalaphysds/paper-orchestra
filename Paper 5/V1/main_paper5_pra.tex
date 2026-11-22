@@ -1,0 +1,587 @@
+\RequirePackage{fix-cm}
+\RequirePackage{cmap}
+\documentclass[aps,pra,reprint,nofootinbib,floatfix,longbibliography]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\usepackage{bm}
+\usepackage{microtype}
+\emergencystretch=1.5em
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+% Theorem environments compatible with revtex4-2
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Mathematical macros
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+
+\title{Perturbative Wave Optics and Orbital Angular Momentum Mode Dynamics of Ring-Core Fibers in Gravitational Fields and Weak Gravitational Waves}
+
+\author{Sebasti\'an Ayala}
+\email{ayala.phys.ds@gmail.com}
+\homepage{https://orcid.org/0009-0003-7348-3883}
+\affiliation{Independent Researcher, Cauquenes, Chile}
+
+\date{November 22, 2026}
+
+\begin{abstract}
+General-relativistic wave optics in dielectric waveguides has thus far been formulated almost exclusively for fundamental-mode single-mode fibers (SMFs), whereas high-dimensional orbital angular momentum (OAM) photonics in ring-core fibers (RCFs) has been analyzed exclusively in flat Minkowski spacetime. Here, we bridge these domains by developing a first-principles covariant perturbative theory of exact full-vector step-index RCF eigenmodes propagating in stationary curved spacetimes and weak transverse-traceless (TT) gravitational waves (GWs). Solving the three-region $8\times 8$ cylindrical Maxwell boundary-value problem across all 18 fundamental radial modes ($\abs{l} = 0\text{--}8$, $34$ guided states including $\pm m$ partners at $\lambda = 1550\,\mathrm{nm}$, $r_1 = 6.0\,\mu\mathrm{m}$, $r_2 = 9.0\,\mu\mathrm{m}$, $\Delta n = 0.033$), we uncover a spin--orbit splitting sign inversion between $\abs{l} = 4$ and $\abs{l} = 5$ and establish exact circular perfect-vortex-beam (PVB) launch efficiencies $\eta_{\mathrm{PVB}} \in [95.42\%, 99.24\%]$. Formulating covariant Lorentz-reciprocity coupled-mode theory directly from Pleba\'nski's optical metric, we reproduce Mieling's benchmark SMF coefficients to all five published significant digits and prove the exact RCF angular-momentum selection rules $\Delta m \in \{0, \pm 1, \pm 2\}$. Crucially, only two strictly degenerate ($\Delta\beta = 0$) resonant doublets exist: the fundamental $\mathrm{HE}_{11}^\pm$ ($l = 0, m = \pm 1$) and the anti-aligned $\mathrm{EH}_{11}^\pm$ ($l = \pm 2, s = \mp 1, m = \pm 1$), whose direct metric quadrupole couplings exceed SMF by $73.0\times$ and $92.4\times$, respectively, while $\mathrm{EH}_{11}^\pm$ simultaneously undergoes a $184\times$ suppression of bulk photoelasticity, collapsing the elasto-to-metric ratio from $5.24\times 10^4$ (SMF) to $5.1$. We further prove an exact diffeomorphism boundary-cancellation identity, $\mathcal{C}_{\mathrm{geom}} = 2\,\mathcal{C}_{\mathrm{GW}}^{(2)}$ (verified to seven digits), resolving the low-frequency mechanical-rigidity paradox: rigid proper-radius restoration cancels metric quadrupole coupling for $\omega_g \ll \omega_{\mathrm{mech}} \approx 2\pi\times 330\,\mathrm{MHz}$, whereas the full metric response activates in the GHz--THz ultra-high-frequency GW window ($2.72\,\mathrm{GHz}$ to $1.28\,\mathrm{THz}$). For stationary gravitational potentials, we prove that waveguide dispersion inverts the sign of the inter-modal gravitational redshift ($\delta\Delta\phi_g(0,8) = -4.74\,\mu\mathrm{rad}$ at $L = 50\,\mathrm{km}$, $\Delta h = 10\,\mathrm{m}$, opposite to the naive $+5.18\,\mu\mathrm{rad}$ phase-index prediction), establish a GRAVITES-class RCF laboratory regime ($\mathrm{SNR} = 37.0$ at $L = 25\,\mathrm{km}$, $\Delta h = 10\,\mathrm{m}$), quantify the Wanser thermo-optic barrier ($4.00\times 10^{-6}\,\mathrm{rad}/\sqrt{\mathrm{Hz}}$ at $10\,\mathrm{km}$, ruling out LIGO-band GW detection in solid-core fibers), and show that PVB dual-frame filtering restores Bell--CHSH violations under stochastic quadrupole environmental strain.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+\label{sec:intro}
+
+Three major lines of research in relativistic optics, gravitational-wave (GW) physics, and structured quantum photonics have advanced rapidly in recent years yet remained largely disconnected. First, following early proposals to test the interplay of general relativity and single-photon interference in kilometer-scale optical fibers~\cite{Hilweg2017,Beig2018}, Mieling~\cite{Mieling2021,Mieling2022} and Mieling and Hudelist~\cite{MielingHudelist2025} developed a rigorous covariant perturbation theory of electromagnetic waves inside dielectric single-mode fibers (SMFs) embedded in weak gravitational fields, culminating in the experimental demonstration of a $50\,\mathrm{km}$ actively stabilized fiber interferometer achieving $4.42\,\mu\mathrm{rad}$ root-mean-square (RMS) phase stability for gravitational quantum-interference tests (GRAVITES)~\cite{Hilweg2022,Yu2025}. Second, in free-space relativistic quantum optics, Wu, Fan, and Chen~\cite{Wu2022,Wu2025} showed that spacetime fluctuations and weak plane GWs couple free-space Laguerre--Gaussian ($\mathrm{LG}_{p,l}$) orbital angular momentum (OAM) eigenstates~\cite{Allen1992,Erhard2018} via quadrupole transitions $\Delta l = \pm 2$ and oblique transitions $\Delta l = \pm 1$. Third, in guided-wave structured photonics, step-index ring-core fibers (RCFs)~\cite{Ramachandran2009,Bozinovic2013,Brunet2014,Gregg2015,Zhu2018,Canas2021,RojasRojas2021,Alarcon2023} paired with physical perfect optical vortex beams (PVBs)~\cite{Ostrovsky2013,Vaity2015,Villalba2023} have emerged as the premier waveguide platform for transmitting high-dimensional classical and entangled OAM states over tens of kilometers, backed recently by a complete continuous Hilbert-frame operator theory of finite-width PVBs (Papers~I and~II)~\cite{AyalaPaperI,AyalaPaperII}.
+
+Despite these parallel breakthroughs, no exact full-vector general-relativistic theory currently exists for how gravitational fields, weak GWs, or elasto-gravitational strains act on the multi-order OAM eigenmode spectrum of a step-index RCF. Extrapolating either SMF gravitational theory~\cite{Mieling2021} or free-space paraxial OAM--GW theory~\cite{Wu2025} directly to an RCF fails for four fundamental physical reasons:
+\begin{enumerate}
+\item \emph{Cylindrical dielectric confinement and spin--orbit coupling.} Unlike free-space $\mathrm{LG}_{p,l}$ modes, which are strictly degenerate in $l$, RCF eigenmodes are exact hybrid $\mathrm{HE}_{m,1}^\pm$ and $\mathrm{EH}_{m,1}^\pm$ vector solutions of a three-region cylindrical Maxwell boundary-value problem labeled by total angular momentum $m = l + s$ rather than bare OAM $l$, with millimeter-scale inter-order beat lengths $L_B = 2\pi/\abs{\Delta\beta}$ and nontrivial spin--orbit splittings~\cite{SnyderLove1983,Brunet2014}.
+\item \emph{Selective degeneracy of quadrupole coupling.} Because a transverse-traceless (TT) gravitational wave carries spin-2 helicity along the fiber axis, it strictly enforces $\Delta m \in \{0, \pm 1, \pm 2\}$. Consequently, resonant zero-detuning ($\Delta\beta = 0$) reversal $m \leftrightarrow -m$ is forbidden at $\mathcal{O}(h)$ for all modes with $\abs{m} \ge 2$, isolating an unexpected resonant OAM-flipping doublet ($\mathrm{EH}_{11}^\pm$, $l = \pm 2, s = \mp 1, m = \pm 1$) that has no SMF counterpart.
+\item \emph{Interplay of direct metric coupling, mechanical rigidity, and photoelasticity.} As highlighted by Mieling~\cite{Mieling2021}, direct TT-metric polarization coupling in an SMF scales as $c_2 \Delta^2$ (vanishing in the scalar limit $\Delta \to 0$) and sits alongside moving-boundary core ellipticity and bulk silica photoelasticity, which breaks electromagnetic duality at $\mathcal{O}(1)$. Resolving how mechanical cross-sectional rigidity modifies the direct metric term across audio versus GHz--THz GW frequencies~\cite{Aggarwal2021} requires evaluating the exact moving-boundary perturbation integral~\cite{Johnson2002} alongside the covariant metric integral.
+\item \emph{Waveguide dispersion in curved spacetimes and fundamental thermal noise.} In stationary gravitational potentials, the optical phase accrued along a horizontal fiber spool of fixed proper length is governed by the waveguide group index $n_g = c\,\partial\beta/\partial\omega$ rather than the phase index $n_{\mathrm{eff}} = \beta/k_0$~\cite{MielingHudelist2025}, while any realistic assessment of astrophysical GW detection in solid-core fibers must confront Wanser's fundamental silica thermo-optic phase noise~\cite{Wanser1992,Hilweg2022}.
+\end{enumerate}
+
+In this paper, we resolve all four problems from first principles. We construct an exact three-region $8\times 8$ full-vector cylindrical Maxwell solver for telecom step-index RCFs, derive covariant TT-gauge coupled-mode equations directly from Gordon--Pleba\'nski constitutive electrodynamics~\cite{Gordon1923,Plebanski1960}, and unify direct metric perturbations, moving-boundary ellipticity, bulk photoelasticity, stationary gravitational redshift, and stochastic quantum-entanglement decoherence within a single verified numerical and analytical framework. Our principal findings are:
+\begin{itemize}
+\item \emph{Exact RCF vector spectrum and spin--orbit sign inversion} (Sec.~\ref{sec:rcf_modes}): Solving all $18$ fundamental radial modes ($m \ge 0$, $\abs{l} = 0\text{--}8$) of our benchmark RCF ($r_1 = 6.0\,\mu\mathrm{m}$, $r_2 = 9.0\,\mu\mathrm{m}$, $n_2 = 1.444$, $\Delta n = 0.033$, $\lambda = 1550\,\mathrm{nm}$), we uncover a spin--orbit splitting sign inversion between $\abs{l} = 4$ and $\abs{l} = 5$, evaluate the longitudinal GW phase correction $c_1(\mu) - n_{\mathrm{eff}}(\mu)$, and confirm full-vector circular PVB coupling $\eta_{\mathrm{PVB}} \in [95.42\%, 99.24\%]$.
+\item \emph{Covariant Lorentz-reciprocity theorem, $92.4\times$ resonant boost, and $184\times$ photoelastic immunity} (Sec.~\ref{sec:gw_cmt}): We verify our covariant coupled-mode integral to all five significant digits against Mieling's SMF Table~2~\cite{Mieling2021}, prove the exact RCF selection rules, show that the resonant $\mathrm{HE}_{11}^\pm$ and $\mathrm{EH}_{11}^\pm$ doublets enhance direct metric quadrupole coupling by $73.0\times$ and $92.4\times$ over SMF, and demonstrate that $\mathrm{EH}_{11}^\pm$ suppresses bulk photoelastic coupling by $184\times$, reducing the elasto-to-metric ratio $\mathcal{R}_{\mathrm{EM}}$ from $52{,}364$ (SMF) and $716.8$ (RCF $\mathrm{HE}_{11}^\pm$) down to $5.1$. Meanwhile, millimeter beat lengths suppress audio-band inter-order Wu--Fan--Chen transitions by $10^{-12}\text{--}10^{-17}$ while opening a dense GHz--THz ultra-high-frequency GW (UHF-GW) phase-matching comb from $2.72\,\mathrm{GHz}$ to $1.28\,\mathrm{THz}$.
+\item \emph{Exact diffeomorphism boundary-cancellation theorem} (Sec.~\ref{sec:elasto_diffeo}): Combining covariant TT electrodynamics with the Johnson \emph{et al.} moving-boundary integral~\cite{Johnson2002}, we prove and verify to seven significant digits that $\mathcal{C}_{\mathrm{geom}} = 2\,\mathcal{C}_{\mathrm{GW}}^{(2)}$ identically for every degenerate $m = \pm 1$ mode in both SMFs and RCFs. Keeping a mechanically rigid fiber at constant proper radius imposes TT boundary strain $\epsilon_2^{\mathrm{rigid}} = -h/2$, canceling the direct metric quadrupole coupling identically for $\omega_g \ll \omega_{\mathrm{mech}} \approx 2\pi\times 330\,\mathrm{MHz}$, whereas the full metric coupling activates in the free-falling UHF-GW regime ($\omega_g \gg \omega_{\mathrm{mech}}$).
+\item \emph{Dispersive sign inversion of inter-modal redshift, GRAVITES-RCF noise budget, and PVB entanglement protection} (Sec.~\ref{sec:gravites_quantum}): Because $n_{\mathrm{eff}}(l)$ decreases with $\abs{l}$ while $n_g(l)$ increases, exact general-relativistic waveguide dispersion reverses the sign of the inter-modal gravitational redshift from $+5.18\,\mu\mathrm{rad}$ (naive phase index) to $-4.74\,\mu\mathrm{rad}$ at $L = 50\,\mathrm{km}$ and $\Delta h = 10\,\mathrm{m}$---reaching the $4.42\,\mu\mathrm{rad}$ sensitivity floor of Ref.~\cite{Yu2025}. We derive the attenuation-optimal RCF length $L_{\mathrm{opt}} = 2/\alpha_{\mathrm{Np}} \in [17.4, 29.0]\,\mathrm{km}$, establish a laboratory GRAVITES-RCF benchmark ($\mathrm{SNR} = 37.0$ at $L = 25\,\mathrm{km}, \Delta h = 10\,\mathrm{m}$), document the five-order Wanser thermal barrier against LIGO-band GW detection~\cite{LIGO2015,Abbott2016}, and prove that Paper~II's single-OAM discrete PVB dual-frame projector~\cite{AyalaPaperII} protects two-arm Bell--CHSH violations~\cite{Clauser1969,Horodecki1995} under geophysical quadrupole strain~\cite{Brown2014,Eaton2026}.
+\end{itemize}
+
+Following our methodological practice in Papers~I and~II~\cite{AyalaPaperI,AyalaPaperII}, this theoretical and computational study was conducted under a strict Human-in-the-Loop (HITL) scientific protocol~\cite{Krenn2022,Thorp2023Science,COPE2023AI}: all physical hypotheses, covariant boundary formulations, literature quality audits, and physical interpretations were originated and verified by the human author, with generative computational assistance disclosed transparently in the Acknowledgments. Appendix~\ref{app:matrix_integrals} collects the explicit $8\times 8$ continuity matrix, cylindrical harmonic decomposition of $\mathbf{h}^{\mathrm{TT}}$, and moving-boundary derivations.
+
+\section{Exact Three-Region Full-Vector Ring-Core Fiber Eigenmodes}
+\label{sec:rcf_modes}
+
+\subsection{Boundary-Value Formulation and Spin--Orbit Spectrum}
+\label{subsec:rcf_solver}
+
+We consider a lossless, cylindrically symmetric step-index silica ring-core fiber aligned along the $z$ axis with inner core radius $r_1$, outer core radius $r_2$, ring-core refractive index $n_1$, and identical inner and outer cladding refractive indices $n_2 < n_1$ (three dielectric regions: Region~1 for $0 \le r < r_1$, Region~2 for $r_1 \le r \le r_2$, and Region~3 for $r > r_2$). To connect directly to telecom OAM transmission experiments~\cite{Villalba2023} and the scalar Sturm--Liouville benchmark of Paper~II~\cite{AyalaPaperII}, we adopt $r_1 = 6.0\,\mu\mathrm{m}$, $r_2 = 9.0\,\mu\mathrm{m}$, $n_2 = 1.444$, $\Delta n = n_1 - n_2 = 0.033$ ($n_1 = 1.477$, relative index contrast $\Delta = \Delta n / n_1 = 2.2343\%$), and vacuum wavelength $\lambda = 1550\,\mathrm{nm}$ ($k_0 = 2\pi/\lambda = 4.0537\times 10^6\,\mathrm{m}^{-1}$).
+
+In flat Minkowski spacetime with cylindrical coordinates $(r,\phi,z)$ and monochromatic forward-propagating ansatz $\mathbf{E}, \mathbf{H} \propto \exp[i(\beta z + m\phi - \omega t)]$ ($m \in \mathbb{Z}$, propagation constant $\beta = k_0 n_{\mathrm{eff}}$, $n_2 < n_{\mathrm{eff}} < n_1$), the longitudinal field amplitudes satisfy the radial Bessel equation with core transverse wavenumber $p = k_0\sqrt{n_1^2 - n_{\mathrm{eff}}^2}$ and cladding decay constant $q = k_0\sqrt{n_{\mathrm{eff}}^2 - n_2^2}$~\cite{SnyderLove1983}. Writing $H_z = i\widetilde{H}_z$ in natural impedance units ($c = \varepsilon_0 = \mu_0 = 1$, $Z_0 = 1$, restoring SI units explicitly in physical observables) renders the radial continuity system strictly real-valued across all $m$:
+\begin{align}
+E_z(r) &= \begin{cases}
+A_1 I_{\abs{m}}(qr)/I_{\abs{m}}(qr_1), & r < r_1, \\
+B_1 J_{\abs{m}}(pr) + B_2 Y_{\abs{m}}(pr), & r_1 \le r \le r_2, \\
+C_1 K_{\abs{m}}(qr)/K_{\abs{m}}(qr_2), & r > r_2,
+\end{cases} \nonumber \\
+\widetilde{H}_z(r) &= \begin{cases}
+A_2 I_{\abs{m}}(qr)/I_{\abs{m}}(qr_1), & r < r_1, \\
+B_3 J_{\abs{m}}(pr) + B_4 Y_{\abs{m}}(pr), & r_1 \le r \le r_2, \\
+C_2 K_{\abs{m}}(qr)/K_{\abs{m}}(qr_2), & r > r_2,
+\end{cases}
+\label{eq:rcf_longitudinal}
+\end{align}
+where exponential scaling by $I_{\abs{m}}(qr_1)$ and $K_{\abs{m}}(qr_2)$ eliminates floating-point overflow for high azimuthal orders. Enforcing continuity of $(E_z, \widetilde{H}_z, E_\phi, H_\phi)$ at both $r = r_1$ and $r = r_2$ yields an exact real $8\times 8$ homogeneous system $\mathbf{M}_m(n_{\mathrm{eff}})\mathbf{x} = \mathbf{0}$ for $\mathbf{x} = (A_1,A_2,B_1,B_2,B_3,B_4,C_1,C_2)^{\mathsf{T}}$ (explicitly listed in Appendix~\ref{app:matrix_integrals}). For $m = 0$, $\mathbf{M}_0$ block-decouples into independent $4\times 4$ $\mathrm{TE}_{01}$ ($E_z \equiv 0$) and $\mathrm{TM}_{01}$ ($H_z \equiv 0$) subsystems; for $m \ge 1$, the roots of $\det\mathbf{M}_m(n_{\mathrm{eff}}) = 0$ yield the hybrid $\mathrm{HE}_{m,1}^+$ and $\mathrm{EH}_{m,1}^+$ vector eigenmodes, while exact mirror symmetry ($m \mapsto -m$, $E_z \mapsto +E_z$, $\widetilde{H}_z \mapsto -\widetilde{H}_z$) generates the degenerate $-m$ partner with identical $\beta(-m) = \beta(+m)$.
+
+Each guided mode $\mu$ is power-normalized via
+\begin{equation}
+P_\mu = \frac{1}{2}\operatorname{Re}\int_{\mathbb{R}^2} (\mathbf{E}_\mu \times \mathbf{H}_\mu^*)\cdot\hat{\mathbf{z}}\,\dd^2\mathbf{r} = \pi\mathcal{P}_\mu,
+\label{eq:power_norm}
+\end{equation}
+with radial flux integral $\mathcal{P}_\mu = \operatorname{Re}\int_0^\infty (E_{\mu r} H_{\mu\phi}^* - E_{\mu\phi} H_{\mu r}^*) r\,\dd r = 1$. Projecting the transverse electric field onto the Cartesian circular polarization basis $\hat{\mathbf{e}}_\pm = (\hat{\mathbf{x}} \pm i\hat{\mathbf{y}})/\sqrt{2} = e^{\pm i\phi}(\hat{\mathbf{r}} \pm i\hat{\boldsymbol{\phi}})/\sqrt{2}$ yields
+\begin{align}
+\mathbf{E}_{\mu,\perp}(r,\phi) &= \frac{E_{\mu r} - i E_{\mu\phi}}{\sqrt{2}}\,e^{i(m-1)\phi}\hat{\mathbf{e}}_+ \nonumber \\
+&\quad + \frac{E_{\mu r} + i E_{\mu\phi}}{\sqrt{2}}\,e^{i(m+1)\phi}\hat{\mathbf{e}}_-,
+\label{eq:circular_decomp}
+\end{align}
+identifying the dominant OAM topological charge $l$ and spin helicity $s = \pm 1$ satisfying exact total angular momentum conservation $m = l + s$:
+\begin{itemize}
+\item \emph{Spin--orbit aligned ($\mathrm{HE}_{m,1}^\pm$):} $l = \pm(\abs{m}-1)$, $s = \pm 1$ ($\mathrm{HE}_{11}^\pm$ has $l = 0, s = \pm 1$; $\mathrm{HE}_{\abs{l}+1,1}^\pm$ has $\abs{l} \ge 1$).
+\item \emph{Spin--orbit anti-aligned ($\mathrm{EH}_{m,1}^\pm$):} $l = \pm(\abs{m}+1)$, $s = \mp 1$ ($\mathrm{EH}_{\abs{l}-1,1}^\pm$ for $\abs{l} \ge 2$).
+\item \emph{Azimuthal/radial vector vortices ($\mathrm{TE}_{01}, \mathrm{TM}_{01}$):} $m = 0$, equal superpositions of $(l=+1, s=-1)$ and $(l=-1, s=+1)$ with OAM purity $0.500$.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{Exact three-region full-vector fundamental radial eigenmodes ($m \ge 0$, $\abs{l} = 0\text{--}8$) of the benchmark step-index silica RCF ($r_1 = 6.0\,\mu\mathrm{m}$, $r_2 = 9.0\,\mu\mathrm{m}$, $n_1 = 1.477$, $n_2 = 1.444$, $\Delta = 2.2343\%$, $\lambda = 1550\,\mathrm{nm}$). Each $m > 0$ row has an exact degenerate $-m$ mirror partner ($34$ guided fundamental radial modes in total). Listed are dominant OAM $\abs{l}$, total angular momentum $m$, dominant spin $s$, exact effective index $n_{\mathrm{eff}}$, waveguide group index $n_g = c\,\partial\beta/\partial\omega$, diagonal GW phase coefficient $c_1(\mu)$ [Eq.~\eqref{eq:c1_exact}], longitudinal correction $(c_1 - n_{\mathrm{eff}})\times 10^3$, circular OAM purity, full-vector circular PVB launch efficiency $\eta_{\mathrm{PVB}}$ ($R = 7.5\,\mu\mathrm{m}$, $w = 1.72\,\mu\mathrm{m}$), and effective mode area $A_{\mathrm{eff}}$. Boundary continuity residuals satisfy $\norm{\mathbf{M}_m\mathbf{x}}_2 \le 3.4\times 10^{-7}$ across all modes.}
+\label{tab:rcf_spectrum}
+\begin{ruledtabular}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccccccc}
+Mode $\mu$ & $\abs{l}$ & $m$ & $s$ & $n_{\mathrm{eff}}$ & $n_g$ & $c_1(\mu)$ & $(c_1 - n_{\mathrm{eff}})\times 10^3$ & OAM Purity & $\eta_{\mathrm{PVB}}$ (\%) & $A_{\mathrm{eff}}$ ($\mu\mathrm{m}^2$) \\
+\hline
+$\mathrm{HE}_{11}^+$ & 0 & 1 & $+1$ & 1.4676637 & 1.4791303 & 1.4619304 & $-5.733$ & 0.99400 & 98.67 & 158.26 \\
+$\mathrm{TE}_{01}$   & 1 & 0 & $0$  & 1.4673811 & 1.4794960 & 1.4613237 & $-6.057$ & 0.50000 & 49.66 & 157.79 \\
+$\mathrm{HE}_{21}^+$ & 1 & 2 & $+1$ & 1.4672731 & 1.4795501 & 1.4611346 & $-6.139$ & 0.99840 & 99.12 & 158.26 \\
+$\mathrm{TM}_{01}$   & 1 & 0 & $0$  & 1.4671446 & 1.4796236 & 1.4609051 & $-6.240$ & 0.50000 & 49.62 & 158.92 \\
+$\mathrm{HE}_{31}^+$ & 2 & 3 & $+1$ & 1.4661128 & 1.4807896 & 1.4587743 & $-7.338$ & 0.99926 & 99.23 & 158.29 \\
+$\mathrm{EH}_{11}^+$ & 2 & 1 & $-1$ & 1.4660919 & 1.4808011 & 1.4587374 & $-7.355$ & 0.99456 & 98.75 & 158.50 \\
+$\mathrm{HE}_{41}^+$ & 3 & 4 & $+1$ & 1.4641966 & 1.4827803 & 1.4549047 & $-9.292$ & 0.99959 & 99.24 & 158.47 \\
+$\mathrm{EH}_{21}^+$ & 3 & 2 & $-1$ & 1.4641827 & 1.4827787 & 1.4548846 & $-9.298$ & 0.99861 & 99.11 & 158.68 \\
+$\mathrm{HE}_{51}^+$ & 4 & 5 & $+1$ & 1.4615476 & 1.4854358 & 1.4496035 & $-11.944$ & 0.99975 & 99.12 & 158.91 \\
+$\mathrm{EH}_{31}^+$ & 4 & 3 & $-1$ & 1.4615443 & 1.4854016 & 1.4496157 & $-11.929$ & 0.99933 & 99.00 & 159.15 \\
+$\mathrm{EH}_{41}^+$ & 5 & 4 & $-1$ & 1.4582095 & 1.4885720 & 1.4430282 & $-15.181$ & 0.99955 & 98.65 & 159.96 \\
+$\mathrm{HE}_{61}^+$ & 5 & 6 & $+1$ & 1.4581947 & 1.4886615 & 1.4429614 & $-15.233$ & 0.99984 & 98.82 & 159.69 \\
+$\mathrm{EH}_{51}^+$ & 6 & 5 & $-1$ & 1.4542127 & 1.4921841 & 1.4352269 & $-18.986$ & 0.99963 & 98.01 & 161.21 \\
+$\mathrm{HE}_{71}^+$ & 6 & 7 & $+1$ & 1.4541707 & 1.4923525 & 1.4350798 & $-19.091$ & 0.99989 & 98.26 & 160.90 \\
+$\mathrm{EH}_{61}^+$ & 7 & 6 & $-1$ & 1.4495911 & 1.4961114 & 1.4263310 & $-23.260$ & 0.99965 & 97.00 & 163.14 \\
+$\mathrm{HE}_{81}^+$ & 7 & 8 & $+1$ & 1.4495122 & 1.4963806 & 1.4260779 & $-23.434$ & 0.99992 & 97.35 & 162.80 \\
+$\mathrm{EH}_{71}^+$ & 8 & 7 & $-1$ & 1.4443870 & 1.5001634 & 1.4164984 & $-27.889$ & 0.99964 & 95.42 & 166.38 \\
+$\mathrm{HE}_{91}^+$ & 8 & 9 & $+1$ & 1.4442611 & 1.5005486 & 1.4161147 & $-28.146$ & 0.99993 & 95.89 & 166.04 \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:rcf_spectrum} and Fig.~\ref{fig:rcf_spectrum} present the complete exact spectrum of all $18$ nodeless (fundamental radial) vector eigenmodes for $m \ge 0$ ($\abs{l} = 0\text{--}8$, giving $34$ guided states counting $\pm m$ mirror partners). Three crucial vector-waveguide phenomena emerge that are entirely invisible in scalar Sturm--Liouville treatments~\cite{RojasRojas2021,AyalaPaperII}:
+\begin{enumerate}
+\item \emph{Exact $\abs{l} = 1$ vector lifting.} The scalar $l = 1$ quadruplet splits into $\mathrm{TE}_{01}$ ($1.4673811$) $>$ $\mathrm{HE}_{21}^\pm$ ($1.4672731$) $>$ $\mathrm{TM}_{01}$ ($1.4671446$), with inter-branch separations $\Delta n_{\mathrm{eff}} = 1.080\times 10^{-4}$ ($\mathrm{TE}_{01}\text{--}\mathrm{HE}_{21}$, beat length $L_B = 14.35\,\mathrm{mm}$) and $1.285\times 10^{-4}$ ($\mathrm{HE}_{21}\text{--}\mathrm{TM}_{01}$, $L_B = 12.06\,\mathrm{mm}$).
+\item \emph{Spin--orbit splitting sign inversion at $\abs{l} = 4 \to 5$.} Defining $\Delta n_{\mathrm{eff}}^{\mathrm{SO}}(\abs{l}) \equiv n_{\mathrm{eff}}(\mathrm{HE}_{\abs{l}+1,1}) - n_{\mathrm{eff}}(\mathrm{EH}_{\abs{l}-1,1})$, Fig.~\ref{fig:rcf_spectrum}(a) (inset) reveals a striking sign crossover: $\Delta n_{\mathrm{eff}}^{\mathrm{SO}} = +2.09, +1.39, +0.33 \times 10^{-5}$ for $\abs{l} = 2, 3, 4$, inverting sharply to $-1.48, -4.20, -7.89, -12.59 \times 10^{-5}$ for $\abs{l} = 5, 6, 7, 8$. Physically, this crossover reflects the competition between boundary-polarization shifts at the inner interface $r_1$ (where centrifugal exclusion suppresses the field at high $\abs{l}$) and the outer interface $r_2$ (where the mode concentrates increasingly near cutoff)~\cite{Brunet2014}.
+\item \emph{Opposite dispersion slopes of $n_{\mathrm{eff}}$ and $n_g$.} Whereas the phase index $n_{\mathrm{eff}}$ decreases monotonically from $1.4676637$ ($\mathrm{HE}_{11}$) to $1.4442611$ ($\mathrm{HE}_{91}$, total spread $\Delta n_{\mathrm{eff}} = +0.02340$), the waveguide group index $n_g = \partial(k_0 n_{\mathrm{eff}})/\partial k_0$ increases monotonically from $1.4791303$ to $1.5005486$ ($\Delta n_g = -0.02142$). As proven in Sec.~\ref{sec:gravites_quantum}, this opposite slope induces a complete sign inversion of inter-modal gravitational redshift.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig1_vector_rcf_spectrum.pdf}
+\caption{Exact three-region full-vector dispersion and PVB launch characteristics of the benchmark step-index RCF ($r_1 = 6.0\,\mu\mathrm{m}$, $r_2 = 9.0\,\mu\mathrm{m}$, $n_1 = 1.477$, $n_2 = 1.444$, $\lambda = 1550\,\mathrm{nm}$). (a) Effective phase index $n_{\mathrm{eff}}$ (left axis) and waveguide group index $n_g = c\,\partial\beta/\partial\omega$ (right axis) across $\abs{l} = 0\text{--}8$ for $\mathrm{HE}_{\abs{l}+1,1}$ and $\mathrm{EH}_{\abs{l}-1,1}$; inset displays the spin--orbit splitting $\Delta n_{\mathrm{eff}}^{\mathrm{SO}} = n_{\mathrm{eff}}(\mathrm{HE}) - n_{\mathrm{eff}}(\mathrm{EH})$, revealing the sign inversion between $\abs{l} = 4$ and $\abs{l} = 5$. (b) Full-vector circular PVB launch efficiency $\eta_{\mathrm{PVB}}$ ($R = 7.5\,\mu\mathrm{m}$, $w = 1.72\,\mu\mathrm{m}$, left axis) exceeding $95.4\%$ across all $16$ hybrid modes, alongside the longitudinal GW phase correction $c_1(\mu) - n_{\mathrm{eff}}(\mu)$ [Eq.~\eqref{eq:c1_exact}, right axis].}
+\label{fig:rcf_spectrum}
+\end{figure*}
+
+\subsection{Full-Vector Circular PVB Launch and Effective Mode Area}
+\label{subsec:pvb_launch}
+
+To bridge our full-vector gravitational analysis directly with the PVB frame architecture of Papers~I and~II~\cite{AyalaPaperI,AyalaPaperII}, we evaluate the exact vector power coupling efficiency $\eta_{\mathrm{PVB}}(\mu)$ of a unit-normalized circularly polarized physical PVB of ring radius $R = 7.5\,\mu\mathrm{m}$ and half-width $w = 1.72\,\mu\mathrm{m}$ [Eq.~(1) of Paper~I~\cite{AyalaPaperI}],
+\begin{equation}
+\bm{\psi}_{l,R,s}^{\mathrm{PVB}}(r,\phi) = \mathcal{N}_{l,R}^{-1} e^{il\phi} \exp\!\left(-\frac{r^2 + R^2}{w^2}\right) I_{\abs{l}}\!\left(\frac{2Rr}{w^2}\right)\hat{\mathbf{e}}_s,
+\label{eq:pvb_vec}
+\end{equation}
+into each exact vector mode $\mathbf{E}_{\mu,\perp}$:
+\begin{equation}
+\eta_{\mathrm{PVB}}(\mu) = \frac{\abs{\int_{\mathbb{R}^2} \mathbf{E}_{\mu,\perp}^* \cdot \bm{\psi}_{l,R,s}^{\mathrm{PVB}}\,\dd^2\mathbf{r}}^2}{\int_{\mathbb{R}^2} \abs{\mathbf{E}_{\mu,\perp}}^2\,\dd^2\mathbf{r}}.
+\label{eq:eta_pvb_vec}
+\end{equation}
+As shown in Table~\ref{tab:rcf_spectrum} and Fig.~\ref{fig:rcf_spectrum}(b), every circularly polarized hybrid mode ($\mathrm{HE}_{11}$ through $\mathrm{HE}_{91}$ and $\mathrm{EH}_{11}$ through $\mathrm{EH}_{71}$) maintains ultra-high circular OAM purity ($99.40\%$ to $99.99\%$) and full-vector PVB coupling $\eta_{\mathrm{PVB}} \in [95.42\%, 99.24\%]$ (peaking at $99.24\%$ for $\mathrm{HE}_{41}^+$ and remaining $95.89\%$ even near cutoff at $\mathrm{HE}_{91}^+$, agreeing closely with the scalar $95.87\%$ benchmark of Paper~II~\cite{AyalaPaperII}), while circularly polarized PVBs project onto the linearly polarized $\mathrm{TE}_{01}$ and $\mathrm{TM}_{01}$ vortices at $49.66\%$ and $49.62\%$, respectively. Furthermore, the annular effective mode area $A_{\mathrm{eff}}(\mu) = (\int \abs{\mathbf{E}_{\mu,\perp}}^2\,\dd^2\mathbf{r})^2 / \int \abs{\mathbf{E}_{\mu,\perp}}^4\,\dd^2\mathbf{r}$ rises mildly from $158.26\,\mu\mathrm{m}^2$ ($\mathrm{HE}_{11}$, $1.98\times$ a standard $80\,\mu\mathrm{m}^2$ SMF) to $166.38\,\mu\mathrm{m}^2$ ($\mathrm{EH}_{71}$), directly entering the silica thermo-optic noise budget in Sec.~\ref{sec:gravites_quantum}.
+
+\section{Covariant Coupled-Mode Theory in Weak Gravitational Waves}
+\label{sec:gw_cmt}
+
+\subsection{Covariant Lorentz-Reciprocity Theorem in TT Gauge}
+\label{subsec:theorem1}
+
+Consider a weak plane gravitational wave propagating through the fiber in transverse-traceless (TT) coordinates~\cite{Carroll1997,Mieling2021}, with spacetime metric $g_{\alpha\beta} = \eta_{\alpha\beta} + h_{\alpha\beta}^{\mathrm{TT}}$, signature $(-,+,+,+)$, $h_{0\alpha}^{\mathrm{TT}} = 0$, $\delta^{ij}h_{ij}^{\mathrm{TT}} = 0$, and $\partial^j h_{ij}^{\mathrm{TT}} = 0$. For a GW with wavevector $\mathbf{k}_g = (\omega_g/c)(\sin\theta\,\hat{\mathbf{x}} + \cos\theta\,\hat{\mathbf{z}})$ inclined at polar angle $\theta$ to the fiber axis $\hat{\mathbf{z}}$ and plus/cross strain amplitudes $(h_+, h_\times)$, the spatial metric perturbation tensor in the fiber Cartesian frame $(x,y,z)$ is $h_{ij}^{\mathrm{TT}}(t,\mathbf{r}) = A_{ij}\cos(\omega_g t - \mathbf{k}_g\cdot\mathbf{r} + \varphi_0)$ (or complex phasor $A_{ij} e^{-i(\omega_g t - \mathbf{k}_g\cdot\mathbf{r})}$), with symmetric traceless amplitude matrix
+\begin{equation}
+\mathbf{A} = \begin{pmatrix}
+h_+ \cos^2\theta & h_\times \cos\theta & -h_+ \sin\theta\cos\theta \\
+h_\times \cos\theta & -h_+ & h_\times \sin\theta \\
+-h_+ \sin\theta\cos\theta & h_\times \sin\theta & h_+ \sin^2\theta
+\end{pmatrix}.
+\label{eq:tt_matrix}
+\end{equation}
+
+In an isotropic, non-dispersive dielectric of refractive index $n(\mathbf{r})$ at rest in TT coordinates (four-velocity $u^\alpha = \delta^\alpha_0$), Gordon's optical metric~\cite{Gordon1923} and Pleba\'nski's covariant constitutive relations~\cite{Plebanski1960,Mieling2021} map curved-space Maxwell's equations identically onto flat-space Maxwell's equations with effective anisotropic permittivity and permeability tensors. Because $\det(g_{ij}) = 1 + \operatorname{Tr}(h^{\mathrm{TT}}) + \mathcal{O}(h^2) = 1 + \mathcal{O}(h^2)$ and $g^{ij} = \delta^{ij} - h^{\mathrm{TT},ij} + \mathcal{O}(h^2)$, the constitutive relations reduce at exact first order in $h$ to
+\begin{align}
+D^i &= \varepsilon_0 n^2(\mathbf{r}) \left(\delta^{ij} - h^{\mathrm{TT},ij}\right) E_j, \nonumber \\
+B^i &= \mu_0 \left(\delta^{ij} - h^{\mathrm{TT},ij}\right) H_j.
+\label{eq:plebanski_tt}
+\end{align}
+Crucially, the gravitational metric perturbs the electric and magnetic constitutive tensors with \emph{identical} relative tensor $-h^{\mathrm{TT},ij}$---exact electromagnetic duality---in stark contrast to bulk photoelasticity, which perturbs only $D^i$.
+
+Expanding the perturbed field in the complete forward-propagating unperturbed vector RCF eigenbasis $\mathbf{E}(r,\phi,z,t) = \sum_\nu a_\nu(z)\mathbf{E}_\nu(r,\phi) e^{i(\beta_\nu z - \omega t)}$ (in the slowly varying envelope regime $\omega_g \ll \omega$, where the GW wavelength $\lambda_g = 2\pi c/\omega_g \gg r_2$ is spatially uniform across the $18\,\mu\mathrm{m}$ fiber cross section for all GW frequencies up to $\sim 1\,\mathrm{THz}$) and applying the unconjugated/power-orthogonal Lorentz reciprocity theorem $\partial_z \int (\mathbf{E}_\mu^*\times\mathbf{H} + \mathbf{E}\times\mathbf{H}_\mu^*)\cdot\hat{\mathbf{z}}\,\dd^2\mathbf{r} = i\omega\int (\mathbf{E}_\mu^*\cdot\delta\mathbf{D} + \mathbf{H}_\mu^*\cdot\delta\mathbf{B})\,\dd^2\mathbf{r}$~\cite{SnyderLove1983,Marcuse1974} yields our first main theorem.
+
+\begin{theorem}[Covariant Lorentz-Reciprocity Coupled-Mode Equation]
+\label{thm:lorentz_gw}
+To first order in a weak TT-gauge gravitational wave $h_{ij}^{\mathrm{TT}}(z,t)$ with $\lambda_g \gg r_2$, the modal amplitudes $a_\mu(z)$ of any cylindrically symmetric dielectric waveguide obey the coupled-mode system
+\begin{equation}
+\frac{\dd a_\mu}{\dd z} = i\sum_\nu \kappa_{\mu\nu}^{\mathrm{GW}}(z,t)\,e^{i(\beta_\nu - \beta_\mu)z} a_\nu(z),
+\label{eq:cmt_main}
+\end{equation}
+with Hermitian coupling matrix elements
+\begin{align}
+\kappa_{\mu\nu}^{\mathrm{GW}} &= -\frac{\omega}{4\sqrt{P_\mu P_\nu}} \int_{\mathbb{R}^2} \Big[\varepsilon_0 n^2 \mathbf{E}_\mu^*\cdot(\mathbf{h}^{\mathrm{TT}}\mathbf{E}_\nu) \nonumber \\
+&\qquad\qquad\qquad\quad + \mu_0 \mathbf{H}_\mu^*\cdot(\mathbf{h}^{\mathrm{TT}}\mathbf{H}_\nu)\Big]\dd^2\mathbf{r}.
+\label{eq:kappa_gw_exact}
+\end{align}
+Transforming $\mathbf{h}^{\mathrm{TT}}$ into cylindrical basis components decomposes Eq.~\eqref{eq:kappa_gw_exact} into exactly five azimuthal harmonics $k \in \{0, \pm 1, \pm 2\}$, enforcing the exact selection rule $\Delta m \equiv m_\mu - m_\nu = k$:
+\begin{enumerate}
+\item \emph{Diagonal GW phase modulation ($k = 0$, $\mu = \nu$):}
+\begin{equation}
+\delta\beta_\mu^{\mathrm{GW}} = \kappa_{\mu\mu}^{\mathrm{GW}} = \frac{1}{2}\,c_1(\mu)\,h_{zz}^{\mathrm{TT}}\,k_0,
+\label{eq:dbeta_c1}
+\end{equation}
+where $h_{zz}^{\mathrm{TT}} = h_+\sin^2\theta$ and the exact dimensionless GW phase-shift coefficient (for $\mathcal{P}_\mu = 1$ in natural units) is
+\begin{align}
+c_1(\mu) &= \int_0^\infty \Big[\tfrac{1}{2}n^2(\abs{E_{\mu r}}^2 + \abs{E_{\mu\phi}}^2) + \tfrac{1}{2}(\abs{H_{\mu r}}^2 + \abs{H_{\mu\phi}}^2) \nonumber \\
+&\qquad\quad - n^2\abs{E_{\mu z}}^2 - \abs{H_{\mu z}}^2\Big] r\,\dd r.
+\label{eq:c1_exact}
+\end{align}
+\item \emph{Quadrupole coupling ($k = \pm 2$, $m_\mu - m_\nu = \pm 2$):}
+\begin{equation}
+\kappa_{\mu\nu}^{\mathrm{GW},(\pm 2)} = q_{\pm 2}\,k_0\,\mathcal{C}_{\mu\nu}^{\mathrm{GW},(2)},
+\label{eq:kappa_k2}
+\end{equation}
+with angular amplitude $q_{\pm 2} = \frac{1}{2}(h_{xx}^{\mathrm{TT}} - h_{yy}^{\mathrm{TT}}) \mp i h_{xy}^{\mathrm{TT}} = \frac{1}{2}h_+(1+\cos^2\theta) \mp i h_\times\cos\theta$ and dimensionless radial integral
+\begin{equation}
+\mathcal{C}_{\mu\nu}^{\mathrm{GW},(2)} = -\frac{1}{4}\int_0^\infty \left[n^2 Q_{\pm 2}(\mathbf{E}_\mu,\mathbf{E}_\nu) + Q_{\pm 2}(\mathbf{H}_\mu,\mathbf{H}_\nu)\right] r\,\dd r,
+\label{eq:C2_gw_integral}
+\end{equation}
+where $Q_{\pm 2}(\mathbf{u},\mathbf{v}) \equiv u_r^* v_r - u_\phi^* v_\phi \pm i(u_r^* v_\phi + u_\phi^* v_r)$.
+\item \emph{Oblique-incidence coupling ($k = \pm 1$, $m_\mu - m_\nu = \pm 1$):}
+\begin{equation}
+\kappa_{\mu\nu}^{\mathrm{GW},(\pm 1)} = v_{\pm 1}\,k_0\,\mathcal{C}_{\mu\nu}^{\mathrm{GW},(1)},
+\label{eq:kappa_k1}
+\end{equation}
+with $v_{\pm 1} = h_{xz}^{\mathrm{TT}} \mp i h_{yz}^{\mathrm{TT}} = -(h_+\cos\theta \mp i h_\times)\sin\theta$ and
+\begin{align}
+\mathcal{C}_{\mu\nu}^{\mathrm{GW},(1)} &= -\frac{1}{4}\int_0^\infty \Big[n^2 Q_{\pm 1}(\mathbf{E}_\mu,\mathbf{E}_\nu) + Q_{\pm 1}(\mathbf{H}_\mu,\mathbf{H}_\nu)\Big] r\,\dd r, \nonumber \\
+Q_{\pm 1}(\mathbf{u},\mathbf{v}) &\equiv (u_r^* v_z + u_z^* v_r) \pm i(u_\phi^* v_z + u_z^* v_\phi).
+\label{eq:C1_gw_integral}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+The explicit cylindrical harmonic reduction of $\mathbf{h}^{\mathrm{TT}}$ proving Eqs.~\eqref{eq:dbeta_c1}--\eqref{eq:C1_gw_integral} is given in Appendix~\ref{app:matrix_integrals}. Notice how Eq.~\eqref{eq:c1_exact} immediately clarifies the physical origin of $c_1(\mu) < n_{\mathrm{eff}}(\mu)$: using the traceless condition $h_{rr}^{\mathrm{TT}} + h_{\phi\phi}^{\mathrm{TT}} = -h_{zz}^{\mathrm{TT}}$, the transverse field energy enters with factor $+\frac{1}{2}h_{zz}^{\mathrm{TT}}$ whereas the longitudinal field energy enters with factor $-h_{zz}^{\mathrm{TT}}$. In our high-contrast RCF ($\Delta = 2.234\%$), increasing $\abs{l}$ tilts the guided ray angle and amplifies longitudinal field components $(E_z, H_z)$, pushing $c_1(\mu) - n_{\mathrm{eff}}(\mu)$ monotonically from $-5.733\times 10^{-3}$ ($\mathrm{HE}_{11}$) to $-2.815\times 10^{-2}$ ($\mathrm{HE}_{91}$) [Table~\ref{tab:rcf_spectrum} and Fig.~\ref{fig:rcf_spectrum}(b)].
+
+\subsection{Five-Digit Verification Against Mieling's SMF Benchmark}
+\label{subsec:mieling_benchmark}
+
+To validate Theorem~\ref{thm:lorentz_gw} independently before exploring multi-order RCF dynamics, we evaluate Eqs.~\eqref{eq:c1_exact} and~\eqref{eq:C2_gw_integral} for the two standard step-index SMFs analyzed via full relativistic perturbation theory in Table~2 of Mieling~\cite{Mieling2021}: Fibre~1 ($n_1 = 1.4712$, $n_2 = 1.4659$, $\rho = 4.1\,\mu\mathrm{m}$, $\Delta = 0.3603\%$) and Fibre~2 ($n_1 = 1.4715$, $n_2 = 1.4648$, $\rho = 4.1\,\mu\mathrm{m}$, $\Delta = 0.4553\%$) at standard telecom wavelength $\lambda = 1550\,\mathrm{nm}$.\footnote{In Table~1 of Ref.~\cite{Mieling2021}, $\lambda$ was misprinted as $1500\,\mathrm{nm}$, whereas the benchmark entries of Table~2 of Ref.~\cite{Mieling2021} were evaluated at standard telecom $\lambda = 1550\,\mathrm{nm}$, as confirmed by exact five-digit agreement across all eight entries ($n_{\mathrm{eff}}, n_g, c_1, c_2$) for both fibers.} Defining Mieling's dimensionless quadrupole birefringence parameter $c_2 \equiv \abs{\mathcal{C}_{-1,+1}^{\mathrm{GW},(2)}}/\Delta^2$, Table~\ref{tab:mieling_resonant} demonstrates exact five-significant-digit agreement across every single parameter: Fibre~1 yields $n_{\mathrm{eff}} = 1.468226$ (Ref.~\cite{Mieling2021}: $1.4682$), $n_g = 1.471632$ ($1.4716$), $c_1 = 1.466524$ ($1.4665$), and $c_2 = 0.348194$ ($0.3482$); Fibre~2 yields $n_{\mathrm{eff}} = 1.468231$ ($1.4682$), $n_g = 1.472292$ ($1.4723$), $c_1 = 1.466200$ ($1.4662$), and $c_2 = 0.321866$ ($0.3219$). This confirms that our covariant Lorentz-reciprocity formulation is mathematically exact and free of weakly guiding artifacts.
+
+\begin{table*}[t]
+\caption{Five-digit benchmark verification of Theorem~\ref{thm:lorentz_gw} against Mieling's relativistic SMF calculations (Table~2 of Ref.~\cite{Mieling2021}, $\lambda = 1550\,\mathrm{nm}$) and direct comparison with the only two strictly degenerate ($\Delta\beta = 0$, $m = +1 \leftrightarrow -1$) quadrupole-coupled doublets of our benchmark step-index RCF ($\Delta = 2.2343\%$). Also reported are the exact bulk photoelastic coupling $\abs{\mathcal{C}_{\mathrm{PE}}}$ ($p_{11} = 0.121$, $p_{12} = 0.270$), the exact diffeomorphism ratio $\mathcal{C}_{\mathrm{geom}}/\mathcal{C}_{\mathrm{GW}}^{(2)} = +2.000000$ (Proposition~\ref{prop:diffeo}), and the total elasto-to-metric ratio $\mathcal{R}_{\mathrm{EM}} = \abs{\mathcal{C}_{\mathrm{PE}} + \mathcal{C}_{\mathrm{geom}}}/\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}}$.}
+\label{tab:mieling_resonant}
+\begin{ruledtabular}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcccccccccc}
+Fiber & Doublet ($m{=}{+}1 \leftrightarrow {-}1$) & $n_{\mathrm{eff}}$ & $n_g$ & $c_1$ & $c_2 = \abs{\mathcal{C}_{\mathrm{GW}}^{(2)}}/\Delta^2$ & $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}}$ & vs.\ SMF & $\abs{\mathcal{C}_{\mathrm{PE}}}$ & $\mathcal{C}_{\mathrm{geom}}/\mathcal{C}_{\mathrm{GW}}^{(2)}$ & $\mathcal{R}_{\mathrm{EM}}$ \\
+\hline
+SMF Fibre 1 & $\mathrm{HE}_{11}^\pm$ ($l{:}0\to 0$) & 1.468226 & 1.471632 & 1.466524 & 0.348194 & $4.519\times 10^{-6}$ & $1.0\times$ & 0.23662 & $+2.000000$ & $52{,}364$ \\
+\quad (Ref.~\cite{Mieling2021}) & \quad (Table~2) & (1.4682) & (1.4716) & (1.4665) & (0.3482) & --- & --- & --- & --- & --- \\
+SMF Fibre 2 & $\mathrm{HE}_{11}^\pm$ ($l{:}0\to 0$) & 1.468231 & 1.472292 & 1.466200 & 0.321866 & $6.673\times 10^{-6}$ & $1.48\times$ & 0.23678 & $+2.000000$ & $35{,}486$ \\
+\quad (Ref.~\cite{Mieling2021}) & \quad (Table~2) & (1.4682) & (1.4723) & (1.4662) & (0.3219) & --- & --- & --- & --- & --- \\
+\hline
+RCF (This work) & $\mathrm{HE}_{11}^\pm$ ($l{:}0\to 0$) & 1.467664 & 1.479130 & 1.461930 & 0.660482 & $3.297\times 10^{-4}$ & $73.0\times$ & 0.23701 & $+2.000000$ & $716.8$ \\
+RCF (This work) & $\mathrm{EH}_{11}^\pm$ ($l{:}{+}2\to {-}2$) & 1.466092 & 1.480801 & 1.458737 & 0.836116 & $4.174\times 10^{-4}$ & $92.4\times$ & 0.00129 & $+2.000000$ & $5.09$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{RCF Selection Rules, the Resonant \texorpdfstring{$\mathrm{EH}_{11}^\pm$}{EH11+/-} Anomaly, and UHF-GW Phase Matching}
+\label{subsec:selection_rules}
+
+Applying Theorem~\ref{thm:lorentz_gw} across the full $34$-mode RCF spectrum yields a sharp structural classification of gravitational-wave mode interactions.
+
+\begin{theorem}[RCF Gravitational-Wave Selection Rules and Topological Protection]
+\label{thm:selection_rules}
+In any cylindrically symmetric step-index RCF interacting with a weak TT-gauge gravitational wave:
+\begin{enumerate}
+\item \emph{Uniqueness of resonant ($\Delta\beta = 0$) doublets.} Degenerate mirror-partner coupling $m \leftrightarrow -m$ requires $\abs{\Delta m} = 2\abs{m} \le 2$, restricting strictly resonant $\mathcal{O}(h)$ mixing exclusively to the two $m = \pm 1$ manifolds: $\mathrm{HE}_{11}^+ \leftrightarrow \mathrm{HE}_{11}^-$ ($l: 0 \to 0$, $s: +1 \to -1$) and $\mathrm{EH}_{11}^+ \leftrightarrow \mathrm{EH}_{11}^-$ ($l: +2 \to -2$, $s: -1 \to +1$). All modes with $\abs{m} \ge 2$---specifically all $\mathrm{HE}_{\abs{l}+1,1}^\pm$ modes with $\abs{l} \ge 1$ and all $\mathrm{EH}_{\abs{l}-1,1}^\pm$ modes with $\abs{l} \ge 3$---are strictly protected against $\mathcal{O}(h)$ resonant mirror reversal.
+\item \emph{Beat-length suppression of audio-band OAM transitions.} For any non-degenerate pair $(\mu,\nu)$ with $\Delta\beta_{\mu\nu} = \abs{\beta_\mu - \beta_\nu} > 0$ and beat length $L_B = 2\pi/\Delta\beta_{\mu\nu}$, a low-frequency GW ($\omega_g \ll c\Delta\beta_{\mu\nu}/n_g$) induces bounded periodic power exchange $P_{\mu\nu}^{\max}(L) = \abs{2\kappa_{\mu\nu}^{\mathrm{GW}}/\Delta\beta_{\mu\nu}}^2 \sin^2(\Delta\beta_{\mu\nu}L/2)$, suppressed relative to resonant free-space growth $(\abs{\kappa_{\mu\nu}^{\mathrm{GW}}}L)^2$~\cite{Wu2025} by the factor
+\begin{equation}
+\mathcal{S}_{\mu\nu}(L) = \left(\frac{L_B}{\pi L}\right)^2.
+\label{eq:beat_suppression}
+\end{equation}
+\item \emph{UHF-GW phase-matching resonance.} Sustained secular OAM conversion over fiber length $L$ recovers when the GW frequency matches the relativistic traveling-wave phase-matching condition
+\begin{equation}
+f_{\mathrm{res}}(\theta) = \frac{c\,\abs{\beta_\mu - \beta_\nu}}{2\pi\,\abs{\bar{n}_g - \cos\theta}},
+\label{eq:uhf_resonance}
+\end{equation}
+where $\bar{n}_g = \frac{1}{2}(n_{g,\mu} + n_{g,\nu})$ is the mean group index.
+\end{enumerate}
+\end{theorem}
+
+The quantitative consequences of Theorem~\ref{thm:selection_rules} are striking. First, consider the two resonant $m = \pm 1$ doublets in Table~\ref{tab:mieling_resonant} and Fig.~\ref{fig:gw_selection}(a). For $\mathrm{HE}_{11}^\pm$, the higher index contrast ($\Delta = 2.234\%$ versus $0.360\%$ in SMF Fibre~1) combined with a doubled annular geometry factor ($c_2 = 0.6605$ versus $0.3482$) yields $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}} = 3.297\times 10^{-4}$---a \emph{$73.0\times$ enhancement} over SMF. More remarkably, the anti-aligned $\mathrm{EH}_{11}^\pm$ doublet simultaneously flips OAM by $\Delta l = -4$ ($l = +2 \to -2$) and spin by $\Delta s = +2$ ($s = -1 \to +1$) on exact resonance ($\Delta\beta = 0$) with an even larger direct metric coupling $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}} = 4.174\times 10^{-4}$ ($c_2 = 0.8361$, \emph{$92.4\times$ SMF}). A spin-2 GW can drive this $\Delta l = -4$ OAM transition at first order because in an exact vector waveguide, $\mathrm{EH}_{11}^+$ contains a small $\mathcal{O}(\Delta)$ spin--orbit-mixed minority component with $(l = 0, s = +1)$ (carrying $0.544\%$ of the transverse energy, OAM purity $0.99456$ in Table~\ref{tab:rcf_spectrum}), and the $\Delta m = -2$ quadrupole tensor cross-couples the dominant $(l = +2, s = -1)$ and minority $(l = 0, s = +1)$ fields across the inner and outer core boundaries.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_gw_selection_diffeomorphism.pdf}
+\caption{Direct metric GW coupling, exact diffeomorphism boundary cancellation, and UHF-GW phase matching in the benchmark RCF. (a) Comparison of direct TT-GW coupling $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}}$, half-boundary ellipticity $\abs{\mathcal{C}_{\mathrm{geom}}}/2$ (matching $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}}$ to seven digits by Proposition~\ref{prop:diffeo}), and bulk photoelasticity $\abs{\mathcal{C}_{\mathrm{PE}}}$ for SMF Fibre~1 and the two resonant RCF $m = \pm 1$ doublets. While RCF $\mathrm{EH}_{11}^\pm$ boosts direct metric coupling $92.4\times$ over SMF, bulk photoelasticity plunges $184\times$, collapsing $\mathcal{R}_{\mathrm{EM}}$ from $5.24\times 10^4$ to $5.1$. (b) Perpendicular-incidence phase-matching map $\abs{\mathcal{C}_{\mu\nu}^{\mathrm{GW}}}$ versus $f_{\mathrm{res}}(\perp)$ across $k = \pm 2$ spin--orbit, $k = +2$ inter-order, and $k = +1$ oblique channels ($2.72\,\mathrm{GHz}$ to $1.28\,\mathrm{THz}$, all deep inside the free-falling regime $f_{\mathrm{res}} \gg f_{\mathrm{mech}} \approx 0.33\,\mathrm{GHz}$).}
+\label{fig:gw_selection}
+\end{figure*}
+
+Second, for all non-degenerate inter-order transitions ($\Delta l = \pm 1, \pm 2$), Table~\ref{tab:transitions} shows that millimeter-to-centimeter beat lengths ($L_B = 0.16\,\mathrm{mm}$ to $74.42\,\mathrm{mm}$) suppress audio-band GW mode conversion over $L = 10\,\mathrm{km}$ by $\mathcal{S}_{\mu\nu} = 2.5\times 10^{-17}$ to $5.6\times 10^{-12}$ relative to free space~\cite{Wu2025}. Conversely, by Eq.~\eqref{eq:uhf_resonance}, those same vector splittings turn an RCF into a natural \emph{GHz--THz UHF-GW resonant mode converter} [Fig.~\ref{fig:gw_selection}(b)]~\cite{Aggarwal2021}:
+\begin{itemize}
+\item \emph{Spin--orbit microwave band ($2.7\text{--}17\,\mathrm{GHz}$):} $\mathrm{EH}_{11}^+ \to \mathrm{HE}_{31}^+$ ($L_B = 74.42\,\mathrm{mm}$) phase-matches at $f_{\mathrm{res}}(\perp) = 2.72\,\mathrm{GHz}$ ($8.38\,\mathrm{GHz}$ collinear); $\mathrm{HE}_{21}^+ \to \mathrm{TE}_{01}$ and $\mathrm{TM}_{01}$ phase-match at $14.12\,\mathrm{GHz}$ and $16.80\,\mathrm{GHz}$ with $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}} \approx 2.18\times 10^{-3}$.
+\item \emph{Oblique millimeter-wave band ($37\text{--}678\,\mathrm{GHz}$):} $k = +1$ transitions $\mathrm{HE}_{\abs{l}+1,1}^+ \to \mathrm{HE}_{\abs{l}+2,1}^+$ exhibit $\mathcal{O}(\sqrt{\Delta})$ longitudinal-transverse overlap $\abs{\mathcal{C}_{\mathrm{GW}}^{(1)}}$ climbing monotonically from $8.71\times 10^{-3}$ ($51.07\,\mathrm{GHz}$) to $0.1218$ ($677.79\,\mathrm{GHz}$)---nearly $300\times$ larger than the resonant $k = \pm 2$ coupling.
+\item \emph{Inter-order sub-THz quadrupole band ($203\text{--}1281\,\mathrm{GHz}$):} $k = +2$ transitions $\mathrm{HE}_{\abs{l}+1,1}^+ \to \mathrm{HE}_{\abs{l}+3,1}^+$ exhibit a remarkable destructive interference dip near $\mathrm{HE}_{41}^+ \to \mathrm{HE}_{61}^+$ ($781.3\,\mathrm{GHz}$, $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}} = 2.53\times 10^{-4}$) where electric and magnetic quadrupole overlaps change sign, before rising to $6.50\times 10^{-3}$ at $1.281\,\mathrm{THz}$.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{Selected non-degenerate vector RCF gravitational-wave transitions across $k = \pm 2$ (quadrupole) and $k = \pm 1$ (oblique) channels: effective index splitting $\Delta n_{\mathrm{eff}}$, beat length $L_B = 2\pi/\Delta\beta$, $10\,\mathrm{km}$ audio-band suppression factor $(L_B/\pi L)^2$, perpendicular-incidence ($\theta = \pi/2$) and collinear/oblique ($\theta = 0$ for $k = \pm 2$; $\theta = \pi/4$ for $k = \pm 1$) UHF-GW phase-matching frequencies [Eq.~\eqref{eq:uhf_resonance}], direct metric coupling $\abs{\mathcal{C}_{\mu\nu}^{\mathrm{GW}}}$, and total elasto-geometric coupling $\abs{\mathcal{C}_{\mu\nu}^{\mathrm{elasto}}} = \abs{\mathcal{C}_{\mathrm{PE}} + \mathcal{C}_{\mathrm{geom}}}$ (for $k = \pm 2$).}
+\label{tab:transitions}
+\begin{ruledtabular}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccccccc}
+Channel & Transition & $\Delta m$ & $\Delta n_{\mathrm{eff}}$ & $L_B$ (mm) & $(L_B/\pi L_{10\mathrm{km}})^2$ & $f_{\mathrm{res}}(\perp)$ (GHz) & $f_{\mathrm{res}}(\theta_0)$ (GHz) & $\abs{\mathcal{C}_{\mu\nu}^{\mathrm{GW}}}$ & $\abs{\mathcal{C}_{\mu\nu}^{\mathrm{elasto}}}$ \\
+\hline
+$k = \pm 2$ & $\mathrm{EH}_{11}^+ \to \mathrm{HE}_{31}^+$ & $+2$ & $2.083\times 10^{-5}$ & 74.42 & $5.61\times 10^{-12}$ & 2.72 & 8.38 & $2.856\times 10^{-4}$ & 0.2381 \\
+$k = \pm 2$ & $\mathrm{HE}_{21}^+ \to \mathrm{TE}_{01}$   & $-2$ & $1.080\times 10^{-4}$ & 14.35 & $2.09\times 10^{-13}$ & 14.12 & 43.58 & $2.161\times 10^{-3}$ & 0.1644 \\
+$k = \pm 2$ & $\mathrm{HE}_{21}^+ \to \mathrm{TM}_{01}$   & $-2$ & $1.285\times 10^{-4}$ & 12.06 & $1.47\times 10^{-13}$ & 16.80 & 51.82 & $2.183\times 10^{-3}$ & 0.1724 \\
+$k = \pm 2$ & $\mathrm{HE}_{11}^+ \to \mathrm{HE}_{31}^+$ & $+2$ & $1.551\times 10^{-3}$ & 1.00  & $1.01\times 10^{-15}$ & 202.69 & 624.98 & $2.844\times 10^{-3}$ & 0.0119 \\
+$k = \pm 2$ & $\mathrm{HE}_{31}^+ \to \mathrm{HE}_{51}^+$ & $+2$ & $4.565\times 10^{-3}$ & 0.34  & $1.17\times 10^{-16}$ & 595.35 & 1827.7 & $1.168\times 10^{-3}$ & 0.0033 \\
+$k = \pm 2$ & $\mathrm{HE}_{41}^+ \to \mathrm{HE}_{61}^+$ & $+2$ & $6.002\times 10^{-3}$ & 0.26  & $6.76\times 10^{-17}$ & 781.33 & 2389.9 & $2.529\times 10^{-4}$ & 0.0076 \\
+$k = \pm 2$ & $\mathrm{HE}_{71}^+ \to \mathrm{HE}_{91}^+$ & $+2$ & $9.910\times 10^{-3}$ & 0.16  & $2.48\times 10^{-17}$ & 1280.8 & 3860.8 & $6.499\times 10^{-3}$ & 0.0218 \\
+\hline
+$k = \pm 1$ & $\mathrm{HE}_{11}^+ \to \mathrm{TE}_{01}$   & $-1$ & $2.825\times 10^{-4}$ & 5.49  & $3.05\times 10^{-14}$ & 36.94 & 70.77 & $4.783\times 10^{-3}$ & --- \\
+$k = \pm 1$ & $\mathrm{HE}_{11}^+ \to \mathrm{HE}_{21}^+$ & $+1$ & $3.906\times 10^{-4}$ & 3.97  & $1.60\times 10^{-14}$ & 51.07 & 97.83 & $8.706\times 10^{-3}$ & --- \\
+$k = \pm 1$ & $\mathrm{HE}_{21}^+ \to \mathrm{HE}_{31}^+$ & $+1$ & $1.160\times 10^{-3}$ & 1.34  & $1.81\times 10^{-15}$ & 151.62 & 290.30 & $2.592\times 10^{-2}$ & --- \\
+$k = \pm 1$ & $\mathrm{HE}_{41}^+ \to \mathrm{HE}_{51}^+$ & $+1$ & $2.649\times 10^{-3}$ & 0.59  & $3.47\times 10^{-16}$ & 345.22 & 659.38 & $5.962\times 10^{-2}$ & --- \\
+$k = \pm 1$ & $\mathrm{HE}_{81}^+ \to \mathrm{HE}_{91}^+$ & $+1$ & $5.251\times 10^{-3}$ & 0.30  & $8.83\times 10^{-17}$ & 677.79 & 1283.4 & $1.218\times 10^{-1}$ & --- \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\section{Unified Elasto-Gravitational Theory and Exact Diffeomorphism Boundary Cancellation}
+\label{sec:elasto_diffeo}
+
+\subsection{Bulk Photoelasticity vs.\ Moving-Boundary Ellipticity}
+\label{subsec:pe_geom}
+
+In any solid dielectric waveguide, a transverse quadrupole strain $\epsilon_{xx} = +\epsilon_2$, $\epsilon_{yy} = -\epsilon_2$, $\epsilon_{zz} = 0$---whether driven mechanically by solid-Earth tides, seismic waves, prompt elasto-gravitational signals (PEGS)~\cite{Eaton2026}, or elastic restoration of a fiber in a passing GW---produces two distinct optical perturbations with the exact same $\Delta m = \pm 2$ symmetry as $h_+^{\mathrm{TT}}$:
+\begin{enumerate}
+\item \emph{Bulk photoelastic anisotropy.} In isotropic fused silica ($p_{11} = 0.121$, $p_{12} = 0.270$, $p_{11} - p_{12} = -0.149$ at $1550\,\mathrm{nm}$), the inverse permittivity tensor shifts by $\Delta(\varepsilon^{-1})_{ij} = p_{ijkl}\epsilon_{kl}$, yielding $\delta D^i = -\varepsilon_0 n^4 (p_{11} - p_{12})\epsilon^{ij} E_j$ and $\delta B^i = 0$. By Lorentz reciprocity, the dimensionless bulk photoelastic coupling $\kappa_{\mu\nu}^{\mathrm{PE}} = \epsilon_2 k_0 \mathcal{C}_{\mu\nu}^{\mathrm{PE}}$ is
+\begin{equation}
+\mathcal{C}_{\mu\nu}^{\mathrm{PE}} = -\frac{1}{4}\int_0^\infty n^4(r)\,(p_{11} - p_{12})\,Q_{\pm 2}(\mathbf{E}_\mu,\mathbf{E}_\nu)\,r\,\dd r.
+\label{eq:C_pe_exact}
+\end{equation}
+\item \emph{Moving-boundary core ellipticity.} An elliptical deformation of both dielectric interfaces $r_a(\phi) = r_a[1 + \epsilon_2\cos(2\phi)]$ ($a \in \{1,2\}$) cannot be treated via naive volume integration of discontinuous step functions $\delta(r - r_a)$ because $E_r$ jumps across $r_a$. Applying the exact Johnson \emph{et al.} moving-boundary perturbation theorem~\cite{Johnson2002}---expressed strictly in terms of the continuous fields $(E_\phi, E_z, D_r = n^2 E_r)$ (derived in Appendix~\ref{app:matrix_integrals})---gives $\kappa_{\mu\nu}^{\mathrm{geom}} = \epsilon_2 k_0 \mathcal{C}_{\mu\nu}^{\mathrm{geom}}$ with
+\begin{align}
+\mathcal{C}_{\mu\nu}^{\mathrm{geom}} &= \frac{1}{4}\sum_{a=1}^2 r_a^2 \Big[ (\varepsilon_{\mathrm{in}}^{(a)} - \varepsilon_{\mathrm{out}}^{(a)})(E_{\mu\phi}^* E_{\nu\phi} + E_{\mu z}^* E_{\nu z}) \nonumber \\
+&\qquad\qquad - \big((\varepsilon_{\mathrm{in}}^{(a)})^{-1} - (\varepsilon_{\mathrm{out}}^{(a)})^{-1}\big) D_{\mu r}^* D_{\nu r} \Big]_{r=r_a},
+\label{eq:C_geom_exact}
+\end{align}
+where $\varepsilon_{\mathrm{in}}^{(1)} = n_2^2$, $\varepsilon_{\mathrm{out}}^{(1)} = n_1^2$ at $r_1$, and $\varepsilon_{\mathrm{in}}^{(2)} = n_1^2$, $\varepsilon_{\mathrm{out}}^{(2)} = n_2^2$ at $r_2$.
+\end{enumerate}
+
+Comparing Eqs.~\eqref{eq:C2_gw_integral} and~\eqref{eq:C_pe_exact} immediately exposes the physical mechanism behind the extraordinary \emph{photoelastic immunity of $\mathrm{EH}_{11}^\pm$} in Table~\ref{tab:mieling_resonant} and Fig.~\ref{fig:gw_selection}(a):
+\begin{itemize}
+\item In $\mathrm{HE}_{11}^\pm$ ($l = 0, s = \pm 1$), the dominant electric fields carry the same OAM ($l = 0$) and opposite circular spins ($s = \pm 1$). In Eq.~\eqref{eq:C2_gw_integral}, the leading $\mathcal{O}(1)$ electric and magnetic quadrupole overlaps cancel identically by electromagnetic duality ($n^2 Q_{-2}(\mathbf{E}_-,\mathbf{E}_+) + Q_{-2}(\mathbf{H}_-,\mathbf{H}_+) = \mathcal{O}(\Delta^2)$), suppressing $\abs{\mathcal{C}_{\mathrm{GW}}^{(2)}}$ to $4.52\times 10^{-6}$ (SMF) or $3.30\times 10^{-4}$ (RCF). Because bulk photoelasticity acts \emph{only} on $\mathbf{E}$, it breaks electromagnetic duality at $\mathcal{O}(1)$, producing $\mathcal{C}_{\mathrm{PE}} \approx +0.237$ in both SMF and RCF $\mathrm{HE}_{11}^\pm$ ($\mathcal{R}_{\mathrm{EM}} = 52{,}364$ in SMF and $716.8$ in RCF).
+\item In $\mathrm{EH}_{11}^\pm$ ($l = \pm 2, s = \mp 1$), by contrast, the dominant circular fields of $\mathrm{EH}_{11}^+$ ($l=+2, s=-1$) and $\mathrm{EH}_{11}^-$ ($l=-2, s=+1$) differ by $\abs{\Delta l} = 4$ and therefore have \emph{strictly zero $\mathcal{O}(1)$ electric overlap} in $Q_{-2}(\mathbf{E}_-,\mathbf{E}_+)$. Even the photoelastic operator can couple $\mathrm{EH}_{11}^+$ to $\mathrm{EH}_{11}^-$ only through the $\mathcal{O}(\Delta)$ minority spin--orbit component, slashing $\mathcal{C}_{\mathrm{PE}}$ by $184\times$ (from $0.2370$ down to $0.00129$) and collapsing $\mathcal{R}_{\mathrm{EM}}$ to $5.09$.
+\end{itemize}
+
+\subsection{Exact Diffeomorphism Boundary-Cancellation Theorem}
+\label{subsec:diffeo_theorem}
+
+Evaluating Eqs.~\eqref{eq:C2_gw_integral} and~\eqref{eq:C_geom_exact} numerically across SMF Fibre~1, SMF Fibre~2, RCF $\mathrm{HE}_{11}^\pm$, and RCF $\mathrm{EH}_{11}^\pm$ uncovers an exact seven-digit identity reported in the penultimate column of Table~\ref{tab:mieling_resonant}:
+\begin{equation}
+\frac{\mathcal{C}_{\mathrm{geom}}}{\mathcal{C}_{\mathrm{GW}}^{(2)}} = +2.000000 \quad \text{(verified to seven digits)}.
+\label{eq:diffeo_ratio}
+\end{equation}
+This is not a numerical coincidence; it is a rigorous consequence of general covariance (spatial diffeomorphism invariance of Maxwell's equations), resolving the mechanical-rigidity question raised in Sec.~10 of Mieling~\cite{Mieling2021}.
+
+\begin{proposition}[Exact Diffeomorphism Boundary-Cancellation Theorem]
+\label{prop:diffeo}
+For any degenerate $m = \pm 1$ eigenmode doublet of an arbitrary cylindrically symmetric step-index dielectric waveguide (SMF or multi-ring RCF), the moving-boundary ellipticity coupling $\mathcal{C}_{\mathrm{geom}}$ [Eq.~\eqref{eq:C_geom_exact}] and the direct TT-metric quadrupole coupling $\mathcal{C}_{\mathrm{GW}}^{(2)}$ [Eq.~\eqref{eq:C2_gw_integral}] satisfy the exact identity
+\begin{equation}
+\mathcal{C}_{\mathrm{geom}} = 2\,\mathcal{C}_{\mathrm{GW}}^{(2)}.
+\label{eq:diffeo_exact}
+\end{equation}
+Consequently, for a mechanically rigid fiber that maintains constant proper cross-sectional radii $r_{a,\mathrm{prop}} = r_a$ in a passing plus-polarized GW ($h_{xx}^{\mathrm{TT}} = -h_{yy}^{\mathrm{TT}} = h$), the required TT-coordinate boundary shift $\epsilon_2^{\mathrm{rigid}} = -h/2$ cancels the direct metric quadrupole coupling identically:
+\begin{equation}
+\kappa_{\mathrm{tot}}^{\mathrm{rigid}} = k_0\!\left(\mathcal{C}_{\mathrm{GW}}^{(2)} h + \mathcal{C}_{\mathrm{geom}}\epsilon_2^{\mathrm{rigid}}\right) = k_0\!\left(\mathcal{C}_{\mathrm{GW}}^{(2)} - \frac{1}{2}\mathcal{C}_{\mathrm{geom}}\right)h = 0.
+\label{eq:diffeo_cancel}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Consider the infinitesimal transverse spatial diffeomorphism $x' = (1 + \frac{1}{2}h)x$, $y' = (1 - \frac{1}{2}h)y$, $z' = z$ acting on a flat-space circular fiber of radii $r'_a = r_a$ ($x'^2 + y'^2 = r_a^2$). Under this pure coordinate transformation: (i) the flat Euclidean metric $\dd x'^2 + \dd y'^2$ pulls back to $(1 + h)\dd x^2 + (1 - h)\dd y^2$, which coincides identically on the transverse plane with a perpendicular-incidence TT metric perturbation $h_{xx}^{\mathrm{TT}} = +h$, $h_{yy}^{\mathrm{TT}} = -h$ (with $q_{\pm 2} = h$); and (ii) the circular dielectric interfaces $r' = r_a$ map in $(x,y)$ coordinates to ellipses $r(\phi) = r_a[1 - \frac{1}{2}h\cos(2\phi)]$, i.e.\ boundary strain $\epsilon_2 = -h/2$. Because Maxwell's equations are strictly diffeomorphism-invariant and the physical waveguide in primed coordinates remains an unperturbed, unstressed circular cylinder, no physical birefringence or $m = +1 \leftrightarrow -1$ mode splitting can be generated at $\mathcal{O}(h)$. Thus the sum of the metric-tensor perturbation $\mathcal{C}_{\mathrm{GW}}^{(2)} h$ and the coordinate boundary shift $\mathcal{C}_{\mathrm{geom}}(-h/2)$ must vanish identically, proving $\mathcal{C}_{\mathrm{geom}} = 2\,\mathcal{C}_{\mathrm{GW}}^{(2)}$.
+\end{proof}
+
+Proposition~\ref{prop:diffeo} sharply separates two physical frequency regimes controlled by the fundamental radial acoustic resonance of the silica cladding/core, $f_{\mathrm{mech}} \approx v_s/(2r_2) \approx 330\,\mathrm{MHz}$ (with silica shear/longitudinal acoustic velocity $v_s \approx 5.9\,\mathrm{km/s}$, or $f_{\mathrm{clad}} \approx 47\,\mathrm{MHz}$ for a $125\,\mu\mathrm{m}$ outer cladding):
+\begin{enumerate}
+\item \emph{Audio / LIGO band ($\omega_g \ll \omega_{\mathrm{mech}}$):} Elastic restoring forces hold the silica cross section at nearly constant proper radius ($\epsilon_2^{\mathrm{TT}} = -\frac{1}{2}h + \mathcal{O}[(\omega_g/\omega_{\mathrm{mech}})^2 h]$), so the direct $c_2\Delta^2$ TT-metric birefringence cancels identically by Eq.~\eqref{eq:diffeo_cancel}, leaving only a tidal elastic stress $\epsilon_{\mathrm{phys}} \sim (\omega_g/\omega_{\mathrm{mech}})^2 h \lesssim 10^{-11} h$ at $100\,\mathrm{Hz}$.
+\item \emph{UHF-GW band ($\omega_g \gg \omega_{\mathrm{mech}}$):} Above $\sim 1\,\mathrm{GHz}$---precisely covering our entire RCF UHF-GW phase-matching comb from $2.72\,\mathrm{GHz}$ to $1.28\,\mathrm{THz}$ [Fig.~\ref{fig:gw_selection}(b) and Table~\ref{tab:transitions}]---inertia dominates elasticity, the dielectric boundaries are effectively free-falling at constant TT coordinate radius ($\epsilon_2^{\mathrm{TT}} \to 0$), and the full covariant metric coupling $\mathcal{C}_{\mu\nu}^{\mathrm{GW}}$ activates completely.
+\end{enumerate}
+
+\section{Curved-Space Dispersive Redshift, GRAVITES-RCF Budget, and Quantum OAM Protection}
+\label{sec:gravites_quantum}
+
+\subsection{Dispersive Sign Inversion of Inter-Modal Gravitational Redshift}
+\label{subsec:dispersive_redshift}
+
+We now turn from weak GWs to stationary curved spacetimes---specifically Earth's static gravitational potential $\Phi_g(h) = g h$ ($g = 9.80665\,\mathrm{m/s}^2$) probed by horizontally spooled interferometers separated vertically by height $\Delta h$~\cite{Hilweg2017,Mieling2022,MielingHudelist2025,Yu2025}. A photon of asymptotic laboratory frequency $\omega_0 = 2\pi c/\lambda$ injected into a horizontal spool at height $h$ experiences a local proper frequency shifted by gravitational redshift, $\omega_{\mathrm{loc}}(h) = \omega_0[1 - g h/c^2 + \mathcal{O}(g^2 h^2/c^4)]$. As established rigorously for dispersive waveguides by Mieling and Hudelist (Eqs.~(36a)--(36c) of Ref.~\cite{MielingHudelist2025}), expanding the local propagation constant $\beta_\mu(\omega_{\mathrm{loc}})$ to first order in $g h/c^2$ along a horizontal fiber spool of fixed proper length $L$ gives
+\begin{align}
+\beta_\mu(\omega_{\mathrm{loc}}) L &= \beta_\mu(\omega_0) L - \left.\frac{\partial\beta_\mu}{\partial\omega}\right|_{\omega_0} \omega_0 \frac{g h}{c^2} L \nonumber \\
+&= \beta_\mu(\omega_0) L - \frac{2\pi n_g(\mu)}{\lambda}\frac{g h}{c^2} L.
+\label{eq:beta_redshift_ng}
+\end{align}
+Subtracting upper and lower arms separated by vertical height $\Delta h$ yields the exact single-mode and differential inter-modal gravitational redshift phases.
+
+\begin{proposition}[Waveguide-Dispersive Sign Inversion of Inter-Modal Redshift]
+\label{prop:dispersive_flip}
+In a horizontally spooled RCF interferometer of arm length $L$ and vertical elevation difference $\Delta h$, the gravitational redshift phase shift of vector eigenmode $\mu$ is governed by the waveguide group index $n_g(\mu) = c\,\partial\beta_\mu/\partial\omega$,
+\begin{equation}
+\Delta\phi_g(\mu) = \frac{2\pi n_g(\mu)\,g\,\Delta h\,L}{\lambda c^2},
+\label{eq:dphi_g_exact}
+\end{equation}
+rather than the phase index $n_{\mathrm{eff}}(\mu)$. Consequently, the differential inter-modal gravitational redshift between two co-propagating OAM modes $(\mu_1, \mu_2)$ is
+\begin{equation}
+\delta\Delta\phi_g(\mu_1,\mu_2) = \frac{2\pi\,[n_g(\mu_1) - n_g(\mu_2)]\,g\,\Delta h\,L}{\lambda c^2}.
+\label{eq:ddphi_g_exact}
+\end{equation}
+Because step-index RCF waveguide dispersion satisfies $n_{\mathrm{eff}}(\mathrm{HE}_{11}) > n_{\mathrm{eff}}(\mathrm{HE}_{91})$ ($\Delta n_{\mathrm{eff}} = +0.02340$) while $n_g(\mathrm{HE}_{11}) < n_g(\mathrm{HE}_{91})$ ($\Delta n_g = -0.02142$), the exact general-relativistic inter-modal redshift carries the \emph{opposite sign} to the naive non-dispersive eikonal prediction.
+\end{proposition}
+
+Figure~\ref{fig:gravites_budget}(b) displays this dramatic dispersive sign flip across $l = 0\text{--}8$ at $L = 50\,\mathrm{km}$ and $\Delta h = 10\,\mathrm{m}$: whereas a naive non-dispersive estimate using $n_{\mathrm{eff}}$ predicts $\delta\Delta\phi_g^{\mathrm{naive}}(0,8) = +5.18\,\mu\mathrm{rad}$, exact dispersive general relativity yields $\delta\Delta\phi_g(0,8) = -4.74\,\mu\mathrm{rad}$---exceeding the $4.42\,\mu\mathrm{rad}$ single-photon RMS stability demonstrated by Yu \emph{et al.}~\cite{Yu2025} and providing an unambiguous experimental signature of curved-space waveguide dispersion. Moreover, co-propagating $\mathrm{HE}_{11}^+$ and $\mathrm{HE}_{91}^+$ inside the \emph{same} physical RCF spool automatically cancels common-mode length and bulk thermal drift to leading order, leaving only differential thermo-optic drift proportional to $(n_g(\mu_1)-n_g(\mu_2))/n_g \approx -1.45\%$.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_gravites_noise_budget.pdf}
+\caption{Gravitational signal-versus-noise landscape and dispersive redshift sign inversion in telecom silica RCFs ($\lambda = 1550\,\mathrm{nm}$). (a) Scaling with fiber length $L$ of static gravitational redshift $\Delta\phi_g(n_g)$ ($\Delta h = 10\,\mathrm{m}$ and $1\,\mathrm{m}$), differential inter-modal redshift $\abs{\delta\Delta\phi_g(0,8)}$, Wanser's fundamental $300\,\mathrm{K}$ annular RCF thermo-optic floor ($1\,\mathrm{Hz}$ bandwidth at $100\,\mathrm{Hz}$), the $4.42\,\mu\mathrm{rad}$ GRAVITES stability benchmark~\cite{Yu2025}, astrophysical GW phase shift $\delta\psi_{\mathrm{GW}}$ ($h = 10^{-21}$), and resonant $\mathrm{EH}_{11}^\pm$ GW coupling amplitude. The shaded band marks the attenuation-optimal RCF length window $L_{\mathrm{opt}}^{\mathrm{RCF}} \in [17.4, 29.0]\,\mathrm{km}$ ($\alpha = 0.3\text{--}0.5\,\mathrm{dB/km}$); the star marks the laboratory GRAVITES-RCF operating point ($L = 25\,\mathrm{km}$, $\mathrm{SNR} = 37.0$). (b) Waveguide-dispersive sign inversion of $\delta\Delta\phi_g(0,l)$ ($L = 50\,\mathrm{km}$, $\Delta h = 10\,\mathrm{m}$): exact general-relativistic dispersion ($\propto n_g(0)-n_g(l) < 0$, solid red) flips sign completely relative to naive phase-index scaling ($\propto n_{\mathrm{eff}}(0)-n_{\mathrm{eff}}(l) > 0$, dashed blue), reaching $-4.74\,\mu\mathrm{rad}$ outside the $\pm 4.42\,\mu\mathrm{rad}$ band of Ref.~\cite{Yu2025}.}
+\label{fig:gravites_budget}
+\end{figure*}
+
+\subsection{Attenuation-Optimal Length and Complete Signal-vs.-Noise Budget}
+\label{subsec:noise_budget}
+
+In a shot-noise-limited fiber interferometer with power attenuation coefficient $\alpha_{\mathrm{Np}} = (\ln 10/10)\alpha_{\mathrm{dB}}$ (where modern low-loss RCFs achieve $\alpha_{\mathrm{dB}} \approx 0.30\text{--}0.50\,\mathrm{dB/km}$~\cite{Zhu2018}, compared to $0.18\,\mathrm{dB/km}$ for ultralow-loss SMF~\cite{Yu2025}), the gravitational signal scales as $\Delta\phi_g \propto L$ while transmitted photon flux scales as $e^{-\alpha_{\mathrm{Np}} L}$, maximizing the shot-noise signal-to-noise ratio $\mathrm{SNR} \propto L e^{-\alpha_{\mathrm{Np}} L/2}$ uniquely at
+\begin{equation}
+L_{\mathrm{opt}} = \frac{2}{\alpha_{\mathrm{Np}}} = \frac{20}{(\ln 10)\,\alpha_{\mathrm{dB}}}.
+\label{eq:L_opt}
+\end{equation}
+Equation~\eqref{eq:L_opt} yields $L_{\mathrm{opt}} = 48.25\,\mathrm{km}$ at $0.18\,\mathrm{dB/km}$ (precisely matching the $50\,\mathrm{km}$ GRAVITES SMF design~\cite{Yu2025}) and $L_{\mathrm{opt}}^{\mathrm{RCF}} \in [17.37, 28.95]\,\mathrm{km}$ for $\alpha_{\mathrm{dB}} = 0.30\text{--}0.50\,\mathrm{dB/km}$. At our mid-window RCF benchmark $L = 25.0\,\mathrm{km}$ and $\Delta h = 10.0\,\mathrm{m}$, Eq.~\eqref{eq:dphi_g_exact} predicts $\Delta\phi_g(\mathrm{HE}_{11}) = 1.636\times 10^{-4}\,\mathrm{rad}$, achieving $\mathrm{SNR} = 37.0$ against the $4.42\,\mu\mathrm{rad}$ floor of Ref.~\cite{Yu2025} (and $\mathrm{SNR} = 74.0$ at $L = 50\,\mathrm{km}$, or $\mathrm{SNR} = 3.7$ even for a compact $\Delta h = 1.0\,\mathrm{m}$ tabletop vertical lift at $L = 25\,\mathrm{km}$). Zero-area counter-winding of each spool eliminates Earth's rotational Sagnac shift ($\sim 3.5\times 10^{-3}\,\mathrm{rad}$ for a $25\,\mathrm{km}$, $20\,\mathrm{cm}$-radius unidirectional spool at $45^\circ$ latitude)~\cite{Hilweg2022,Yu2025}.
+
+Crucially, an honest evaluation of dynamic audio-band GW detection must incorporate Wanser's fundamental silica thermo-optic phase noise~\cite{Wanser1992,Hilweg2022}, whose spectral density is
+\begin{equation}
+S_\phi^{\mathrm{th}}(f) = \frac{\pi k_B T^2 L}{\kappa_{\mathrm{th}} \lambda^2}\!\left(\frac{\dd n}{\dd T} + n\alpha_L\right)^2 \ln\!\left[\frac{k_{\max,\mathrm{eff}}^4 + (2\pi f/D_{\mathrm{th}})^2}{k_{\min}^4 + (2\pi f/D_{\mathrm{th}})^2}\right],
+\label{eq:wanser}
+\end{equation}
+with silica thermal conductivity $\kappa_{\mathrm{th}} = 1.37\,\mathrm{W/(m\,K)}$, diffusivity $D_{\mathrm{th}} = 0.82\times 10^{-6}\,\mathrm{m}^2/\mathrm{s}$, effective thermo-optic coefficient $\dd n/\dd T + n\alpha_L = 1.06\times 10^{-5}\,\mathrm{K}^{-1}$, outer cladding cutoff $k_{\min} = 2.405/a_{\mathrm{clad}}$ ($a_{\mathrm{clad}} = 62.5\,\mu\mathrm{m}$), and annular mode-area-scaled thermal cutoff $k_{\max,\mathrm{eff}} = 2/(w\sqrt{A_{\mathrm{eff}}^{\mathrm{RCF}}/A_{\mathrm{eff}}^{\mathrm{SMF}}})$ ($A_{\mathrm{eff}}^{\mathrm{RCF}}/A_{\mathrm{eff}}^{\mathrm{SMF}} = 1.978$ from Table~\ref{tab:rcf_spectrum}). At $T = 300\,\mathrm{K}$, $L = 10\,\mathrm{km}$, and $f = 100\,\mathrm{Hz}$, Eq.~\eqref{eq:wanser} evaluates to $\sqrt{S_\phi^{\mathrm{th}}} = 4.00\times 10^{-6}\,\mathrm{rad}/\sqrt{\mathrm{Hz}}$ (compared to $3.49\times 10^{-6}\,\mathrm{rad}/\sqrt{\mathrm{Hz}}$ in SMF).
+
+Table~\ref{tab:signal_noise} and Fig.~\ref{fig:gravites_budget}(a) synthesize the complete $16$-order-of-magnitude hierarchy across all gravitational, geophysical, and thermal regimes. Two unambiguous conclusions follow:
+\begin{enumerate}
+\item \emph{Direct astrophysical LIGO-band GW detection is ruled out in solid-core RCFs.} Even at $h = 10^{-21}$ (GW150914 peak~\cite{Abbott2016}) over $L = 10\,\mathrm{km}$, the diagonal GW phase shift $\delta\psi_{\mathrm{GW}} = \frac{1}{2}c_1 h k_0 L = 2.96\times 10^{-11}\,\mathrm{rad}$ lies $1.35\times 10^5\times$ below Wanser's $300\,\mathrm{K}$ thermo-optic floor, while the resonant $\mathrm{EH}_{11}^\pm$ metric amplitude ($1.69\times 10^{-14}\,\mathrm{rad}$ even without rigid cancellation) lies over $8$ orders of magnitude below thermal noise.
+\item \emph{Stationary GRAVITES-RCF quantum interferometry and geophysical elasto-gravitational sensing sit squarely in the high-SNR laboratory regime.} Both static gravitational redshift ($\Delta\phi_g \sim 10^{-4}\,\mathrm{rad}$) and solid-Earth tidal or local seismic quadrupole strains ($\sigma_{\epsilon_2} \sim 10^{-8}\text{--}10^{-7}$) exceed the $4.42\,\mu\mathrm{rad}$ experimental stability floor by one to two orders of magnitude.
+\end{enumerate}
+
+\begin{table*}[t]
+\caption{Comprehensive signal-versus-noise budget across stationary gravitational potentials, elasto-gravitational geophysical strains, fundamental silica thermal noise, and astrophysical LIGO-band gravitational waves in telecom step-index RCFs ($\lambda = 1550\,\mathrm{nm}$).}
+\label{tab:signal_noise}
+\begin{ruledtabular}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llccc}
+Physical Mechanism & Parameters / Benchmark & Magnitude & Ratio to Yu \emph{et al.} & Feasibility Regime \\
+\hline
+Static GR redshift $\Delta\phi_g(\mathrm{HE}_{11})$ & $L = 50\,\mathrm{km}$, $\Delta h = 10\,\mathrm{m}$ & $3.27\times 10^{-4}\,\mathrm{rad}$ & $74.0\times$ & High-SNR lab regime \\
+Static GR redshift $\Delta\phi_g(\mathrm{HE}_{11})$ & $L = 25\,\mathrm{km}$ ($L_{\mathrm{opt}}^{\mathrm{RCF}}$), $\Delta h = 10\,\mathrm{m}$ & $1.64\times 10^{-4}\,\mathrm{rad}$ & $37.0\times$ & Optimal RCF target \\
+Static GR redshift $\Delta\phi_g(\mathrm{HE}_{11})$ & $L = 25\,\mathrm{km}$, $\Delta h = 1.0\,\mathrm{m}$ & $1.64\times 10^{-5}\,\mathrm{rad}$ & $3.70\times$ & Compact tabletop lift \\
+Dispersive $\delta\Delta\phi_g(0,8)$ & $L = 50\,\mathrm{km}$, $\Delta h = 10\,\mathrm{m}$ ($\Delta n_g = -0.0214$) & $-4.74\times 10^{-6}\,\mathrm{rad}$ & $1.07\times$ & Dispersive sign-flip test \\
+Yu \emph{et al.} (2025) floor~\cite{Yu2025} & $50\,\mathrm{km}$ stabilized fiber MZI & $4.42\times 10^{-6}\,\mathrm{rad}$ (RMS) & $1.00\times$ & Experimental floor \\
+Wanser RCF noise~\cite{Wanser1992} & $L = 10\,\mathrm{km}$, $300\,\mathrm{K}$, $100\,\mathrm{Hz}$ & $4.00\times 10^{-6}\,\mathrm{rad}/\sqrt{\mathrm{Hz}}$ & $0.91\times$ & Silica thermal barrier \\
+Tidal strain ($\mathrm{EH}_{11}^\pm$ mix) & $\sigma_{\epsilon_2} = 10^{-8}$, $25\,\mathrm{km}$, $L_c = 1\,\mathrm{m}$ & $P_{\mathrm{leak}} = 3.71\times 10^{-4}$ & Detectable & Mode-selective probe \\
+PEGS direct $\delta g$~\cite{Eaton2026} & $M_w \approx 9$ ($\delta g \sim 10^{-8}\,\mathrm{m/s}^2$, $25\,\mathrm{km}$) & $\sim 1.7\times 10^{-13}\,\mathrm{rad}$ & $3.8\times 10^{-8}$ & Sub-thermal (direct $\delta g$) \\
+GW150914 phase $\delta\psi_{\mathrm{GW}}$~\cite{Abbott2016} & $h = 10^{-21}$, $100\,\mathrm{Hz}$, $10\,\mathrm{km}$ & $2.96\times 10^{-11}\,\mathrm{rad}$ & $6.7\times 10^{-6}$ & Ruled out ($1.35\times 10^5\times$ low) \\
+GW150914 $\mathrm{EH}_{11}^\pm$ amp. & $h = 10^{-21}$, $10\,\mathrm{km}$ ($92.4\times$ SMF) & $1.69\times 10^{-14}\,\mathrm{rad}$ & $3.8\times 10^{-9}$ & Ruled out ($+$ rigid cancel) \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+\subsection{Stochastic Quadrupole Strain Decoherence and PVB Dual-Frame Bell--CHSH Protection}
+\label{subsec:chsh_protection}
+
+Finally, we analyze high-dimensional OAM entanglement transmission through a symmetric two-arm $25\,\mathrm{km}$ GRAVITES-RCF link subject to stochastic quadrupole environmental strain $\epsilon_2(z)$ (e.g., microseisms at $\sigma_{\epsilon_2} \sim 10^{-10}$, solid-Earth tides at $10^{-8}$, or local seismic strain at $10^{-7}$~\cite{Brown2014,Eaton2026}) with exponential correlation length $L_c = 1.0\,\mathrm{m}$ and Lorentzian spatial power spectrum $S_{\epsilon}(\Delta\beta) = 2\sigma_{\epsilon_2}^2 L_c / [1 + (\Delta\beta L_c)^2]$. By Marcuse's coupled-power theory~\cite{Marcuse1974}, the ensemble-averaged inter-mode power-transfer rate is
+\begin{equation}
+h_{\mu\nu} = \left(k_0 \abs{\mathcal{C}_{\mu\nu}^{\mathrm{elasto}}}\right)^2 \frac{2\sigma_{\epsilon_2}^2 L_c}{1 + (\Delta\beta_{\mu\nu} L_c)^2},
+\label{eq:marcuse_h}
+\end{equation}
+yielding mode-leakage probability $P_{\mathrm{leak}}(\mu\to\nu; L) = \frac{1}{2}[1 - \exp(-2h_{\mu\nu}L)]$.
+
+Figure~\ref{fig:strain_chsh}(a) reveals a dramatic \emph{three-tier topological protection hierarchy} across $L = 25\,\mathrm{km}$:
+\begin{enumerate}
+\item \emph{Unprotected resonant $\mathrm{HE}_{11}^\pm$ ($l = 0, m = \pm 1, \Delta\beta = 0$):} Full photoelastic coupling ($\abs{\mathcal{C}_{\mathrm{elasto}}} = 0.2363$) drives rapid depolarization, reaching $P_{\mathrm{leak}} = 4.39\%$ at $\sigma_{\epsilon_2} = 10^{-9}$ and saturating completely ($P_{\mathrm{leak}} = 0.500$) at tidal strain $\sigma_{\epsilon_2} = 10^{-8}$.
+\item \emph{Photoelastically suppressed resonant $\mathrm{EH}_{11}^\pm$ ($l = \pm 2, m = \pm 1, \Delta\beta = 0$):} Because $\abs{\mathcal{C}_{\mathrm{elasto}}} = 2.126\times 10^{-3}$ is $111\times$ smaller than $\mathrm{HE}_{11}^\pm$, its coupled-power rate $h_{\mu\nu}$ drops by $1.24\times 10^4\times$, keeping $P_{\mathrm{leak}} = 3.71\times 10^{-4}$ at $\sigma_{\epsilon_2} = 10^{-8}$ and $3.58\%$ even at severe seismic strain $\sigma_{\epsilon_2} = 10^{-7}$.
+\item \emph{Topologically protected high-$\abs{l}$ doublets ($\mathrm{HE}_{51}^+ \to \mathrm{HE}_{31}^+$, $\abs{l} = 4, m = +5, L_B = 0.34\,\mathrm{mm}$):} Combining $\abs{\Delta m} = 2$ off-resonance ($\Delta\beta L_c = 1.85\times 10^4$) with low overlap yields $P_{\mathrm{leak}} = 2.60\times 10^{-12}$ at $\sigma_{\epsilon_2} = 10^{-8}$ and $2.60\times 10^{-10}$ at $\sigma_{\epsilon_2} = 10^{-7}$---over \emph{eight orders of magnitude lower} than resonant $\mathrm{EH}_{11}^\pm$.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig4_quantum_strain_chsh.pdf}
+\caption{Stochastic quadrupole strain decoherence and PVB dual-frame entanglement protection in a symmetric two-arm $25\,\mathrm{km}$ GRAVITES-RCF link ($L_c = 1.0\,\mathrm{m}$). (a) Mode-coupling leakage probability $P_{\mathrm{leak}}$ versus RMS quadrupole strain $\sigma_{\epsilon_2}$, illustrating the $1.24\times 10^4\times$ rate suppression of resonant $\mathrm{EH}_{11}^\pm$ relative to $\mathrm{HE}_{11}^\pm$ and the $>8$-order topological protection of high-$\abs{l}$ $\mathrm{HE}_{51}^+$ ($L_B = 0.34\,\mathrm{mm}$). (b) Exact two-arm Horodecki Bell--CHSH parameter $S^{(2)}$ [Eqs.~\eqref{eq:chsh_unfilt}--\eqref{eq:chsh_pvb}] for $\mathrm{EH}_{11}/\mathrm{HE}_{51}$ and $\mathrm{HE}_{11}/\mathrm{HE}_{51}$ entangled states without and with Paper~II's single-OAM discrete PVB dual-frame projector, showing complete restoration above the classical bound $S = 2$ across the entire geophysical strain range.}
+\label{fig:strain_chsh}
+\end{figure*}
+
+Consider now a symmetric two-arm entangled Bell state $\ket{\Psi} = \frac{1}{\sqrt{2}}(\ket{\mu_1^+, \mu_1^-} + \ket{\mathrm{HE}_{51}^+, \mathrm{HE}_{51}^-})$ with $\mu_1 \in \{\mathrm{EH}_{11}, \mathrm{HE}_{11}\}$, where each photon traverses $25\,\mathrm{km}$ of RCF with mode survival probabilities $t_1 = 1 - P_{\mathrm{leak}}(\mu_1)$ and $t_2 = 1 - P_{\mathrm{leak}}(\mathrm{HE}_{51})$. For an unfiltered receiver in which photons leaked outside the logical subspace register uncorrelated $\pm 1$ outcomes, the exact Horodecki maximum Bell--CHSH parameter~\cite{Clauser1969,Horodecki1995} evaluates to
+\begin{equation}
+S_{\mathrm{unfilt}}^{(2)} = \sqrt{(t_1^2 + t_2^2)^2 + 4 t_1^2 t_2^2}.
+\label{eq:chsh_unfilt}
+\end{equation}
+Applying Paper~II's single-OAM discrete PVB dual-frame spatial projector $\hat{P}_{\mathrm{PVB}}$~\cite{AyalaPaperII} (paired with circular polarization analysis) at each receiver strictly rejects all leaked modes ($\mathrm{EH}_{11}^-$ carries opposite OAM $l = -2$; $\mathrm{HE}_{31}^+$ carries wrong spin/OAM $l = +2, s = +1$), post-selecting the pure logical state $(t_1\ket{\mu_1^+,\mu_1^-} + t_2\ket{\mathrm{HE}_{51}^+,\mathrm{HE}_{51}^-})/\sqrt{t_1^2 + t_2^2}$ with exact Horodecki Bell--CHSH parameter
+\begin{equation}
+S_{\mathrm{PVB}}^{(2)} = 2\sqrt{1 + \mathcal{V}_{\mathrm{filt}}^2}, \qquad \mathcal{V}_{\mathrm{filt}} = \frac{2 t_1 t_2}{t_1^2 + t_2^2}.
+\label{eq:chsh_pvb}
+\end{equation}
+As demonstrated in Fig.~\ref{fig:strain_chsh}(b), under solid-Earth tidal strain ($\sigma_{\epsilon_2} = 10^{-8}$), the $\mathrm{HE}_{11}/\mathrm{HE}_{51}$ Bell state collapses below the classical local-realism limit ($S_{\mathrm{unfilt}}^{(2)} = 1.6009 < 2$), whereas PVB dual-frame filtering restores strong Bell violation ($S_{\mathrm{PVB}}^{(2)} = 2.5613$). Better still, encoding the Bell state in the photoelastically immune $\mathrm{EH}_{11}/\mathrm{HE}_{51}$ subspace maintains near-Tsirelson entanglement ($S_{\mathrm{unfilt}}^{(2)} = 2.8274 \to S_{\mathrm{PVB}}^{(2)} = 2.82843$) at tidal strain and preserves $S_{\mathrm{unfilt}}^{(2)} = 2.7281 \to S_{\mathrm{PVB}}^{(2)} = 2.82749$ even at severe seismic strain $\sigma_{\epsilon_2} = 10^{-7}$ (while pure high-$\abs{l}$ encodings such as $\mathrm{HE}_{31}/\mathrm{HE}_{51}$ remain immune to $10^{-10}$ leakage even without filtering).
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have established a rigorous, first-principles covariant wave-optics framework for full-vector OAM eigenmodes of step-index ring-core fibers in stationary curved spacetimes and weak transverse-traceless gravitational waves, bridging Mieling's general-relativistic fiber electrodynamics~\cite{Mieling2021,Mieling2022,MielingHudelist2025} with high-dimensional structured RCF--PVB photonics~\cite{Villalba2023,AyalaPaperI,AyalaPaperII}. Solving the exact three-region $8\times 8$ Maxwell boundary problem across $\abs{l} = 0\text{--}8$ uncovered a spin--orbit splitting sign inversion between $\abs{l} = 4$ and $\abs{l} = 5$, confirmed $>95.4\%$ full-vector circular PVB coupling across all $16$ hybrid modes, and established the exact longitudinal GW phase corrections $c_1(\mu)$.
+
+Through our covariant Lorentz-reciprocity formulation (Theorem~\ref{thm:lorentz_gw}, verified to five digits against Ref.~\cite{Mieling2021}), we proved exact RCF angular-momentum selection rules (Theorem~\ref{thm:selection_rules}), discovering that the anti-aligned $\mathrm{EH}_{11}^\pm$ ($m = \pm 1$) doublet boosts direct metric quadrupole coupling by $92.4\times$ over SMF while suppressing bulk photoelasticity by $184\times$ ($\mathcal{R}_{\mathrm{EM}} = 5.09$), and that millimeter beat lengths suppress audio-band inter-order conversion by $10^{-12}\text{--}10^{-17}$ while generating a GHz--THz UHF-GW phase-matching comb ($2.72\,\mathrm{GHz}$ to $1.28\,\mathrm{THz}$). Our exact diffeomorphism boundary-cancellation theorem ($\mathcal{C}_{\mathrm{geom}} = 2\,\mathcal{C}_{\mathrm{GW}}^{(2)}$, Proposition~\ref{prop:diffeo}) resolves the mechanical-rigidity crossover between low-frequency cancellation ($\omega_g \ll \omega_{\mathrm{mech}} \approx 2\pi\times 330\,\mathrm{MHz}$) and free-falling GHz--THz activation. Finally, in stationary gravitational potentials, we proved the waveguide-dispersive sign inversion of inter-modal gravitational redshift ($\delta\Delta\phi_g(0,8) = -4.74\,\mu\mathrm{rad}$ at $50\,\mathrm{km}, \Delta h = 10\,\mathrm{m}$, Proposition~\ref{prop:dispersive_flip}), established an attenuation-optimal GRAVITES-RCF operating regime ($\mathrm{SNR} = 37.0$ at $25\,\mathrm{km}, 10\,\mathrm{m}$), quantified the five-order Wanser thermo-optic barrier ruling out LIGO-band GW detection in solid-core RCFs, and demonstrated PVB dual-frame Bell--CHSH entanglement protection under geophysical quadrupole strain. These results lay the theoretical foundation for next-generation high-dimensional OAM gravitational interferometers and mode-selective UHF-GW waveguide transducers.
+
+\begin{acknowledgments}
+AI disclosure: Portions of this work were developed with the assistance of Gemini (Google DeepMind) operating within the Antigravity IDE (accessed November 2026). The AI was used for symbolic tensor reductions, numerical verification scripting, figure formatting, and \LaTeX{} typesetting. All physical hypotheses, covariant boundary formulations, reference audits, proofs, and physical interpretations were conceived and audited by the human author, Sebasti\'an Ayala, who takes full responsibility for the integrity and accuracy of the manuscript in accordance with American Physical Society editorial policies.
+\end{acknowledgments}
+
+\section*{Data Availability}
+{\sloppy All first-principles Python solvers (\texttt{rcf\_\allowbreak vector\_\allowbreak solver.py}, \texttt{grav\_\allowbreak perturbation\_\allowbreak physics.py}, \texttt{verify\_\allowbreak all\_\allowbreak tables.py}, and \texttt{generate\_\allowbreak figures.py}), the canonical verified metrics archive (\texttt{verified\_\allowbreak metrics.json}), and one-command reproduction instructions (\texttt{README.md}) generating Figs.~1--4 and Tables~I--IV are packaged in the accompanying code archive for this manuscript.\par}
+
+\appendix
+
+\section{Explicit \texorpdfstring{$8\times 8$}{8x8} RCF Matrix, Cylindrical TT Harmonics, and Moving-Boundary Derivation}
+\label{app:matrix_integrals}
+
+\paragraph*{Real-valued $8\times 8$ step-index RCF continuity matrix.}
+With $H_z = i\widetilde{H}_z$ and natural units $c = \varepsilon_0 = \mu_0 = 1$, Maxwell's curl equations express the transverse cylindrical fields in each homogeneous region ($\kappa^2 = +p^2$ in core, $\kappa^2 = -q^2$ in claddings) as
+\begin{align}
+E_r &= \frac{i}{\kappa^2}\!\left(\beta E_z' - \frac{m k_0}{r}\widetilde{H}_z\right), \quad
+E_\phi = \frac{1}{\kappa^2}\!\left(-\frac{m\beta}{r}E_z + k_0 \widetilde{H}_z'\right), \nonumber \\
+H_r &= \frac{1}{\kappa^2}\!\left(-\beta \widetilde{H}_z' + \frac{m k_0 n^2}{r}E_z\right), \nonumber \\
+H_\phi &= \frac{i}{\kappa^2}\!\left(-\frac{m\beta}{r}\widetilde{H}_z + k_0 n^2 E_z'\right),
+\label{eq:app_transverse}
+\end{align}
+where primes denote $\dd/\dd r$. Because $E_z, \widetilde{H}_z, E_\phi, H_\phi/i$ are purely real functions of $r$, imposing their continuity across $r = r_1$ and $r = r_2$ with the exponentially scaled ansatz~\eqref{eq:rcf_longitudinal} produces a strictly real $8\times 8$ matrix $\mathbf{M}_m(n_{\mathrm{eff}})$ (implemented in \texttt{rcf\_vector\_solver.py}). Defining the logarithmic derivatives $f'_1 = q I'_{\abs{m}}(qr_1)/I_{\abs{m}}(qr_1)$ and $f'_3 = q K'_{\abs{m}}(qr_2)/K_{\abs{m}}(qr_2)$ (computed without overflow via exponentially scaled modified Bessel ratios $I'_{\abs{m}}/I_{\abs{m}} = [I_{\abs{m}-1}^e + I_{\abs{m}+1}^e]/(2I_{\abs{m}}^e)$ and $K'_{\abs{m}}/K_{\abs{m}} = -[K_{\abs{m}-1}^e + K_{\abs{m}+1}^e]/(2K_{\abs{m}}^e)$), the eigenmodes are extracted by root bracketing of $\det\mathbf{M}_m(n_{\mathrm{eff}}) = 0$ via Brent's method to $10^{-14}$ tolerance, followed by right-singular-vector nullspace extraction with verified residuals $\norm{\mathbf{M}_m\mathbf{x}}_2 \le 3.4\times 10^{-7}$.
+
+\paragraph*{Cylindrical harmonic decomposition of $\mathbf{h}^{\mathrm{TT}}$.}
+Rotating the symmetric traceless Cartesian tensor $\mathbf{h}^{\mathrm{TT}}$ of Eq.~\eqref{eq:tt_matrix} into the local cylindrical triad $(\hat{\mathbf{r}}, \hat{\boldsymbol{\phi}}, \hat{\mathbf{z}})$ via $\mathbf{R}(\phi)$ yields the exact finite Fourier expansion
+\begin{align}
+\mathbf{h}_{\mathrm{cyl}}^{\mathrm{TT}}(\phi) &= h_{zz}^{\mathrm{TT}}\,\mathbf{T}^{(0)} + \tfrac{1}{2}q_{+2} e^{-2i\phi}\mathbf{T}^{(+2)} + \tfrac{1}{2}q_{-2} e^{+2i\phi}\mathbf{T}^{(-2)} \nonumber \\
+&\quad + \tfrac{1}{2}v_{+1} e^{-i\phi}\mathbf{T}^{(+1)} + \tfrac{1}{2}v_{-1} e^{+i\phi}\mathbf{T}^{(-1)},
+\label{eq:app_hcyl}
+\end{align}
+where $\mathbf{T}^{(0)} = \operatorname{diag}(-\frac{1}{2}, -\frac{1}{2}, 1)$ (using $h_{xx}^{\mathrm{TT}} + h_{yy}^{\mathrm{TT}} = -h_{zz}^{\mathrm{TT}}$),
+\begin{equation}
+\mathbf{T}^{(\pm 2)} = \begin{pmatrix} 1 & \pm i & 0 \\ \pm i & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}, \qquad
+\mathbf{T}^{(\pm 1)} = \begin{pmatrix} 0 & 0 & 1 \\ 0 & 0 & \pm i \\ 1 & \pm i & 0 \end{pmatrix},
+\label{eq:app_T_mats}
+\end{equation}
+and the angular GW amplitudes are $q_{\pm 2} = \frac{1}{2}(h_{xx}^{\mathrm{TT}} - h_{yy}^{\mathrm{TT}}) \mp i h_{xy}^{\mathrm{TT}}$ and $v_{\pm 1} = h_{xz}^{\mathrm{TT}} \mp i h_{yz}^{\mathrm{TT}}$. Substituting Eq.~\eqref{eq:app_hcyl} into Eq.~\eqref{eq:kappa_gw_exact} and performing the azimuthal integral $\int_0^{2\pi} e^{i(m_\nu - m_\mu \mp k)\phi}\,\dd\phi = 2\pi\delta_{m_\mu - m_\nu, \mp k}$ (noting $\mathbf{E}_\mu^* \propto e^{-im_\mu\phi}$ and $P_\mu = \pi\mathcal{P}_\mu = \pi$) immediately yields Eqs.~\eqref{eq:dbeta_c1}--\eqref{eq:C1_gw_integral} of Theorem~\ref{thm:lorentz_gw}.
+
+\paragraph*{Johnson moving-boundary ellipticity integral.}
+For an infinitesimal radial shift $\delta r_a(\phi) = r_a \epsilon_2\cos(2\phi) = \frac{1}{2}r_a\epsilon_2(e^{2i\phi} + e^{-2i\phi})$ of interface $a \in \{1,2\}$ separating inner permittivity $\varepsilon_{\mathrm{in}}^{(a)}$ from outer permittivity $\varepsilon_{\mathrm{out}}^{(a)}$, Johnson \emph{et al.} (Eq.~(9) of Ref.~\cite{Johnson2002}) proved that the exact first-order Maxwell boundary perturbation in a cylindrical waveguide is
+\begin{align}
+\kappa_{\mu\nu}^{\mathrm{geom}} &= \frac{\omega}{4\sqrt{P_\mu P_\nu}}\sum_{a=1}^2 \int_0^{2\pi} \delta r_a(\phi)\,r_a \Big[\Delta\varepsilon_a\big(\mathbf{E}_{\mu,\parallel}^*\cdot\mathbf{E}_{\nu,\parallel}\big) \nonumber \\
+&\qquad\qquad\qquad\qquad - \Delta(\varepsilon_a^{-1})\,D_{\mu r}^* D_{\nu r}\Big]_{r=r_a}\dd\phi,
+\label{eq:app_johnson}
+\end{align}
+where $\Delta\varepsilon_a = \varepsilon_{\mathrm{in}}^{(a)} - \varepsilon_{\mathrm{out}}^{(a)}$, $\Delta(\varepsilon_a^{-1}) = (\varepsilon_{\mathrm{in}}^{(a)})^{-1} - (\varepsilon_{\mathrm{out}}^{(a)})^{-1}$, and $\mathbf{E}_\parallel = (E_\phi, E_z)$ and $D_r = \varepsilon_0 n^2 E_r$ are strictly continuous across $r = r_a$. Evaluating the azimuthal integral for $m_\mu - m_\nu = \pm 2$ produces $\int_0^{2\pi} \frac{1}{2}(e^{2i\phi}+e^{-2i\phi}) e^{\mp 2i\phi}\,\dd\phi = \pi$, canceling $P_\mu = \pi$ and yielding Eq.~\eqref{eq:C_geom_exact} identically.
+
+\bibliography{references}
+
+\end{document}
