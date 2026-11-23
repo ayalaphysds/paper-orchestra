@@ -1,0 +1,371 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.78in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{amsmath,bm,mathtools}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy]{hyperref}
+
+\definecolor{navy}{RGB}{20,60,110}
+\definecolor{tealdark}{RGB}{15,100,90}
+\definecolor{amberdark}{RGB}{155,85,10}
+\definecolor{crimson}{RGB}{150,35,35}
+\definecolor{softblue}{RGB}{240,245,252}
+\definecolor{softgreen}{RGB}{238,249,245}
+\definecolor{softamber}{RGB}{254,248,236}
+\definecolor{softred}{RGB}{253,242,242}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Paper with Marco --- Wormhole Feasibility Analysis}}
+\fancyhead[R]{\small\textit{Hermiticity \& Weyl Ordering on Maldacena--Milekhin--Popov (2023)}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{verdictbox}[1][]{
+  colback=softgreen, colframe=tealdark, fonttitle=\bfseries,
+  title={#1}, arc=2pt, boxrule=0.8pt, left=7pt, right=7pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{theorembox}[1][]{
+  colback=softblue, colframe=navy, fonttitle=\bfseries,
+  title={#1}, arc=2pt, boxrule=0.8pt, left=7pt, right=7pt, top=5pt, bottom=5pt
+}
+\newtcolorbox{cautionbox}[1][]{
+  colback=softamber, colframe=amberdark, fonttitle=\bfseries,
+  title={#1}, arc=2pt, boxrule=0.8pt, left=7pt, right=7pt, top=5pt, bottom=5pt
+}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pd}{\partial}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\braket}[2]{\langle #1|#2\rangle}
+\newcommand{\Order}[1]{\mathcal{O}\!\left(#1\right)}
+\newcommand{\LB}{\Delta_{\mathrm{LB}}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+
+\title{\vspace{-1.0cm}\textbf{Feasibility Analysis: Quantum Hamiltonian Hermiticity and Weyl Operator Ordering in the Maldacena--Milekhin--Popov Traversable Wormhole}}
+\author{Sebasti\'an Ayala \& Marco Rivera Tapia\\
+\small\textit{Research Project Companion Report --- Paper with Marco}}
+\date{November 23, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We present a rigorous technical feasibility study for developing a Q1 research article extending Maldacena, Milekhin, and Popov's four-dimensional traversable wormhole solution [\textit{Class.\ Quantum Grav.}\ \textbf{40}, 155016 (2023)] to first-quantized quantum-mechanical and relativistic-wave dynamics of probe particles traversing the throat. We resolve the two foundational quantization questions raised for the project: \textbf{(1) Hermiticity and the choice of inner product}---comparing the usual flat Lebesgue measure, the conserved relativistic inner products (Dirac vs.\ Klein--Gordon), and spatial diffeomorphism invariance---and \textbf{(2) operator ordering and the Weyl quantization convention}---comparing flat-space Weyl, Born--Jordan, Rivier, covariant DeWitt/Laplace--Beltrami, Klein--Gordon, and Foldy--Wouthuysen Dirac prescriptions. Every geometric curvature, spin-connection term, Hermiticity defect, unitary similarity map, and ordering potential is derived explicitly on the Maldacena--Milekhin--Popov metric and verified symbolically with SymPy (\texttt{verify\_wormhole\_quantization.py}, 4/4 suites passed). We conclude with a clear \textbf{GO verdict} and two concrete, publication-ready research tracks that turn these subtleties into original, publishable results.
+\end{abstract}
+
+\begin{verdictbox}[Executive Feasibility Verdict: \textbf{GO} (High Feasibility, Sharp Publishable Niche)]
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Question 1 (Hermiticity \& Inner Product) --- Fully Resolved:} The ``usual flat'', ``relativistic'', and ``diffeomorphism-invariant'' inner products are \emph{not} contradictory: they are connected by an exact unitary map $\tilde{\psi} = W^{1/2}\psi$, \emph{provided} the invariant weight $W$ matches the particle's conserved relativistic current:
+  \[
+    W_{\mathrm{Dirac}} = \sqrt{\gamma}\quad (\text{spin-}\tfrac{1}{2}), \qquad
+    W_{\mathrm{KG}} = \frac{\sqrt{\gamma}}{N}\quad (\text{spin-0, on positive-frequency }\mathcal{H}_+),
+  \]
+  and \emph{never} the 4D determinant $\sqrt{-g} = N\sqrt{\gamma}$, which breaks Dirac Hermiticity by $+i(N'/\sqrt{B})\alpha^{\hat{1}}$ across the wormhole throat! Remarkably, Maldacena \emph{et al.}'s own Appendix~C rescaling $\chi = e^{-\sigma/2} R^{-1}\psi\otimes\eta$ [Eq.~(C.15)] is \emph{precisely} this unitary map $\gamma^{-1/4}$ to the flat inner product.
+  \item \textbf{Question 2 (Weyl Ordering Convention) --- Fully Resolved:} Ad-hoc flat-space Weyl ordering $\{N\gamma^{uu}p_u^2\}_W$ is \textbf{not coordinate-invariant}: applying it in global throat coordinates $\rho$ generates a spurious potential $(-\frac{1}{2}+\frac{1}{2}\sech^2(s/r_e))\frac{\hbar^2}{2mr_e^2}N(s)$ relative to proper distance $s$. However, we prove a \textbf{Universal Tortoise--Proper Weyl Duality Theorem}: flat Weyl ordering in Maldacena's tortoise coordinate $x$ ($\dd x = \dd s/N$) is unitarily \emph{identical} to flat Weyl ordering in proper distance $s$, and \emph{both} equal the exact $\Order{1/m}$ Foldy--Wouthuysen reduction of the curved-space Dirac Hamiltonian! Best practice for a Q1 manuscript is \textbf{top-down derivation from the covariant Dirac (or Klein--Gordon) action}, which fixes operator ordering uniquely from first principles.
+  \item \textbf{Physical Caveat to Respect (Maldacena Sec.~5.4):} In the minimal $N_f = 1$ wormhole, probe energies must obey $E_{\mathrm{gap}} \sim 1/\ell \lesssim E \ll |E_{\mathrm{min}}| \sim 1/(q l_p) \sim 1/r_e$ to avoid collapsing the throat into horizons. Massive probes with $m r_e \gtrsim 1$ therefore require either the \textbf{large-$N_f$ / Standard Model ($N_f = 54$) regime} of Maldacena Sec.~7--8 ($|E_{\mathrm{min}}| \propto N_f^2/(q l_p)$) or wave-regime probes ($\lambda \gtrsim r_e$), where the ordering/curvature terms $\Order{\hbar^2/(m r_e^2)}$ become cleanly observable.
+\end{enumerate}
+\end{verdictbox}
+
+\tableofcontents
+\vspace{0.3em}
+
+% ============================================================================
+\section{Background Geometry of the Maldacena--Milekhin--Popov (2023) Wormhole}
+% ============================================================================
+Maldacena, Milekhin, and Popov [\textit{Class.\ Quantum Grav.}\ \textbf{40}, 155016 (2023), hereafter \textbf{MMP}] construct a four-dimensional traversable wormhole in Einstein--Maxwell theory coupled to massless charged fermions (action MMP Eq.~(2.1), with magnetic flux $q \gg 1$, gauge coupling $g$, Planck length $l_p = \sqrt{G_N}$, and extremal radius $r_e = \sqrt{\pi}\,q\,l_p/g$). Crucially for quantum mechanics, the static geometry is \textbf{globally horizonless} and possesses an exact \textbf{global timelike Killing vector} $\partial_t$ across three matched regions:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Wormhole Throat ($\mathrm{AdS}_2 \times S^2$ + $\Order{\alpha}$ Quantum Backreaction, MMP Eqs.~(5.18), (5.34), (B.5)):}
+  \begin{equation}
+    \dd s^2 = r_e^2\left[ -(1 + \rho^2 + \gamma(\rho))\,\dd\tau^2 + \frac{\dd\rho^2}{1 + \rho^2 + \gamma(\rho)} + (1 + \phi(\rho))(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2) \right],
+    \qquad \tau = \frac{t}{\ell},
+    \label{eq:mmp_throat}
+  \end{equation}
+  where $\ell = 16 r_e^3/(G_N q N_f) \propto (q^2/N_f)l_p$ sets the transit time $\Delta t_{\mathrm{throat}} \approx \pi\ell$ and throat energy gap $E_{\mathrm{gap}} \sim 1/\ell$ [MMP Eq.~(5.21)], $\alpha = q G_N/(4\pi r_e^2) = g^2/(4\pi^2 q) \ll 1$, and the Casimir backreaction functions satisfy MMP Eqs.~(5.36) and~(B.4):
+  \begin{equation}
+    \phi(\rho) = \alpha(1 + \rho\arctan\rho), \qquad
+    \gamma(\rho) = -\alpha\bigl[\rho^2 + \rho(3+\rho^2)\arctan\rho - \ln(1+\rho^2)\bigr].
+    \label{eq:mmp_back}
+  \end{equation}
+  In the \textbf{conformal/tortoise chart} [MMP Eqs.~(2.12), (C.10)], $\dd s^2 = e^{2\sigma(x)}(-\dd t^2 + \dd x^2) + R^2(x)\,\dd\Omega^2$ with monopole gauge field $A = \frac{q}{2}\cos\theta\,\dd\varphi$. At leading $\mathrm{AdS}_2 \times S^2$ order ($\alpha \to 0$), setting $\rho = \tan(x/\ell) = \sinh(s/r_e)$ maps the throat smoothly onto $x \in (-\frac{\pi\ell}{2}, +\frac{\pi\ell}{2})$ and proper radial distance $s \in (-\infty,+\infty)$:
+  \begin{equation}
+    N(s) = \frac{r_e}{\ell}\cosh\!\left(\frac{s}{r_e}\right) = \frac{r_e}{\ell\cos(x/\ell)} = \frac{r_e}{\ell}\sqrt{1+\rho^2},
+    \qquad
+    \dd s^2_{\mathrm{AdS}_2\times S^2} = -N(s)^2\,\dd t^2 + \dd s^2 + r_e^2\,\dd\Omega^2.
+    \label{eq:mmp_proper}
+  \end{equation}
+  \item \textbf{Mouth / Near-Extremal Sub-Extremal Reissner--Nordstr\"om Region [MMP Eqs.~(5.32)--(5.33)]:}
+  \begin{equation}
+    \dd s^2 = -A(r)\,\dd t^2 + \frac{\dd r^2}{A(r)} + r^2(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2),
+    \qquad A(r) = \left(1 - \frac{r_e}{r}\right)^2 - \frac{2\varepsilon}{r}, \quad \varepsilon = G_N M - r_e < 0.
+    \label{eq:mmp_mouth}
+  \end{equation}
+  \item \textbf{Rotating Exterior Region [MMP Sec.~6.1 \& Eq.~(G.30)]:} To prevent mouth merger, the two oppositely charged mouths orbit at Kepler frequency $\Omega = 2\sqrt{r_e/d^3} \ll 1/\ell$, adding a stationary shift vector $N_i \propto \Omega$ ($\dd s^2 \supset 2\Omega\,\dd t(z\,\dd x - x\,\dd z)$) and an Unruh-like temperature $T \sim \Omega \ll E_{\mathrm{gap}}$.
+\end{enumerate}
+
+\subsection{Exact 4D vs.\ 3D Curvature Audit (SymPy Suite~[1])}
+A decisive geometric property of the MMP wormhole---directly controlling operator-ordering curvature terms in Question~2---is the sharp contrast between its 4D spacetime Ricci scalar $R^{(4)}$ and the 3D Ricci scalar $R^{(3)}$ of constant-$t$ spatial slices $\Sigma_t$ (verified symbolically in \texttt{verify\_wormhole\_quantization.py}):
+\begin{align}
+  \text{Leading }\mathrm{AdS}_2\times S^2\text{ throat:} \quad & R^{(4)} = 0, & R^{(3)} &= +\frac{2}{r_e^2}, \label{eq:R_ads2}\\
+  \text{Backreacted throat }\Order{\alpha}\text{:} \quad & R^{(4)} = 0 + \Order{\alpha^2}, & R^{(3)}(\rho) &= \frac{2}{r_e^2}\left[1 - \alpha\!\left(2 + 2\rho\arctan\rho + \frac{1}{1+\rho^2}\right)\right] + \Order{\alpha^2}, \label{eq:R_back}\\
+  \text{Sub-extremal RN mouth:} \quad & R^{(4)} = 0, & R^{(3)}(r) &= \frac{2 r_e^2}{r^4} \quad \bigl(\to 2/r_e^2 \text{ at } r = r_e\bigr). \label{eq:R_mouth}
+\end{align}
+\textbf{Physical significance:} Because the Maxwell tensor and the 2D traceless Casimir source $\hat{T}_{\alpha\beta}$ [MMP Eq.~(5.27)] are traceless, \textbf{$R^{(4)} = 0$ identically throughout the mouth and the $\Order{\alpha}$-backreacted throat}. Consequently, 4D non-minimal curvature couplings $\xi R^{(4)}$ vanish identically through $\Order{\alpha}$, whereas any 3D spatial quantization scheme (DeWitt/Fulling) sees a large, strictly positive 3D curvature $R^{(3)} = +2/r_e^2$! In addition, the throat lapse $N(s) = \frac{r_e}{\ell}\cosh(s/r_e)$ satisfies two remarkably clean identities on $\Sigma_t$:
+\begin{equation}
+  \frac{\LB N}{N} = +\frac{1}{r_e^2} = \text{const.}, \qquad
+  \frac{\abs{\nabla N}^2}{N^2} = \frac{1}{r_e^2}\tanh^2\!\left(\frac{s}{r_e}\right) = \frac{1}{r_e^2}\!\left[1 - \sech^2\!\left(\frac{s}{r_e}\right)\right].
+  \label{eq:lapse_ids}
+\end{equation}
+
+% ============================================================================
+\section{Question 1: Hamiltonian Hermiticity and the Choice of Inner Product}
+% ============================================================================
+In an ADM $3+1$ decomposition of a static spacetime, $\dd s^2 = -N^2 \dd t^2 + \gamma_{ij}\,\dd x^i \dd x^j$ (with $\sqrt{-g} = N\sqrt{\gamma}$), consider a general diagonal chart covering all four MMP coordinate systems ($\rho$, $x$, $s$, $r$):
+\begin{equation}
+  \dd s^2 = -N(r)^2\,\dd t^2 + B(r)\,\dd r^2 + R(r)^2(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2),
+  \qquad \sqrt{\gamma} = \sqrt{B}\,R^2\sin\theta,
+  \qquad \sqrt{-g} = N\sqrt{B}\,R^2\sin\theta.
+  \label{eq:diag_adm}
+\end{equation}
+For any positive weight function $W(\mathbf{x})$, the weighted $L^2(\Sigma_t, W\,\dd^3x)$ inner product is $\braket{\psi_1}{\psi_2}_W = \int_{\Sigma_t} \psi_1^\dagger \psi_2\,W(\mathbf{x})\,\dd^3x$. Asking whether $\hat{H}$ must be Hermitian under (i)~the \emph{usual flat inner product} ($W = 1$), (ii)~the \emph{relativistic inner product}, or (iii)~a \emph{diffeomorphism-invariant measure} requires separating \textbf{spin-$\frac{1}{2}$ (Dirac)} from \textbf{spin-0 (Klein--Gordon)}, because their conserved relativistic currents select \emph{different} invariant measures.
+
+\subsection{Spin-1/2 (Dirac Fermion): Exact Proof of Hermiticity and Unitary Equivalence}
+From the covariant Dirac action [MMP Eq.~(2.1)], $I_D = \int \dd^4x\sqrt{-g}\,\bar{\chi}[i\gamma^\mu(\nabla_\mu - i A_\mu) - m]\chi$, the conserved vector current $J^\mu = \bar{\chi}\gamma^\mu\chi$ ($\nabla_\mu J^\mu = 0$) defines the unique positive-definite, diffeomorphism- and local-Lorentz-invariant relativistic inner product on a spacelike slice $\Sigma_t$ with future-directed unit normal $n_\mu = (-N, \mathbf{0})$:
+\begin{equation}
+  \braket{\chi_1}{\chi_2}_{\mathrm{Dirac}}
+  = \int_{\Sigma_t} \bar{\chi}_1 \gamma^\mu \chi_2 \,(-n_\mu)\sqrt{\gamma}\,\dd^3x
+  = \int_{\Sigma_t} \chi_1^\dagger \left(\gamma^{\hat{0}}\gamma^\mu(-n_\mu)\right)\chi_2 \sqrt{\gamma}\,\dd^3x
+  \;\overset{\text{Schwinger gauge}}{=\!=\!=\!=\!=\!=\!=\!=}\;
+  \int_{\Sigma_t} \chi_1^\dagger \chi_2\,\sqrt{\gamma}\,\dd^3x.
+  \label{eq:dirac_ip}
+\end{equation}
+Notice why the measure is \textbf{$\sqrt{\gamma}\,\dd^3x$ and NOT $\sqrt{-g}\,\dd^3x$}: in the time-gauge (Schwinger) tetrad $e^{\hat{0}}_\mu = N\delta^0_\mu$ (used in MMP Eq.~(C.11)), $\gamma^0 = N^{-1}\gamma^{\hat{0}}$, so the lapse factor $N$ in $\sqrt{-g} = N\sqrt{\gamma}$ cancels identically against $N^{-1}$ in $\gamma^0$.
+
+Writing the curved Dirac equation $[i\gamma^\mu(\partial_\mu + \Gamma_\mu - i A_\mu) - m]\chi = 0$ in Schrödinger form $i\partial_t\chi = \hat{H}_D^{\mathrm{cov}}\chi$ for the general static metric~\eqref{eq:diag_adm}, SymPy Suite~[2] derives the exact spin-connection matrix $\Gamma_\mu = -\frac{1}{4}\omega_{\mu,\hat{a}\hat{b}}\gamma^{\hat{a}}\gamma^{\hat{b}}$ (with $\{\gamma^{\hat{a}},\gamma^{\hat{b}}\} = -2\eta^{\hat{a}\hat{b}}$) and yields:
+\begin{equation}
+  \hat{H}_D^{\mathrm{cov}} = -i\frac{N}{\sqrt{B}}\alpha^{\hat{1}}\!\left(\partial_r + \frac{N'}{2N} + \frac{R'}{R}\right)
+  -i\frac{N}{R}\alpha^{\hat{2}}\!\left(\partial_\theta + \frac{1}{2}\cot\theta\right)
+  -i\frac{N}{R\sin\theta}\alpha^{\hat{3}}(\partial_\varphi - i A_\varphi) + N\beta m.
+  \label{eq:HD_cov}
+\end{equation}
+(\textit{Audit note on MMP Appendix~C:} Specializing Eq.~\eqref{eq:HD_cov} to MMP's conformal chart $N = \sqrt{B} = e^\sigma$ reproduces MMP Eq.~(C.14) identically, while catching a minor print typo in MMP Eq.~(C.14), where $\frac{1}{2}\rho'$ was printed in place of $\frac{1}{2}\sigma'$.)
+
+Checking the formal adjoint $\hat{H}_D^{\mathrm{cov},\dagger_W}$ with respect to any weight $W(r,\theta)$ (SymPy Suite~[2]) establishes three sharp results:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Relativistic invariant measure $W = \sqrt{\gamma} = \sqrt{B}\,R^2\sin\theta$:}
+  $\hat{H}_D^{\mathrm{cov}} - \hat{H}_D^{\mathrm{cov},\dagger_{\sqrt{\gamma}}} = \mathbf{0}$ identically! $\hat{H}_D^{\mathrm{cov}}$ is \textbf{strictly Hermitian} (and probability $\int \chi^\dagger\chi\sqrt{\gamma}\,\dd^3x$ is conserved).
+  \item \textbf{Naive flat measure $W = 1$:} $\hat{H}_D^{\mathrm{cov}}$ is \textbf{NOT Hermitian}; its anti-Hermitian defect is proportional to $\partial_r(N/\sqrt{B})$ and $\partial_\theta(N/R)$, violating unitarity and producing spurious complex energies.
+  \item \textbf{4D volume measure $W = \sqrt{-g} = N\sqrt{\gamma}$:} $\hat{H}_D^{\mathrm{cov}}$ is \textbf{ALSO NOT Hermitian}! Its exact anti-Hermitian defect is
+  \begin{equation}
+    \hat{H}_D^{\mathrm{cov}} - \hat{H}_D^{\mathrm{cov},\dagger_{\sqrt{-g}}} = +i\,\frac{N'(r)}{\sqrt{B(r)}}\,\alpha^{\hat{1}} \neq 0.
+    \label{eq:g4_defect}
+  \end{equation}
+  Because $N(\rho)$ varies by a factor $\sim \ell/r_e \sim q \gg 1$ across the MMP throat, using $\sqrt{-g}$ instead of $\sqrt{\gamma}$ is a catastrophic error.
+\end{enumerate}
+
+\begin{theorembox}[Unitary Equivalence Theorem (Parker 1980; Obukhov 2001; Gorbatenko--Neznamov 2010)]
+Define the half-density spinor $\tilde{\chi} \equiv \gamma^{1/4}\chi$, which is an exact isometry $L^2(\Sigma_t,\sqrt{\gamma}\,\dd^3x) \to L^2(\mathbb{R}^3,\dd^3x)$ mapping the relativistic invariant Dirac inner product directly onto the \textbf{usual flat inner product} $\braket{\tilde{\chi}_1}{\tilde{\chi}_2}_{\mathrm{flat}} = \int \tilde{\chi}_1^\dagger \tilde{\chi}_2\,\dd^3x$. Under this similarity transformation, the flat-Hermitian Dirac Hamiltonian is (verified to zero residual in SymPy Suite~[2]):
+\begin{equation}
+  \hat{H}_D^{\mathrm{flat}} \equiv \gamma^{1/4}\hat{H}_D^{\mathrm{cov}}\gamma^{-1/4}
+  = \frac{1}{2}\!\left\{\frac{N}{\sqrt{B}}\,\alpha^{\hat{1}},\, \hat{p}_r\right\}_{\!+}
+  + \frac{N}{R}\,\alpha^{\hat{2}}\hat{p}_\theta
+  + \frac{N}{R\sin\theta}\,\alpha^{\hat{3}}(\hat{p}_\varphi - A_\varphi) + N\beta m,
+  \label{eq:HD_flat}
+\end{equation}
+where $\hat{p}_j = -i\hbar\partial_j$ and $\{A,B\}_+ \equiv AB + BA$. \textbf{Every spin-connection term in~\eqref{eq:HD_cov} collapses automatically into the exact flat-space Weyl anticommutator!} Furthermore, in MMP's conformal chart ($N = \sqrt{B} = e^\sigma$), $\gamma^{-1/4} = e^{-\sigma/2} R^{-1} (\sin\theta)^{-1/2}$ is \emph{precisely} MMP's own rescaling ansatz Eq.~(C.15)!
+\end{theorembox}
+
+\subsection{Spin-0 (Klein--Gordon Scalar): Indefinite vs.\ Positive-Definite Relativistic Inner Products}
+For a spin-0 probe obeying $(\Box_g - m^2 - \xi R^{(4)})\Phi = 0$, the conserved current $J_\mu^{\mathrm{KG}} = i(\Phi_1^*\partial_\mu\Phi_2 - (\partial_\mu\Phi_1^*)\Phi_2)$ yields the Klein--Gordon sesquilinear form on $\Sigma_t$:
+\begin{equation}
+  \braket{\Phi_1}{\Phi_2}_{\mathrm{KG}} = i\int_{\Sigma_t} \bigl(\Phi_1^*\partial_t\Phi_2 - (\partial_t\Phi_1^*)\Phi_2\bigr)\,w_{\mathrm{KG}}(\mathbf{x})\,\dd^3x,
+  \qquad w_{\mathrm{KG}}(\mathbf{x}) \equiv \frac{\sqrt{\gamma}}{N}.
+  \label{eq:kg_ip}
+\end{equation}
+Casting the Klein--Gordon equation into $\partial_t^2\Phi = -\hat{D}\Phi$ gives the spatial operator
+\begin{equation}
+  \hat{D} = -\frac{N}{\sqrt{\gamma}}\,\partial_i\!\left(N\sqrt{\gamma}\,\gamma^{ij}\partial_j\right) + N^2\bigl(m^2 + \xi R^{(4)}\bigr).
+  \label{eq:D_KG}
+\end{equation}
+SymPy Suite~[3] proves that $\hat{D}$ is \textbf{strictly self-adjoint and positive-definite under $w_{\mathrm{KG}} = \sqrt{\gamma}/N$}, whereas under the spatial measure $\sqrt{\gamma}$ it fails self-adjointness by a skew term $+N'(r)P_r(u_1 u_2' - u_1' u_2) \neq 0$! Because the MMP wormhole has \textbf{no horizon}, the global timelike Killing vector $\partial_t$ globally splits positive- and negative-frequency subspaces; on $\mathcal{H}_+$ ($i\partial_t\Phi = +\hat{H}_{\mathrm{KG}}\Phi$ with $\hat{H}_{\mathrm{KG}} = \hat{D}^{1/2}$), Eq.~\eqref{eq:kg_ip} becomes the \textbf{strictly positive-definite relativistic inner product} (Mostafazadeh 2003, 2006)
+\begin{equation}
+  \braket{\Phi_1}{\Phi_2}_{\mathrm{KG},+} = 2\int_{\Sigma_t} \Phi_1^*(\hat{D}^{1/2}\Phi_2)\,\frac{\sqrt{\gamma}}{N}\,\dd^3x,
+\end{equation}
+which maps unitarily onto the usual flat $L^2(\dd^3x)$ inner product via the Newton--Wigner / Mostafazadeh half-density $\Psi_{\mathrm{NW}} \equiv (\sqrt{\gamma}/N)^{1/2}\hat{D}^{1/4}\Phi$ (or onto $L^2(\Sigma_t,\sqrt{\gamma}\,\dd^3x)$ via $\psi_\gamma \equiv N^{-1/2}\Phi$, giving $\hat{D}_\gamma = N^{-1/2}\hat{D}N^{1/2}$).
+
+\textbf{Miracle in MMP tortoise coordinates:} In MMP's conformal coordinate $x \in (-\frac{\pi\ell}{2}, +\frac{\pi\ell}{2})$ at leading $\mathrm{AdS}_2\times S^2$ order, $w_{\mathrm{KG}} = R^2\sin\theta = r_e^2\sin\theta$ is \textbf{completely independent of $x$}, so the radial Klein--Gordon equation reduces directly to the \textbf{exact P\"oschl--Teller operator} (SymPy Suite~[3]):
+\begin{equation}
+  \left[-\frac{\dd^2}{\dd x^2} + \frac{m^2 r_e^2 + l(l+1)}{\ell^2 \cos^2(x/\ell)}\right] u_{l}(x) = \omega^2 u_l(x),
+  \qquad \omega_n = \frac{1}{\ell}\!\left(n + \frac{1}{2} + \sqrt{\frac{1}{4} + m^2 r_e^2 + l(l+1)}\right),
+  \label{eq:PT_throat}
+\end{equation}
+quantitatively reproducing MMP's throat energy gap $E_{\mathrm{gap}} \sim 1/\ell$ [Eq.~(5.21)] from first principles!
+
+\subsection{Side-by-Side Comparison of Inner Products on the MMP Throat}
+Table~\ref{tab:inner_products} summarizes all four candidate measures across the MMP coordinate charts, illustrating why an inconsistent choice breaks Hermiticity by a factor $N(\rho)/N(0) \sim \ell/r_e \sim q \gg 1$ (see also Fig.~\ref{fig:mmp_comparison}(b)).
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of inner-product measures across MMP throat coordinates ($\alpha = 0$) and mouth ($r$).}
+\label{tab:inner_products}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Inner Product / Measure} & \textbf{Throat ($\rho$)} & \textbf{Tortoise ($x$)} & \textbf{Proper ($s$)} & \textbf{Mouth ($r$)} \\
+\midrule
+Flat Lebesgue ($W = 1$) & $1$ & $1$ & $1$ & $1$ \\
+Spatial invariant / Dirac ($W = \sqrt{\gamma}$) & $r_e^3\sin\theta\,(1+\rho^2)^{-1/2}$ & $\frac{r_e^3\sin\theta}{\ell\cos(x/\ell)}$ & $r_e^2\sin\theta$ & $r^2\sin\theta\,A(r)^{-1/2}$ \\
+Relativistic KG ($W = \sqrt{\gamma}/N$) & $\ell r_e^2\sin\theta\,(1+\rho^2)^{-1}$ & $r_e^2\sin\theta$ & $\frac{\ell r_e\sin\theta}{\cosh(s/r_e)}$ & $r^2\sin\theta\,A(r)^{-1}$ \\
+4D volume ($W = \sqrt{-g} = N\sqrt{\gamma}$) & $\frac{r_e^4}{\ell}\sin\theta$ & $\frac{r_e^4\sin\theta}{\ell^2\cos^2(x/\ell)}$ & $\frac{r_e^3}{\ell}\cosh(s/r_e)\sin\theta$ & $r^2\sin\theta$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cautionbox}[Operational Rule for Question 1 (Eliminating All Ambiguity)]
+\textbf{Never} postulate Hermiticity under a disconnected measure. Instead:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt]
+  \item For a \textbf{Dirac fermion} (or non-relativistic Schrödinger/FW limit), work in the \textbf{relativistic diffeomorphism-invariant inner product} $\braket{\chi_1}{\chi_2}_{\sqrt{\gamma}} = \int \chi_1^\dagger\chi_2\sqrt{\gamma}\,\dd^3x$, \emph{or equivalently} pass to the \textbf{usual flat inner product} via the exact unitary map $\tilde{\chi} = \gamma^{1/4}\chi$, $\hat{H}_{\mathrm{flat}} = \gamma^{1/4}\hat{H}_{\mathrm{cov}}\gamma^{-1/4}$. Both yield identical spectra, S-matrices, and transition probabilities.
+  \item For a \textbf{Klein--Gordon scalar}, use $\braket{\Phi_1}{\Phi_2}_{\mathrm{KG},+}$ with weight $\sqrt{\gamma}/N$ (or map unitarily to $\sqrt{\gamma}$ via $\psi_\gamma = N^{-1/2}\Phi$ before expanding $\hat{H}_{\mathrm{KG}} = \hat{D}_\gamma^{1/2}$ in $1/c^2$).
+  \item For \textbf{rotating mouths} [MMP Sec.~6.1, Eq.~(G.30)], inside the light cylinder $r \ll 1/\Omega$, the stationary shift $N_i$ adds the strictly Hermitian gravitomagnetic/Coriolis term $-\boldsymbol{\Omega}\cdot(\hat{\mathbf{L}}+\hat{\mathbf{S}})$ with respect to the exact same $\sqrt{\gamma}$ measure.
+\end{itemize}
+\end{cautionbox}
+
+% ============================================================================
+\section{Question 2: Operator Ordering and Choice of Weyl Convention}
+% ============================================================================
+The classical relativistic Hamiltonian of a particle of mass $m$ in a static metric~\eqref{eq:diag_adm} is
+\begin{equation}
+  H_{\mathrm{cl}}(\mathbf{x},\mathbf{p}) = N(\mathbf{x})\sqrt{m^2 c^4 + c^2\gamma^{ij}(\mathbf{x})p_i p_j}
+  = N(\mathbf{x})\,m c^2 + \frac{1}{2m}\,N(\mathbf{x})\,\gamma^{ij}(\mathbf{x}) p_i p_j + \Order{c^{-2}}.
+  \label{eq:Hcl}
+\end{equation}
+Upon canonical quantization $p_j \mapsto \hat{p}_j = -i\hbar\partial_j$, the metric functions $N(\mathbf{x})$ and $\gamma^{ij}(\mathbf{x})$ fail to commute with $\hat{p}_j$. Question~2 asks which \textbf{Weyl convention} should govern this ordering. We audit all candidate prescriptions symbolically (SymPy Suite~[4]) and reveal two fundamental theorems on the MMP throat.
+
+\subsection{Flat-Space Polynomial Orderings and Proof of Coordinate Non-Invariance}
+In any 1D coordinate $u$ with flat inner product $L^2(\dd u)$ and classical monomial $h(u)p_u^2$ (where $h(u) \equiv N(u)\gamma^{uu}(u)$), the standard flat-space symmetric orderings all reduce to the divergence operator $\hat{p}_u h(u)\hat{p}_u = -\hbar^2\partial_u(h\partial_u)$ plus an explicit second-derivative potential (SymPy Suite~[4]):
+\begin{align}
+  \text{Standard Weyl (McCoy 1932):}\quad & \frac{1}{4}\bigl(h\hat{p}^2 + 2\hat{p}h\hat{p} + \hat{p}^2 h\bigr) = \hat{p}h\hat{p} - \frac{\hbar^2}{4}h'', \label{eq:ord_weyl}\\
+  \text{Born--Jordan (1925):}\quad & \frac{1}{3}\bigl(h\hat{p}^2 + \hat{p}h\hat{p} + \hat{p}^2 h\bigr) = \hat{p}h\hat{p} - \frac{\hbar^2}{3}h'', \label{eq:ord_bj}\\
+  \text{Rivier / Anticommutator:}\quad & \frac{1}{2}\bigl(h\hat{p}^2 + \hat{p}^2 h\bigr) = \hat{p}h\hat{p} - \frac{\hbar^2}{2}h'', \label{eq:ord_riv}\\
+  \text{Geometric Mean (Root-Sandwich):}\quad & h^{1/2}\hat{p}^2 h^{1/2} = \hat{p}h\hat{p} + \hbar^2\!\left(\frac{(h')^2}{4h} - \frac{h''}{2}\right). \label{eq:ord_geo}
+\end{align}
+
+\textbf{Fatal flaw of naive flat Weyl ordering in arbitrary coordinates:} Because partial derivatives $h''(u)$ do not transform covariantly under nonlinear point transformations $u \mapsto \tilde{u}(u)$, applying~\eqref{eq:ord_weyl} in different charts of the \emph{exact same} MMP throat metric yields \textbf{physically inequivalent Hamiltonians}! Pulling each chart's flat-Weyl operator $\frac{1}{2m}\{h(u)p_u^2\}_W$ unitarily back to proper distance $L^2(\dd s)$ via $\psi_u = (\dd s/\dd u)^{1/2}\psi_s$ gives (SymPy Suite~[4], relative to $\hat{T}_{\mathrm{div}} = -\frac{\hbar^2}{2m}\partial_s(N\partial_s)$, in units of $E_{\mathrm{scale}}(s) \equiv \frac{\hbar^2}{2m r_e^2}N(s)$):
+\begin{align}
+  \text{Flat Weyl in proper distance } s\text{:} \qquad & \frac{V_{\mathrm{Weyl},s}(s)}{E_{\mathrm{scale}}(s)} = -\frac{1}{4}, \\
+  \text{Flat Weyl in global }\rho = \sinh(s/r_e)\text{:} \qquad & \frac{V_{\mathrm{Weyl},\rho}(s)}{E_{\mathrm{scale}}(s)} = -\frac{3}{4} + \frac{1}{2}\sech^2\!\left(\frac{s}{r_e}\right) \;\neq\; -\frac{1}{4}!, \\
+  \text{Flat Weyl in tortoise } x = \ell\arctan\rho\text{:} \qquad & \frac{V_{\mathrm{Weyl},x}(s)}{E_{\mathrm{scale}}(s)} = -\frac{1}{4}.
+\end{align}
+Using naive flat Weyl ordering in $\rho$-coordinates shifts the asymptotic potential by $3\times$ and manufactures a completely fake repulsive barrier $+\frac{1}{2}\sech^2(s/r_e)$ at the wormhole center!
+
+\begin{theorembox}[Universal Tortoise--Proper Weyl Duality \& Exact Dirac FW Equivalence (SymPy Suite~{[4]})]
+For \textbf{any} static 1+1D radial metric $\dd s^2 = -N(s)^2\dd t^2 + \dd s^2 = N(x)^2(-\dd t^2 + \dd x^2)$ ($\dd x = \dd s/N$), flat-space Weyl ordering of $\frac{1}{2m}h_x p_x^2$ in tortoise $x$ is \textbf{unitarily identical} to flat-space Weyl ordering of $\frac{1}{2m}N(s)p_s^2$ in proper distance $s$, because the $(N')^2/(4N)$ terms cancel identically between the Jacobian pullback $\psi_x = N^{1/2}\psi_s$ and $-\frac{\hbar^2}{4}\partial_x^2(N^{-1})$. Moreover, applying an exact Foldy--Wouthuysen (FW) transformation $U_{\mathrm{FW}} = \exp(i\hat{S})$ with $\hat{S} = -\frac{i}{2m}\beta\alpha^{\hat{1}}\hat{p}_s$ to the curved-space Dirac Hamiltonian $\hat{H}_D^{\mathrm{flat}} = \beta m N + \frac{1}{2}\{N,\hat{p}_s\}_+\alpha^{\hat{1}}$ [Eq.~\eqref{eq:HD_flat}] yields to $\Order{1/m}$:
+\begin{equation}
+  \hat{H}_{\mathrm{FW}}^{\mathrm{Dirac}} = \beta\!\left[m N(s) + \frac{1}{2m}\left\{N(s)\,\hat{p}_s^2\right\}_{\!W}\right]
+  = \beta\!\left[m N(s) - \frac{\hbar^2}{2m}\partial_s\!\bigl(N\partial_s\bigr) - \frac{\hbar^2}{8m}N''(s)\right] + \Order{m^{-3}}.
+  \label{eq:FW_exact}
+\end{equation}
+Thus the $-\frac{\hbar^2}{8m}N''(s)$ term in proper/tortoise Weyl ordering is \textbf{not an arbitrary artifact}: it is the exact \textbf{gravitational Darwin (Zitterbewegung) potential} of a spin-$\frac{1}{2}$ Dirac particle (Obukhov 2001; L\"ammerzahl 1995)!
+\end{theorembox}
+
+\subsection{Covariant Weyl Quantization (DeWitt/Fulling) vs.\ Top-Down Field-Theory Orderings}
+To achieve full 3D diffeomorphism covariance without tying quantization to a special chart, one replaces $\hat{p}_i$ by covariant operators acting on $L^2(\Sigma_t,\sqrt{\gamma}\,\dd^3x)$. Yet even within strictly \textbf{covariant, $\sqrt{\gamma}$-Hermitian} quantizations of $\frac{1}{2m}N(\mathbf{x})\gamma^{ij}p_i p_j$, \textbf{two distinct sources of ambiguity} arise:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Spatial 3D Curvature Ambiguity (DeWitt 1957; Fulling 1996; Pflaum 1998):} Covariant geodesic (Riemann-normal-coordinate) Weyl quantization yields $-\frac{\hbar^2}{2m}\LB + \xi\frac{\hbar^2}{2m} R^{(3)}$, where $\xi = 0$ (Podolsky minimal Laplace--Beltrami), $\xi = \frac{1}{12}$ or $\frac{1}{6}$ (DeWitt/Fulling Van Vleck--Morette path-integral / geodesic Weyl prescriptions), or $\xi = \frac{d-2}{4(d-1)} = \frac{1}{8}$ (3D conformal coupling). On the MMP throat, $R^{(3)} = +2/r_e^2$ makes this a finite shift $+2\xi\,E_{\mathrm{scale}}(s)$.
+  \item \textbf{Lapse-$N(\mathbf{x})$ Ordering Ambiguity:} Even for fixed $\xi = 0$, ordering the lapse $N(\mathbf{x})$ against $\LB$ admits multiple distinct $\sqrt{\gamma}$-Hermitian covariant operators---and, crucially, \textbf{spin-$\frac{1}{2}$ (Dirac FW) and spin-0 (Klein--Gordon $\hat{D}_\gamma^{1/2}$) select DIFFERENT lapse orderings!}
+\end{enumerate}
+
+Table~\ref{tab:orderings} and Fig.~\ref{fig:mmp_comparison}(a) present the complete SymPy-verified taxonomy of all six orderings evaluated on the MMP $\mathrm{AdS}_2\times S^2$ throat (where $\sqrt{\gamma} = r_e^2\sin\theta$ is $s$-independent, so $\LB = \partial_s^2$ radially and $\Delta V_{\mathrm{ord}}$ is pure).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact comparison of operator-ordering conventions for radial kinetic energy $\frac{1}{2m}N\gamma^{ij}p_i p_j$ mapped onto $L^2(\Sigma_t,\sqrt{\gamma}\,\dd^3x)$ in the MMP $\mathrm{AdS}_2\times S^2$ throat (relative to $\hat{T}_{\mathrm{div}} = -\frac{\hbar^2}{2m}\frac{1}{\sqrt{\gamma}}\partial_i(N\sqrt{\gamma}\gamma^{ij}\partial_j)$, verified in SymPy Suite~[4]).}
+\label{tab:orderings}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Ordering Convention} & \textbf{Covariant?} & \textbf{General Potential $\Delta V_{\mathrm{ord}}$} & \textbf{On MMP Throat} $\bigl/\bigl(\frac{\hbar^2 N(s)}{2mr_e^2}\bigr)$ \\
+\midrule
+1.\ Covariant Divergence $\nabla\!\cdot\!(N\nabla)$ & Yes & $0$ & $0$ \\
+2.\ \textbf{4D Dirac Foldy--Wouthuysen} $\Order{1/m}$ & \textbf{Yes} & $-\dfrac{\hbar^2}{8m}\LB N$ \;(+$3$D spin-orbit) & $-\dfrac{1}{4}$ \;(Darwin shift) \\
+3.\ \textbf{4D Klein--Gordon} $\hat{D}_\gamma^{1/2}$ at $\Order{1/m}$ & \textbf{Yes} & $+\dfrac{\hbar^2}{8m}\dfrac{\abs{\nabla N}^2}{N} + \dfrac{\xi\hbar^2}{2m}N R^{(4)}$ & $+\dfrac{1}{4} - \dfrac{1}{4}\sech^2\!\left(\dfrac{s}{r_e}\right)$ \\
+4.\ Covariant Anticommutator $\frac{1}{2}\{N,\LB\}$ & Yes & $-\dfrac{\hbar^2}{4m}\LB N$ & $-\dfrac{1}{2}$ \\
+5.\ Covariant Lapse Sandwich $N^{1/2}\LB N^{1/2}$ & Yes & $\dfrac{\hbar^2}{8m}\!\left(\dfrac{\abs{\nabla N}^2}{N} - 2\LB N\right)$ & $-\dfrac{1}{4} - \dfrac{1}{4}\sech^2\!\left(\dfrac{s}{r_e}\right)$ \\
+6.\ 3D DeWitt/Fulling Covariant Weyl ($+\xi R^{(3)}$) & Yes & $+\xi\dfrac{\hbar^2}{2m} N R^{(3)}$ (added to lapse rule) & $+2\xi$ \;($+\frac{1}{3}$ for $\xi=\frac{1}{6}$) \\
+7.\ Naive Flat Weyl in global $\rho$ chart & \textbf{NO} & Coordinate-dependent artifact & $-\dfrac{3}{4} + \dfrac{1}{2}\sech^2\!\left(\dfrac{s}{r_e}\right)$ \\
+8.\ Flat Weyl in tortoise $x$ or proper $s$ & 1+1D dual & $-\dfrac{\hbar^2}{8m}N''(s)$ (matches Dirac FW!) & $-\dfrac{1}{4}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{ordering_and_measures_mmp.pdf}
+  \caption{\textbf{(a)} Exact SymPy-verified ordering potentials $\Delta V_{\mathrm{ord}}(s)$ (in units of $\frac{\hbar^2}{2m r_e^2}N(s)$) across the Maldacena--Milekhin--Popov $\mathrm{AdS}_2\times S^2$ wormhole throat for six quantization prescriptions. Spin-$\frac{1}{2}$ Dirac Foldy--Wouthuysen (blue) produces a constant $-\frac{1}{4}$ Darwin shift, whereas spin-0 4D Klein--Gordon (red) vanishes at the throat center and rises as $+\frac{1}{4}\tanh^2(s/r_e)$ toward the mouths; ad-hoc flat Weyl ordering in $\rho$-coordinates (orange) injects a severe spurious $\sech^2$ barrier. \textbf{(b)} Relative divergence of inner-product measures across the throat in $\rho$-coordinates: misusing $\sqrt{-g}$ instead of $\sqrt{\gamma}$ (Dirac) or $\sqrt{\gamma}/N$ (Klein--Gordon) introduces an $\Order{q \gg 1}$ error.}
+  \label{fig:mmp_comparison}
+\end{figure}
+
+% ============================================================================
+\section{Physical Feasibility Assessment and Recommended Q1 Research Tracks}
+% ============================================================================
+\subsection{Traversability Energy Window and Scale of Ordering Corrections}
+For any article built on MMP (2023) to withstand Q1 peer review (e.g., \textit{Phys.\ Rev.\ D}, \textit{Class.\ Quantum Grav.}, or \textit{JHEP}), the probe parameters must respect MMP's self-consistency bounds [MMP Secs.~5.4, 7, 8]:
+\begin{equation}
+  E_{\mathrm{gap}} \sim \frac{1}{\ell} \propto \frac{N_f}{q^2 l_p}
+  \;\lesssim\; E_{\mathrm{probe}} \;\ll\;
+  \abs{E_{\mathrm{min}}} = \frac{G_N q^2 N_f^2}{256 r_e^3} \propto \frac{N_f^2}{q l_p} \sim \frac{N_f^2}{g}\,\frac{1}{r_e}.
+  \label{eq:energy_window}
+\end{equation}
+Crucially, compare the ordering-potential scale $\Delta E_{\mathrm{ord}} \sim \frac{\hbar^2}{2 m r_e^2} N(0) = \frac{1}{2(m r_e)}\,\frac{1}{\ell}$ against the throat energy gap $E_{\mathrm{gap}} \sim 1/\ell$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Minimal $N_f = 1$ wormhole:} Since $|E_{\mathrm{min}}| \sim (g r_e)^{-1}$, a massive particle with rest mass $m \gg 1/r_e$ (i.e.\ Compton wavelength $\lambda_C \ll r_e$) violates~\eqref{eq:energy_window} and collapses the throat into a pair of near-extremal horizons (MMP Sec.~5.4). Thus, for $N_f = 1$, only \textbf{massless or ultra-light relativistic probes} ($m r_e \ll 1$, such as charged fermions, photons, or light scalars) can traverse safely, where the \emph{exact relativistic} Dirac or Klein--Gordon equation (not a non-relativistic $1/m$ expansion) is mandatory.
+  \item \textbf{Large-$N_f$ / Standard Model ($N_f = 54$) wormhole [MMP Secs.~7--8]:} Increasing the flavor number boosts the binding-energy ceiling by $N_f^2$ relative to $1/r_e$, opening a genuinely self-consistent window
+  \begin{equation}
+    1 \;\lesssim\; m r_e \;\ll\; \frac{N_f^2}{g}
+    \qquad \Longrightarrow \qquad
+    \frac{\Delta E_{\mathrm{ord}}}{E_{\mathrm{gap}}} \sim \frac{1}{2\,m r_e} \sim 10^{-2}\text{--}10^{-1}
+  \end{equation}
+  where \textbf{massive, semi-relativistic or non-relativistic spin-$\frac{1}{2}$ and spin-0 probes CAN traverse the wormhole without backreaction collapse}, AND the $\Order{\hbar^2/(m r_e^2)}$ Darwin, spin-orbit, and ordering potentials produce cleanly resolvable shifts in throat resonance energies and transmission probabilities!
+\end{itemize}
+
+\subsection{Recommended Conventions and Two High-Impact Publication Tracks}
+To guarantee mathematical airtightness on both questions from Day~1, we recommend adopting the following \textbf{Canonical Protocol} for the project:
+\begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{Derive $\hat{H}$ top-down from the covariant field equation} (Dirac for spin-$\frac{1}{2}$, Klein--Gordon for spin-0), \emph{never} by guessing a flat Weyl ordering on $H_{\mathrm{cl}}$ in $\rho$- or $r$-coordinates.
+  \item \textbf{Fix the inner product explicitly by spin:} $\braket{\chi_1}{\chi_2}_{\sqrt{\gamma}} = \int \chi_1^\dagger\chi_2\sqrt{\gamma}\,\dd^3x$ for Dirac (mapped unitarily to flat $L^2$ via $\tilde{\chi} = \gamma^{1/4}\chi$ so $\hat{H}_D^{\mathrm{flat}}$ is manifestly Weyl-anticommutator ordered [Eq.~\eqref{eq:HD_flat}]); $\braket{\Phi_1}{\Phi_2}_{\mathrm{KG},+}$ with weight $\sqrt{\gamma}/N$ for Klein--Gordon.
+  \item \textbf{Use Foldy--Wouthuysen (Obukhov 2001; L\"ammerzahl 1995)} when taking the semi-/non-relativistic limit of spin-$\frac{1}{2}$, and $\hat{D}_\gamma^{1/2}$ expansion (Schwartz \& Giulini 2019) for spin-0---explicitly retaining the distinct $-\frac{\hbar^2}{8m}\LB N$ (Dirac) vs.\ $+\frac{\hbar^2}{8m}\frac{|\nabla N|^2}{N}$ (KG) terms!
+\end{enumerate}
+
+Within this rigorous framework, two compelling Q1 paper directions stand out:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+  \item \textbf{Track A (Recommended Primary Paper --- \textit{Phys.\ Rev.\ D} / \textit{Class.\ Quantum Grav.}):} \textit{Exact Hermitian Dirac Hamiltonian, Foldy--Wouthuysen Relativistic Corrections, and Spin-Dependent Traversability in the Maldacena--Milekhin--Popov Wormhole.} Compute the exact flat-Hermitian Dirac Hamiltonian~\eqref{eq:HD_flat} across the full matched throat--mouth--rotating-exterior geometry (including $\Order{\alpha}$ Casimir backreaction, magnetic monopole Landau levels, gravitational Darwin shift $-\frac{1}{4}\frac{\hbar^2 N}{2mr_e^2}$, gravitational spin-orbit coupling, and rotating-mouth Coriolis/Mashhoon spin-rotation coupling), and evaluate transmission probabilities, resonance shifts, and spin-precession / entanglement signatures for traversable wavepackets.
+  \item \textbf{Track B (Foundational Quantization Paper --- \textit{Phys.\ Rev.\ D} / \textit{Ann.\ Phys.}):} \textit{Inequivalent Weyl and Covariant Quantizations Probed by Traversable Wormhole Scattering.} Use the horizonless, $R^{(4)}=0$, $R^{(3)}=2/r_e^2$ MMP throat in the large-$N_f$ regime as a clean theoretical laboratory to demonstrate quantitatively how naive flat Weyl (in $\rho$ vs.\ $x,s$), covariant DeWitt/Fulling Weyl ($+\xi R^{(3)}$), spin-0 Klein--Gordon, and spin-$\frac{1}{2}$ Dirac FW prescriptions yield measurably distinct transmission resonances and bound-state spectra.
+\end{itemize}
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{2pt}
+  \bibitem{MMP2023} J.~Maldacena, A.~Milekhin, and F.~Popov, ``Traversable wormholes in four dimensions,'' \textit{Class.\ Quantum Grav.}\ \textbf{40}, 155016 (2023) [arXiv:1807.04726].
+  \bibitem{Parker1980} L.~Parker, ``One-electron atom as a probe of spacetime curvature,'' \textit{Phys.\ Rev.\ D}\ \textbf{22}, 1922 (1980).
+  \bibitem{Lammerzahl1995} C.~L\"ammerzahl, ``A Hamilton operator for quantum optics in gravitational fields,'' \textit{Phys.\ Lett.\ A}\ \textbf{203}, 12--17 (1995).
+  \bibitem{Obukhov2001} Y.~N.~Obukhov, ``Spin, gravity, and inertia,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{86}, 192 (2001); Y.~N.~Obukhov, A.~J.~Silenko, and O.~V.~Teryaev, \textit{Phys.\ Rev.\ D}\ \textbf{84}, 024025 (2011); \textbf{88}, 084014 (2013).
+  \bibitem{Gorbatenko2010} M.~V.~Gorbatenko and V.~P.~Neznamov, ``Solution of the problem of uniqueness and Hermiticity of Hamiltonians for Dirac particles in gravitational fields,'' \textit{Phys.\ Rev.\ D}\ \textbf{82}, 104056 (2010); \textbf{83}, 105002 (2011).
+  \bibitem{Mostafazadeh2003} A.~Mostafazadeh, ``Quantum mechanics of Klein--Gordon-type fields and quantum cosmology,'' \textit{Ann.\ Phys.}\ \textbf{309}, 1 (2004); A.~Mostafazadeh and F.~Zamani, \textit{Ann.\ Phys.}\ \textbf{321}, 2183 (2006).
+  \bibitem{DeWitt1957} B.~S.~DeWitt, ``Dynamical theory in curved spaces.\ I,'' \textit{Rev.\ Mod.\ Phys.}\ \textbf{29}, 377 (1957); B.~Podolsky, \textit{Phys.\ Rev.}\ \textbf{32}, 812 (1928).
+  \bibitem{Fulling1996} S.~A.~Fulling, ``Pseudodifferential operators, covariant quantization, the inescapable Van Vleck--Morette determinant, and the $R/6$ controversy,'' \textit{Int.\ J.\ Mod.\ Phys.\ D}\ \textbf{5}, 597 (1996); M.~J.~Pflaum, \textit{J.\ Geom.\ Phys.}\ \textbf{28}, 193 (1998).
+  \bibitem{Schwartz2019} P.~K.~Schwartz and D.~Giulini, ``Post-Newtonian corrections to Schr\"odinger equations in gravitational fields,'' \textit{Class.\ Quantum Grav.}\ \textbf{36}, 095016 (2019); \textit{Phys.\ Rev.\ A}\ \textbf{100}, 052116 (2019).
+\end{thebibliography}
+
+\end{document}
