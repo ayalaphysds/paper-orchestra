@@ -1,0 +1,294 @@
+{
+  "symbolic": {
+    "dk_eff": "-b2*dw**2 - b4*dw**4/12",
+    "phi_gauss_sq": "exp(-b2**2*dw**4*sz**2)",
+    "A_pi2_exact": 1.1107207345395915,
+    "squeezed_vac_P2_max": 0.19245008972987526,
+    "squeezed_vac_r_opt": 1.1462158347805889,
+    "tmsv_P11_max": 0.25,
+    "zeta4_over_2": 0.5411616168555691
+  },
+  "phase_matching_purging": {
+    "uniform": {
+      "u_half_3dB": 1.669,
+      "peak_sidelobe_dB": -13.26,
+      "tail_fraction_u_ge_3": 0.01545,
+      "suppression_at_u4_dB": -18.15
+    },
+    "gaussian_apodized_sigma_L_over_6": {
+      "u_half_3dB": 2.245,
+      "truncation_sidelobe_floor_dB": -56.07,
+      "max_diff_from_analytic_supergaussian": 0.006228869159032757,
+      "tail_fraction_u_ge_3": 0.012429353327445656,
+      "suppression_at_u4_dB": -30.39,
+      "analytic_u4_dB": -30.88
+    },
+    "n6_nonlinear_interferometer": {
+      "N_zones": 6,
+      "u_half_3dB": 1.676,
+      "first_zero_u": 2.5066
+    },
+    "dispersive_cavity_comb": {
+      "1": {
+        "rho_D2_over_kd": 1.0,
+        "m1_suppression_dB": 6.02,
+        "total_nondeg_leakage_ratio": 0.2892387898322355,
+        "zeta4_upper_bound": 0.541161616855569,
+        "degenerate_branching_purity": 0.7756514990757661
+      },
+      "5": {
+        "rho_D2_over_kd": 5.0,
+        "m1_suppression_dB": 17.16,
+        "total_nondeg_leakage_ratio": 0.02087397987523746,
+        "zeta4_upper_bound": 0.021646464674222758,
+        "degenerate_branching_purity": 0.9795528338592893
+      },
+      "10": {
+        "rho_D2_over_kd": 10.0,
+        "m1_suppression_dB": 23.05,
+        "total_nondeg_leakage_ratio": 0.005361907473204328,
+        "zeta4_upper_bound": 0.0054116161685556895,
+        "degenerate_branching_purity": 0.9946666892455867
+      },
+      "20": {
+        "rho_D2_over_kd": 20.0,
+        "m1_suppression_dB": 29.04,
+        "total_nondeg_leakage_ratio": 0.0013497740953371813,
+        "zeta4_upper_bound": 0.0013529040421389224,
+        "degenerate_branching_purity": 0.998652045338946
+      },
+      "50": {
+        "rho_D2_over_kd": 50.0,
+        "m1_suppression_dB": 36.99,
+        "total_nondeg_leakage_ratio": 0.00021638435254827832,
+        "zeta4_upper_bound": 0.0002164646467422276,
+        "degenerate_branching_purity": 0.9997836624595104
+      }
+    }
+  },
+  "multimode_unitary_rabi": {
+    "1": {
+      "D2_over_g": 1.0,
+      "P_pump_rem": 0.18225491059067891,
+      "P_deg_2photon": 0.5457341632547786,
+      "P_nondeg_total": 0.2720109261545422,
+      "perturbative_asymp_zeta4": 1.082323233711138,
+      "strict_upper_bound_4zeta4": 4.329292934844552,
+      "unitarity_error": 4.440892098500626e-16
+    },
+    "2": {
+      "D2_over_g": 2.0,
+      "P_pump_rem": 0.12398791674264233,
+      "P_deg_2photon": 0.6825590028667643,
+      "P_nondeg_total": 0.19345308039059378,
+      "perturbative_asymp_zeta4": 0.2705808084277845,
+      "strict_upper_bound_4zeta4": 1.082323233711138,
+      "unitarity_error": 4.440892098500626e-16
+    },
+    "5": {
+      "D2_over_g": 5.0,
+      "P_pump_rem": 0.02130445000896696,
+      "P_deg_2photon": 0.9351619913862107,
+      "P_nondeg_total": 0.043533558604822005,
+      "perturbative_asymp_zeta4": 0.04329292934844552,
+      "strict_upper_bound_4zeta4": 0.1731717173937821,
+      "unitarity_error": 1.1102230246251565e-16
+    },
+    "10": {
+      "D2_over_g": 10.0,
+      "P_pump_rem": 0.004539337660035499,
+      "P_deg_2photon": 0.9832010718492733,
+      "P_nondeg_total": 0.012259590490691048,
+      "perturbative_asymp_zeta4": 0.01082323233711138,
+      "strict_upper_bound_4zeta4": 0.04329292934844552,
+      "unitarity_error": 2.220446049250313e-16
+    },
+    "20": {
+      "D2_over_g": 20.0,
+      "P_pump_rem": 0.0008445628934618754,
+      "P_deg_2photon": 0.9963783573990359,
+      "P_nondeg_total": 0.0027770797075029386,
+      "perturbative_asymp_zeta4": 0.002705808084277845,
+      "strict_upper_bound_4zeta4": 0.01082323233711138,
+      "unitarity_error": 6.661338147750939e-16
+    },
+    "50": {
+      "D2_over_g": 50.0,
+      "P_pump_rem": 0.0001349360769660842,
+      "P_deg_2photon": 0.9994209654709854,
+      "P_nondeg_total": 0.0004440984520484668,
+      "perturbative_asymp_zeta4": 0.0004329292934844552,
+      "strict_upper_bound_4zeta4": 0.0017317171739378208,
+      "unitarity_error": 1.1102230246251565e-16
+    }
+  },
+  "cavity_scattering_lindblad": {
+    "impedance_sweep": {
+      "0.25": {
+        "C_nl": 0.25,
+        "r_p_res": -0.6,
+        "eta_1to2_res": 0.64
+      },
+      "0.5": {
+        "C_nl": 0.5,
+        "r_p_res": -0.333333,
+        "eta_1to2_res": 0.888889
+      },
+      "0.8": {
+        "C_nl": 0.8,
+        "r_p_res": -0.111111,
+        "eta_1to2_res": 0.987654
+      },
+      "1.0": {
+        "C_nl": 1.0,
+        "r_p_res": 0.0,
+        "eta_1to2_res": 1.0
+      },
+      "1.25": {
+        "C_nl": 1.25,
+        "r_p_res": 0.111111,
+        "eta_1to2_res": 0.987654
+      },
+      "2.0": {
+        "C_nl": 2.0,
+        "r_p_res": 0.333333,
+        "eta_1to2_res": 0.888889
+      },
+      "4.0": {
+        "C_nl": 4.0,
+        "r_p_res": 0.6,
+        "eta_1to2_res": 0.64
+      }
+    },
+    "wavepacket_efficiency_Cnl1": {
+      "kd_over_kp=0.5": {
+        "0.05": 0.99993,
+        "0.1": 0.99882,
+        "0.25": 0.96579,
+        "0.5": 0.80953,
+        "1.0": 0.53488
+      },
+      "kd_over_kp=1.0": {
+        "0.05": 0.99936,
+        "0.1": 0.99723,
+        "0.25": 0.9758,
+        "0.5": 0.87809,
+        "1.0": 0.64282
+      },
+      "kd_over_kp=2.0": {
+        "0.05": 0.9986,
+        "0.1": 0.9944,
+        "0.25": 0.9659,
+        "0.5": 0.87962,
+        "1.0": 0.683
+      },
+      "kd_over_kp=5.0": {
+        "0.05": 0.99799,
+        "0.1": 0.99208,
+        "0.25": 0.95529,
+        "0.5": 0.86186,
+        "1.0": 0.67905
+      }
+    },
+    "multimode_cavity_Cnl1": {
+      "1": {
+        "D2_over_kd": 1.0,
+        "R_reflect": 0.070473,
+        "eta_total": 0.929527,
+        "degenerate_purity": 0.775652,
+        "eta_degenerate": 0.72099
+      },
+      "5": {
+        "D2_over_kd": 5.0,
+        "R_reflect": 0.006227,
+        "eta_total": 0.993773,
+        "degenerate_purity": 0.979553,
+        "eta_degenerate": 0.973453
+      },
+      "10": {
+        "D2_over_kd": 10.0,
+        "R_reflect": 0.001626,
+        "eta_total": 0.998374,
+        "degenerate_purity": 0.994667,
+        "eta_degenerate": 0.993049
+      },
+      "20": {
+        "D2_over_kd": 20.0,
+        "R_reflect": 0.000411,
+        "eta_total": 0.999589,
+        "degenerate_purity": 0.998652,
+        "eta_degenerate": 0.998241
+      }
+    },
+    "lindblad_internal_check": {
+      "kp": 1.0,
+      "kd": 2.0,
+      "g": 0.7071067811865476,
+      "flux_pump_escape": 0.600002,
+      "flux_daughter_pairs": 0.4,
+      "flux_sum": 1.000002
+    },
+    "output_schmidt_purity": {
+      "0.1": {
+        "sigma_p_over_kd": 0.1,
+        "spectral_purity": 0.2733,
+        "schmidt_number_K": 3.6595
+      },
+      "0.25": {
+        "sigma_p_over_kd": 0.25,
+        "spectral_purity": 0.5853,
+        "schmidt_number_K": 1.7084
+      },
+      "0.5": {
+        "sigma_p_over_kd": 0.5,
+        "spectral_purity": 0.8084,
+        "schmidt_number_K": 1.237
+      },
+      "1.0": {
+        "sigma_p_over_kd": 1.0,
+        "spectral_purity": 0.9088,
+        "schmidt_number_K": 1.1004
+      },
+      "2.0": {
+        "sigma_p_over_kd": 2.0,
+        "spectral_purity": 0.9483,
+        "schmidt_number_K": 1.0545
+      },
+      "4.0": {
+        "sigma_p_over_kd": 4.0,
+        "spectral_purity": 0.9643,
+        "schmidt_number_K": 1.037
+      }
+    }
+  },
+  "physical_scales": {
+    "B_cr_Tesla": 4414005219.94575,
+    "E_cr_V_per_m": 1.323285474512367e+18,
+    "qed_optical_2eV_10T_kappa_m_inv": 1.4376627001044973e-78,
+    "qed_xray_100keV_0p1Bcr_kappa_m_inv": 3.322799078686399e-09,
+    "cqed_C_nl": 1.0,
+    "cqed_t_pi2_ns": 35.36,
+    "nanophotonic_g1MHz_k20MHz_C_nl": 0.01,
+    "nanophotonic_eta_1to2": 0.03921
+  },
+  "multiphoton_and_kerr": {
+    "n_p_2_eigenvalues": [
+      -4.0,
+      -0.0,
+      4.0
+    ],
+    "n_p_2_at_t_pi2": {
+      "P_2p_0d": 0.46708,
+      "P_1p_2d": 0.23228,
+      "P_0p_4d": 0.30064
+    },
+    "kerr_detuning_eta_Cnl1": {
+      "0.0": 1.0,
+      "0.1": 0.99751,
+      "0.25": 0.98462,
+      "0.5": 0.94118,
+      "1.0": 0.8,
+      "2.0": 0.5
+    }
+  }
+}

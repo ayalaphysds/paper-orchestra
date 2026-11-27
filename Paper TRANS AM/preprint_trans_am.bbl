@@ -1,0 +1,179 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Hong and Mandel(1985)]{HongMandel1985}
+C.~K. Hong and L.~Mandel.
+\newblock Theory of parametric frequency down conversion of light.
+\newblock \emph{Phys. Rev. A}, 31\penalty0 (4):\penalty0 2409--2418, 1985.
+\newblock \doi{10.1103/PhysRevA.31.2409}.
+
+\bibitem[Walborn et~al.(2010)Walborn, Monken, P{\'a}dua, and
+  Ribeiro]{Walborn2010}
+S.~P. Walborn, C.~H. Monken, S.~P{\'a}dua, and P.~H.~Souto Ribeiro.
+\newblock Spatial correlations in parametric down-conversion.
+\newblock \emph{Phys. Rep.}, 495\penalty0 (4--5):\penalty0 87--139, 2010.
+\newblock \doi{10.1016/j.physrep.2010.06.003}.
+
+\bibitem[Jabir et~al.(2016)Jabir, Chaitanya, Aadhi, and Samanta]{Jabir2016}
+M.~V. Jabir, N.~A. Chaitanya, A.~Aadhi, and G.~K. Samanta.
+\newblock Generation of perfect vortex of variable size and its effect in
+  angular spectrum of the down-converted photons, 2016.
+
+\bibitem[Ca{\~n}as et~al.(2021)Ca{\~n}as, Rojas-Rojas, G{\'o}mez, Lima, and
+  Walborn]{Canas2021}
+G.~Ca{\~n}as, S.~Rojas-Rojas, E.~S. G{\'o}mez, G.~Lima, and S.~P. Walborn.
+\newblock Engineering entangled photons for transmission in ring-core optical
+  fibers.
+\newblock \emph{Phys. Rev. A}, 104:\penalty0 062614, 2021.
+
+\bibitem[Villalba et~al.(2023)Villalba, Ca{\~n}as, Ayala, Guzm{\'a}n-Silva,
+  G{\'o}mez, Lima, and Walborn]{Villalba2023}
+N.~Villalba, G.~Ca{\~n}as, S.~Ayala, D.~Guzm{\'a}n-Silva, E.~S. G{\'o}mez,
+  G.~Lima, and S.~P. Walborn.
+\newblock Transmission of optical communication signals through ring core fiber
+  using perfect vortex beams.
+\newblock \emph{Opt. Express}, 31\penalty0 (24):\penalty0 40113--40125, 2023.
+\newblock \doi{10.1364/OE.500553}.
+
+\bibitem[Ferreira et~al.(2026)Ferreira, Santos, Ayala, Hutter, G{\'o}mez, Lima,
+  Ca{\~n}as, and Walborn]{Ferreira2026}
+T.~Ferreira, G.~Santos, S.~Ayala, L.~Hutter, E.~S. G{\'o}mez, G.~Lima,
+  G.~Ca{\~n}as, and S.~P. Walborn.
+\newblock Second-order moment equivalence of twisted {Gaussian Schell} model
+  beams and orbital angular momentum eigenmodes.
+\newblock \emph{J. Opt.}, 28\penalty0 (9):\penalty0 095601, 2026.
+\newblock \doi{10.1088/2040-8986/ae9b1d}.
+
+\bibitem[Ayala(2026{\natexlab{a}})]{Ayala2026Paper1}
+S.~Ayala.
+\newblock Continuous {Hilbert} frame theory, paraxial propagation invariance,
+  and exact {Laguerre--Gaussian} expansion of finite-width perfect optical
+  vortex beams.
+\newblock Preprint in repository (\texttt{Paper PVB/V15/Paper 1}, targeting
+  JOSA A), 2026{\natexlab{a}}.
+
+\bibitem[Ayala(2026{\natexlab{b}})]{Ayala2026Paper2}
+S.~Ayala.
+\newblock Classical and quantum photonic protocols based on physical perfect
+  optical vortex beam frames.
+\newblock Preprint in repository (\texttt{Paper PVB/V15/Paper 2}, targeting
+  JOSA B), 2026{\natexlab{b}}.
+
+\bibitem[Banerji et~al.(2016)Banerji, Singh, Banerjee, and
+  Bandyopadhyay]{Banerji2016}
+A.~Banerji, R.~P. Singh, D.~Banerjee, and A.~Bandyopadhyay.
+\newblock Generating a perfect quantum optical vortex.
+\newblock \emph{Phys. Rev. A}, 94\penalty0 (5):\penalty0 053838, 2016.
+\newblock \doi{10.1103/PhysRevA.94.053838}.
+
+\bibitem[Barral and Li{\~n}ares(2017)]{Barral2017}
+D.~Barral and J.~Li{\~n}ares.
+\newblock Comment on ``{Generating} a perfect quantum optical vortex''.
+\newblock \emph{Phys. Rev. A}, 96\penalty0 (4):\penalty0 047802, 2017.
+\newblock \doi{10.1103/PhysRevA.96.047802}.
+
+\bibitem[Furry(1937)]{Furry1937}
+W.~H. Furry.
+\newblock A symmetry theorem in the positron theory.
+\newblock \emph{Phys. Rev.}, 51\penalty0 (2):\penalty0 125--129, 1937.
+\newblock \doi{10.1103/PhysRev.51.125}.
+
+\bibitem[Boyd(2020)]{Boyd2020}
+R.~W. Boyd.
+\newblock \emph{Nonlinear Optics}.
+\newblock Academic Press, London, 4th edition, 2020.
+\newblock ISBN 978-0-12-811002-7.
+
+\bibitem[{Sandbo Chang} et~al.(2020){Sandbo Chang}, Sab{\'i}n, Forn-D{\'i}az,
+  Quijandr{\'i}a, Vadiraj, Nsanzineza, Johansson, and Wilson]{SandboChang2020}
+C.~W. {Sandbo Chang}, C.~Sab{\'i}n, P.~Forn-D{\'i}az, F.~Quijandr{\'i}a, A.~M.
+  Vadiraj, I.~Nsanzineza, G.~Johansson, and C.~M. Wilson.
+\newblock Observation of three-photon spontaneous parametric down-conversion in
+  a superconducting parametric cavity.
+\newblock \emph{Phys. Rev. X}, 10\penalty0 (1):\penalty0 011011, 2020.
+\newblock \doi{10.1103/PhysRevX.10.011011}.
+
+\bibitem[Bra{\'n}czyk et~al.(2011)Bra{\'n}czyk, Fedrizzi, Stace, Ralph, and
+  White]{Branczyk2011}
+A.~M. Bra{\'n}czyk, A.~Fedrizzi, T.~M. Stace, T.~C. Ralph, and A.~G. White.
+\newblock Engineered optical nonlinearity for quantum light sources.
+\newblock \emph{Opt. Express}, 19\penalty0 (1):\penalty0 55--65, 2011.
+\newblock \doi{10.1364/OE.19.000055}.
+
+\bibitem[Dosseva et~al.(2016)Dosseva, Cincio, and Bra{\'n}czyk]{Dosseva2016}
+A.~Dosseva, {\L}.~Cincio, and A.~M. Bra{\'n}czyk.
+\newblock Shaping the joint spectrum of down-converted photons through
+  optimized custom poling.
+\newblock \emph{Phys. Rev. A}, 93\penalty0 (1):\penalty0 013801, 2016.
+\newblock \doi{10.1103/PhysRevA.93.013801}.
+
+\bibitem[Chekhova and Ou(2016)]{ChekhovaOu2016}
+M.~V. Chekhova and Z.~Y. Ou.
+\newblock Nonlinear interferometers in quantum optics.
+\newblock \emph{Adv. Opt. Photonics}, 8\penalty0 (1):\penalty0 104--155, 2016.
+\newblock \doi{10.1364/AOP.8.000104}.
+
+\bibitem[Walls and Barakat(1970)]{WallsBarakat1970}
+D.~F. Walls and R.~Barakat.
+\newblock Quantum-mechanical amplification and frequency conversion with a
+  trilinear {Hamiltonian}.
+\newblock \emph{Phys. Rev. A}, 1\penalty0 (2):\penalty0 446--453, 1970.
+\newblock \doi{10.1103/PhysRevA.1.446}.
+
+\bibitem[Ding et~al.(2018)Ding, Maslennikov, Habl{\"u}tzel, and
+  Matsukevich]{Ding2018}
+S.~Ding, G.~Maslennikov, R.~Habl{\"u}tzel, and D.~Matsukevich.
+\newblock Quantum simulation with a trilinear {Hamiltonian}.
+\newblock \emph{Phys. Rev. Lett.}, 121\penalty0 (13):\penalty0 130502, 2018.
+\newblock \doi{10.1103/PhysRevLett.121.130502}.
+
+\bibitem[Gardiner and Collett(1985)]{GardinerCollett1985}
+C.~W. Gardiner and M.~J. Collett.
+\newblock Input and output in damped quantum systems: {Quantum} stochastic
+  differential equations and the master equation.
+\newblock \emph{Phys. Rev. A}, 31\penalty0 (6):\penalty0 3761--3774, 1985.
+\newblock \doi{10.1103/PhysRevA.31.3761}.
+
+\bibitem[Koshino(2009)]{Koshino2009}
+K.~Koshino.
+\newblock Down-conversion of a single photon with unit efficiency.
+\newblock \emph{Phys. Rev. A}, 79\penalty0 (1):\penalty0 013804, 2009.
+\newblock \doi{10.1103/PhysRevA.79.013804}.
+
+\bibitem[Heisenberg and Euler(1936)]{HeisenbergEuler1936}
+W.~Heisenberg and H.~Euler.
+\newblock Folgerungen aus der {Diracschen} {Theorie} des {Positrons}.
+\newblock \emph{Z. Phys.}, 98:\penalty0 714--732, 1936.
+\newblock \doi{10.1007/BF01343663}.
+
+\bibitem[Adler(1971)]{Adler1971}
+S.~L. Adler.
+\newblock Photon splitting and photon dispersion in a strong magnetic field.
+\newblock \emph{Ann. Phys. (N.Y.)}, 67\penalty0 (2):\penalty0 599--647, 1971.
+\newblock \doi{10.1016/0003-4916(71)90154-0}.
+
+\bibitem[Christ et~al.(2013)Christ, Brecht, Mauerer, and
+  Silberhorn]{Christ2013}
+A.~Christ, B.~Brecht, W.~Mauerer, and C.~Silberhorn.
+\newblock Theory of quantum frequency conversion and type-{II} parametric
+  down-conversion in the high-gain regime.
+\newblock \emph{New J. Phys.}, 15:\penalty0 053038, 2013.
+\newblock \doi{10.1088/1367-2630/15/5/053038}.
+
+\bibitem[Quesada and Sipe(2014)]{QuesadaSipe2014}
+N.~Quesada and J.~E. Sipe.
+\newblock Effects of time ordering in quantum nonlinear optics.
+\newblock \emph{Phys. Rev. A}, 90\penalty0 (6):\penalty0 063840, 2014.
+\newblock \doi{10.1103/PhysRevA.90.063840}.
+
+\bibitem[Ayala(2026{\natexlab{c}})]{Ayala2026Paper5}
+S.~Ayala.
+\newblock Perturbative wave optics and orbital angular momentum mode dynamics
+  of ring-core fibers in gravitational fields and weak gravitational waves.
+\newblock Preprint in repository (\texttt{Paper 5/V1}), 2026{\natexlab{c}}.
+
+\end{thebibliography}

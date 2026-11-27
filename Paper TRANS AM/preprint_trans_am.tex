@@ -1,0 +1,266 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.68in,columnsep=0.26in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\usepackage{bm}
+\usepackage{microtype}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+
+\emergencystretch=1.8em
+
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabla}
+
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{\vspace{-0.8cm}\textbf{\Large Divisi\'on fot\'onica determinista selectiva en degeneraci\'on (r\'egimen tipo «Trans-Am») mediante un campo efectivo $X$ modulador de simetr\'ia en vac\'ios sint\'eticos dispersivos}}
+\author{Sebasti\'an Ayala\thanks{\texttt{ayala.phys.ds@gmail.com}; ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}}
+\date{Preprint te\'orico --- 27 de noviembre de 2026}
+
+\begin{document}
+
+\twocolumn[
+\begin{@twocolumnfalse}
+\maketitle
+\begin{abstract}
+\noindent Investigamos te\'oricamente la viabilidad de inducir un r\'egimen tipo «Trans-Am» en conversi\'on param\'etrica descendente espont\'anea (SPDC): la divisi\'on determinista de un \'unico fot\'on incidente de frecuencia $\omega_p$ en un par degenerado $(\omega_p/2 + \omega_p/2)$ mediante un campo de fondo $X$, acompa\~nada de la purga por interferencia destructiva de los pares no degenerados $(\omega_p/2 \pm \delta\omega)$. Mostramos primero tres restricciones fundamentales que impiden realizar el proceso en el vac\'io libre de la electrodin\'amica cu\'antica (QED): el teorema de Furry proh\'ibe todo v\'ertice c\'ubico sin ruptura externa de simetr\'ia, la ausencia de dispersi\'on impide distinguir $\delta\omega = 0$ de $\delta\omega \neq 0$, y la tasa magn\'etica de Euler--Heisenberg--Adler en campos de laboratorio ($10\,\mathrm{T}$, fotones \'opticos de $2\,\mathrm{eV}$) es $\kappa_{\mathrm{split}} = 1.44\times 10^{-78}\,\mathrm{m}^{-1}$. Formulamos entonces una teor\'ia efectiva unificada en la que un campo cl\'asico o semicl\'asico $X$ modulado espacio-temporalmente polariza un v\'ertice cu\'artico ($\chi^{(3)}$ o acoplador superconductor) para inducir un hamiltoniano trilineal con bombeo completamente cuantizado. Demostramos tres resultados anal\'iticos cerrados y auditados num\'ericamente: (i) en medios dispersivos ($\beta_2 \neq 0$) con compensaci\'on $K_X = \Delta k_0$, la simetr\'ia $\delta\omega \leftrightarrow -\delta\omega$ cancela todos los \'ordenes impares de dispersi\'on y una apodizaci\'on gaussiana de $X(z)$ ($\sigma_z = L/6$) produce una supresi\'on supergaussiana cu\'artica $\exp(-\sigma_z^2\beta_2^2\delta\omega^4)$ con piso de truncamiento de $-56.07\,\mathrm{dB}$ (frente a $-13.26\,\mathrm{dB}$ para un perfil uniforme); (ii) en un resonador dispersivo con modos $\omega_m = \omega_0 + mD_1 + \frac{1}{2}m^2 D_2$, el amplificador bos\'onico $2\times$ y el desajuste $\Delta_m = m^2 D_2$ acotan la fuga no degenerada total mediante la funci\'on zeta de Riemann $\mathcal{L}(\rho) < \frac{\pi^4}{180\,\rho^2}$ ($\rho \equiv \abs{D_2}/\kappa_d$), alcanzando purezas degeneradas de $99.47\%$ ($\rho = 10$) y $99.87\%$ ($\rho = 20$); y (iii) la conversi\'on determinista ($100\%$) sin reconversi\'on par\'asita se alcanza tanto en r\'afaga unitaria $\pi/2$ ($\mathcal{A}_* = \frac{\pi}{2\sqrt{2}}$, generando el estado de Fock puro $\ket{2_{\omega_p/2}}$ por encima del techo universal de $19.25\%$ del vac\'io comprimido) como en cavidad abierta acoplada por impedancia en la condici\'on cr\'itica $C_{\mathrm{nl}} \equiv 4g_0^2/(\kappa_p\kappa_d) = 1$, r\'egimen realizable experimentalmente hoy en circuitos superconductores cQED ($t_{\pi/2} \approx 35.4\,\mathrm{ns}$).
+\vspace{0.4em}
+
+\noindent\textbf{Abstract (English).} We formulate a unified effective quantum-optical theory of degenerate-selective deterministic single-photon splitting (a ``Trans-Am''-like burst regime in SPDC) mediated by a symmetry-breaking background field $X$. After quantifying why pure laboratory QED vacuum cannot support the effect (Furry's theorem, vanishing dispersion, and Adler's optical splitting rate $\kappa_{\mathrm{split}} = 1.44\times 10^{-78}\,\mathrm{m}^{-1}$ at $10\,\mathrm{T}$), we derive an exact quantized-pump trilinear model for dispersive synthetic vacua. Gaussian spatial apodization of $X(z)$ yields quartic super-Gaussian purging $\exp(-\sigma_z^2\beta_2^2\delta\omega^4)$ down to a $-56.07\,\mathrm{dB}$ finite-length floor, while an intracavity dispersive comb satisfies the closed-form Riemann-zeta branching bound $\mathcal{L}(\rho) < \pi^4/(180\rho^2)$ ($99.87\%$ degenerate purity at $\rho = \abs{D_2}/\kappa_d = 20$). Unit-efficiency single-photon conversion without back-conversion is achieved either via a unitary $\pi/2$ burst ($\mathcal{A}_* = \pi/(2\sqrt{2})$, creating pure Fock $\ket{2_{\omega_p/2}}$ beyond the $19.25\%$ squeezed-vacuum ceiling) or irreversibly via waveguide impedance matching at $C_{\mathrm{nl}} = 4g_0^2/(\kappa_p\kappa_d) = 1$, directly accessible in superconducting circuit QED.
+\end{abstract}
+\vspace{0.6em}
+\end{@twocolumnfalse}
+]
+
+% ==============================================================================
+\section{Introducci\'on}
+\label{sec:intro}
+
+La conversi\'on param\'etrica descendente espont\'anea (SPDC) constituye la fuente m\'as vers\'atil de pares de fotones correlacionados y entrelazados en \'optica cu\'antica~\cite{HongMandel1985,Walborn2010}. En su formulaci\'on est\'andar ---como la revisada en la colecci\'on de este repositorio~\cite{Walborn2010,Jabir2016}--- un haz de bombeo cl\'asico intenso y no agotado excita un cristal no centrosim\'etrico con susceptibilidad $\chi^{(2)}$ en r\'egimen perturbativo d\'ebil, produciendo pares con probabilidad $P_{\mathrm{par}} \ll 1$ repartidos sobre un continuo espectral ancho $\omega_s + \omega_i = \omega_p$. Aunque el control espacial del espectro angular y de momentos angulares orbitales (OAM) permite generar estados de alta dimensi\'on compatibles con fibras de n\'ucleo anular (RCF) y haces de v\'ortice perfecto (PVB)~\cite{Canas2021,Villalba2023,Ferreira2026,Ayala2026Paper1,Ayala2026Paper2}, la SPDC convencional presenta dos limitaciones estructurales: (i) la emisi\'on es intr\'insecamente probabil\'istica y, aun a alta ganancia param\'etrica, un amplificador de bombeo cl\'asico genera estados de vac\'io comprimido donde la probabilidad del estado de Fock degenerado $\ket{2}$ nunca puede superar $1/(3\sqrt{3}) \approx 19.25\%$; y (ii) la selecci\'on de pares degenerados ($\omega_s = \omega_i = \omega_p/2$) suele depender de filtros espectrales lineales con p\'erdida, incapaces adem\'as de alterar la estad\'istica no gaussiana del campo~\cite{Banerji2016,Barral2017}.
+
+En este preprint analizamos formalmente si es posible recrear un r\'egimen te\'orico de conversi\'on dirigida ---denominado aqu\'i heur\'isticamente \emph{efecto tipo «Trans-Am»} por su car\'acter de r\'afaga determinista de alta pureza--- en el cual un campo de fondo externo $X$ rompa la simetr\'ia del vac\'io (o de un vac\'io sint\'etico centrosim\'etrico) para forzar la conversi\'on completa de un \'unico fot\'on incidente $\ket{1_{\omega_p}}$ en un par degenerado $\ket{2_{\omega_p/2}}$, purgando por interferencia destructiva las combinaciones no degeneradas $(\omega_p/2 \pm \delta\omega)$.
+
+Para dotar al problema de rigor publicable, abordamos primero tres obstrucciones fundamentales que acotan el dominio f\'isico del fen\'omeno:
+\begin{enumerate}
+  \item \textbf{Teorema de Furry~\cite{Furry1937}:} En el vac\'io puro de QED invariante bajo conjugaci\'on de carga $C$, todo v\'ertice c\'ubico de tres fotones se anula id\'enticamente ($\chi^{(2)}_{\mathrm{vac}} = 0$). La presencia de un campo externo $X$ no es un adorno, sino una \emph{necesidad de simetr\'ia}.
+  \item \textbf{Necesidad de dispersi\'on:} En un medio 1D estrictamente sin dispersi\'on ($k(\omega) = \omega/c$), el desajuste de momento $\Delta k(\delta\omega) = k(\omega_p) - k(\omega_0+\delta\omega) - k(\omega_0-\delta\omega)$ es id\'enticamente nulo para todo $\delta\omega$, impidiendo aislar la degeneraci\'on.
+  \item \textbf{Teorema de Paley--Wiener~\cite{Ayala2026Paper1}:} Ning\'un perfil espacial de soporte finito $L < \infty$ puede anular la amplitud no degenerada en todo $\delta\omega \neq 0$; la purga f\'isicamente realizable es asint\'otica (superexponencial o cu\'artica en resonador).
+\end{enumerate}
+
+Superadas estas cotas mediante una teor\'ia de campo efectiva en \emph{vac\'ios sint\'eticos dispersivos}~\cite{Boyd2020,SandboChang2020}, unificamos las t\'ecnicas de apodizaci\'on no lineal~\cite{Branczyk2011,Dosseva2016}, interferometr\'ia no lineal~\cite{ChekhovaOu2016}, din\'amica trilineal con bombeo cuantizado~\cite{WallsBarakat1970,Ding2018} y conversi\'on determinista en cavidad abierta~\cite{GardinerCollett1985,Koshino2009}. Todas las derivaciones simb\'olicas y simulaciones exactas del manuscrito han sido auditadas de forma reproducible mediante el c\'odigo de verificaci\'on del proyecto (\texttt{scripts/verify\_trans\_am.py}).
+
+% ==============================================================================
+\section{Marco te\'orico y modelo del campo $X$}
+\label{sec:modelo}
+
+\subsection{Ruptura de simetr\'ia: del v\'ertice cu\'artico al hamiltoniano c\'ubico efectivo}
+
+En el vac\'io QED de Heisenberg--Euler~\cite{HeisenbergEuler1936} o en cualquier medio fot\'onico centrosim\'etrico ($\chi^{(2)} = 0$), la interacci\'on no lineal permitida de menor orden es cu\'artica en los campos. En unidades SI,
+\begin{equation}
+  H_{\mathrm{int}}^{(4)}(t) = -\frac{\varepsilon_0}{4}\int_V \dd^3r\, \chi^{(3)}_{ijkl}\, E_i E_j E_k E_l,
+  \label{eq:H4}
+\end{equation}
+mientras que en QED la lagrangiana efectiva de baja frecuencia ($\hbar\omega \ll m_e c^2$) es $\mathcal{L}_{\mathrm{EH}} = \frac{2\alpha^2}{45 m_e^4}[(\mathbf{E}^2-\mathbf{B}^2)^2 + 7(\mathbf{E}\cdot\mathbf{B})^2]$~\cite{HeisenbergEuler1936,Adler1971}.
+
+Introducimos ahora el \textbf{campo $X$} como un fondo cl\'asico o semicl\'asico coherente ($\langle\hat{N}_X\rangle \gg 1$) modulado espacial y eventualmente temporalmente:
+\begin{equation}
+  E_X(z,t) = \mathcal{E}_X\,u_X(z)\,e^{i(K_X z - \Omega_X t)} + \mathrm{c.c.},
+  \label{eq:fieldX}
+\end{equation}
+con envolvente real acotada $u_X(z)$ de soporte en $[-L/2, L/2]$. Descomponiendo el campo total como $\mathbf{E} = \mathbf{E}_X + \hat{\mathbf{E}}_q$ ---con $\hat{\mathbf{E}}_q$ cuantizado exactamente en la convenci\'on de Ref.~\cite{Walborn2010}--- el t\'ermino lineal en $E_X$ y c\'ubico en $\hat{\mathbf{E}}_q$ rompe la simetr\'ia de inversi\'on/$C$ e induce una susceptibilidad cuadr\'atica efectiva programable:
+\begin{equation}
+  \chi^{(2)}_{\mathrm{eff},ijk}(\mathbf{r},t) = 3\chi^{(3)}_{ijkl}\,E_{X,l}(\mathbf{r},t).
+  \label{eq:chi2eff}
+\end{equation}
+A la vez, el t\'ermino $6 E_X^2 \hat{E}_q^2$ induce un desplazamiento Kerr cruzado $\Delta_K \propto \chi^{(3)}\abs{\mathcal{E}_X}^2$ cuya estabilidad cuantificamos en la Sec.~\ref{sec:limites}.
+
+\subsection{Hamiltoniano trilineal m\'inimo y conservaci\'on}
+
+Abandonando expl\'icitamente la aproximaci\'on de bombeo cl\'asico no agotado de~\cite{Walborn2010} y aplicando la aproximaci\'on de onda rotante (RWA, v\'alida para $g_0 \ll \omega_p/2$), el hamiltoniano herm\'itico m\'inimo en el marco de interacci\'on para un modo transversal \'unico es:
+\begin{align}
+  \hat{H}_I(t) &= \frac{\hbar}{2}\iiint_0^\infty \dd\omega_p\,\dd\omega_s\,\dd\omega_i\,\tilde{g}(\omega_p;\omega_s,\omega_i)\,\Phi_X(\Delta k_{\mathrm{eff}}) \nonumber \\
+  &\quad\times e^{i(\omega_s+\omega_i-\omega_p+\Omega_X)t}\,\hat{a}_p(\omega_p)\hat{a}_d^\dagger(\omega_s)\hat{a}_d^\dagger(\omega_i) + \mathrm{H.c.},
+  \label{eq:HI_cont}
+\end{align}
+donde $\Phi_X(\Delta k) \equiv L_{\mathrm{eff}}^{-1}\int_{-L/2}^{L/2} u_X(z)e^{i\Delta k\,z}\,\dd z$ ($L_{\mathrm{eff}} = \int u_X\,\dd z$) es la funci\'on de transferencia de emparejamiento de fase. Para $\Omega_X = 0$, la energ\'ia se conserva estrictamente ($\omega_s + \omega_i = \omega_p$), mientras que el gradiente espacial de $X$ absorbe el momento longitudinal $\hbar K_X$ ($k_s + k_i = k_p - K_X$). En la versi\'on discreta de resonador con modo degenerado $\hat{a}_0$ ($\omega_0 = \omega_p/2$) y $M$ pares sim\'etricos $(\hat{a}_{+m},\hat{a}_{-m})$, la Ec.~\eqref{eq:HI_cont} adopta la forma trilineal~\cite{WallsBarakat1970,Ding2018}:
+\begin{equation}
+  \hat{H}_{I,\mathrm{cav}} = \hbar g_0\!\left(\hat{a}_p \hat{a}_0^{\dagger 2} + \hat{a}_p^\dagger \hat{a}_0^2\right) + \hbar\sum_{m=1}^{M} g_m\!\left(\hat{a}_p \hat{a}_{+m}^\dagger \hat{a}_{-m}^\dagger + \mathrm{H.c.}\right).
+  \label{eq:HI_cav}
+\end{equation}
+La estad\'istica bos\'onica del modo degenerado aporta autom\'aticamente un factor $\sqrt{2}$ en la amplitud de transici\'on: $\bra{0_p,2_0}\hat{H}_{I,\mathrm{cav}}\ket{1_p,\mathrm{vac}} = \sqrt{2}\,\hbar g_0$, frente a $\hbar g_m$ para todo par no degenerado $\ket{0_p,1_{+m},1_{-m}}$.
+
+% ==============================================================================
+\section{Selectividad degenerada y supresi\'on por interferencia}
+\label{sec:purga}
+
+\subsection{Cancelaci\'on exacta de \'ordenes impares y purga supergaussiana cu\'artica}
+
+Expandiendo $k(\omega_0 \pm \delta\omega)$ alrededor de $\omega_0 = \omega_p/2$ y fijando la modulaci\'on del campo $X$ en $K_X = \Delta k_0 \equiv k(\omega_p) - 2k(\omega_0)$, todos los t\'erminos impares ($\beta_1, \beta_3, \dots$) se cancelan id\'enticamente por simetr\'ia $\delta\omega \leftrightarrow -\delta\omega$:
+\begin{equation}
+  \Delta k_{\mathrm{eff}}(\delta\omega) = -\beta_2(\omega_0)(\delta\omega)^2 - \frac{1}{12}\beta_4(\omega_0)(\delta\omega)^4 - \mathcal{O}(\delta\omega^6).
+  \label{eq:dk_eff}
+\end{equation}
+As\'i, $\Delta k_{\mathrm{eff}} = 0$ ocurre \emph{\'unicamente} en la degeneraci\'on $\delta\omega = 0$ siempre que $\beta_2(\omega_0) \neq 0$ y $\beta_2\beta_4 \ge 0$. Introduciendo la desinton\'ia adimensional $u \equiv \sqrt{\abs{\beta_2}L}\,\abs{\delta\omega}$, comparamos cuatro arquitecturas para el perfil $u_X(z)$:
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig1_spectral_purging.pdf}
+  \caption{Mecanismos de purga de pares no degenerados $(\omega_p/2 \pm \delta\omega)$. (a) Supresi\'on en onda viajera $\abs{\Phi_X(u)}^2$: un campo $X$ uniforme decae lentamente con l\'obulos a $-13.26\,\mathrm{dB}$, un interfer\'ometro no lineal de $N=6$ zonas crea $5$ ceros exactos de interferencia destructiva, y la apodizaci\'on gaussiana ($\sigma_z = L/6$) alcanza una purga supergaussiana cu\'artica hasta un piso de truncamiento de $-56.07\,\mathrm{dB}$. (b) Fuga no degenerada relativa $\mathcal{L}(\rho)$ en cavidad dispersiva frente a la cota anal\'itica $\pi^4/(180\rho^2)$.}
+  \label{fig:purging}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{Perfil uniforme ($u_X = 1$):} $\abs{\Phi_{\mathrm{unif}}(u)}^2 = \operatorname{sinc}^2(u^2/2)$, con primer l\'obulo lateral en $-13.26\,\mathrm{dB}$ y cola algebraica lenta $\propto \delta\omega^{-4}$.
+  \item \textbf{Apodizaci\'on gaussiana ($u_X(z) = e^{-z^2/(2\sigma_z^2)}$)~\cite{Branczyk2011,Dosseva2016}:} Debido a que $\Delta k_{\mathrm{eff}} \propto (\delta\omega)^2$, la transformada de Fourier de una envolvente gaussiana en $z$ produce una \textbf{supergaussiana cu\'artica} en frecuencia:
+  \begin{equation}
+    \abs{\Phi_{\mathrm{Gauss}}(\delta\omega)}^2 = \exp\!\left[-\sigma_z^2 \beta_2^2 (\delta\omega)^4\right].
+    \label{eq:supergauss}
+  \end{equation}
+  Al truncar $u_X(z)$ al soporte finito $[-L/2, L/2]$ con $\sigma_z = L/6$, la integraci\'on num\'erica exacta (Fig.~\ref{fig:purging}a y Tabla~\ref{tab:purging}) confirma un piso residual de Paley--Wiener de $\mathbf{-56.07\,\mathrm{dB}}$ (una ganancia de purga de $42.8\,\mathrm{dB}$ frente al caso uniforme).
+  \item \textbf{Interfer\'ometro no lineal de $N$ zonas~\cite{ChekhovaOu2016}:} $N$ segmentos activos de longitud $\ell$ separados por retardos dispersivos generan un factor de arreglo $\sin^2(\frac{N}{2}\Theta)/[N^2\sin^2(\frac{1}{2}\Theta)]$ con $N-1$ ceros exactos de interferencia destructiva por per\'iodo (para $N = 6$, primer cero en $u = 2.5066$).
+  \item \textbf{Resonador dispersivo:} Los modos $\omega_m = \omega_0 + mD_1 + \frac{1}{2}m^2 D_2$ ($D_2 = -v_g\beta_2 D_1^2$) desplazan cada par $(+m,-m)$ fuera de resonancia en $\Delta_m = m^2 D_2$. Con ancho de l\'inea $\kappa_d$ y raz\'on $\rho \equiv \abs{D_2}/\kappa_d$, la fuga no degenerada total satisface la cota cerrada (Fig.~\ref{fig:purging}b):
+  \begin{equation}
+    \mathcal{L}(\rho) = \frac{1}{2}\sum_{m=1}^{\infty}\frac{1}{1 + m^4\rho^2} < \frac{\zeta(4)}{2\rho^2} = \frac{\pi^4}{180\,\rho^2} \approx \frac{0.5412}{\rho^2},
+    \label{eq:zeta4_bound}
+  \end{equation}
+  donde el factor $1/2$ proviene de la amplificaci\'on bos\'onica degenerada. Para $\rho = 10$ y $20$, la pureza de ramificaci\'on $\mathcal{P}_{\mathrm{deg}} = (1+\mathcal{L})^{-1}$ alcanza $99.47\%$ y $99.87\%$ respectivamente.
+\end{enumerate}
+
+\begin{table}[t]
+  \centering
+  \caption{Supresi\'on espectral no degenerada verificada (Suite~2 de \texttt{verify\_trans\_am.py}).}
+  \label{tab:purging}
+  \scriptsize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Perfil de $X$} & \textbf{Escala} & \textbf{Supresi\'on} & \textbf{Pureza / Cola} \\
+    \midrule
+    Uniforme ($u_X=1$) & $u_{1/2}=1.669$ & $-13.26\,\mathrm{dB}$ & $\propto\delta\omega^{-4}$ \\
+    Gaussiano ($\sigma_z=L/6$) & $u_{1/2}=2.245$ & $-56.07\,\mathrm{dB}$ & $e^{-u^4/36}$ \\
+    Cavidad ($\rho=5$) & $\Delta_1 = 5\kappa_d$ & $-17.16\,\mathrm{dB}$ ($m=1$) & $97.96\%$ \\
+    Cavidad ($\rho=10$) & $\Delta_1 = 10\kappa_d$ & $-23.05\,\mathrm{dB}$ ($m=1$) & $99.47\%$ \\
+    Cavidad ($\rho=20$) & $\Delta_1 = 20\kappa_d$ & $-29.04\,\mathrm{dB}$ ($m=1$) & $99.87\%$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Conversi\'on determinista, estado de salida y l\'imites de validez}
+\label{sec:conversion}
+
+\subsection{R\'egimen A: R\'afaga unitaria $\pi/2$ y superaci\'on del techo del vac\'io comprimido}
+
+Como el hamiltoniano~\eqref{eq:HI_cav} conmuta con $\hat{N}_{\mathrm{tot}} = 2\hat{a}_p^\dagger\hat{a}_p + \sum_m \hat{a}_m^\dagger\hat{a}_m$, un fot\'on incidente $\ket{1_p,\mathrm{vac}}$ evoluciona dentro del subespacio finito $\{\ket{1_p,\mathrm{vac}}, \ket{0_p,2_0}, \ket{0_p,1_{+m},1_{-m}}\}$. En el l\'imite $\abs{D_2} \gg g_0$, la evoluci\'on es una oscilaci\'on de Rabi exacta:
+\begin{equation}
+  \ket{\psi(T)} = \cos\!\bigl(\sqrt{2}\,\mathcal{A}\bigr)\ket{1_p,0_0} - i\sin\!\bigl(\sqrt{2}\,\mathcal{A}\bigr)\ket{0_p,2_0},
+  \label{eq:rabi}
+\end{equation}
+con $\mathcal{A} = \int_0^T g_0(t)\,\dd t$. En el \'area cr\'itica $\mathcal{A}_* = \frac{\pi}{2\sqrt{2}} \approx 1.11072$, la conversi\'on alcanza $100\%$ en el \textbf{estado de Fock puro $\ket{2_{\omega_p/2}}$}, sin emisi\'on espont\'anea desde $\ket{0_p,0_0}$. Esto contrasta radicalmente con el amplificador param\'etrico de bombeo cl\'asico ($\hat{S}(r)\ket{0}$), cuya probabilidad de producir exactamente dos fotones obedece el techo universal exacto:
+\begin{equation}
+  P_{\mathrm{sq}}(2) = \frac{1}{2}\frac{\tanh^2 r}{\cosh r} \le \frac{1}{3\sqrt{3}} \approx 19.25\% \quad (r = \operatorname{arccosh}\sqrt{3}).
+  \label{eq:sq_ceiling}
+\end{equation}
+La diagonalizaci\'on exacta con $M = 20$ pares no degenerados competidores (Fig.~\ref{fig:rabi}) confirma una fidelidad de conversi\'on $P(\ket{2_0}) = 98.32\%$ en $D_2/g_0 = 10$ y $99.64\%$ en $D_2/g_0 = 20$, con fuga total siguiendo la ley asint\'otica $P_{\mathrm{no\text{-}deg}} \approx \frac{\pi^4}{90}(g_0/D_2)^2$ y error de unitariedad $< 10^{-15}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig2_unitary_rabi_fock.pdf}
+  \caption{Din\'amica unitaria trilineal exacta ($n_p = 1$, $M = 20$ pares no degenerados). (a) En $\mathcal{A} = \mathcal{A}_* = \pi/(2\sqrt{2})$ con $D_2/g_0 = 20$, $P(\ket{0_p,2_0}) = 99.64\%$, superando ampliamente el techo de $19.25\%$ del vac\'io comprimido. (b) Convergencia de la infidelidad y la fuga no degenerada hacia $\frac{\pi^4}{90}(g_0/D_2)^2$.}
+  \label{fig:rabi}
+\end{figure}
+
+\subsection{R\'egimen B: Conversi\'on irreversible sin reconversi\'on por adaptaci\'on de impedancia}
+
+Para suprimir toda reconversi\'on sin requerir apagado temporal preciso de $X(t)$, acoplamos el resonador a una gu\'ia de entrada/salida (tasas externas $\kappa_{p,\mathrm{ext}}, \kappa_{d,\mathrm{ext}}$ y p\'erdidas internas $\kappa_{p,\mathrm{int}}, \kappa_{d,\mathrm{int}}$). Mediante la teor\'ia exacta \emph{input--output}~\cite{GardinerCollett1985,Koshino2009}, la autoenerg\'ia no lineal total en el subespacio de un fot\'on de bombeo es
+\begin{equation}
+  \Sigma_{\mathrm{tot}}(\delta_p) = \frac{2 g_0^2}{\kappa_d - i\delta_p} + \sum_{m=1}^{M}\frac{g_m^2}{\kappa_d - i(\delta_p - m^2 D_2)},
+  \label{eq:self_energy}
+\end{equation}
+y el coeficiente de reflexi\'on del fot\'on entrante es $r_p(\delta_p) = 1 - \kappa_{p,\mathrm{ext}}/[\frac{\kappa_p}{2} - i\delta_p + \Sigma_{\mathrm{tot}}(\delta_p)]$. En resonancia ($\delta_p = 0$) y r\'egimen monomodo sin p\'erdidas, definiendo la \textbf{cooperatividad no lineal} $C_{\mathrm{nl}} \equiv 4g_0^2/(\kappa_p\kappa_d)$, obtenemos la ley cerrada:
+\begin{equation}
+  r_p(0) = \frac{C_{\mathrm{nl}} - 1}{C_{\mathrm{nl}} + 1}, \qquad
+  \eta_{1\to 2}(0) = \frac{4 C_{\mathrm{nl}}}{(1 + C_{\mathrm{nl}})^2}.
+  \label{eq:impedance}
+\end{equation}
+En $C_{\mathrm{nl}} = 1$, la interferencia destructiva entre la reflexi\'on directa y la re-emisi\'on de la cavidad anula $r_p(0) = 0$ y produce una \textbf{conversi\'on determinista irreversible del $100\%$}, auditada tambi\'en mediante la ecuaci\'on maestra de Lindblad (conservaci\'on de flujo $1.000002$). Con p\'erdidas internas, $\eta_{1\to 2}^{\mathrm{loss}} = (\kappa_{p,\mathrm{ext}}/\kappa_p)(\kappa_{d,\mathrm{ext}}/\kappa_d)^2 \frac{4C_{\mathrm{nl}}}{(1+C_{\mathrm{nl}})^2}$; con $M = 50$ pares competidores en $\rho = 20$ y $C_{\mathrm{nl}} = 1$, la eficiencia neta en el canal degenerado es $\eta_{\mathrm{deg}} = 99.82\%$ ($\mathcal{P}_{\mathrm{deg}} = 99.87\%$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig3_impedance_schmidt.pdf}
+  \caption{Conversi\'on unidireccional en cavidad abierta. (a) Eficiencia $\eta_{1\to 2}(0)$ vs.\ $C_{\mathrm{nl}}$, mostrando robustez cuadr\'atica alrededor de $C_{\mathrm{nl}} = 1$, efecto de desinton\'ia Kerr ($\Delta_K/\kappa_d = 0.5$) y p\'erdida interna ($\eta_{\mathrm{ext}} = 0.95$). (b) Compromiso entre eficiencia media $\bar{\eta}_{1\to 2}$ para paquetes gaussianos de ancho $\sigma_p$ y pureza espectral de Schmidt $P_{\mathrm{spec}} = K^{-1}$ del par emitido.}
+  \label{fig:impedance}
+\end{figure}
+
+\subsection{Paquetes no monocrom\'aticos y pureza espectral de Schmidt}
+
+Para un fot\'on incidente gaussiano de ancho $\sigma_p$ (con $C_{\mathrm{nl}} = 1$, $\kappa_d = \kappa_p$), la eficiencia integrada permanece en $\bar{\eta}_{1\to 2} = 99.72\%$ para $\sigma_p = 0.1\,\kappa_p$ y $97.58\%$ para $\sigma_p = 0.25\,\kappa_p$ (Fig.~\ref{fig:impedance}b). La amplitud espectral de salida revela un \textbf{compromiso fundamental eficiencia--separabilidad}: para $\sigma_p/\kappa_d = 0.1$, el par degenerado est\'a fuertemente entrelazado en tiempo--energ\'ia ($P_{\mathrm{spec}} = 0.273$, $K = 3.66$), mientras que al ensanchar a $\sigma_p/\kappa_d = 1.0\text{--}4.0$ la pureza de Schmidt sube a $0.909\text{--}0.964$ a costa de reducir $\bar{\eta}_{1\to 2}$.
+
+\subsection{Estabilidad, selectividad multifot\'on y l\'imites de validez}
+\label{sec:limites}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{fig4_phase_diagram_selectivity.pdf}
+  \caption{(a) Diagrama de fase operativo de la eficiencia degenerada $\eta_{\mathrm{deg}}(C_{\mathrm{nl}},\rho)$ con ubicaci\'on de plataformas cQED y nanofot\'onicas. (b) Ruptura de la conversi\'on determinista para entradas de $n_p = 2$ fotones debido a frecuencias de Rabi inconmensurables ($\pm 4g$ frente a $\sqrt{2}g$).}
+  \label{fig:phase}
+\end{figure}
+
+El modelo preserva estrictamente la unitariedad ($\hat{H}$ esencialmente autoadjunto en cada bloque finito de $\hat{N}_{\mathrm{tot}}$), las relaciones can\'onicas $[\hat{a}_j(t),\hat{a}_k^\dagger(t)] = \delta_{jk}$ y la causalidad (todos los polos de $r_p(\delta_p)$ tienen $\operatorname{Im}\delta_p < 0$). Sus l\'imites operativos principales son:
+\begin{itemize}
+  \item \textbf{Desplazamiento Kerr de $X$:} Un desajuste no compensado $\Delta_K$ reduce la eficiencia como $\eta_{1\to 2}(\Delta_K) = [1 + \frac{1}{4}(\Delta_K/\kappa_d)^2]^{-1}$ ($94.12\%$ en $\Delta_K = 0.5\kappa_d$, $80.0\%$ en $\Delta_K = \kappa_d$).
+  \item \textbf{Selectividad al n\'umero de fotones ($n_p \ge 2$):} En el bloque $n_p = 2$, los autovalores exactos $\{-4g, 0, +4g\}$ son inconmensurables con $\sqrt{2}g$; en $\mathcal{A}_*$, $\ket{2_p,0}$ evoluciona hacia $46.71\%\ket{2_p,0} + 23.23\%\ket{1_p,2} + 30.06\%\ket{0_p,4}$ (Fig.~\ref{fig:phase}b), mientras que a $n_p \gg 1$ dominan correcciones de ordenamiento temporal~\cite{Christ2013,QuesadaSipe2014}.
+  \item \textbf{Validez de RWA y campo $X$ semicl\'asico:} Exige $g_0 \ll \omega_0$, $\langle\hat{N}_X\rangle \gg 1$ y $\Omega_X$ alejado de $\omega_p/2$ para evitar mezcla de cuatro ondas espont\'anea par\'asita $2\omega_X \to \omega_s + \omega_i$.
+\end{itemize}
+
+% ==============================================================================
+\section{Discusi\'on: vac\'io QED frente a vac\'ios sint\'eticos}
+\label{sec:discusion}
+
+\begin{table*}[t]
+  \centering
+  \caption{Comparaci\'on cuantitativa de plataformas f\'isicas para el campo efectivo $X$ (Suite~5 de \texttt{verify\_trans\_am.py}).}
+  \label{tab:platforms}
+  \footnotesize
+  \setlength{\tabcolsep}{7pt}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Plataforma f\'isica} & \textbf{Par\'ametros representativos} & \textbf{$C_{\mathrm{nl}}$ / Tasa de divisi\'on} & \textbf{Viabilidad experimental} \\
+    \midrule
+    Vac\'io QED \'optico~\cite{Adler1971} & $\hbar\omega_p = 2\,\mathrm{eV}$, $B_X = 10\,\mathrm{T}$ & $\kappa_{\mathrm{split}} = 1.44\times 10^{-78}\,\mathrm{m}^{-1}$ & Inviable en laboratorio \\
+    Vac\'io QED magnetar~\cite{Adler1971} & $\hbar\omega_p = 100\,\mathrm{keV}$, $B_X = 0.1\,B_{\mathrm{cr}}$ & $\kappa_{\mathrm{split}} = 3.32\times 10^{-9}\,\mathrm{m}^{-1}$ & Solo astrof\'isica extrema \\
+    Nanofot\'onica integrada ($\chi^{(2)}/\chi^{(3)}$) & $g_0/2\pi = 1\,\mathrm{MHz}$, $\kappa/2\pi = 20\,\mathrm{MHz}$ & $C_{\mathrm{nl}} = 0.01$ ($\eta_{1\to 2} = 3.92\%$) & Mediano plazo ($Q \sim 10^8$) \\
+    Circuito superconductor cQED~\cite{SandboChang2020} & $g_0/2\pi = 5\,\mathrm{MHz}$, $\kappa_p/2\pi = \kappa_d/2\pi = 10\,\mathrm{MHz}$ & $C_{\mathrm{nl}} = 1.00$ ($t_{\pi/2} = 35.4\,\mathrm{ns}$) & \textbf{Inmediata (hoy)} \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+La Tabla~\ref{tab:platforms} sintetiza el contraste f\'isico decisivo del estudio. En el vac\'io QED magnetizado ($B_{\mathrm{cr}} = 4.414\times 10^9\,\mathrm{T}$), la divisi\'on fot\'onica de Adler~\cite{Adler1971} resulta inobservable a energ\'ias \'opticas de laboratorio. Por el contrario, el \emph{mismo} hamiltoniano trilineal efectivo~\eqref{eq:HI_cav} se realiza directamente hoy en circuitos superconductores cQED mediante acopladores param\'etricos de flujo modulado~\cite{SandboChang2020} (punto estrella en la Fig.~\ref{fig:phase}a, con $C_{\mathrm{nl}} = 1$ y $\rho = 10 \implies \eta_{\mathrm{deg}} = 99.30\%$), y se aproxima en microrresonadores nanofot\'onicos de ultra-alto $Q$. Asimismo, al combinar el canal degenerado purgado con modos espaciales de v\'ortice perfecto o fibras de n\'ucleo anular estudiados previamente en este repositorio~\cite{Ayala2026Paper1,Ayala2026Paper2,Ayala2026Paper5}, el esquema abre una ruta no lineal coherente para inyectar pares de Fock degenerados con carga OAM controlada sin las limitaciones de los elementos lineales~\cite{Barral2017}.
+
+% ==============================================================================
+\section{Conclusiones}
+\label{sec:conclusiones}
+
+Hemos establecido la viabilidad te\'orica, el formalismo hamiltoniano y los l\'imites operativos exactos de un efecto tipo «Trans-Am» de divisi\'on fot\'onica determinista selectiva en degeneraci\'on mediada por un campo de ruptura de simetr\'ia $X$. Demostramos que el fen\'omeno requiere simult\'aneamente ruptura de simetr\'ia (evadiendo el teorema de Furry), dispersi\'on cuadr\'atica no nula ($\beta_2 \neq 0$ o $D_2 \neq 0$) y cuantizaci\'on expl\'icita del fot\'on entrante. Las tres reglas cerradas derivadas ---purga supergaussiana cu\'artica $\exp(-\sigma_z^2\beta_2^2\delta\omega^4)$, cota de cavidad $\mathcal{L}(\rho) < \pi^4/(180\rho^2)$ y adaptaci\'on de impedancia $C_{\mathrm{nl}} = 4g_0^2/(\kappa_p\kappa_d) = 1$--- definen un protocolo verificable experimentalmente en circuitos superconductores cQED y sientan la base te\'orica para futuras simulaciones en gu\'ias nanofot\'onicas multimodo con perfiles espaciales PVB/OAM.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references_trans_am}
+
+\end{document}
