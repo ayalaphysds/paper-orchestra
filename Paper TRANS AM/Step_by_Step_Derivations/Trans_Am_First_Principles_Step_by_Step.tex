@@ -1,0 +1,194 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.92in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\usepackage{bm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=blue!65!black,citecolor=blue!65!black,urlcolor=blue!65!black]{hyperref}
+
+\emergencystretch=2.2em
+\allowdisplaybreaks[2]
+
+% Etiquetas en espanol sin dependencias externas
+\renewcommand{\contentsname}{\'Indice general}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+% Paleta sobria de monografia tecnica
+\definecolor{navy}{RGB}{20,52,102}
+\definecolor{tealaccent}{RGB}{15,105,110}
+\definecolor{amberbox}{RGB}{145,82,12}
+\definecolor{softblue}{RGB}{241,246,252}
+\definecolor{softamber}{RGB}{253,247,238}
+\definecolor{softgreen}{RGB}{240,249,245}
+\definecolor{rulegray}{RGB}{200,208,218}
+
+% Encabezados y pies de pagina
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}\textsc{Paper TRANS AM --- Derivaciones desde primeros principios}}
+\fancyhead[R]{\small\color{navy}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Estilo de secciones como capitulos de tratado
+\titleformat{\section}
+  {\Large\bfseries\color{navy}}
+  {Cap\'itulo \thesection.}{0.55em}{}
+  [\vspace{2pt}{\color{navy}\titlerule[0.8pt]}]
+\titleformat{\subsection}
+  {\large\bfseries\color{navy!85!black}}
+  {\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{tealaccent}}
+  {\thesubsubsection}{0.5em}{}
+
+% Numeracion de ecuaciones por capitulo
+\numberwithin{equation}{section}
+\numberwithin{table}{section}
+
+% Cajas pedagogicas limpias usando lrbox (sin dependencias externas, seguras ante overfull)
+\newsavebox{\pedbox}
+
+\newenvironment{resultbox}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\pedbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+    \textbf{\color{navy}#1}\par\smallskip
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{navy}{softblue}{\usebox{\pedbox}}\par\medskip
+}
+
+\newenvironment{notebox}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\pedbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+    \textbf{\color{amberbox}#1}\par\smallskip
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{amberbox}{softamber}{\usebox{\pedbox}}\par\medskip
+}
+
+\newenvironment{verifybox}[1]{%
+  \par\medskip\noindent
+  \begin{lrbox}{\pedbox}%
+  \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}%
+    \textbf{\color{tealaccent}#1}\par\smallskip
+}{%
+  \end{minipage}%
+  \end{lrbox}%
+  \fcolorbox{tealaccent}{softgreen}{\usebox{\pedbox}}\par\medskip
+}
+
+% Macros matematicas consistentes con preprint_trans_am.tex
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA
+% ==============================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{1.0cm}
+  {\color{navy}\rule{\linewidth}{1.6pt}}\\[0.5cm]
+  {\large\textsc{Paper TRANS AM --- Cuaderno de Derivaciones Completas}}\\[0.4cm]
+  {\LARGE\bfseries\color{navy} Divisi\'on Fot\'onica Determinista Selectiva en Degeneraci\'on (R\'egimen \texttt{TRANS-AM} / Campo \texttt{GN-drive})}\\[0.35cm]
+  {\Large\color{tealaccent} Demostraci\'on paso a paso desde las ecuaciones de Maxwell hasta el sistema de dise\~no inverso \textup{(E1)--(E8)}}\\[0.45cm]
+  {\color{navy}\rule{\linewidth}{1.6pt}}\\[1.1cm]
+
+  {\large\textbf{Sebasti\'an Ayala}}\\[0.15cm]
+  {\normalsize\texttt{ayala.phys.ds@gmail.com} \quad|\quad ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}\\[0.25cm]
+  {\normalsize Repositorio \texttt{paper-orchestra / Paper TRANS AM}}\\[0.15cm]
+  {\normalsize 27 de noviembre de 2026}\\[1.2cm]
+
+  \begin{resultbox}{Prop\'osito y filosof\'ia de rigor de este documento}
+    Este tratado constituye el acompa\~nante algebraico completo del manuscrito \texttt{preprint\_trans\_am.pdf}. Su objetivo es que \textbf{ning\'un paso intermedio quede sin justificar}: cada signo, cada factor num\'erico ($\frac{1}{2}$, $\frac{1}{3}$, $\frac{1}{4}$, $\sqrt{2}$, $3$, $6$, $\pi^4/90$, $\frac{1}{3\sqrt{3}}$), cada transformaci\'on can\'onica, cada aproximaci\'on f\'isica y cada c\'alculo num\'erico se deduce expl\'icitamente desde las cuatro ecuaciones de Maxwell en diel\'ectricos no lineales hasta las ecuaciones finales de ingenier\'ia inversa \textup{(E1)--(E8)} y sus realizaciones en circuitos superconductores \textup{cQED} con acoplador \textup{SNAIL} y en fot\'onica integrada de niobato de litio (\textup{TFLN}, $650\,\mathrm{nm} \to 1300\,\mathrm{nm}$).
+  \end{resultbox}
+
+  \vspace{0.6cm}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    \textbf{Parte I (Caps.~1--3)} & Ecuaciones de Maxwell, teorema de Poynting, transformaci\'on de Legendre de Hillery--Mlodinow, cuantizaci\'on can\'onica en calibre de Coulomb, ruptura de simetr\'ia por el campo $X$ (\texttt{GN-drive}), lema BCH, RWA y factor bos\'onico $\sqrt{2}$. \\
+    \midrule
+    \textbf{Parte II (Caps.~4--6)} & Expansiones de dispersi\'on, purga supergaussiana cu\'artica y Paley--Wiener, inversi\'on de Lagrange para $D_2$, oscilaci\'on de Rabi unitaria, demostraci\'on de $\zeta(4)=\pi^4/90$, techo del vac\'io comprimido ($19.25\%$), teor\'ia \emph{input--output} de Gardiner--Collett, adaptaci\'on de impedancia $C_{\mathrm{nl}}=1$, causalidad y ecuaci\'on de Lindblad. \\
+    \midrule
+    \textbf{Parte III (Caps.~7--9)} & Paquetes no monocrom\'aticos y condici\'on plana de Butterworth ($\kappa_p = 2\kappa_d$), pureza espectral de Schmidt, desinton\'ia Kerr, diagonalizaci\'on cerrada del bloque $n_p=2$, tasas QED de Adler, punto libre de Kerr en \textup{SNAIL}, resoluci\'on de \textup{(E1)--(E8)} y tabla maestra de trazabilidad. \\
+    \bottomrule
+  \end{tabularx}
+  \vfill
+  {\small Todas las identidades simb\'olicas y magnitudes num\'ericas han sido verificadas independientemente mediante \texttt{SymPy} y \texttt{SciPy} (\texttt{scripts/verify\_trans\_am.py} y verificaciones anal\'iticas complementarias).}
+\end{titlepage}
+
+% Tabla de contenidos
+\tableofcontents
+\clearpage
+
+% Convenciones y tabla de notacion rapida
+\section*{Convenciones, unidades y mapa de notaci\'on}
+\addcontentsline{toc}{section}{Convenciones, unidades y mapa de notaci\'on}
+
+En todo el documento se emplea el \textbf{Sistema Internacional de Unidades (SI)}, excepto cuando se cita expl\'icitamente la lagrangiana de Heisenberg--Euler en unidades naturales ($\hbar = c = 1$) como referencia hist\'orica antes de traducirla de vuelta a SI. Se adopta la convenci\'on de suma de Einstein sobre \'indices cartesianos repetidos $i,j,k,l \in \{x,y,z\}$ en expresiones tensoriales de susceptibilidad. La Tabla~\ref{tab:notacion} resume los s\'imbolos centrales.
+
+\begin{table}[htbp]
+  \centering
+  \caption{S\'imbolos principales del tratado y correspondencia con el manuscrito \texttt{preprint\_trans\_am.pdf}.}
+  \label{tab:notacion}
+  \small
+  \begin{tabularx}{\linewidth}{@{}ll>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{S\'imbolo} & \textbf{Unidades SI} & \textbf{Significado f\'isico} \\
+    \midrule
+    $\varepsilon_0, \mu_0, c$ & $\mathrm{F/m},\,\mathrm{H/m},\,\mathrm{m/s}$ & Permitividad, permeabilidad y velocidad de la luz en el vac\'io ($c = 1/\sqrt{\varepsilon_0\mu_0}$). \\
+    $\mathbf{E}, \mathbf{D}, \mathbf{B}, \mathbf{H}$ & $\mathrm{V/m},\,\mathrm{C/m^2},\,\mathrm{T},\,\mathrm{A/m}$ & Campos electromagn\'eticos macrosc\'opicos; $\mathbf{D}=\varepsilon_0\mathbf{E}+\mathbf{P}$, $\mathbf{B}=\mu_0\mathbf{H}$. \\
+    $\chi^{(1)}, \chi^{(2)}, \chi^{(3)}$ & $1,\,\mathrm{m/V},\,\mathrm{m^2/V^2}$ & Susceptibilidades el\'ectricas lineal, cuadr\'atica y c\'ubica. \\
+    $E_X(z,t), u_X(z), K_X, \Omega_X$ & $\mathrm{V/m},\,1,\,\mathrm{m^{-1}},\,\mathrm{rad/s}$ & Campo de fondo modulador de simetr\'ia $X$ (\texttt{GN-drive}), envolvente, vector de onda y frecuencia. \\
+    $\omega_p, \omega_0 = \omega_p/2, \delta\omega$ & $\mathrm{rad/s}$ & Frecuencia del fot\'on incidente, frecuencia degenerada y desinton\'ia sim\'etrica ($\omega_{s,i}=\omega_0\pm\delta\omega$). \\
+    $\beta_n = \dd^n k/\dd\omega^n|_{\omega_0}$ & $\mathrm{s^n/m}$ & Coeficientes de dispersi\'on de orden $n$; $\beta_1 = v_g^{-1}$, $\beta_2 = \mathrm{GVD}$. \\
+    $D_1, D_2, \Delta_m$ & $\mathrm{rad/s}$ & Rango espectral libre angular, dispersi\'on integrada del resonador y desajuste $\Delta_m = m^2 D_2$. \\
+    $g_0, g_m$ & $\mathrm{rad/s}$ & Acoplamiento trilineal de fot\'on \'unico al modo degenerado ($m=0$) y al par no degenerado $(\pm m)$. \\
+    $\kappa_p, \kappa_d, \kappa_{\mathrm{ext}}, \kappa_{\mathrm{int}}$ & $\mathrm{rad/s}$ & Tasas totales, externas e internas de decaimiento de potencia (fot\'on) de los modos $p$ y $d$. \\
+    $C_{\mathrm{nl}}, \rho, \mathcal{P}_{\mathrm{deg}}, \eta_{1\to 2}$ & adimensional & Cooperatividad no lineal $4g_0^2/(\kappa_p\kappa_d)$, raz\'on dispersiva $\abs{D_2}/\kappa_d$, pureza y eficiencia. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\clearpage
+
+% ==============================================================================
+% PARTES MODULARES (CAPITULOS 1 A 9)
+% ==============================================================================
+\input{chapters/part1_maxwell_cuantizacion}
+\clearpage
+\input{chapters/part2_purga_rabi_cavidad}
+\clearpage
+\input{chapters/part3_limites_plataformas_traza}
+
+\end{document}

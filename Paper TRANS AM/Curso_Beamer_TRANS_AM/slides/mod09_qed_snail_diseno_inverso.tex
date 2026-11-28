@@ -1,0 +1,213 @@
+% ==============================================================================
+% MODULO 9: QED, FISICA DE CIRCUITOS SUPERCONDUCTORES (SNAIL) Y SISTEMA (E1)-(E8)
+% ==============================================================================
+\section{Vac\'io QED, circuitos \texorpdfstring{\textup{SNAIL}}{SNAIL} y soluci\'on de \texorpdfstring{\textup{(E1)--(E8)}}{(E1)--(E8)}}
+
+\begin{frame}{9.1 Vac\'io QED magnetizado: escalas de Schwinger y tasa de Adler}
+  \framesubtitle{Por qu\'e el vac\'io libre de laboratorio es $10^{78}$ veces demasiado d\'ebil}
+  En QED, los pares virtuales $e^-e^+$ polarizan el vac\'io a la escala cr\'itica de Schwinger donde el trabajo en una longitud de onda Compton reducida $\lambdabar_C = \hbar/(m_e c) = 3.862\times 10^{-13}\,\mathrm{m}$ iguala $m_e c^2 = 511\,\mathrm{keV}$:
+  \begin{equation*}
+    E_{\mathrm{cr}} = \frac{m_e^2 c^3}{e\hbar} = \mathbf{1.323\times 10^{18}\,\mathrm{V/m}}, \qquad
+    B_{\mathrm{cr}} = \frac{E_{\mathrm{cr}}}{c} = \frac{m_e^2 c^2}{e\hbar} = \mathbf{4.414\times 10^{9}\,\mathrm{T}}.
+  \end{equation*}
+  Un campo magn\'etico externo $B_X$ rompe la simetr\'ia de Furry e induce la tasa de divisi\'on de Adler (1971):
+  \begin{equation*}
+    \kappa_{\mathrm{split}} = \frac{\alpha^3}{10\pi^2}\,\frac{1}{\lambdabar_C}\left(\frac{13}{315}\right)^2\left(\frac{B_X\sin\theta}{B_{\mathrm{cr}}}\right)^6\left(\frac{\hbar\omega_p}{m_e c^2}\right)^5.
+  \end{equation*}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{alertabox}{Laboratorio \'optico ($2\,\mathrm{eV}$, $10\,\mathrm{T}$)}
+        \footnotesize $\kappa_{\mathrm{split}} = \mathbf{1.44\times 10^{-78}\,\mathrm{m}^{-1}}$.\\
+        El fot\'on deber\'ia viajar $> 10^{51}$ veces el di\'ametro del universo observable para dividirse!
+      \end{alertabox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{fisicabox}{Magnetar ($100\,\mathrm{keV}$, $0.1\,B_{\mathrm{cr}}$)}
+        \footnotesize $\kappa_{\mathrm{split}} = \mathbf{3.32\times 10^{-9}\,\mathrm{m}^{-1}}$ (escala $\sim 3\times 10^8\,\mathrm{m}$).\\
+        En laboratorio debemos usar \textbf{vac\'ios sint\'eticos} (cQED superconductor o diel\'ectricos $\chi^{(2)}$).
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{9.2 F\'isica de circuitos superconductores desde cero: oscilador LC y Josephson}
+  \framesubtitle{Base imprescindible para entender la plataforma ganadora (cQED)}
+  A $T \sim 10\,\mathrm{mK}$, un circuito LC superconductor no tiene resistencia y se comporta como un oscilador arm\'onico cu\'antico macrosc\'opico:
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{enumerate}
+        \item \textbf{Variable can\'onica (flujo generalizado):} $\Phi(t) \equiv \int_{-\infty}^t V(t')\,\dd t'$, de modo que $V = \dot{\Phi}$ y la carga en el condensador es $Q = C\dot{\Phi}$.
+        \item \textbf{Lagrangiana y hamiltoniano LC:}
+        \begin{equation*}
+          \mathcal{L}_{LC} = \frac{1}{2}C\dot{\Phi}^2 - \frac{\Phi^2}{2L}
+          \implies \hat{H}_{LC} = \frac{\hat{Q}^2}{2C} + \frac{\hat{\Phi}^2}{2L},
+        \end{equation*}
+        con $[\hat{\Phi}, \hat{Q}] = \ii\hbar$ y frecuencia $\omega_0 = 1/\sqrt{LC}$.
+        \item \textbf{Uni\'on de Josephson (inductor no lineal sin p\'erdidas):} reemplaza $\frac{\Phi^2}{2L}$ por un potencial peri\'odico:
+        \begin{equation*}
+          U_J(\hat{\varphi}) = -E_J\cos\hat{\varphi}, \qquad \hat{\varphi} \equiv \frac{2\pi}{\Phi_0}\hat{\Phi}, \quad \Phi_0 = \frac{h}{2e}.
+        \end{equation*}
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{fisicabox}{N\'umeros reales a $5\,\mathrm{GHz}$ ($Z_0 = 50\,\Omega$)}
+        \footnotesize
+        \begin{itemize}
+          \item $C = 636.6\,\mathrm{fF}$,\quad $L = 1.592\,\mathrm{nH}$.
+          \item Fluctuaci\'on de punto cero de voltaje: $V_{\mathrm{zpf}} = \mathbf{1.61\,\mu\mathrm{V}}$.
+          \item Corriente de punto cero: $I_{\mathrm{zpf}} = \mathbf{32.26\,\mathrm{nA}}$.
+          \item Fase de punto cero: $\varphi_{\mathrm{zpf}} = \frac{2\pi}{\Phi_0}\sqrt{\frac{\hbar Z_0}{2}} = \mathbf{0.156\,\mathrm{rad}}$.
+        \end{itemize}
+        \textbf{¡Por qu\'e cQED barre en no linealidad!}\\
+        $\cos\hat{\varphi} = 1 - \frac{\hat{\varphi}^2}{2!} + \frac{\hat{\varphi}^4}{4!} - \dots$ es \emph{fuertemente} no lineal incluso con $\varphi_{\mathrm{zpf}} \approx 0.16\,\mathrm{rad}$ de \textbf{un solo fot\'on}!
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{9.3 El acoplador \textup{SNAIL}: potencial exacto y generaci\'on del t\'ermino c\'ubico $c_3$}
+  \framesubtitle{C\'omo un flujo magn\'etico externo $\Phi_X$ rompe la simetr\'ia par del coseno}
+  Una sola uni\'on Josephson ($-\cos\varphi$) es \textbf{par} (como Furry: tiene $\varphi^4$ pero NO $\varphi^3$!). Un \textbf{SNAIL} (Frattini et al., 2017) coloca $1$ uni\'on peque\~na ($\alpha E_J$) en paralelo con $3$ uniones grandes ($E_J$), atravesado por un flujo externo $\varphi_{\mathrm{ext}} = 2\pi\Phi_X/\Phi_0$:
+  \begin{columns}[c]
+    \begin{column}{0.36\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.9]
+        % Bucle SNAIL
+        \draw[very thick,navy] (-1.3,1.2) -- (1.3,1.2);
+        \draw[very thick,navy] (-1.3,-1.2) -- (1.3,-1.2);
+        \draw[very thick,navy] (-1.3,-1.2) -- (-1.3,1.2);
+        \draw[very thick,navy] (1.3,-1.2) -- (1.3,1.2);
+        % Union pequena izquierda (X)
+        \fill[white] (-1.3,0) circle (0.24);
+        \draw[very thick,crimson] (-1.47,-0.17) -- (-1.13,0.17) (-1.47,0.17) -- (-1.13,-0.17);
+        \node[left,font=\scriptsize,crimson] at (-1.55,0) {$\alpha E_J$ ($\varphi$)};
+        % 3 uniones grandes derecha
+        \foreach \y in {0.65,0,-0.65} {
+          \fill[white] (1.3,\y) circle (0.2);
+          \draw[very thick,tealaccent] (1.16,\y-0.14) -- (1.44,\y+0.14) (1.16,\y+0.14) -- (1.44,\y-0.14);
+        }
+        \node[right,font=\scriptsize,tealaccent,align=left] at (1.52,0) {$3\times E_J$\\$\frac{\varphi_{\mathrm{ext}}-\varphi}{3}$};
+        % Flujo externo
+        \draw[thick,amberbox,fill=softamber] (0,0) circle (0.45);
+        \node[amberbox,font=\footnotesize\bfseries] at (0,0) {$\Phi_X$};
+        \node[slate,font=\tiny] at (0,-0.68) {Campo $X$ DC};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.61\textwidth}
+      Energ\'ia potencial adimensional $u(\varphi) \equiv U_{\mathrm{SNAIL}}(\varphi)/E_J$:
+      \begin{equation*}
+        u(\varphi) = -\alpha\cos\varphi - 3\cos\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi}{3}\right).
+      \end{equation*}
+      Expandiendo alrededor del m\'inimo $u'(\varphi_{\min}) = 0$:
+      \begin{align*}
+        u'(\varphi_{\min}) &= \alpha\sin\varphi_{\min} - \sin\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right) = 0, \\
+        c_2 &= \alpha\cos\varphi_{\min} + \frac{1}{3}\cos\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right), \\
+        c_3 &= -\alpha\sin\varphi_{\min} + \frac{1}{9}\sin\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right) = \mathbf{-\frac{8}{9}\alpha\sin\varphi_{\min}}, \\
+        c_4 &= -\alpha\cos\varphi_{\min} - \frac{1}{27}\cos\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right).
+      \end{align*}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{9.4 Derivaci\'on exacta del punto libre de Kerr en \textup{SNAIL} ($c_4 = 0, c_3 \neq 0$)}
+  \framesubtitle{¡Eliminando de ra\'iz el desplazamiento Kerr $\Delta_K$!}
+  Imponemos $c_4 = 0$ en la ecuaci\'on de la diapositiva anterior y sustituimos en $c_2$:
+  \begin{equation*}
+    c_4 = 0 \iff \cos\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right) = -27\alpha\cos\varphi_{\min}
+    \implies c_2 = (\alpha - 9\alpha)\cos\varphi_{\min} = -8\alpha\cos\varphi_{\min}.
+  \end{equation*}
+  Para estabilidad ($c_2 > 0$) necesitamos $\cos\varphi_{\min} < 0$, donde $\sin\varphi_{\min} > 0 \implies \mathbf{c_3 = -\frac{8}{9}\alpha\sin\varphi_{\min} \neq 0}$!
+  Elevando al cuadrado $\sin\bigl(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\bigr) = \alpha\sin\varphi_{\min}$ y $\cos\bigl(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\bigr) = -27\alpha\cos\varphi_{\min}$ y sumando $\sin^2 + \cos^2 = 1$:
+  \begin{equation*}
+    \alpha^2\sin^2\varphi_{\min} + 729\alpha^2\cos^2\varphi_{\min} = 1
+    \implies \alpha^2\bigl(1 + 728\cos^2\varphi_{\min}\bigr) = 1
+    \implies \mathbf{\cos\varphi_{\min} = -\sqrt{\frac{1-\alpha^2}{728\,\alpha^2}}}.
+  \end{equation*}
+  \begin{formulabox}{Soluci\'on exacta auditada en \texttt{SymPy}/\texttt{SciPy} para $\alpha = 0.29$}
+    \vspace{-0.15cm}
+    \begin{align*}
+      \varphi_{\min} &= 1.6934\,\mathrm{rad}, & \varphi_{\mathrm{ext}} &= 2.5693\,\mathrm{rad} \iff \mathbf{\Phi_X/\Phi_0 = 0.40891}, \\
+      c_2 &= \mathbf{+0.28376} > 0, & c_3 &= \mathbf{-0.04264} \neq 0, \qquad c_4 = \mathbf{-2.89\times 10^{-19}} \equiv \mathbf{0}!
+    \end{align*}
+  \end{formulabox}
+  {\footnotesize Con $\hat{\tilde{\varphi}} = \varphi_{\mathrm{zpf},p}(\hat{a}_p+\hat{a}_p^\dagger) + \varphi_{\mathrm{zpf},0}(\hat{a}_0+\hat{a}_0^\dagger)$, el t\'ermino $\frac{1}{6}E_J c_3 \hat{\tilde{\varphi}}^3$ da $\hbar g_0(\hat{a}_p\hat{a}_0^{\dagger 2} + \mathrm{H.c.})$ con \textbf{Kerr nulo}!}
+\end{frame}
+
+\begin{frame}{9.5 El sistema completo de dise\~no inverso \textup{(E1)--(E8)} para \texttt{GN-DRIVE}}
+  \framesubtitle{Las 8 ecuaciones acopladas que definen un horno de divisi\'on determinista}
+  Inc\'ognitas del dise\~no: $\mathbf{X} = \{g_0, K_X, \Omega_X, \beta_2\text{ o }D_2, \kappa_{p,\mathrm{ext}}, \kappa_{d,\mathrm{ext}}, \kappa_{\mathrm{int}}, \Delta_K\}$.
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{@{}cll@{}}
+    \toprule
+    \textbf{Ec.} & \textbf{Condici\'on matem\'atica exacta} & \textbf{Restricci\'on f\'isica que garantiza} \\
+    \midrule
+    \textbf{(E1)} & $\chi^{(2)}_{\mathrm{eff}} = 3\chi^{(3)}E_X \neq 0$ (o $c_3(\Phi_X)\neq 0$),\; $g_0 \ll \omega_0$ & Rompe Furry / validez de RWA \\
+    \textbf{(E2)} & $\Omega_X = 0 \implies \omega_s + \omega_i = \omega_p$,\; $\omega_0 = \omega_p/2$ & Conservaci\'on estricta de energ\'ia \\
+    \textbf{(E3)} & $K_X = k(\omega_p) - 2k(\omega_0)$ (o sinton\'ia $\omega_p = 2\omega_0$) & Emparejamiento en degeneraci\'on \\
+    \textbf{(E4)} & $\rho = \abs{D_2}/\kappa_d \ge 10\text{--}20$ \;o\; $u_X(z) = \ee^{-z^2/(2\sigma_z^2)}$ & Purga no degenerada ($\mathcal{P}_{\mathrm{deg}} > 99.4\%$) \\
+    \textbf{(E5)} & $C_{\mathrm{nl}} = \frac{4g_0^2}{\kappa_p\kappa_d} = 1$ \;o\; $\mathcal{A}_* = \frac{\pi}{2\sqrt{2}}$ & Conversi\'on determinista $100\%$ \\
+    \textbf{(E6)} & $\frac{\kappa_{p,\mathrm{ext}}}{\kappa_p}\bigl(\frac{\kappa_{d,\mathrm{ext}}}{\kappa_d}\bigr)^2 > 0.99 \iff \kappa_{\mathrm{int}} \ll \kappa_{\mathrm{ext}}$ & Baja p\'erdida interna \\
+    \textbf{(E7)} & $\abs{\Delta_K} < 0.2\,\kappa_d$ \;(\'optimo: $c_4 = 0$ en SNAIL) & Estabilidad ante efecto Kerr \\
+    \textbf{(E8)} & $\sigma_p \lesssim 0.1\text{--}0.25\,\kappa_p$ \;(banda plana si $\kappa_p = 2\kappa_d$) & Alta eficiencia para pulsos reales \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+\begin{frame}{9.6 Soluci\'on trabajada A (viable hoy): \textup{cQED} con \textup{SNAIL} ($10\,\mathrm{GHz}\to 5\,\mathrm{GHz}$)}
+  \framesubtitle{Verificaci\'on num\'erica de las 8 ecuaciones con par\'ametros experimentales est\'andar}
+  Elegimos $f_p = 10\,\mathrm{GHz}$, $f_0 = 5\,\mathrm{GHz}$, SNAIL con $\alpha = 0.29$ en $\Phi_X = 0.40891\,\Phi_0$, $g_0/2\pi = 5\,\mathrm{MHz}$, $\kappa_{p,\mathrm{ext}}/2\pi = \kappa_{d,\mathrm{ext}}/2\pi = 10\,\mathrm{MHz}$, $D_2/2\pi = 100\,\mathrm{MHz}$ y $Q_{\mathrm{int}} = 10^6$:
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \begin{itemize}
+        \item \textbf{(E1):} $c_3 = -0.04264$; $g_0/\omega_0 = 10^{-3} \ll 1$. \checkmark
+        \item \textbf{(E2)--(E3):} flujo DC $\Omega_X = 0$; $10\,\mathrm{GHz} = 2\times 5\,\mathrm{GHz}$. \checkmark
+        \item \textbf{(E4):} $\rho = 100/10 = \mathbf{10} \implies \mathcal{P}_{\mathrm{deg}} = \mathbf{99.47\%}$ ($D_2/g_0 = 20 \implies P_{\mathrm{unit}} = 99.64\%$). \checkmark
+        \item \textbf{(E5):} $C_{\mathrm{nl}} = \frac{4(5)^2}{10\cdot 10} = \mathbf{1.000}$ ($r_p(0) = 0$); tiempo unitario $t_{\pi/2} = \mathbf{35.36\,\mathrm{ns}}$. \checkmark
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{itemize}
+        \item \textbf{(E6):} $Q_{\mathrm{ext},p} = 1000$, $Q_{\mathrm{ext},d} = 500$; $\kappa_{\mathrm{int}}/2\pi = 10, 5\,\mathrm{kHz}$:
+        \begin{equation*}
+          \frac{10}{10.01}\left(\frac{10}{10.005}\right)^2 = \mathbf{99.80\%}. \;\checkmark
+        \end{equation*}
+        \item \textbf{(E7):} $c_4 = 0 \implies \Delta_K \approx 0$. \checkmark
+        \item \textbf{(E8):} $\sigma_p/2\pi = 1\,\mathrm{MHz} = 0.1\kappa_p \implies \bar{\eta}_{1\to 2} = \mathbf{99.72\%}$. \checkmark
+      \end{itemize}
+      \begin{formulabox}{Eficiencia degenerada neta total}
+        \footnotesize $\eta_{\mathrm{deg}}^{\mathrm{net}} = 0.99305 \times 0.99800 = \mathbf{99.11\%}$ (¡8/8 cumplidas hoy!).
+      \end{formulabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{9.7 Soluci\'on trabajada B (fot\'on rojo \'optico): \textup{TFLN} $650\,\mathrm{nm} \to 2\times 1300\,\mathrm{nm}$}
+  \framesubtitle{C\'alculo exacto con ecuaciones de Sellmeier (Zelmon et al., \emph{JOSA B} 1997)}
+  Fot\'on rojo $\lambda_p = 650\,\mathrm{nm}$ ($1.907\,\mathrm{eV}$, $461.22\,\mathrm{THz}$) $\to$ dos fotones IR $\lambda_0 = 1300\,\mathrm{nm}$ ($230.61\,\mathrm{THz}$) en $\mathrm{LiNbO}_3$ extraordinario ($\chi^{(2)}_{zzz} = 54\,\mathrm{pm/V}$):
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{navy}Dispersi\'on y emparejamiento (Sellmeier):}
+      \begin{itemize}
+        \item $n_e(650\,\mathrm{nm}) = 2.19843$,\; $n_e(1300\,\mathrm{nm}) = 2.14547$.
+        \item $\Delta k_0 = \mathbf{5.118\times 10^5\,\mathrm{m}^{-1}} \implies$ per\'iodo QPM:
+        \begin{equation*}
+          \Lambda_{\mathrm{QPM}} = \frac{2\pi}{\Delta k_0} = \mathbf{12.276\,\mu\mathrm{m}}.
+        \end{equation*}
+        \item GVD: $\beta_2(1300\,\mathrm{nm}) = \mathbf{+165.46\,\mathrm{fs}^2/\mathrm{mm}}$.
+        \item En gu\'ia apodizada ($L=10\,\mathrm{mm}, \sigma_z=L/6$): semiancho $\Delta\lambda_{1/2} = \mathbf{49.3\,\mathrm{nm}}$, piso $-56.07\,\mathrm{dB}$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{amberbox}Brecha tecnol\'ogica en microrresonador:}
+      Para un anillo TFLN ($R = 50\,\mu\mathrm{m}$, $V_{\mathrm{eff}} = 157\,\mu\mathrm{m}^3$, factor QPM $2/\pi$, solapamiento $0.6$):
+      \begin{equation*}
+        \frac{g_0}{2\pi} = \mathbf{2.463\,\mathrm{MHz}}.
+      \end{equation*}
+      \begin{alertabox}{Requisito para $C_{\mathrm{nl}} = 1$ en \'optica}
+        \footnotesize Exige $\kappa/2\pi = 2g_0/2\pi = 4.93\,\mathrm{MHz} \implies \mathbf{Q_0 = 4.68\times 10^7}$ (y $Q_{\mathrm{int}} \gtrsim 5\times 10^8$). Con $g_0/2\pi = 1\,\mathrm{MHz}$ y $\kappa/2\pi = 20\,\mathrm{MHz}$ actuales: $C_{\mathrm{nl}} = 0.01 \implies \eta = \mathbf{3.92\%}$.
+      \end{alertabox}
+    \end{column}
+  \end{columns}
+\end{frame}

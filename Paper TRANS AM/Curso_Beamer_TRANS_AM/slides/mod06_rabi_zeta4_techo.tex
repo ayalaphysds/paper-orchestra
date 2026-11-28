@@ -1,0 +1,197 @@
+% ==============================================================================
+% MODULO 6: RABI UNITARIO, PRUEBA DE ZETA(4) Y TECHO DEL VACIO COMPRIMIDO
+% ==============================================================================
+\section{Rabi unitario, prueba de \texorpdfstring{$\zeta(4)=\pi^4/90$}{zeta(4)=pi4/90} y techo de \texorpdfstring{$19.25\%$}{19.25\%}}
+
+\begin{frame}{6.1 Conservaci\'on de $\hat{N}_{\mathrm{tot}}$: por qu\'e el espacio de Hilbert se parte en bloques finitos}
+  \framesubtitle{La diferencia decisiva entre bombeo cuantizado y bombeo cl\'asico}
+  Definimos el operador de excitaci\'on ponderada $\hat{N}_{\mathrm{tot}} \equiv 2\hat{a}_p^\dagger\hat{a}_p + \hat{a}_0^\dagger\hat{a}_0 + \sum_{m=1}^M(\hat{a}_{+m}^\dagger\hat{a}_{+m} + \hat{a}_{-m}^\dagger\hat{a}_{-m})$.
+  Usando $[\hat{n},\hat{a}] = -\hat{a}$ y $[\hat{n},\hat{a}^\dagger] = +\hat{a}^\dagger$:
+  \begin{align*}
+    [\hat{N}_{\mathrm{tot}}, \hat{a}_p\hat{a}_0^{\dagger 2}]
+    &= 2[\hat{n}_p,\hat{a}_p]\hat{a}_0^{\dagger 2} + \hat{a}_p[\hat{n}_0,\hat{a}_0^{\dagger 2}]
+     = -2\hat{a}_p\hat{a}_0^{\dagger 2} + 2\hat{a}_p\hat{a}_0^{\dagger 2} = 0, \\
+    [\hat{N}_{\mathrm{tot}}, \hat{a}_p\hat{a}_{+m}^\dagger\hat{a}_{-m}^\dagger]
+    &= (-2 + 1 + 1)\hat{a}_p\hat{a}_{+m}^\dagger\hat{a}_{-m}^\dagger = 0 \implies \mathbf{[\hat{H}_{I,\mathrm{cav}}, \hat{N}_{\mathrm{tot}}] = 0}.
+  \end{align*}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{formulabox}{Sectores invariantes exactos}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{$N_{\mathrm{tot}}=0$:} solo $\ket{0_p,\mathrm{vac}}$. Como $\hat{H}\ket{0_p,\mathrm{vac}}=0$, \textbf{no existe emisi\'on espont\'anea desde el vac\'io}.
+          \item \textbf{$N_{\mathrm{tot}}=2$ ($n_p=1$):} dimensi\'on finita $M+2$, base:
+          \begin{equation*}
+            \{\ket{1_p,\mathrm{vac}},\;\ket{0_p,2_0},\;\ket{0_p,1_{+m},1_{-m}}\}.
+          \end{equation*}
+        \end{itemize}
+      \end{formulabox}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{fisicabox}{Por qu\'e esto garantiza unitariedad}
+        \footnotesize En un amplificador param\'etrico cl\'asico ($\hat{a}_p\mapsto\alpha_p$), $\hat{N}_{\mathrm{tot}}$ NO se conserva: el estado escala a $\ket{4}, \ket{6}, \ket{8},\dots$ infinitamente. Con bombeo cuantizado, 1 fot\'on \textbf{no puede crear m\'as de 2 fotones}.
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{6.2 R\'afaga unitaria $\pi/2$ y la esfera de Bloch fot\'onica}
+  \framesubtitle{Exponenciaci\'on exacta con matrices de Pauli}
+  En el l\'imite dispersivo ($\abs{D_2} \gg g_m$), el bloque $n_p=1$ se reduce al espacio 2D $\{\ket{1_p,0_0}, \ket{0_p,2_0}\}$:
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{equation*}
+        H_{2\times 2}(t) = \hbar g_0(t)\begin{pmatrix} 0 & \sqrt{2} \\ \sqrt{2} & 0 \end{pmatrix} = \sqrt{2}\,\hbar g_0(t)\,\hat{\sigma}_x.
+      \end{equation*}
+      Como $\hat{\sigma}_x^{2k} = \hat{I}$ y $\hat{\sigma}_x^{2k+1} = \hat{\sigma}_x$, definiendo $\mathcal{A} \equiv \int_0^T g_0(t)\,\dd t$:
+      \begin{align*}
+        \hat{U}(T) &= \ee^{-\ii\sqrt{2}\mathcal{A}\hat{\sigma}_x} = \cos(\sqrt{2}\mathcal{A})\hat{I} - \ii\sin(\sqrt{2}\mathcal{A})\hat{\sigma}_x, \\
+        \ket{\psi(T)} &= \cos(\sqrt{2}\mathcal{A})\ket{1_p,0_0} - \ii\sin(\sqrt{2}\mathcal{A})\ket{0_p,2_0}.
+      \end{align*}
+      \begin{formulabox}{\'Area cr\'itica para 100\% en $\ket{2_0}$ (Ec.~9)}
+        \footnotesize $\sqrt{2}\mathcal{A}_* = \frac{\pi}{2} \implies \mathbf{\mathcal{A}_* = \frac{\pi}{2\sqrt{2}} \approx 1.11072}$,\quad $t_{\pi/2} = \frac{\pi}{2\sqrt{2}\,g_0}$.
+      \end{formulabox}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.95]
+        \draw[navy,thick,fill=softblue!40] (0,0) circle (1.55);
+        \draw[slate,dashed] (-1.55,0) arc (180:360:1.55 and 0.45);
+        \draw[slate,dotted] (1.55,0) arc (0:180:1.55 and 0.45);
+        \draw[->,slate] (0,-1.85) -- (0,1.95) node[above,font=\scriptsize,navy] {$\ket{1_p,0_0}$};
+        \node[below,font=\scriptsize,tealaccent] at (0,-1.85) {$\ket{0_p,2_0}$};
+        \draw[->,slate] (-1.75,0) -- (1.85,0) node[right,font=\scriptsize] {$x$};
+        % Trayectoria del vector de Bloch de Norte a Sur por el meridiano -y
+        \draw[very thick,crimson,->] (0,1.55) arc (90:270:0.75 and 1.55);
+        \fill[navy] (0,1.55) circle (2.5pt);
+        \fill[tealaccent] (0,-1.55) circle (2.5pt);
+        \node[crimson,font=\scriptsize\bfseries,align=center] at (-1.22,0.55) {R\'afaga $\pi/2$\\$\mathcal{A}_*=\frac{\pi}{2\sqrt{2}}$};
+      \end{tikzpicture}
+      {\scriptsize\color{slate}Si $X(t)$ no se apaga en $t_{\pi/2}$, el estado sube de vuelta al Polo Norte (reconversi\'on $2\to 1$).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{6.3 Fuga multimodal unitaria paso a paso por integraci\'on por partes}
+  \framesubtitle{Evaluaci\'on anal\'itica de los $M$ canales competidores $\ket{0_p,1_{+m},1_{-m}}$}
+  En el marco rotante de $\Delta_m = m^2 D_2$, la ecuaci\'on de Schr\"odinger para cada amplitud no degenerada es $\dot{c}_m = -\ii g_m c_p(t)\,\ee^{\ii\Delta_m t}$. Sustituyendo la evoluci\'on l\'ider $c_p^{(0)}(t) = \cos(\sqrt{2}g_0 t)$ e integrando hasta $t_{\pi/2} = \frac{\pi}{2\sqrt{2}g_0}$:
+  \begin{align*}
+    c_m(t_{\pi/2})
+    &= -\ii g_m \int_0^{t_{\pi/2}} \underbrace{\cos(\sqrt{2}g_0 t)}_{u}\,\underbrace{\ee^{\ii\Delta_m t}\dd t}_{\dd v} \\
+    &= -\ii g_m \left\{\left[\frac{\ee^{\ii\Delta_m t}}{\ii\Delta_m}\cos(\sqrt{2}g_0 t)\right]_0^{t_{\pi/2}}
+       + \frac{\sqrt{2}g_0}{\ii\Delta_m}\int_0^{t_{\pi/2}} \sin(\sqrt{2}g_0 t)\ee^{\ii\Delta_m t}\dd t\right\}.
+  \end{align*}
+  \begin{itemize}
+    \item En el l\'imite superior $t = t_{\pi/2}$: $\cos(\pi/2) = \mathbf{0}$! En el l\'imite inferior $t = 0$: $\cos(0) = \mathbf{1}$.
+    \item Simplificando $(-\ii)\bigl(0 - \frac{1}{\ii\Delta_m}\bigr) = +\frac{1}{\Delta_m}$, el t\'ermino dominante es:
+    \begin{equation*}
+      c_m(t_{\pi/2}) = \frac{g_m}{\Delta_m} + \mathcal{O}\!\left(\frac{g_m g_0}{\Delta_m^2}\right)
+      \implies P_{\mathrm{no\text{-}deg}}(t_{\pi/2}) = \sum_{m=1}^{\infty}\abs{c_m}^2 \approx \sum_{m=1}^{\infty}\frac{g_m^2}{m^4 D_2^2}.
+    \end{equation*}
+  \end{itemize}
+  \begin{formulabox}{Conexi\'on con la funci\'on zeta de Riemann $\zeta(4)$}
+    \footnotesize Para $g_m = g_0$: $P_{\mathrm{no\text{-}deg}} \approx \zeta(4)\bigl(\frac{g_0}{D_2}\bigr)^2 = \frac{\pi^4}{90}\bigl(\frac{g_0}{D_2}\bigr)^2$ (y $4\times$ mayor si $g_m = 2g_0$). ¡Demostremos ahora $\zeta(4) = \pi^4/90$ desde cero!
+  \end{formulabox}
+\end{frame}
+
+\begin{frame}{6.4 Prueba de $\zeta(4) = \pi^4/90$ (Paso 1/2): serie de Fourier de $f(x)=x^2$}
+  \framesubtitle{C\'alculo expl\'icito de $a_0$ y $a_m$ con dos integraciones por partes}
+  Consideramos la funci\'on par $f(x) = x^2$ en $[-\pi,\pi]$: $x^2 = \frac{a_0}{2} + \sum_{m=1}^{\infty} a_m\cos(mx)$.
+  \begin{enumerate}
+    \item \textbf{Coeficiente medio $a_0$:}
+    \begin{equation*}
+      a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi} x^2\,\dd x = \frac{2}{\pi}\left[\frac{x^3}{3}\right]_0^\pi = \mathbf{\frac{2\pi^2}{3}}.
+    \end{equation*}
+    \item \textbf{Primera integraci\'on por partes} ($u = x^2$, $\dd v = \cos(mx)\dd x \implies \dd u = 2x\dd x$, $v = \frac{\sin(mx)}{m}$):
+    \begin{equation*}
+      a_m = \frac{2}{\pi}\int_0^\pi x^2\cos(mx)\,\dd x
+      = \frac{2}{\pi}\Biggl(\underbrace{\left[\frac{x^2\sin(mx)}{m}\right]_0^\pi}_{=\,0} - \frac{2}{m}\int_0^\pi x\sin(mx)\,\dd x\Biggr).
+    \end{equation*}
+    \item \textbf{Segunda integraci\'on por partes} ($u = x$, $\dd v = \sin(mx)\dd x \implies v = -\frac{\cos(mx)}{m}$):
+    \begin{equation*}
+      a_m = -\frac{4}{\pi m}\Biggl(\left[-\frac{x\cos(mx)}{m}\right]_0^\pi + \underbrace{\frac{1}{m}\int_0^\pi \cos(mx)\,\dd x}_{=\,0}\Biggr)
+      = \frac{4\cos(m\pi)}{m^2} = \mathbf{\frac{4(-1)^m}{m^2}}.
+    \end{equation*}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{6.5 Prueba de $\zeta(4) = \pi^4/90$ (Paso 2/2): identidad de Parseval}
+  \framesubtitle{De los coeficientes de Fourier a la suma exacta de inversos a la cuarta potencia}
+  Aplicamos la \textbf{identidad de Parseval} para una funci\'on par en $[-\pi,\pi]$, $\frac{1}{\pi}\int_{-\pi}^{\pi}[f(x)]^2\dd x = \frac{a_0^2}{2} + \sum_{m=1}^\infty a_m^2$:
+  \begin{align*}
+    \text{Lado izquierdo:}\quad &\frac{1}{\pi}\int_{-\pi}^{\pi} x^4\,\dd x = \frac{2}{\pi}\left[\frac{x^5}{5}\right]_0^\pi = \mathbf{\frac{2\pi^4}{5}}, \\
+    \text{Lado derecho:}\quad &\frac{1}{2}\left(\frac{2\pi^2}{3}\right)^2 + \sum_{m=1}^\infty \left(\frac{4(-1)^m}{m^2}\right)^2 = \mathbf{\frac{2\pi^4}{9} + 16\sum_{m=1}^\infty \frac{1}{m^4}}.
+  \end{align*}
+  Igualando ambos lados y despejando $\zeta(4) \equiv \sum_{m=1}^{\infty} m^{-4}$:
+  \begin{equation*}
+    16\,\zeta(4) = \pi^4\left(\frac{2}{5} - \frac{2}{9}\right) = \pi^4\frac{18 - 10}{45} = \frac{8\pi^4}{45}
+    \implies \mathbf{\zeta(4) = \frac{\pi^4}{90} \approx 1.082323}. \quad \blacksquare
+  \end{equation*}
+  \begin{formulabox}{Consecuencia directa para la fuga multimodal unitaria ($M=20$ auditado)}
+    \footnotesize $P_{\mathrm{no\text{-}deg}}(t_{\pi/2}) \approx \frac{\pi^4}{90}\bigl(\frac{g_0}{D_2}\bigr)^2$: en $D_2/g_0 = 20$ predice $0.271\%$ (diagonalizaci\'on exacta: $0.278\%$); en $D_2/g_0 = 50$ predice $0.0433\%$ (exacta: $0.0444\%$).
+  \end{formulabox}
+\end{frame}
+
+\begin{frame}{6.6 Techo del vac\'io comprimido (Paso 1/2): Bogoliubov y recurrencia de Fock}
+  \framesubtitle{Estado generado por un amplificador SPDC con bombeo cl\'asico $\hat{S}(r)\ket{0}$}
+  Al reemplazar $\hat{a}_p \mapsto \alpha_p$ (bombeo cl\'asico no agotado), el evolucionador degenerado es el operador de \emph{squeezing} $\hat{S}(r) = \exp\bigl[\frac{r}{2}(\hat{a}^{\dagger 2}-\hat{a}^2)\bigr]$.
+  \begin{enumerate}
+    \item \textbf{Transformaci\'on de Bogoliubov} (lema BCH del M\'odulo 4 con $\hat{A} = \frac{1}{2}(\hat{a}^{\dagger 2}-\hat{a}^2)$):
+    \begin{equation*}
+      [\hat{A},\hat{a}] = -\hat{a}^\dagger, \quad [\hat{A},\hat{a}^\dagger] = -\hat{a}
+      \implies \hat{S}(r)\hat{a}\hat{S}^\dagger(r) = \hat{a}\cosh r - \hat{a}^\dagger\sinh r.
+    \end{equation*}
+    \item \textbf{Ecuaci\'on de aniquilaci\'on para $\ket{\xi(r)} \equiv \hat{S}(r)\ket{0} = \sum_{n=0}^\infty c_n\ket{n}$:}
+    \begin{equation*}
+      \bigl(\hat{a}\cosh r - \hat{a}^\dagger\sinh r\bigr)\ket{\xi(r)} = \hat{S}(r)\hat{a}\ket{0} = 0.
+    \end{equation*}
+    \item \textbf{Proyecci\'on sobre $\bra{n-1}$:} para $n=1$, $c_1=0 \implies c_{2k+1}=0$ (solo fotones pares). Para $n = 2k \ge 2$:
+    \begin{equation*}
+      \sqrt{2k}\cosh r\,c_{2k} = \sqrt{2k-1}\sinh r\,c_{2k-2}
+      \implies c_{2k} = \sqrt{\frac{(2k)!}{2^{2k}(k!)^2}}\,(\tanh r)^k\, c_0.
+    \end{equation*}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{6.7 Techo del vac\'io comprimido (Paso 2/2): normalizaci\'on y m\'aximo en $19.25\%$}
+  \framesubtitle{Demostraci\'on exacta de la Ec.~(10) del preprint (y techo de $25\%$ en TMSV)}
+  \begin{enumerate}
+    \item \textbf{Normalizaci\'on mediante serie binomial} $(1 - x)^{-1/2} = \sum_{k=0}^{\infty}\frac{(2k)!}{2^{2k}(k!)^2}x^k$ con $x = \tanh^2 r < 1$:
+    \begin{equation*}
+      1 = \abs{c_0}^2\sum_{k=0}^\infty \frac{(2k)!}{2^{2k}(k!)^2}(\tanh^2 r)^k = \frac{\abs{c_0}^2}{\sqrt{1-\tanh^2 r}} = \abs{c_0}^2\cosh r
+      \implies \abs{c_0}^2 = \frac{1}{\cosh r}.
+    \end{equation*}
+    \item \textbf{Probabilidad del par degenerado ($k = 1$):}
+    \begin{equation*}
+      P_{\mathrm{sq}}(2) = \frac{2!}{2^2(1!)^2}\frac{\tanh^2 r}{\cosh r} = \frac{1}{2}\frac{\tanh^2 r}{\cosh r}.
+    \end{equation*}
+    \item \textbf{Maximizaci\'on exacta:} definimos $w \equiv \frac{1}{\cosh r} \in (0,1]$ (tal que $\tanh^2 r = 1 - w^2$), entonces $P_{\mathrm{sq}}(2) = \frac{1}{2}(w - w^3)$:
+    \begin{equation*}
+      \frac{\dd P_{\mathrm{sq}}(2)}{\dd w} = \frac{1}{2}(1 - 3w^2) = 0
+      \implies w_* = \frac{1}{\sqrt{3}}\;(r_* = 1.1462)
+      \implies \mathbf{P_{\mathrm{sq}}^{\max}(2) = \frac{1}{3\sqrt{3}} \approx 19.25\%}.
+    \end{equation*}
+  \end{enumerate}
+  \begin{fisicabox}{Caso no degenerado (TMSV) y victoria del bombeo cuantizado}
+    \footnotesize Para TMSV, $P_{\mathrm{TMSV}}(1,1) = w^2(1-w^2) \le \mathbf{25\%}$ en $w = 1/\sqrt{2}$. El bombeo cuantizado rompe ambos techos porque $N_{\mathrm{tot}}=2$ proh\'ibe la fuga hacia $\ket{4},\ket{6},\dots$!
+  \end{fisicabox}
+\end{frame}
+
+\begin{frame}{6.8 Visualizaci\'on verificada: superaci\'on del techo del vac\'io comprimido}
+  \framesubtitle{Figura 2 auditada con diagonalizaci\'on exacta ($M=20$ pares, error $< 7\times 10^{-16}$)}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{fig2_unitary_rabi_fock.pdf}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{fisicabox}{Resultados auditados}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Panel (a):} En $D_2/g_0 = 20$ y $\mathcal{A}_* = \pi/(2\sqrt{2})$, la poblaci\'on del estado de Fock puro $\ket{0_p,2_0}$ alcanza $\mathbf{99.64\%}$, superando en m\'as de $5\times$ el techo universal de $19.25\%$ del vac\'io comprimido.
+          \item \textbf{Panel (b):} La fuga total $P_{\mathrm{no\text{-}deg}}$ converge limpiamente a la ley anal\'itica $\frac{\pi^4}{90}(g_0/D_2)^2$ ($1.23\%$ en $10$, $0.28\%$ en $20$, $0.044\%$ en $50$).
+        \end{itemize}
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}

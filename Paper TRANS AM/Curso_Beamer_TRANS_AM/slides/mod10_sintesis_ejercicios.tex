@@ -1,0 +1,123 @@
+% ==============================================================================
+% MODULO 10: SINTESIS MAESTRA, RUTA DE PUBLICACION Y PROBLEMAS GUIADOS
+% ==============================================================================
+\section{S\'intesis maestra, ruta de publicaci\'on y problemas guiados}
+
+\begin{frame}{10.1 Mapa visual maestro: de las 4 ecuaciones de Maxwell hasta \textup{(E1)--(E8)}}
+  \framesubtitle{Toda la cadena l\'ogica del curso en una sola diapositiva}
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=0.45cm and 0.45cm,
+    box/.style={rectangle,rounded corners=4pt,draw=navy,fill=softblue,thick,font=\scriptsize,align=center,minimum height=0.82cm,text width=2.55cm},
+    gbox/.style={rectangle,rounded corners=4pt,draw=tealaccent,fill=softgreen,thick,font=\scriptsize,align=center,minimum height=0.82cm,text width=2.55cm},
+    abox/.style={rectangle,rounded corners=4pt,draw=amberbox,fill=softamber,thick,font=\scriptsize,align=center,minimum height=0.82cm,text width=2.65cm},
+    arr/.style={->,thick,navy}
+  ]
+    \node[box] (m1) {\textbf{M\'od. 1: Maxwell}\\$\mathbf{D}=\varepsilon\mathbf{E}+\mathbf{P}_{\mathrm{NL}}$\\$k(\omega)=\omega n/c$};
+    \node[box,right=of m1] (m2) {\textbf{M\'od. 2: Legendre}\\Furry $\chi^{(2)}=0$\\$H_{\mathrm{int}}^{(4)}=-\frac{\varepsilon_0}{4}\chi^{(3)}E_0^4$};
+    \node[box,right=of m2] (m3) {\textbf{M\'od. 3: Fock}\\Calibre Coulomb\\$\hat{E}^{(+)}\propto\sqrt{\frac{\hbar\omega}{2\varepsilon V}}\hat{a}$};
+    \node[box,right=of m3] (m4) {\textbf{M\'od. 4: Campo $X$}\\$\chi^{(2)}_{\mathrm{eff}}=3\chi^{(3)}E_X$\\BCH + RWA + $\sqrt{2}$};
+
+    \node[gbox,below=0.65cm of m1] (m5) {\textbf{M\'od. 5: Purga}\\$\Delta k = -\beta_2\delta\omega^2$\\$\ee^{-\sigma_z^2\beta_2^2\delta\omega^4}$, $D_2$};
+    \node[gbox,right=of m5] (m6) {\textbf{M\'od. 6: Unitario}\\$\mathcal{A}_*=\frac{\pi}{2\sqrt{2}}$, $\zeta(4)=\frac{\pi^4}{90}$\\Rompe techo $19.25\%$};
+    \node[gbox,right=of m6] (m7) {\textbf{M\'od. 7: Abierto}\\Gardiner--Collett\\$C_{\mathrm{nl}}=1\implies r_p=0$};
+    \node[gbox,right=of m7] (m8) {\textbf{M\'od. 8: L\'imites}\\Butterworth $\kappa_p=2\kappa_d$\\Kerr, Schmidt, $n_p=2$};
+
+    \node[abox,below=0.65cm of $(m6)!0.5!(m7)$,text width=8.6cm] (m9) {\textbf{M\'od. 9: Resoluci\'on f\'isica de \textup{(E1)--(E8)} (\texttt{GN-DRIVE} / \texttt{TRANS-AM})}\\
+    QED inviable ($10^{-78}\,\mathrm{m}^{-1}$) \;|\; \textbf{cQED SNAIL ($c_4=0$): viable hoy ($\eta_{\mathrm{deg}}^{\mathrm{net}}=99.11\%$)} \;|\; TFLN $650\to 1300\,\mathrm{nm}$ (brecha $Q\sim 5\times 10^7$)};
+
+    \draw[arr] (m1) -- (m2); \draw[arr] (m2) -- (m3); \draw[arr] (m3) -- (m4);
+    \draw[arr] (m4.south) -- ++(0,-0.25) -| (m5.north);
+    \draw[arr] (m5) -- (m6); \draw[arr] (m6) -- (m7); \draw[arr] (m7) -- (m8);
+    \draw[arr] (m5.south) |- (m9.west);
+    \draw[arr] (m8.south) |- (m9.east);
+    \draw[arr] (m6.south) -- (m6.south |- m9.north);
+    \draw[arr] (m7.south) -- (m7.south |- m9.north);
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{10.2 Hoja de ruta: c\'omo llevar esta investigaci\'on a revista (sin pagar APC)}
+  \framesubtitle{Checklist de rigor te\'orico para evaluaci\'on por pares}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{\color{navy}Revistas de alto prestigio con publicaci\'on gratuita (\emph{subscription model}, USD 0):}
+      \begin{itemize}
+        \item \textbf{Physical Review A (APS):} foco en \'optica cu\'antica, cota $\zeta(4)$, combinatoria $g_m/g_0$, banda plana Butterworth $\kappa_p=2\kappa_d$ y selectividad $n_p=2$.
+        \item \textbf{Physical Review Applied (APS):} foco en ingenier\'ia del protocolo cQED con SNAIL en el punto libre de Kerr ($\Phi_X/\Phi_0 = 0.40891$).
+        \item \textbf{JOSA B (Optica):} foco en gu\'ias dispersivas TFLN ($650\to 1300\,\mathrm{nm}$) y purga supergaussiana.
+        \item \textbf{arXiv (\texttt{quant-ph}):} registro inmediato de prioridad y difusi\'on abierta gratuita.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{alertabox}{3 puntos que preguntar\'a cualquier r\'eferi}
+        \footnotesize
+        \begin{enumerate}
+          \item \textbf{Factor combinatorio $g_m = 2g_0$ vs.\ $g_m = g_0$:} ya demostrado expl\'icitamente en el M\'odulo 4 y acotado en ambos reg\'imenes en el M\'odulo 7!
+          \item \textbf{P\'erdida de pureza en cascada ($P_{\mathrm{spec}}$):} incluir la soluci\'on de moldeado temporal de $\kappa_d(t)$ o filtro de cavidad para elevar $P_{\mathrm{spec}} \to 1$ sin sacrificar $\bar{\eta}$.
+          \item \textbf{Ruido de flujo $1/f$ en SNAIL:} a\~nadir an\'alisis de sensibilidad de $c_4(\Phi_X + \delta\Phi)$ frente a fluctuaciones criog\'enicas $\delta\Phi \sim 10^{-6}\Phi_0$.
+        \end{enumerate}
+      \end{alertabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{10.3 Problemas guiados I (M\'odulos 1--5)}
+  \framesubtitle{Ejercicios de refuerzo con pista y respuesta verificada}
+  \begin{enumerate}
+    \item \textbf{(Transformaci\'on de Legendre)} En el M\'odulo 2 encontramos un t\'ermino cu\'artico en cascada $+\frac{\varepsilon_0^2(\chi^{(2)})^2}{2\varepsilon}E_0^4$ cuando $\chi^{(2)}\neq 0$. \emph{Pregunta:} ¿Por qu\'e tiene signo \textbf{opuesto} al t\'ermino directo $-\frac{\varepsilon_0}{4}\chi^{(3)}E_0^4$?\\
+    {\footnotesize\color{tealaccent}\emph{Pista:} Revise el signo de $\delta E^{(2)}$ en~\texttt{M\'od. 2.4} y verifique que $(\frac{5}{2} - 2) = +\frac{1}{2} > 0$; f\'isicamente es la renormalizaci\'on de segundo orden de la polarizaci\'on cuadr\'atica.}
+    \vspace{0.2cm}
+    \item \textbf{(Escala del campo de un fot\'on)} Calcule $\mathcal{E}_{\mathrm{vac}}$ para un fot\'on de telecomunicaciones ($\lambda = 1550\,\mathrm{nm}$, $n = 2.14$) confinado en una nanocavidad fot\'onica de volumen ultrapeque\~no $V_{\mathrm{eff}} = 5\,\mu\mathrm{m}^3$.\\
+    {\footnotesize\color{tealaccent}\emph{Respuesta:} $\omega = 1.215\times 10^{15}\,\mathrm{rad/s} \implies \mathcal{E}_{\mathrm{vac}} = \mathbf{17.8\,\mathrm{kV/m}}$ ($3.7\times$ mayor que en el anillo de $157\,\mu\mathrm{m}^3$).}
+    \vspace{0.2cm}
+    \item \textbf{(Purga supergaussiana)} En una gu\'ia TFLN con $\beta_2 = 165.5\,\mathrm{fs}^2/\mathrm{mm}$ y $\sigma_z = L/6$, ¿qu\'e longitud $L$ se necesita para estrechar el semiancho $\Delta f_{1/2}$ de $8.75\,\mathrm{THz}$ (en $L=10\,\mathrm{mm}$) a $2.0\,\mathrm{THz}$?\\
+    {\footnotesize\color{tealaccent}\emph{Respuesta:} Como $\delta\omega_{1/2} \propto L^{-1/2}$, reducir el ancho en un factor $4.37$ exige multiplicar $L$ por $(4.37)^2 \approx 19.1 \implies \mathbf{L \approx 191\,\mathrm{mm}}$ (por eso en resonador con $D_2$ el filtrado es mucho m\'as compacto!).}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{10.4 Problemas guiados II (M\'odulos 6--9)}
+  \framesubtitle{Ejercicios avanzados de cavidad abierta, multifot\'on y SNAIL}
+  \begin{enumerate}
+    \item \textbf{(Bandpass Butterworth)} Partiendo de $\eta_{1\to 2}(\delta_p) = \bigl[1 + 4(\delta_p/\kappa_p)^4\bigr]^{-1}$ en $\kappa_p = 2\kappa_d$, calcule la desinton\'ia $\delta_p^{(99\%)}$ hasta la cual la eficiencia se mantiene por encima de $99\%$, y comp\'arela con el caso $\kappa_p = \kappa_d$.\\
+    {\footnotesize\color{tealaccent}\emph{Respuesta:} Para $\kappa_p = 2\kappa_d$: $4(\delta_p/\kappa_p)^4 = \frac{1}{99} \implies \abs{\delta_p}/\kappa_p = \mathbf{0.224}$. Para $\kappa_p = \kappa_d$: $4x^4+x^2 = \frac{4}{99} \implies \abs{\delta_p}/\kappa_p = \mathbf{0.188}$ (y en $99.9\%$ la ventaja pasa a ser $0.126$ vs.\ $0.063$: ¡el doble de ancho de banda!).}
+    \vspace{0.2cm}
+    \item \textbf{(Paradoja de Lindblad)} Usando $P_{\mathrm{par,int}} = \frac{\kappa_d}{\kappa_p + 2\kappa_d}$ en $C_{\mathrm{nl}}=1$, ¿cu\'al es el m\'aximo posible de $P_{\mathrm{par,int}}$ si hacemos $\kappa_d \gg \kappa_p$? ¿Por qu\'e nunca llega a $100\%$?\\
+    {\footnotesize\color{tealaccent}\emph{Respuesta:} $\lim_{\kappa_d/\kappa_p\to\infty} \frac{\kappa_d}{\kappa_p+2\kappa_d} = \mathbf{50\%}$! Como $C_{\mathrm{nl}}=1$ fija $\Sigma_0 = \kappa_p/2$, la tasa efectiva de conversi\'on intracavidad ($2\Sigma_0 = \kappa_p$) iguala exactamente a la tasa de escape por el puerto $p$ ($\kappa_p$), repartiendo $50/50$.}
+    \vspace{0.2cm}
+    \item \textbf{(Punto libre de Kerr en SNAIL)} Demuestre que para $\alpha = 0.20$ existe tambi\'en un punto libre de Kerr estable y calcule $\cos\varphi_{\min}$ y $c_2$.\\
+    {\footnotesize\color{tealaccent}\emph{Respuesta:} $\cos\varphi_{\min} = -\sqrt{0.96/(728\cdot 0.04)} = -0.1816 \implies \varphi_{\min} = 1.753\,\mathrm{rad}$, $c_2 = -8(0.20)(-0.1816) = \mathbf{+0.2905} > 0$.}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{10.5 Cierre del curso, reproducibilidad y referencias clave}
+  \framesubtitle{Todo el ecosistema de \texttt{Paper TRANS AM} verificado de extremo a extremo}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{formulabox}{Ecosistema completo en \texttt{Paper TRANS AM/}}
+        \footnotesize
+        \begin{itemize}
+          \item \texttt{preprint\_trans\_am.pdf}: art\'iculo en 2 columnas (6 p\'ag.).
+          \item \texttt{Step\_by\_Step\_Derivations/}: tratado algebraico completo (38 p\'ag.).
+          \item \texttt{Curso\_Beamer\_TRANS\_AM/}: este curso en diapositivas.
+          \item \texttt{scripts/verify\_trans\_am.py}: auditor\'ia 6/6 en \texttt{SymPy}/\texttt{SciPy}.
+          \item \texttt{References/}: 21 art\'iculos verificados de acceso abierto (arXiv).
+        \end{itemize}
+      \end{formulabox}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \textbf{\color{navy}Referencias troncales recomendadas:}
+      \scriptsize
+      \begin{itemize}
+        \item Hillery \& Mlodinow, \emph{PRA} \textbf{30}, 1860 (1984) [Legendre].
+        \item Gardiner \& Collett, \emph{PRA} \textbf{31}, 3761 (1985) [\emph{Input--output}].
+        \item Walborn et al., \emph{Phys.\ Rep.} \textbf{495}, 87 (2010) [SPDC].
+        \item Koshino, \emph{PRA} \textbf{79}, 013804 (2009) [Divisi\'on $1\to 2$].
+        \item Bra\'nczyk et al., \emph{Opt.\ Express} \textbf{19}, 55 (2011) [Apodizaci\'on].
+        \item Frattini et al., \emph{APL} \textbf{110}, 222603 (2017) [SNAIL].
+        \item Sandbo Chang et al., \emph{PRX} \textbf{10}, 011011 (2020) [cQED].
+        \item Adler, \emph{Ann.\ Phys.} \textbf{67}, 599 (1971) [QED].
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}

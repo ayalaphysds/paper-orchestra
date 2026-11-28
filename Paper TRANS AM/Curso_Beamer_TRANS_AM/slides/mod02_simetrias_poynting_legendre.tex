@@ -1,0 +1,137 @@
+% ==============================================================================
+% MODULO 2: SIMETRIAS, POYNTING Y TRANSFORMACION DE LEGENDRE (HILLERY-MLODINOW)
+% ==============================================================================
+\section{Simetr\'ias, Poynting y la transformaci\'on de Legendre exacta}
+
+\begin{frame}{2.1 Dos prohibiciones de simetr\'ia: inversi\'on $\mathcal{P}$ y teorema de Furry $\mathcal{C}$}
+  \framesubtitle{Por qu\'e el campo $X$ es obligatorio y no un lujo}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\textbf{1. Simetr\'ia de inversi\'on espacial ($\mathcal{P}$)}}
+        Bajo $\mathbf{r} \mapsto -\mathbf{r}$, los vectores polares cambian de signo: $\mathbf{E} \mapsto -\mathbf{E}$ y $\mathbf{P} \mapsto -\mathbf{P}$. Si el medio es centrosim\'etrico ($\chi^{(2)}$ invariante):
+        \begin{align*}
+          -P_i^{(2)} &= \varepsilon_0\chi^{(2)}_{ijk}(-E_j)(-E_k) = +P_i^{(2)} \\
+          &\implies 2P_i^{(2)} = 0 \implies \chi^{(2)}_{ijk} \equiv 0.
+        \end{align*}
+        Para $\chi^{(3)}$: $(-1)^3 = -1$, compatible con $-P_i^{(3)}$!
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{\textbf{2. Teorema de Furry en vac\'io QED ($\mathcal{C}$)}}
+        Bajo conjugaci\'on de carga $\mathcal{C}$, $\hat{A}_\mu \mapsto -\hat{A}_\mu$, $\hat{j}^\mu \mapsto -\hat{j}^\mu$ y $\mathcal{C}\ket{0}=\ket{0}$:
+        \begin{equation*}
+          \mathcal{M}_N \propto \bra{0}T\{\hat{j}^{\mu_1}\cdots\hat{j}^{\mu_N}\}\ket{0} = (-1)^N \mathcal{M}_N.
+        \end{equation*}
+        Para $N = 3$ fotones: $(-1)^3 = -1 \implies \mathcal{M}_3 \equiv 0$.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.15cm}
+  \begin{center}
+  \begin{tikzpicture}[scale=0.82]
+    % Prohibido 3 patas
+    \draw[thick,navy] (-4.5,0) circle (0.5);
+    \node[font=\tiny,navy] at (-4.5,0) {bucle $e^-e^+$};
+    \draw[decorate,decoration={snake,amplitude=1.5pt,segment length=5pt},thick,crimson] (-6.0,0) -- (-5.0,0);
+    \draw[decorate,decoration={snake,amplitude=1.5pt,segment length=5pt},thick,navy] (-4.05,0.25) -- (-3.1,0.75);
+    \draw[decorate,decoration={snake,amplitude=1.5pt,segment length=5pt},thick,navy] (-4.05,-0.25) -- (-3.1,-0.75);
+    \draw[crimson,ultra thick] (-5.1,-0.65) -- (-3.9,0.65) (-5.1,0.65) -- (-3.9,-0.65);
+    \node[font=\scriptsize,crimson] at (-4.5,-1.05) {Prohibido ($N=3$, $\mathcal{M}_3=0$)};
+
+    \node[font=\Large,navy] at (-1.5,0) {$\Longrightarrow$};
+
+    % Permitido 4 patas con X
+    \draw[thick,tealaccent,fill=softgreen] (1.5,0) circle (0.52);
+    \node[font=\tiny,tealaccent] at (1.5,0) {$\chi^{(3)}$ / QED};
+    \draw[decorate,decoration={snake,amplitude=1.5pt,segment length=5pt},thick,crimson] (0.0,0.45) -- (1.03,0.22) node[midway,above,font=\scriptsize] {$\omega_p$};
+    \draw[decorate,decoration={snake,amplitude=1.5pt,segment length=5pt},thick,amberbox] (0.0,-0.45) -- (1.03,-0.22) node[midway,below,font=\scriptsize] {\textbf{Campo $X$}};
+    \draw[decorate,decoration={snake,amplitude=1.5pt,segment length=5pt},thick,navy] (1.97,0.22) -- (3.0,0.55) node[right,font=\scriptsize] {$\omega_0$};
+    \draw[decorate,decoration={snake,amplitude=1.5pt,segment length=5pt},thick,navy] (1.97,-0.22) -- (3.0,-0.55) node[right,font=\scriptsize] {$\omega_0$};
+    \node[font=\scriptsize,tealaccent] at (1.5,-1.05) {Permitido ($N=4$, $(-1)^4 = +1$)};
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+\begin{frame}{2.2 Teorema de Poynting: densidad de energ\'ia en un medio no lineal}
+  \framesubtitle{De d\'onde salen exactamente los coeficientes $\frac{1}{2}$, $\frac{2}{3}$ y $\frac{3}{4}$}
+  Multiplicamos Faraday por $\mathbf{H}$ y Amp\`ere--Maxwell por $\mathbf{E}$, y restamos usando $\nabla\cdot(\mathbf{E}\times\mathbf{H}) = \mathbf{H}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{H})$:
+  \begin{equation*}
+    \nabla\cdot(\mathbf{E}\times\mathbf{H}) + \underbrace{\mathbf{E}\cdot\frac{\partial\mathbf{D}}{\partial t} + \mathbf{H}\cdot\frac{\partial\mathbf{B}}{\partial t}}_{\partial u/\partial t} = 0.
+  \end{equation*}
+  Integramos el trabajo diferencial $\dd u = \mathbf{E}\cdot\dd\mathbf{D} + \mathbf{H}\cdot\dd\mathbf{B}$ a lo largo de la rampa $\mathbf{E}'(\lambda) = \lambda\mathbf{E}$, $\mathbf{B}'(\lambda) = \lambda\mathbf{B}$ ($\lambda: 0 \to 1$, usando simetr\'ia de Kleinman para que la integral no dependa del camino):
+  \begin{align*}
+    \dd D(\lambda) &= \bigl(\varepsilon E + 2\lambda\,\varepsilon_0\chi^{(2)}E^2 + 3\lambda^2\,\varepsilon_0\chi^{(3)}E^3\bigr)\dd\lambda, \\
+    u(E,B) &= \int_0^1 \left(\lambda\,\varepsilon E^2 + 2\lambda^2\,\varepsilon_0\chi^{(2)}E^3 + 3\lambda^3\,\varepsilon_0\chi^{(3)}E^4 + \lambda\,\frac{B^2}{\mu_0}\right)\dd\lambda \\
+    &= \frac{1}{2}\varepsilon E^2 + \frac{1}{2\mu_0}B^2 + \textcolor{amberbox}{\frac{2}{3}}\varepsilon_0\chi^{(2)}E^3 + \textcolor{amberbox}{\frac{3}{4}}\varepsilon_0\chi^{(3)}E^4.
+  \end{align*}
+  \begin{alertabox}{¡La gran pregunta que casi todos los libros ocultan!}
+    \footnotesize Si la energ\'ia de Poynting tiene \textbf{$+\frac{2}{3}\varepsilon_0\chi^{(2)}E^3$} y \textbf{$+\frac{3}{4}\varepsilon_0\chi^{(3)}E^4$}, ¿por qu\'e el hamiltoniano cu\'antico tiene signo \textbf{menos} y coeficientes \textbf{$-\frac{1}{3}$} y \textbf{$-\frac{1}{4}$}? ¡Lo demostramos en las siguientes 3 diapositivas!
+  \end{alertabox}
+\end{frame}
+
+\begin{frame}{2.3 Lagrangiana en calibre de Coulomb y momento can\'onico $\mathbf{\Pi} = -\mathbf{D}$}
+  \framesubtitle{Paso 1/3 de la derivaci\'on de Hillery--Mlodinow}
+  Introducimos potenciales $\mathbf{B} = \nabla\times\mathbf{A}$ y $\mathbf{E} = -\nabla\phi - \dot{\mathbf{A}}$, fijando el \textbf{calibre de Coulomb} $\nabla\cdot\mathbf{A} = 0$ (en medio homog\'eneo sin cargas libres, $\phi \equiv 0 \implies \mathbf{E} = -\dot{\mathbf{A}}$). Proponemos la densidad lagrangiana:
+  \begin{align*}
+    \mathcal{L}(\mathbf{A},\dot{\mathbf{A}},\nabla\mathbf{A})
+    &= \frac{1}{2}\varepsilon \mathbf{E}^2 - \frac{1}{2\mu_0}\mathbf{B}^2 + \frac{1}{3}\varepsilon_0\chi^{(2)}E^3 + \frac{1}{4}\varepsilon_0\chi^{(3)}E^4 \\
+    &= \frac{1}{2}\varepsilon\dot{\mathbf{A}}^2 - \frac{1}{2\mu_0}(\nabla\times\mathbf{A})^2 - \frac{1}{3}\varepsilon_0\chi^{(2)}\dot{A}^3 + \frac{1}{4}\varepsilon_0\chi^{(3)}\dot{A}^4.
+  \end{align*}
+  \textbf{Verificaci\'on de Euler--Lagrange:}
+  \begin{enumerate}
+    \item Momento can\'onico conjugado a $A_i$:
+    \begin{equation*}
+      \Pi_i \equiv \frac{\partial\mathcal{L}}{\partial\dot{A}_i} = \varepsilon\dot{A}_i - \varepsilon_0\chi^{(2)}\dot{A}^2 + \varepsilon_0\chi^{(3)}\dot{A}^3
+      = -\bigl(\varepsilon E_i + \varepsilon_0\chi^{(2)}E^2 + \varepsilon_0\chi^{(3)}E^3\bigr) = \mathbf{-D_i}.
+    \end{equation*}
+    \item Derivada espacial (con $B_r = \epsilon_{rms}\partial_m A_s$):
+    \begin{equation*}
+      \partial_m\frac{\partial\mathcal{L}}{\partial(\partial_m A_i)} = \partial_m\bigl(-\epsilon_{rmi}H_r\bigr) = (\nabla\times\mathbf{H})_i.
+    \end{equation*}
+    \item Ecuaci\'on de Euler--Lagrange $\partial_t\Pi_i + \partial_m\frac{\partial\mathcal{L}}{\partial(\partial_m A_i)} = 0 \iff -\partial_t D_i + (\nabla\times\mathbf{H})_i = 0$ (¡Amp\`ere--Maxwell exacto!).
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{2.4 Transformaci\'on de Legendre e inversi\'on perturbativa $E(D)$}
+  \framesubtitle{Paso 2/3 de la derivaci\'on de Hillery--Mlodinow}
+  Primero evaluamos $\mathcal{H} = \mathbf{\Pi}\cdot\dot{\mathbf{A}} - \mathcal{L} = \mathbf{D}\cdot\mathbf{E} - \mathcal{L}$ en funci\'on de $E$:
+  \begin{equation*}
+    \mathcal{H}(E) = \bigl(\varepsilon E^2 + \varepsilon_0\chi^{(2)}E^3 + \varepsilon_0\chi^{(3)}E^4\bigr)
+    - \left(\frac{1}{2}\varepsilon E^2 - \frac{B^2}{2\mu_0} + \frac{1}{3}\varepsilon_0\chi^{(2)}E^3 + \frac{1}{4}\varepsilon_0\chi^{(3)}E^4\right) = u(E,B).
+  \end{equation*}
+  \textbf{Pero} en mec\'anica hamiltoniana $\mathcal{H}$ \emph{debe escribirse en funci\'on de la variable can\'onica} $D = -\Pi$, definiendo el campo lineal can\'onico $E_0 \equiv D/\varepsilon = -\Pi/\varepsilon$. Invertimos $D = \varepsilon E + \varepsilon_0\chi^{(2)}E^2 + \varepsilon_0\chi^{(3)}E^3$ poniendo $E = E_0 + \delta E^{(2)} + \delta E^{(3)}$:
+  \begin{align*}
+    \varepsilon E_0 &= \varepsilon\bigl(E_0 + \delta E^{(2)} + \delta E^{(3)}\bigr)
+      + \varepsilon_0\chi^{(2)}\bigl(E_0^2 + 2 E_0\delta E^{(2)}\bigr) + \varepsilon_0\chi^{(3)} E_0^3 + \mathcal{O}(E_0^4).
+  \end{align*}
+  Igualando orden por orden a cero:
+  \begin{align*}
+    \text{Orden }E_0^2:\quad &\varepsilon\,\delta E^{(2)} + \varepsilon_0\chi^{(2)}E_0^2 = 0
+      \implies \delta E^{(2)} = -\frac{\varepsilon_0\chi^{(2)}}{\varepsilon}E_0^2, \\
+    \text{Orden }E_0^3:\quad &\varepsilon\,\delta E^{(3)} + 2\varepsilon_0\chi^{(2)}E_0\delta E^{(2)} + \varepsilon_0\chi^{(3)}E_0^3 = 0
+      \implies \delta E^{(3)} = \left[\frac{2\varepsilon_0^2(\chi^{(2)})^2}{\varepsilon^2} - \frac{\varepsilon_0\chi^{(3)}}{\varepsilon}\right]E_0^3.
+  \end{align*}
+\end{frame}
+
+\begin{frame}{2.5 ¡El signo menos y los factores $-\frac{1}{3}$ y $-\frac{1}{4}$ emergen exactamente!}
+  \framesubtitle{Paso 3/3 de la derivaci\'on de Hillery--Mlodinow}
+  Sustituimos $E = E_0 + \delta E^{(2)} + \delta E^{(3)}$ en los tres t\'erminos el\'ectricos de $\mathcal{H}(E) = u(E,B)$ hasta orden $E_0^4$:
+  \begin{align*}
+    \frac{1}{2}\varepsilon E^2
+      &= \frac{1}{2}\varepsilon E_0^2 \;\textcolor{crimson}{- \varepsilon_0\chi^{(2)}E_0^3} + \textcolor{tealaccent}{\frac{5\varepsilon_0^2(\chi^{(2)})^2}{2\varepsilon}E_0^4} \;\textcolor{navy}{- \varepsilon_0\chi^{(3)}E_0^4}, \\
+    \frac{2}{3}\varepsilon_0\chi^{(2)}E^3
+      &= \qquad\quad\; \textcolor{crimson}{+\frac{2}{3}\varepsilon_0\chi^{(2)}E_0^3} \;\textcolor{tealaccent}{- \frac{2\varepsilon_0^2(\chi^{(2)})^2}{\varepsilon}E_0^4}, \\
+    \frac{3}{4}\varepsilon_0\chi^{(3)}E^4
+      &= \qquad\qquad\qquad\qquad\qquad\qquad\qquad\qquad\quad \textcolor{navy}{+\frac{3}{4}\varepsilon_0\chi^{(3)}E_0^4}.
+  \end{align*}
+  Sumando verticalmente por colores: $-1+\frac{2}{3} = -\frac{1}{3}$,\; $\frac{5}{2}-2 = +\frac{1}{2}$,\; $-1+\frac{3}{4} = -\frac{1}{4}$:
+  \begin{formulabox}{Hamiltoniano can\'onico exacto (verificado en \texttt{SymPy})}
+    \vspace{-0.2cm}
+    \begin{equation*}
+      \mathcal{H}(\mathbf{A},\mathbf{\Pi}) = \underbrace{\frac{\mathbf{D}^2}{2\varepsilon} + \frac{\mathbf{B}^2}{2\mu_0}}_{\mathcal{H}_0}
+      \underbrace{- \frac{\varepsilon_0}{3}\chi^{(2)} E_0^3}_{\mathcal{H}_{\mathrm{int}}^{(3)}}
+      + \left(\frac{\varepsilon_0^2(\chi^{(2)})^2}{2\varepsilon} - \frac{\varepsilon_0}{4}\chi^{(3)}\right) E_0^4.
+    \end{equation*}
+  \end{formulabox}
+  {\footnotesize \textbf{En un medio centrosim\'etrico ($\chi^{(2)} = 0$):} obtenemos exactamente la Ec.~(1) del preprint: $H_{\mathrm{int}}^{(4)} = -\frac{\varepsilon_0}{4}\int_V \chi^{(3)}_{ijkl} E_{0,i}E_{0,j}E_{0,k}E_{0,l}\,\dd^3r$.}
+\end{frame}

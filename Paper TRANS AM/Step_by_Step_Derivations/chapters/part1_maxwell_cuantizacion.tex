@@ -1,0 +1,592 @@
+% ==============================================================================
+% PARTE I: CAPITULOS 1, 2 Y 3
+% ==============================================================================
+
+\section{De las ecuaciones de Maxwell al hamiltoniano electromagn\'etico no lineal}
+\label{cap:maxwell}
+
+Todo fen\'omeno de \'optica cu\'antica ---incluida la divisi\'on determinista de un fot\'on \'unico en dos fotones degenerados--- nace de las ecuaciones de Maxwell acopladas a un medio material (o al vac\'io polarizable de la electrodin\'amica cu\'antica, QED). En este primer cap\'itulo deducimos paso a paso: (i) la ecuaci\'on de onda dispersiva no lineal, (ii) las reglas de simetr\'ia que proh\'iben la divisi\'on espont\'anea sin campo externo $X$, (iii) la densidad de energ\'ia de Poynting y (iv) la transformaci\'on can\'onica exacta de Legendre (Hillery--Mlodinow) que explica por qu\'e el hamiltoniano de interacci\'on lleva signo negativo y factores $\frac{1}{3}$ y $\frac{1}{4}$.
+
+\subsection{Las cuatro ecuaciones de Maxwell y la respuesta no lineal del medio}
+
+Consideremos un medio diel\'ectrico no magn\'etico ($\mathbf{M} = \mathbf{0}$, $\mathbf{B} = \mu_0\mathbf{H}$) libre de cargas y corrientes de conducci\'on ($\rho_f = 0$, $\mathbf{J}_f = 0$). Las cuatro ecuaciones macrosc\'opicas de Maxwell en unidades SI son:
+\begin{align}
+  \nabla \cdot \mathbf{D}(\mathbf{r},t) &= 0, \label{eq:maxwell_gauss_E} \\
+  \nabla \cdot \mathbf{B}(\mathbf{r},t) &= 0, \label{eq:maxwell_gauss_B} \\
+  \nabla \times \mathbf{E}(\mathbf{r},t) &= -\frac{\partial \mathbf{B}(\mathbf{r},t)}{\partial t}, \label{eq:maxwell_faraday} \\
+  \nabla \times \mathbf{H}(\mathbf{r},t) &= \frac{\partial \mathbf{D}(\mathbf{r},t)}{\partial t}, \label{eq:maxwell_ampere}
+\end{align}
+junto con las relaciones constitutivas
+\begin{equation}
+  \mathbf{D}(\mathbf{r},t) = \varepsilon_0 \mathbf{E}(\mathbf{r},t) + \mathbf{P}(\mathbf{r},t), \qquad \mathbf{B}(\mathbf{r},t) = \mu_0 \mathbf{H}(\mathbf{r},t).
+  \label{eq:constitutive}
+\end{equation}
+Cuando los campos el\'ectricos son mucho menores que el campo at\'omico caracter\'istico ($E_{\mathrm{at}} \sim 5\times 10^{11}\,\mathrm{V/m}$) o el campo cr\'itico de Schwinger en QED ($E_{\mathrm{cr}} \approx 1.32\times 10^{18}\,\mathrm{V/m}$), la polarizaci\'on $\mathbf{P}$ admite una expansi\'on en serie de potencias del campo el\'ectrico. En un medio instant\'aneo (o trabajando en la envolvente espectral lejos de resonancias de absorci\'on), cada componente cartesiana $P_i$ se escribe como
+\begin{equation}
+  P_i = P_i^{(1)} + P_i^{(2)} + P_i^{(3)} + \dots = \varepsilon_0 \chi^{(1)}_{ij} E_j + \varepsilon_0 \chi^{(2)}_{ijk} E_j E_k + \varepsilon_0 \chi^{(3)}_{ijkl} E_j E_k E_l + \dots,
+  \label{eq:P_expansion}
+\end{equation}
+donde se sobreentiende la suma sobre los \'indices repetidos $j,k,l \in \{x,y,z\}$. Separando expl\'icitamente la parte lineal de la no lineal,
+\begin{equation}
+  \mathbf{P} = \mathbf{P}^{(1)} + \mathbf{P}_{\mathrm{NL}}, \qquad \mathbf{D} = \varepsilon \mathbf{E} + \mathbf{P}_{\mathrm{NL}},
+  \label{eq:D_split}
+\end{equation}
+donde, para un medio isotr\'opico (o a lo largo de un eje principal de un cristal birrefringente), la permitividad lineal es un escalar $\varepsilon = \varepsilon_0(1 + \chi^{(1)}) = \varepsilon_0 n^2$, siendo $n = \sqrt{1+\chi^{(1)}}$ el \'indice de refracci\'on lineal.
+
+\subsection{Simetr\'ia de inversi\'on y teorema de Furry: por qu\'e \texorpdfstring{$\chi^{(2)} = 0$}{chi(2) = 0} sin el campo \texorpdfstring{$X$}{X}}
+
+Antes de escribir cualquier hamiltoniano de interacci\'on, conviene demostrar con rigor por qu\'e el proceso $1\text{ fot\'on} \to 2\text{ fotones}$ est\'a estrictamente prohibido en medios centrosim\'etricos y en el vac\'io puro de la electrodin\'amica cu\'antica:
+
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Simetr\'ia de inversi\'on espacial ($\mathcal{P}$) en medios centrosim\'etricos:} Bajo inversi\'on de coordenadas $\mathcal{P}: \mathbf{r} \mapsto -\mathbf{r}$, tanto el campo el\'ectrico $\mathbf{E}$ como la polarizaci\'on $\mathbf{P}$ son vectores polares, por lo que cambian de signo: $\mathbf{E} \mapsto -\mathbf{E}$ y $\mathbf{P} \mapsto -\mathbf{P}$. Si el medio es invariante bajo $\mathcal{P}$ (como el vac\'io, un gas, un l\'iquido, el vidrio de s\'ilice o el silicio cristalino), el tensor $\chi^{(2)}_{ijk}$ permanece id\'entico tras invertir el espacio. Aplicando $\mathcal{P}$ a $P_i^{(2)} = \varepsilon_0 \chi^{(2)}_{ijk} E_j E_k$:
+  \begin{equation}
+    -P_i^{(2)} = \varepsilon_0 \chi^{(2)}_{ijk}(-E_j)(-E_k) = +\varepsilon_0 \chi^{(2)}_{ijk} E_j E_k = +P_i^{(2)} \implies 2 P_i^{(2)} = 0 \implies \chi^{(2)}_{ijk} \equiv 0.
+    \label{eq:inversion_proof}
+  \end{equation}
+  En cambio, para el t\'ermino c\'ubico $P_i^{(3)} = \varepsilon_0 \chi^{(3)}_{ijkl} E_j E_k E_l$, el signo es $(-1)^3 = -1$, exactamente igual que el de $-P_i^{(3)}$. Por lo tanto, $\chi^{(3)}_{ijkl}$ \textbf{s\'i est\'a permitido} en todo medio centrosim\'etrico.
+
+  \item \textbf{Teorema de Furry (1937) en el vac\'io QED:} En la electrodin\'amica cu\'antica, la acci\'on es invariante bajo conjugaci\'on de carga $\mathcal{C}$, que transforma el cuadrivector potencial y la corriente electromagn\'etica como $\mathcal{C}\hat{A}_\mu \mathcal{C}^{-1} = -\hat{A}_\mu$ y $\mathcal{C}\hat{j}^\mu \mathcal{C}^{-1} = -\hat{j}^\mu$, dejando invariante al estado de vac\'io ($\mathcal{C}\ket{0} = \ket{0}$). La amplitud de un bucle fermi\'onico cerrado con $N$ fotones externos es proporcional al valor esperado en vac\'io del producto ordenado temporalmente de $N$ corrientes:
+  \begin{equation}
+    \mathcal{M}_N \propto \bra{0} T\{\hat{j}^{\mu_1}(x_1)\cdots \hat{j}^{\mu_N}(x_N)\} \ket{0}
+    = \bra{0}\mathcal{C}^{-1}\mathcal{C}\, T\{\hat{j}^{\mu_1}\cdots \hat{j}^{\mu_N}\}\,\mathcal{C}^{-1}\mathcal{C}\ket{0}
+    = (-1)^N \mathcal{M}_N.
+    \label{eq:furry_proof}
+  \end{equation}
+  Para $N = 3$ (divisi\'on espont\'anea de un fot\'on en dos en vac\'io libre), $(-1)^3 = -1$, lo que obliga a $\mathcal{M}_3 = -\mathcal{M}_3 \implies \mathcal{M}_3 \equiv 0$. El v\'ertice no nulo de menor orden es $N = 4$ (dispersi\'on luz--luz de Heisenberg--Euler).
+\end{enumerate}
+
+\begin{resultbox}{Consecuencia f\'isica fundamental 1 (Necesidad de simetr\'ia del campo $X$)}
+  En cualquier vac\'io puro o medio centrosim\'etrico, el t\'ermino no lineal permitido de menor orden es cu\'artico en el campo ($\propto \chi^{(3)}E^4$). Para inducir un v\'ertice efectivo c\'ubico de tres fotones ($1 \to 2$), \textbf{es matem\'aticamente indispensable} introducir una cuarta pierna externa que rompa la simetr\'ia de inversi\'on/$\mathcal{C}$: ese es exactamente el papel del campo de fondo $X$ (o una asimetr\'ia estructural permanente en un cristal no centrosim\'etrico o en un bucle superconductor con flujo magn\'etico externo $\Phi_X$).
+\end{resultbox}
+
+\subsection{Ecuaci\'on de onda dispersiva en el dominio temporal y frecuencial}
+
+Tomemos el rotacional de la ley de Faraday~\eqref{eq:maxwell_faraday} y sustituyamos la ley de Amp\`ere--Maxwell~\eqref{eq:maxwell_ampere} con $\mathbf{B} = \mu_0\mathbf{H}$:
+\begin{equation}
+  \nabla \times (\nabla \times \mathbf{E}) = -\frac{\partial}{\partial t}(\nabla \times \mathbf{B}) = -\mu_0 \frac{\partial}{\partial t}(\nabla \times \mathbf{H}) = -\mu_0 \frac{\partial^2 \mathbf{D}}{\partial t^2}.
+  \label{eq:curl_curl_step1}
+\end{equation}
+Usando la identidad vectorial exacta $\nabla\times(\nabla\times\mathbf{E}) = \nabla(\nabla\cdot\mathbf{E}) - \nabla^2\mathbf{E}$ y asumiendo un medio homog\'eneo con ondas aproximadamente transversales ($\nabla\cdot\mathbf{E} \approx 0$, exacto en el r\'egimen lineal homog\'eneo donde $\nabla\cdot(\varepsilon\mathbf{E}) = 0$), obtenemos:
+\begin{equation}
+  \nabla^2 \mathbf{E}(\mathbf{r},t) - \mu_0\varepsilon_0 \frac{\partial^2 \mathbf{E}(\mathbf{r},t)}{\partial t^2} - \mu_0\frac{\partial^2 \mathbf{P}^{(1)}(\mathbf{r},t)}{\partial t^2} = \mu_0\frac{\partial^2 \mathbf{P}_{\mathrm{NL}}(\mathbf{r},t)}{\partial t^2}.
+  \label{eq:wave_time}
+\end{equation}
+En un medio dispersivo real, la respuesta lineal obedece causalidad mediante una convoluci\'on temporal $P_i^{(1)}(\mathbf{r},t) = \varepsilon_0 \int_{-\infty}^{t} R^{(1)}(t-t') E_i(\mathbf{r},t')\,\dd t'$. Introduciendo la transformada de Fourier temporal con la convenci\'on est\'andar en \'optica:
+\begin{equation}
+  \tilde{\mathbf{E}}(\mathbf{r},\omega) = \int_{-\infty}^{\infty} \mathbf{E}(\mathbf{r},t)\,\ee^{\ii\omega t}\,\dd t, \qquad
+  \mathbf{E}(\mathbf{r},t) = \int_{-\infty}^{\infty} \frac{\dd\omega}{2\pi}\,\tilde{\mathbf{E}}(\mathbf{r},\omega)\,\ee^{-\ii\omega t},
+  \label{eq:fourier_conv}
+\end{equation}
+cada derivada temporal act\'ua como $\partial/\partial t \mapsto -\ii\omega$, de modo que $\partial^2/\partial t^2 \mapsto -\omega^2$, y la convoluci\'on se convierte en el producto $\tilde{\mathbf{P}}^{(1)}(\mathbf{r},\omega) = \varepsilon_0 \chi^{(1)}(\omega)\tilde{\mathbf{E}}(\mathbf{r},\omega)$. Sustituyendo en~\eqref{eq:wave_time} y usando $\mu_0\varepsilon_0 = 1/c^2$:
+\begin{equation}
+  \nabla^2 \tilde{\mathbf{E}}(\mathbf{r},\omega) + \frac{\omega^2}{c^2}\bigl[1 + \chi^{(1)}(\omega)\bigr]\tilde{\mathbf{E}}(\mathbf{r},\omega) = -\mu_0 \omega^2 \tilde{\mathbf{P}}_{\mathrm{NL}}(\mathbf{r},\omega).
+  \label{eq:wave_freq}
+\end{equation}
+Definiendo el \'indice de refracci\'on dispersivo $n(\omega) \equiv \sqrt{1+\chi^{(1)}(\omega)}$ (real en la ventana de transparencia) y la relaci\'on de dispersi\'on
+\begin{equation}
+  k(\omega) \equiv \frac{\omega\, n(\omega)}{c},
+  \label{eq:dispersion_relation}
+\end{equation}
+la ecuaci\'on~\eqref{eq:wave_freq} adopta la forma est\'andar de Helmholtz inhomog\'enea $\nabla^2\tilde{\mathbf{E}} + k^2(\omega)\tilde{\mathbf{E}} = -\mu_0\omega^2\tilde{\mathbf{P}}_{\mathrm{NL}}$. En ausencia de no linealidad ($\tilde{\mathbf{P}}_{\mathrm{NL}}=\mathbf{0}$), sus soluciones de onda plana $\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega t)}$ satisfacen precisamente $\abs{\mathbf{k}} = k(\omega)$.
+
+\subsection{Teorema de Poynting y densidad de energ\'ia no lineal}
+
+Para pasar de las ecuaciones de campo al hamiltoniano, calculamos primero el balance exacto de energ\'ia electromagn\'etica. Multiplicamos escalarmente~\eqref{eq:maxwell_faraday} por $\mathbf{H}$ y~\eqref{eq:maxwell_ampere} por $\mathbf{E}$, y restamos la segunda ecuaci\'on de la primera:
+\begin{equation}
+  \mathbf{H}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{H}) = -\mathbf{H}\cdot\frac{\partial\mathbf{B}}{\partial t} - \mathbf{E}\cdot\frac{\partial\mathbf{D}}{\partial t}.
+  \label{eq:poynting_step1}
+\end{equation}
+Recordando la identidad diferencial exacta $\nabla\cdot(\mathbf{E}\times\mathbf{H}) = \mathbf{H}\cdot(\nabla\times\mathbf{E}) - \mathbf{E}\cdot(\nabla\times\mathbf{H})$ y definiendo el vector de Poynting $\mathbf{S} \equiv \mathbf{E}\times\mathbf{H}$, llegamos a la ley local de conservaci\'on de energ\'ia:
+\begin{equation}
+  \nabla\cdot\mathbf{S} + \underbrace{\mathbf{E}\cdot\frac{\partial\mathbf{D}}{\partial t} + \mathbf{H}\cdot\frac{\partial\mathbf{B}}{\partial t}}_{\partial u/\partial t} = 0.
+  \label{eq:poynting_law}
+\end{equation}
+Para que $\dd u = \mathbf{E}\cdot\dd\mathbf{D} + \mathbf{H}\cdot\dd\mathbf{B}$ sea una diferencial exacta (medio sin p\'erdidas), los tensores de susceptibilidad deben ser totalmente sim\'etricos bajo permutaci\'on de todos sus \'indices cartesianos (\emph{simetr\'ia de Kleinman}, v\'alida en regiones transparentes lejos de resonancias electr\'onicas): $\chi^{(2)}_{ijk} = \chi^{(2)}_{jik} = \dots$ y $\chi^{(3)}_{ijkl} = \chi^{(3)}_{jikl} = \dots$. En tal caso podemos integrar desde el estado de campo nulo ($\lambda = 0$) hasta el campo actual ($\lambda = 1$) a lo largo de la trayectoria radial $\mathbf{E}'(\lambda) = \lambda\mathbf{E}$, $\mathbf{B}'(\lambda) = \lambda\mathbf{B}$.
+
+Calculemos cada t\'ermino de la diferencial $\dd D_i$:
+\begin{equation}
+  \dd D_i(\lambda) = \left(\varepsilon E_i + 2\lambda \varepsilon_0 \chi^{(2)}_{ijk} E_j E_k + 3\lambda^2 \varepsilon_0 \chi^{(3)}_{ijkl} E_j E_k E_l\right)\dd\lambda.
+  \label{eq:dD_lambda}
+\end{equation}
+Multiplicando por $E_i'(\lambda) = \lambda E_i$ e integrando $\lambda$ de $0$ a $1$, junto con el t\'ermino magn\'etico $\int_0^1 \frac{\lambda\mathbf{B}}{\mu_0}\cdot\mathbf{B}\,\dd\lambda$:
+\begin{align}
+  u(\mathbf{E},\mathbf{B})
+  &= \int_0^1 \left(\lambda\,\varepsilon \mathbf{E}^2 + 2\lambda^2\,\varepsilon_0 \chi^{(2)}_{ijk} E_i E_j E_k + 3\lambda^3\,\varepsilon_0 \chi^{(3)}_{ijkl} E_i E_j E_k E_l + \lambda\,\frac{\mathbf{B}^2}{\mu_0}\right)\dd\lambda \nonumber \\
+  &= \frac{1}{2}\varepsilon \mathbf{E}^2 + \frac{1}{2\mu_0}\mathbf{B}^2 + \frac{2}{3}\varepsilon_0 \chi^{(2)}_{ijk} E_i E_j E_k + \frac{3}{4}\varepsilon_0 \chi^{(3)}_{ijkl} E_i E_j E_k E_l.
+  \label{eq:poynting_energy}
+\end{align}
+
+\begin{notebox}{Cuidado cr\'itico: por qu\'e~\eqref{eq:poynting_energy} tiene $+\frac{2}{3}$ y $+\frac{3}{4}$, pero $H_{\mathrm{int}}$ tiene $-\frac{1}{3}$ y $-\frac{1}{4}$}
+  Observe cuidadosamente los coeficientes en~\eqref{eq:poynting_energy}: la energ\'ia de Poynting expresada en funci\'on del campo $\mathbf{E}$ contiene $+\frac{2}{3}\varepsilon_0\chi^{(2)}E^3$ y $+\frac{3}{4}\varepsilon_0\chi^{(3)}E^4$. Sin embargo, en la mayor\'ia de los art\'iculos de \'optica cu\'antica (incluida la Ec.~(1) de \texttt{preprint\_trans\_am.pdf}), el hamiltoniano de interacci\'on se escribe con signo negativo y coeficientes $-\frac{1}{3}$ y $-\frac{1}{4}$. \textbf{Esto NO es un error ni una convenci\'on arbitraria}: se debe a que en mec\'anica hamiltoniana el hamiltoniano debe expresarse como funci\'on de la variable can\'onica conjugada ($\mathbf{\Pi} = -\mathbf{D}$), y \emph{no} de $\mathbf{E}$. A continuaci\'on lo demostramos paso a paso sin omitir un solo t\'ermino.
+\end{notebox}
+
+\subsection{Lagrangiana en calibre de Coulomb y transformaci\'on de Legendre de Hillery--Mlodinow}
+
+Para cuantizar el campo electromagn\'etico sin variables redundantes, introducimos el potencial vector $\mathbf{A}(\mathbf{r},t)$ y el potencial escalar $\phi(\mathbf{r},t)$ tales que
+\begin{equation}
+  \mathbf{B} = \nabla \times \mathbf{A}, \qquad \mathbf{E} = -\nabla\phi - \frac{\partial \mathbf{A}}{\partial t},
+  \label{eq:potentials}
+\end{equation}
+lo cual satisface id\'enticamente las ecuaciones homog\'eneas~\eqref{eq:maxwell_gauss_B} ($\nabla\cdot(\nabla\times\mathbf{A}) \equiv 0$) y~\eqref{eq:maxwell_faraday} ($\nabla\times(-\nabla\phi - \dot{\mathbf{A}}) = -\partial_t(\nabla\times\mathbf{A}) = -\dot{\mathbf{B}}$). Fijamos el \textbf{calibre de Coulomb (o de radiaci\'on)}:
+\begin{equation}
+  \nabla \cdot \mathbf{A}(\mathbf{r},t) = 0.
+  \label{eq:coulomb_gauge}
+\end{equation}
+En un medio homog\'eneo sin cargas libres ($\rho_f = 0$), la ley de Gauss~\eqref{eq:maxwell_gauss_E} impone $\nabla\cdot\mathbf{D} = 0$. En el r\'egimen puramente transversal ($\nabla\cdot\mathbf{P}_{\mathrm{NL}} = 0$, exacto para ondas planas transversales en medios isotr\'opicos), esto reduce a $-\varepsilon\nabla^2\phi = 0$, cuya \'unica soluci\'on peri\'odica acotada es $\phi \equiv 0$. Por consiguiente:
+\begin{equation}
+  \mathbf{E}(\mathbf{r},t) = -\dot{\mathbf{A}}(\mathbf{r},t), \qquad \mathbf{B}(\mathbf{r},t) = \nabla\times\mathbf{A}(\mathbf{r},t).
+  \label{eq:EB_from_A}
+\end{equation}
+
+Construyamos ahora la densidad lagrangiana $\mathcal{L}(\mathbf{A},\dot{\mathbf{A}},\nabla\mathbf{A})$ cuyas ecuaciones de Euler--Lagrange reproduzcan exactamente la ecuaci\'on de Amp\`ere--Maxwell~\eqref{eq:maxwell_ampere}. Proponemos:
+\begin{align}
+  \mathcal{L}
+  &= \frac{1}{2}\varepsilon \mathbf{E}^2 - \frac{1}{2\mu_0}\mathbf{B}^2 + \frac{1}{3}\varepsilon_0 \chi^{(2)}_{ijk} E_i E_j E_k + \frac{1}{4}\varepsilon_0 \chi^{(3)}_{ijkl} E_i E_j E_k E_l \nonumber \\
+  &= \frac{1}{2}\varepsilon \dot{\mathbf{A}}^2 - \frac{1}{2\mu_0}(\nabla\times\mathbf{A})^2 - \frac{1}{3}\varepsilon_0 \chi^{(2)}_{ijk}\dot{A}_i\dot{A}_j\dot{A}_k + \frac{1}{4}\varepsilon_0 \chi^{(3)}_{ijkl}\dot{A}_i\dot{A}_j\dot{A}_k\dot{A}_l,
+  \label{eq:lagrangian_density}
+\end{align}
+donde en la segunda l\'inea hemos sustituido $E_i = -\dot{A}_i$, vigilando cuidadosamente los signos: $(-1)^2 = +1$, $(-1)^3 = -1$ y $(-1)^4 = +1$.
+
+\textbf{Verificaci\'on de las ecuaciones de Euler--Lagrange:} Calculemos primero el momento can\'onico conjugado $\Pi_i \equiv \frac{\partial\mathcal{L}}{\partial\dot{A}_i}$ (usando la simetr\'ia total de Kleinman de $\chi^{(2)}$ y $\chi^{(3)}$):
+\begin{align}
+  \Pi_i = \frac{\partial\mathcal{L}}{\partial\dot{A}_i}
+  &= \varepsilon \dot{A}_i - \varepsilon_0 \chi^{(2)}_{ijk}\dot{A}_j\dot{A}_k + \varepsilon_0 \chi^{(3)}_{ijkl}\dot{A}_j\dot{A}_k\dot{A}_l \nonumber \\
+  &= -\varepsilon E_i - \varepsilon_0 \chi^{(2)}_{ijk} E_j E_k - \varepsilon_0 \chi^{(3)}_{ijkl} E_j E_k E_l = -D_i.
+  \label{eq:canonical_momentum}
+\end{align}
+\emph{Resultado crucial:} el momento can\'onico conjugado al potencial vector $\mathbf{A}$ es exactamente menos el vector desplazamiento el\'ectrico, $\mathbf{\Pi} = -\mathbf{D}$ (incluyendo todas las contribuciones no lineales). A continuaci\'on calculamos las derivadas respecto a $\partial_m A_i$. Como $B_r = \epsilon_{rms}\partial_m A_s$,
+\begin{equation}
+  \frac{\partial\mathcal{L}}{\partial(\partial_m A_i)} = -\frac{1}{\mu_0} B_r \epsilon_{rmi} = -\epsilon_{rmi} H_r,
+  \qquad
+  \partial_m\frac{\partial\mathcal{L}}{\partial(\partial_m A_i)} = -\epsilon_{rmi}\partial_m H_r = \epsilon_{imr}\partial_m H_r = (\nabla\times\mathbf{H})_i.
+  \label{eq:EL_spatial}
+\end{equation}
+Como $\partial\mathcal{L}/\partial A_i = 0$, la ecuaci\'on de Euler--Lagrange $\partial_t\frac{\partial\mathcal{L}}{\partial\dot{A}_i} + \partial_m\frac{\partial\mathcal{L}}{\partial(\partial_m A_i)} = 0$ da exactamente:
+\begin{equation}
+  -\frac{\partial D_i}{\partial t} + (\nabla\times\mathbf{H})_i = 0 \iff \nabla\times\mathbf{H} = \frac{\partial\mathbf{D}}{\partial t},
+  \label{eq:EL_gives_maxwell}
+\end{equation}
+confirmando que~\eqref{eq:lagrangian_density} es la densidad lagrangiana exacta del campo electromagn\'etico no lineal.
+
+\textbf{Transformaci\'on de Legendre exacta (Hillery y Mlodinow, 1984):} La densidad hamiltoniana se define como $\mathcal{H} \equiv \mathbf{\Pi}\cdot\dot{\mathbf{A}} - \mathcal{L}$. Sustituyendo $\mathbf{\Pi} = -\mathbf{D}$ y $\dot{\mathbf{A}} = -\mathbf{E}$:
+\begin{align}
+  \mathcal{H}
+  &= \mathbf{D}\cdot\mathbf{E} - \mathcal{L} \nonumber \\
+  &= \bigl(\varepsilon E^2 + \varepsilon_0\chi^{(2)}E^3 + \varepsilon_0\chi^{(3)}E^4\bigr)
+     - \left(\frac{1}{2}\varepsilon E^2 - \frac{B^2}{2\mu_0} + \frac{1}{3}\varepsilon_0\chi^{(2)}E^3 + \frac{1}{4}\varepsilon_0\chi^{(3)}E^4\right) \nonumber \\
+  &= \frac{1}{2}\varepsilon E^2 + \frac{B^2}{2\mu_0} + \frac{2}{3}\varepsilon_0\chi^{(2)}E^3 + \frac{3}{4}\varepsilon_0\chi^{(3)}E^4 = u(\mathbf{E},\mathbf{B}),
+  \label{eq:H_equals_Poynting}
+\end{align}
+que coincide \emph{exactamente} con la densidad de energ\'ia de Poynting~\eqref{eq:poynting_energy}.
+
+Ahora viene el paso decisivo que suele omitirse en la literatura: para obtener las ecuaciones de Hamilton (y luego cuantizar), $\mathcal{H}$ debe expresarse en t\'erminos de las \textbf{variables can\'onicas} $(\mathbf{A}, \mathbf{\Pi} = -\mathbf{D})$, y \emph{no} en t\'erminos de $\mathbf{E}$. Por simplicidad notacional escribimos la inversi\'on en forma escalar (la versi\'on tensorial es id\'entica contrayendo los \'indices). Partimos de la ecuaci\'on constitutiva
+\begin{equation}
+  D = \varepsilon E + \varepsilon_0\chi^{(2)} E^2 + \varepsilon_0\chi^{(3)} E^3,
+  \label{eq:D_scalar}
+\end{equation}
+e introducimos el \textbf{campo el\'ectrico libre (lineal)} asociado al momento can\'onico:
+\begin{equation}
+  E_0 \equiv \frac{D}{\varepsilon} = -\frac{\Pi}{\varepsilon}.
+  \label{eq:E0_def}
+\end{equation}
+Invertimos~\eqref{eq:D_scalar} perturbativamente en potencias de la no linealidad proponiendo $E = E_0 + \delta E^{(2)} + \delta E^{(3)} + \mathcal{O}(E_0^4)$:
+\begin{align}
+  \varepsilon E_0 = D
+  &= \varepsilon\bigl(E_0 + \delta E^{(2)} + \delta E^{(3)}\bigr) + \varepsilon_0\chi^{(2)}\bigl(E_0 + \delta E^{(2)}\bigr)^2 + \varepsilon_0\chi^{(3)} E_0^3 + \mathcal{O}(E_0^4) \nonumber \\
+  &= \varepsilon E_0 + \underbrace{\bigl(\varepsilon\,\delta E^{(2)} + \varepsilon_0\chi^{(2)} E_0^2\bigr)}_{\text{orden } E_0^2}
+     + \underbrace{\bigl(\varepsilon\,\delta E^{(3)} + 2\varepsilon_0\chi^{(2)} E_0\,\delta E^{(2)} + \varepsilon_0\chi^{(3)} E_0^3\bigr)}_{\text{orden } E_0^3} + \mathcal{O}(E_0^4).
+  \label{eq:inversion_step}
+\end{align}
+Igualando orden por orden a cero:
+\begin{align}
+  \delta E^{(2)} &= -\frac{\varepsilon_0\chi^{(2)}}{\varepsilon} E_0^2, \label{eq:dE2} \\
+  \delta E^{(3)} &= -\frac{2\varepsilon_0\chi^{(2)}}{\varepsilon} E_0\,\delta E^{(2)} - \frac{\varepsilon_0\chi^{(3)}}{\varepsilon} E_0^3
+  = \left[\frac{2\varepsilon_0^2(\chi^{(2)})^2}{\varepsilon^2} - \frac{\varepsilon_0\chi^{(3)}}{\varepsilon}\right] E_0^3.
+  \label{eq:dE3}
+\end{align}
+Sustituimos ahora $E = E_0 + \delta E^{(2)} + \delta E^{(3)}$ en cada t\'ermino de la densidad hamiltoniana~\eqref{eq:H_equals_Poynting} reteniendo hasta orden $E_0^4$:
+\begin{align}
+  \frac{1}{2}\varepsilon E^2
+  &= \frac{1}{2}\varepsilon\Bigl[E_0^2 + 2E_0\delta E^{(2)} + \bigl(\delta E^{(2)}\bigr)^2 + 2E_0\delta E^{(3)}\Bigr] + \mathcal{O}(E_0^5) \nonumber \\
+  &= \frac{1}{2}\varepsilon E_0^2 - \varepsilon_0\chi^{(2)} E_0^3 + \frac{5\varepsilon_0^2(\chi^{(2)})^2}{2\varepsilon} E_0^4 - \varepsilon_0\chi^{(3)} E_0^4 + \mathcal{O}(E_0^5), \label{eq:H_sub1} \\
+  \frac{2}{3}\varepsilon_0\chi^{(2)} E^3
+  &= \frac{2}{3}\varepsilon_0\chi^{(2)}\bigl(E_0^3 + 3E_0^2\delta E^{(2)}\bigr) + \mathcal{O}(E_0^5)
+   = \frac{2}{3}\varepsilon_0\chi^{(2)} E_0^3 - \frac{2\varepsilon_0^2(\chi^{(2)})^2}{\varepsilon} E_0^4 + \mathcal{O}(E_0^5), \label{eq:H_sub2} \\
+  \frac{3}{4}\varepsilon_0\chi^{(3)} E^4
+  &= \frac{3}{4}\varepsilon_0\chi^{(3)} E_0^4 + \mathcal{O}(E_0^5). \label{eq:H_sub3}
+\end{align}
+Sumando exactamente~\eqref{eq:H_sub1} + \eqref{eq:H_sub2} + \eqref{eq:H_sub3} + $\frac{B^2}{2\mu_0}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item Coeficiente de $E_0^3$: $\left(-1 + \frac{2}{3}\right)\varepsilon_0\chi^{(2)} = -\frac{1}{3}\varepsilon_0\chi^{(2)}$.
+  \item Coeficiente de $(\chi^{(2)})^2 E_0^4$: $\left(\frac{5}{2} - 2\right)\frac{\varepsilon_0^2(\chi^{(2)})^2}{\varepsilon} = +\frac{\varepsilon_0^2(\chi^{(2)})^2}{2\varepsilon}$ (t\'ermino en cascada de segundo orden).
+  \item Coeficiente de $\chi^{(3)} E_0^4$: $\left(-1 + \frac{3}{4}\right)\varepsilon_0\chi^{(3)} = -\frac{1}{4}\varepsilon_0\chi^{(3)}$.
+\end{itemize}
+Obtenemos as\'i la densidad hamiltoniana can\'onica exacta hasta orden cu\'artico (verificada simb\'olicamente en \texttt{SymPy}):
+\begin{equation}
+  \mathcal{H}(\mathbf{A},\mathbf{\Pi}) = \underbrace{\frac{\mathbf{D}^2}{2\varepsilon} + \frac{\mathbf{B}^2}{2\mu_0}}_{\mathcal{H}_0}
+  \underbrace{- \frac{\varepsilon_0}{3}\chi^{(2)}_{ijk} E_{0,i}E_{0,j}E_{0,k}}_{\mathcal{H}_{\mathrm{int}}^{(3)}}
+  + \left(\frac{\varepsilon_0^2(\chi^{(2)})^2}{2\varepsilon} - \frac{\varepsilon_0}{4}\chi^{(3)}\right) E_0^4.
+  \label{eq:H_canonical_exact}
+\end{equation}
+
+\begin{resultbox}{Resultado exacto del Cap\'itulo 1 (Recuperaci\'on rigurosa de la Ec.~(1) del preprint)}
+  En cualquier medio centrosim\'etrico o vac\'io efectivo donde $\chi^{(2)} = 0$, el t\'ermino en cascada desaparece id\'enticamente y la integraci\'on espacial de~\eqref{eq:H_canonical_exact} sobre el volumen de interacci\'on $V$ produce $H = H_0 + H_{\mathrm{int}}^{(4)}$, con:
+  \begin{equation}
+    H_0 = \frac{1}{2}\int_V \dd^3r \left(\varepsilon\mathbf{E}_0^2 + \frac{\mathbf{B}^2}{\mu_0}\right), \qquad
+    H_{\mathrm{int}}^{(4)}(t) = -\frac{\varepsilon_0}{4}\int_V \dd^3r\, \chi^{(3)}_{ijkl}\, E_{0,i} E_{0,j} E_{0,k} E_{0,l}.
+    \label{eq:cap1_final}
+  \end{equation}
+  Si el medio es no centrosim\'etrico ($\chi^{(2)} \neq 0$, como $\mathrm{LiNbO}_3$), el v\'ertice dominante es directamente $H_{\mathrm{int}}^{(3)} = -\frac{\varepsilon_0}{3}\int_V \dd^3r\,\chi^{(2)}_{ijk} E_{0,i} E_{0,j} E_{0,k}$. En lo sucesivo, para evitar sobrecargar la notaci\'on, omitiremos el sub\'indice $0$ en el operador de campo libre $\hat{\mathbf{E}} \equiv \hat{\mathbf{E}}_0 = -\hat{\mathbf{\Pi}}/\varepsilon$.
+\end{resultbox}
+
+% ==============================================================================
+\section{Cuantizaci\'on can\'onica del campo electromagn\'etico libre}
+\label{cap:cuantizacion}
+
+En este cap\'itulo promovemos las variables can\'onicas cl\'asicas $(\mathbf{A}, \mathbf{\Pi} = -\varepsilon\mathbf{E}_0)$ del hamiltoniano libre $H_0$ a operadores herm\'iticos sobre un espacio de Fock, justificando cada constante de normalizaci\'on, el signo de $\ii$ en $\hat{\mathbf{E}}^{(+)}$ y la equivalencia dimensional exacta en unidades SI.
+
+\subsection{Expansi\'on modal en caja de cuantizaci\'on y cancelaci\'on de t\'erminos cruzados}
+
+Encerramos el sistema en una caja c\'ubica de lado $L$ y volumen $V = L^3$ con condiciones de contorno peri\'odicas. Los vectores de onda permitidos son $\mathbf{k} = \frac{2\pi}{L}(n_x, n_y, n_z)$ con $n_x, n_y, n_z \in \mathbb{Z}$, y cumplen la relaci\'on de ortogonalidad exacta:
+\begin{equation}
+  \int_V \ee^{\ii(\mathbf{k}-\mathbf{k}')\cdot\mathbf{r}}\,\dd^3r = V\,\delta_{\mathbf{k},\mathbf{k}'}, \qquad
+  \int_V \ee^{\ii(\mathbf{k}+\mathbf{k}')\cdot\mathbf{r}}\,\dd^3r = V\,\delta_{\mathbf{k},-\mathbf{k}'}.
+  \label{eq:ortho_box}
+\end{equation}
+Para cada vector de onda $\mathbf{k} \neq \mathbf{0}$, la condici\'on de calibre de Coulomb $\nabla\cdot\mathbf{A} = 0$ impone $\mathbf{k}\cdot\boldsymbol{\epsilon}_{\mathbf{k},\sigma} = 0$, lo que selecciona exactamente dos vectores reales unitarios de polarizaci\'on transversal ($\sigma \in \{1,2\}$) ortonormales:
+\begin{equation}
+  \boldsymbol{\epsilon}_{\mathbf{k},\sigma} \cdot \boldsymbol{\epsilon}_{\mathbf{k},\sigma'} = \delta_{\sigma,\sigma'}, \qquad
+  \mathbf{k} \cdot \boldsymbol{\epsilon}_{\mathbf{k},\sigma} = 0, \qquad
+  \sum_{\sigma=1}^{2} (\boldsymbol{\epsilon}_{\mathbf{k},\sigma})_i (\boldsymbol{\epsilon}_{\mathbf{k},\sigma})_j = \delta_{ij} - \frac{k_i k_j}{k^2}.
+  \label{eq:pol_completeness}
+\end{equation}
+Expandimos el potencial vector real $\mathbf{A}(\mathbf{r},t)$ en ondas planas viajeras con frecuencia $\omega_k = c\abs{\mathbf{k}}/n$:
+\begin{equation}
+  \mathbf{A}(\mathbf{r},t) = \frac{1}{\sqrt{V}} \sum_{\mathbf{k},\sigma} \boldsymbol{\epsilon}_{\mathbf{k},\sigma}
+  \Bigl[\alpha_{\mathbf{k},\sigma}(t)\,\ee^{\ii\mathbf{k}\cdot\mathbf{r}} + \alpha_{\mathbf{k},\sigma}^*(t)\,\ee^{-\ii\mathbf{k}\cdot\mathbf{r}}\Bigr],
+  \label{eq:A_expansion}
+\end{equation}
+donde cada amplitud compleja libre satisface $\dot{\alpha}_{\mathbf{k},\sigma} = -\ii\omega_k \alpha_{\mathbf{k},\sigma}$ y $\dot{\alpha}_{\mathbf{k},\sigma}^* = +\ii\omega_k \alpha_{\mathbf{k},\sigma}^*$. Note que sumar sobre todos los $\mathbf{k}$ \emph{no} produce doble conteo, porque el modo $+\mathbf{k}$ representa una onda que se propaga hacia $+\mathbf{k}$ ($\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega_k t)}$) mientras que el modo $-\mathbf{k}$ representa una onda independiente que se propaga hacia $-\mathbf{k}$ ($\ee^{\ii(-\mathbf{k}\cdot\mathbf{r}-\omega_k t)}$).
+
+Calculemos expl\'icitamente $\mathbf{E}_0 = -\dot{\mathbf{A}}$ y $\mathbf{B} = \nabla\times\mathbf{A}$:
+\begin{align}
+  \mathbf{E}_0(\mathbf{r},t) &= \frac{\ii}{\sqrt{V}} \sum_{\mathbf{k},\sigma} \omega_k\,\boldsymbol{\epsilon}_{\mathbf{k},\sigma}
+  \Bigl[\alpha_{\mathbf{k},\sigma}(t)\,\ee^{\ii\mathbf{k}\cdot\mathbf{r}} - \alpha_{\mathbf{k},\sigma}^*(t)\,\ee^{-\ii\mathbf{k}\cdot\mathbf{r}}\Bigr], \label{eq:E_from_alpha} \\
+  \mathbf{B}(\mathbf{r},t) &= \frac{\ii}{\sqrt{V}} \sum_{\mathbf{k},\sigma} (\mathbf{k}\times\boldsymbol{\epsilon}_{\mathbf{k},\sigma})
+  \Bigl[\alpha_{\mathbf{k},\sigma}(t)\,\ee^{\ii\mathbf{k}\cdot\mathbf{r}} - \alpha_{\mathbf{k},\sigma}^*(t)\,\ee^{-\ii\mathbf{k}\cdot\mathbf{r}}\Bigr]. \label{eq:B_from_alpha}
+\end{align}
+Sustituyamos~\eqref{eq:E_from_alpha} y~\eqref{eq:B_from_alpha} en el hamiltoniano libre $H_0 = \frac{1}{2}\int_V \bigl(\varepsilon\mathbf{E}_0^2 + \frac{1}{\mu_0}\mathbf{B}^2\bigr)\dd^3r$ y evaluemos las dos integrales paso a paso usando~\eqref{eq:ortho_box}:
+\begin{align}
+  \frac{\varepsilon}{2}\int_V \mathbf{E}_0^2\,\dd^3r
+  &= -\frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma}\sum_{\mathbf{k}',\sigma'} \omega_k\omega_{k'} (\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\cdot\boldsymbol{\epsilon}_{\mathbf{k}',\sigma'}) \nonumber \\
+  &\quad\times \Bigl[
+      \alpha_{\mathbf{k},\sigma}\alpha_{\mathbf{k}',\sigma'}\delta_{\mathbf{k},-\mathbf{k}'}
+    + \alpha_{\mathbf{k},\sigma}^*\alpha_{\mathbf{k}',\sigma'}^*\delta_{\mathbf{k},-\mathbf{k}'}
+    - \bigl(\alpha_{\mathbf{k},\sigma}\alpha_{\mathbf{k}',\sigma'}^* + \alpha_{\mathbf{k},\sigma}^*\alpha_{\mathbf{k}',\sigma'}\bigr)\delta_{\mathbf{k},\mathbf{k}'}
+  \Bigr] \nonumber \\
+  &= \frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma}\omega_k^2\bigl(\alpha_{\mathbf{k},\sigma}\alpha_{\mathbf{k},\sigma}^* + \alpha_{\mathbf{k},\sigma}^*\alpha_{\mathbf{k},\sigma}\bigr)
+   - \frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma,\sigma'}\omega_k^2 (\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\cdot\boldsymbol{\epsilon}_{-\mathbf{k},\sigma'})
+   \bigl(\alpha_{\mathbf{k},\sigma}\alpha_{-\mathbf{k},\sigma'} + \alpha_{\mathbf{k},\sigma}^*\alpha_{-\mathbf{k},\sigma'}^*\bigr).
+  \label{eq:H0_elec}
+\end{align}
+Para el t\'ermino magn\'etico necesitamos dos identidades vectoriales elementales derivadas de $(\mathbf{a}\times\mathbf{b})\cdot(\mathbf{c}\times\mathbf{d}) = (\mathbf{a}\cdot\mathbf{c})(\mathbf{b}\cdot\mathbf{d}) - (\mathbf{a}\cdot\mathbf{d})(\mathbf{b}\cdot\mathbf{c})$ y de $\mathbf{k}\cdot\boldsymbol{\epsilon}_{\pm\mathbf{k},\sigma} = 0$:
+\begin{equation}
+  (\mathbf{k}\times\boldsymbol{\epsilon}_{\mathbf{k},\sigma})\cdot(\mathbf{k}\times\boldsymbol{\epsilon}_{\mathbf{k},\sigma'}) = k^2 \delta_{\sigma,\sigma'}, \qquad
+  (\mathbf{k}\times\boldsymbol{\epsilon}_{\mathbf{k},\sigma})\cdot\bigl((-\mathbf{k})\times\boldsymbol{\epsilon}_{-\mathbf{k},\sigma'}\bigr) = -k^2 (\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\cdot\boldsymbol{\epsilon}_{-\mathbf{k},\sigma'}).
+  \label{eq:cross_dot_id}
+\end{equation}
+Adem\'as, por la relaci\'on de dispersi\'on $\omega_k = k/\sqrt{\varepsilon\mu_0}$, tenemos $k^2/\mu_0 = \varepsilon\omega_k^2$. Sustituyendo~\eqref{eq:cross_dot_id} en la integral magn\'etica:
+\begin{align}
+  \frac{1}{2\mu_0}\int_V \mathbf{B}^2\,\dd^3r
+  &= \frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma}\omega_k^2\bigl(\alpha_{\mathbf{k},\sigma}\alpha_{\mathbf{k},\sigma}^* + \alpha_{\mathbf{k},\sigma}^*\alpha_{\mathbf{k},\sigma}\bigr)
+   + \frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma,\sigma'}\omega_k^2 (\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\cdot\boldsymbol{\epsilon}_{-\mathbf{k},\sigma'})
+   \bigl(\alpha_{\mathbf{k},\sigma}\alpha_{-\mathbf{k},\sigma'} + \alpha_{\mathbf{k},\sigma}^*\alpha_{-\mathbf{k},\sigma'}^*\bigr).
+  \label{eq:H0_mag}
+\end{align}
+Al sumar~\eqref{eq:H0_elec} y~\eqref{eq:H0_mag}, \textbf{los t\'erminos cruzados $\alpha_{\mathbf{k}}\alpha_{-\mathbf{k}}$ y $\alpha_{\mathbf{k}}^*\alpha_{-\mathbf{k}}^*$ se cancelan id\'enticamente}, mientras que los t\'erminos diagonales se duplican exactamente:
+\begin{equation}
+  H_0 = \varepsilon \sum_{\mathbf{k},\sigma} \omega_k^2 \bigl(\alpha_{\mathbf{k},\sigma}\alpha_{\mathbf{k},\sigma}^* + \alpha_{\mathbf{k},\sigma}^*\alpha_{\mathbf{k},\sigma}\bigr).
+  \label{eq:H0_alpha}
+\end{equation}
+
+\subsection{Cuadraturas can\'onicas, operadores escalera y espectro de Fock}
+
+Definimos las coordenadas can\'onicas reales de oscilador arm\'onico $(q_{\mathbf{k},\sigma}, p_{\mathbf{k},\sigma})$ para cada modo $(\mathbf{k},\sigma)$:
+\begin{equation}
+  q_{\mathbf{k},\sigma} \equiv \sqrt{\varepsilon}\bigl(\alpha_{\mathbf{k},\sigma} + \alpha_{\mathbf{k},\sigma}^*\bigr), \qquad
+  p_{\mathbf{k},\sigma} \equiv -\ii\omega_k\sqrt{\varepsilon}\bigl(\alpha_{\mathbf{k},\sigma} - \alpha_{\mathbf{k},\sigma}^*\bigr).
+  \label{eq:qp_def}
+\end{equation}
+Invirtiendo~\eqref{eq:qp_def}, $\alpha_{\mathbf{k},\sigma} = \frac{1}{2\sqrt{\varepsilon}}\bigl(q_{\mathbf{k},\sigma} + \frac{\ii}{\omega_k}p_{\mathbf{k},\sigma}\bigr)$, y verificando directamente:
+\begin{equation}
+  \frac{1}{2}\bigl(p_{\mathbf{k},\sigma}^2 + \omega_k^2 q_{\mathbf{k},\sigma}^2\bigr)
+  = \frac{\varepsilon\omega_k^2}{2}\Bigl[-(\alpha - \alpha^*)^2 + (\alpha + \alpha^*)^2\Bigr]
+  = \varepsilon\omega_k^2\bigl(\alpha_{\mathbf{k},\sigma}\alpha_{\mathbf{k},\sigma}^* + \alpha_{\mathbf{k},\sigma}^*\alpha_{\mathbf{k},\sigma}\bigr).
+  \label{eq:oscillator_check}
+\end{equation}
+As\'i, el campo electromagn\'etico libre es exactamente una colecci\'on de osciladores arm\'onicos independientes de masa unitaria y frecuencia $\omega_k$:
+\begin{equation}
+  H_0 = \sum_{\mathbf{k},\sigma} \frac{1}{2}\bigl(p_{\mathbf{k},\sigma}^2 + \omega_k^2 q_{\mathbf{k},\sigma}^2\bigr).
+  \label{eq:H0_oscillators}
+\end{equation}
+Aplicamos ahora la regla de \textbf{cuantizaci\'on can\'onica}, promoviendo $(q_{\mathbf{k},\sigma}, p_{\mathbf{k},\sigma})$ a operadores autoadjuntos $(\hat{q}_{\mathbf{k},\sigma}, \hat{p}_{\mathbf{k},\sigma})$ con relaciones de conmutaci\'on a tiempos iguales:
+\begin{equation}
+  [\hat{q}_{\mathbf{k},\sigma}, \hat{p}_{\mathbf{k}',\sigma'}] = \ii\hbar\,\delta_{\mathbf{k},\mathbf{k}'}\delta_{\sigma,\sigma'}, \qquad
+  [\hat{q}_{\mathbf{k},\sigma}, \hat{q}_{\mathbf{k}',\sigma'}] = [\hat{p}_{\mathbf{k},\sigma}, \hat{p}_{\mathbf{k}',\sigma'}] = 0.
+  \label{eq:canonical_comm}
+\end{equation}
+Introducimos los operadores bos\'onicos de aniquilaci\'on ($\hat{a}_{\mathbf{k},\sigma}$) y creaci\'on ($\hat{a}_{\mathbf{k},\sigma}^\dagger$):
+\begin{equation}
+  \hat{a}_{\mathbf{k},\sigma} \equiv \frac{1}{\sqrt{2\hbar\omega_k}}\bigl(\omega_k \hat{q}_{\mathbf{k},\sigma} + \ii\hat{p}_{\mathbf{k},\sigma}\bigr), \qquad
+  \hat{a}_{\mathbf{k},\sigma}^\dagger \equiv \frac{1}{\sqrt{2\hbar\omega_k}}\bigl(\omega_k \hat{q}_{\mathbf{k},\sigma} - \ii\hat{p}_{\mathbf{k},\sigma}\bigr).
+  \label{eq:a_def}
+\end{equation}
+Calculemos su conmutador expl\'icitamente:
+\begin{align}
+  [\hat{a}_{\mathbf{k},\sigma}, \hat{a}_{\mathbf{k}',\sigma'}^\dagger]
+  &= \frac{1}{2\hbar\sqrt{\omega_k\omega_{k'}}}\Bigl(-\ii\omega_k[\hat{q}_{\mathbf{k},\sigma}, \hat{p}_{\mathbf{k}',\sigma'}] + \ii\omega_{k'}[\hat{p}_{\mathbf{k},\sigma}, \hat{q}_{\mathbf{k}',\sigma'}]\Bigr) \nonumber \\
+  &= \frac{1}{2\hbar\omega_k}\bigl(\hbar\omega_k + \hbar\omega_k\bigr)\delta_{\mathbf{k},\mathbf{k}'}\delta_{\sigma,\sigma'}
+  = \delta_{\mathbf{k},\mathbf{k}'}\delta_{\sigma,\sigma'}.
+  \label{eq:boson_comm}
+\end{align}
+Comparando~\eqref{eq:qp_def} con~\eqref{eq:a_def} resulta la correspondencia exacta $\alpha_{\mathbf{k},\sigma} \mapsto \sqrt{\frac{\hbar}{2\varepsilon\omega_k}}\,\hat{a}_{\mathbf{k},\sigma}$, y sustituyendo en~\eqref{eq:H0_alpha} usando $\hat{a}\hat{a}^\dagger = \hat{a}^\dagger\hat{a} + 1$:
+\begin{equation}
+  \hat{H}_0 = \sum_{\mathbf{k},\sigma} \frac{\hbar\omega_k}{2}\bigl(\hat{a}_{\mathbf{k},\sigma}\hat{a}_{\mathbf{k},\sigma}^\dagger + \hat{a}_{\mathbf{k},\sigma}^\dagger\hat{a}_{\mathbf{k},\sigma}\bigr)
+  = \sum_{\mathbf{k},\sigma} \hbar\omega_k\left(\hat{a}_{\mathbf{k},\sigma}^\dagger\hat{a}_{\mathbf{k},\sigma} + \frac{1}{2}\right).
+  \label{eq:H0_quantized}
+\end{equation}
+
+\subsection{Operador de campo el\'ectrico, verificaci\'on dimensional y conmutador transversal}
+
+Sustituyendo $\alpha_{\mathbf{k},\sigma} \mapsto \sqrt{\frac{\hbar}{2\varepsilon\omega_k}}\,\hat{a}_{\mathbf{k},\sigma}$ (con $\varepsilon = \varepsilon_0 n^2$) en~\eqref{eq:A_expansion} y~\eqref{eq:E_from_alpha}, obtenemos los operadores de campo en la representaci\'on de Heisenberg libre ($\hat{a}_{\mathbf{k},\sigma}(t) = \hat{a}_{\mathbf{k},\sigma}\ee^{-\ii\omega_k t}$):
+\begin{align}
+  \hat{\mathbf{A}}(\mathbf{r},t) &= \sum_{\mathbf{k},\sigma} \sqrt{\frac{\hbar}{2\varepsilon_0 n^2 \omega_k V}}\,\boldsymbol{\epsilon}_{\mathbf{k},\sigma}
+  \Bigl[\hat{a}_{\mathbf{k},\sigma}\,\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega_k t)} + \hat{a}_{\mathbf{k},\sigma}^\dagger\,\ee^{-\ii(\mathbf{k}\cdot\mathbf{r}-\omega_k t)}\Bigr], \label{eq:A_op} \\
+  \hat{\mathbf{E}}(\mathbf{r},t) &= \hat{\mathbf{E}}^{(+)}(\mathbf{r},t) + \hat{\mathbf{E}}^{(-)}(\mathbf{r},t), \qquad \hat{\mathbf{E}}^{(-)} = \bigl[\hat{\mathbf{E}}^{(+)}\bigr]^\dagger, \label{eq:E_op_split}
+\end{align}
+con la parte de frecuencia positiva (id\'entica a la convenci\'on de Walborn et al., \emph{Phys.\ Rep.}\ 2010):
+\begin{equation}
+  \hat{\mathbf{E}}^{(+)}(\mathbf{r},t) = \ii \sum_{\mathbf{k},\sigma} \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0 n^2 V}}\,\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\,\hat{a}_{\mathbf{k},\sigma}\,\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega_k t)}.
+  \label{eq:E_plus}
+\end{equation}
+
+\textbf{Verificaci\'on dimensional SI del campo de vac\'io $\mathcal{E}_{\mathrm{vac}} \equiv \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0 n^2 V}}$:}
+\begin{equation}
+  \left[\frac{\hbar\omega_k}{\varepsilon_0 V}\right]
+  = \frac{\mathrm{J}}{(\mathrm{C}\cdot\mathrm{V}^{-1}\cdot\mathrm{m}^{-1})\,\mathrm{m}^3}
+  = \frac{\mathrm{C}\cdot\mathrm{V}}{\mathrm{C}\cdot\mathrm{V}^{-1}\cdot\mathrm{m}^2}
+  = \frac{\mathrm{V}^2}{\mathrm{m}^2}
+  \implies \bigl[\mathcal{E}_{\mathrm{vac}}\bigr] = \mathrm{V/m}.
+  \label{eq:dim_check_Evac}
+\end{equation}
+Como $\hat{a}_{\mathbf{k},\sigma}$ es adimensional, $[\hat{\mathbf{E}}^{(+)}] = \mathrm{V/m}$ es estrictamente consistente.
+
+\textbf{Verificaci\'on del conmutador can\'onico de campos:} Usando~\eqref{eq:A_op}, $\hat{\mathbf{\Pi}}(\mathbf{r}) = -\varepsilon\hat{\mathbf{E}}(\mathbf{r})$ y $[\hat{a}_{\mathbf{k},\sigma},\hat{a}_{\mathbf{k}',\sigma'}^\dagger] = \delta_{\mathbf{k},\mathbf{k}'}\delta_{\sigma,\sigma'}$ a $t = 0$:
+\begin{align}
+  [\hat{A}_i(\mathbf{r}), \hat{\Pi}_j(\mathbf{r}')]
+  &= \sum_{\mathbf{k},\sigma} \sqrt{\frac{\hbar}{2\varepsilon\omega_k V}}\bigl(-\ii\varepsilon\sqrt{\frac{\hbar\omega_k}{2\varepsilon V}}\bigr)(\boldsymbol{\epsilon}_{\mathbf{k},\sigma})_i(\boldsymbol{\epsilon}_{\mathbf{k},\sigma})_j
+  \Bigl[-\ee^{\ii\mathbf{k}\cdot(\mathbf{r}-\mathbf{r}')} - \ee^{-\ii\mathbf{k}\cdot(\mathbf{r}-\mathbf{r}')}\Bigr] \nonumber \\
+  &= \frac{\ii\hbar}{V}\sum_{\mathbf{k}}\left(\delta_{ij} - \frac{k_i k_j}{k^2}\right)\ee^{\ii\mathbf{k}\cdot(\mathbf{r}-\mathbf{r}')}
+   \equiv \ii\hbar\,\delta_{ij}^{\perp}(\mathbf{r}-\mathbf{r}'),
+  \label{eq:field_comm}
+\end{align}
+donde en la \'ultima l\'inea hemos usado~\eqref{eq:pol_completeness} y la simetr\'ia $\mathbf{k}\leftrightarrow -\mathbf{k}$. La funci\'on delta transversal $\delta_{ij}^{\perp}(\mathbf{r}-\mathbf{r}')$ garantiza que $\partial_i\hat{A}_i(\mathbf{r}) = 0$ conmuta id\'enticamente con $\hat{\mathbf{\Pi}}(\mathbf{r}')$, preservando el calibre de Coulomb a nivel cu\'antico.
+
+\subsection{Paso al continuo 1D en gu\'ia dispersiva y modos de cavidad}
+
+Para propagaci\'on guiada unidimensional (eje $z$) en un \'unico modo transversal normalizado $u_\perp(x,y)$ con $\iint \abs{u_\perp(x,y)}^2\,\dd x\,\dd y = 1$ (volumen efectivo por unidad de longitud $A_{\mathrm{eff}} = \bigl[\iint \abs{u_\perp}^4\,\dd x\,\dd y\bigr]^{-1}$), el espaciado entre vectores de onda longitudinales es $\Delta k = 2\pi/L$. En el l\'imite $L \to \infty$:
+\begin{equation}
+  \frac{1}{L}\sum_k f(k) \longrightarrow \int_0^\infty \frac{\dd k}{2\pi}\,f(k) = \int_0^\infty \frac{\dd\omega}{2\pi v_g(\omega)}\,f\bigl(k(\omega)\bigr), \qquad v_g(\omega) \equiv \left(\frac{\dd k}{\dd\omega}\right)^{-1}.
+  \label{eq:1D_continuum}
+\end{equation}
+Para mantener operadores de continuo con dimensi\'on $[\hat{a}(\omega)] = \mathrm{s}^{1/2}$ y conmutador de Dirac $[\hat{a}(\omega), \hat{a}^\dagger(\omega')] = \delta(\omega - \omega')$, imponemos la correspondencia
+\begin{equation}
+  \hat{a}_k = \sqrt{\frac{2\pi v_g(\omega)}{L}}\,\hat{a}(\omega)
+  \implies \sum_k \hat{a}_k^\dagger\hat{a}_k = \int_0^\infty \dd\omega\,\hat{a}^\dagger(\omega)\hat{a}(\omega).
+  \label{eq:a_continuum}
+\end{equation}
+Sustituyendo~\eqref{eq:1D_continuum} y~\eqref{eq:a_continuum} en~\eqref{eq:E_plus} (con $V = A_{\mathrm{eff}}L$), la longitud de cuantizaci\'on $L$ se cancela exactamente y obtenemos el campo el\'ectrico cuantizado en gu\'ia dispersiva 1D:
+\begin{equation}
+  \hat{E}^{(+)}(z,t) = \ii \int_0^\infty \dd\omega\,\sqrt{\frac{\hbar\omega}{4\pi\varepsilon_0 n^2(\omega) v_g(\omega) A_{\mathrm{eff}}}}\,\hat{a}(\omega)\,\ee^{\ii[k(\omega)z - \omega t]}.
+  \label{eq:E_1D_cont}
+\end{equation}
+En un resonador de longitud de cavidad $\mathcal{L}_{\mathrm{cav}}$ y volumen modal efectivo $V_{\mathrm{eff}} = A_{\mathrm{eff}}\mathcal{L}_{\mathrm{cav}}$, se retiene la forma discreta~\eqref{eq:E_plus} con $V \mapsto V_{\mathrm{eff}}$ sobre los modos resonantes discretos $m \in \mathbb{Z}$.
+
+% ==============================================================================
+\section{El campo \texorpdfstring{$X$ (\texttt{GN-drive})}{X (GN-drive)}, ruptura de simetr\'ia y hamiltoniano trilineal}
+\label{cap:trilineal}
+
+Armados con el hamiltoniano cu\'artico~\eqref{eq:cap1_final} y el operador de campo cuantizado~\eqref{eq:E_plus}, introducimos ahora el campo de fondo $X$ y deducimos sin saltar paso alguno el hamiltoniano efectivo de divisi\'on fot\'onica en el marco de interacci\'on, tanto en gu\'ia continua (Ec.~(4) del preprint) como en cavidad discreta (Ec.~(5) del preprint).
+
+\subsection{Expansi\'on binomial exacta de \texorpdfstring{$(E_X + \hat{E}_q)^4$}{(EX + Eq)4} y susceptibilidad \texorpdfstring{$\chi^{(2)}_{\mathrm{eff}}$}{chi(2)eff}}
+
+Definimos el \textbf{campo modulador de simetr\'ia $X$} (\texttt{GN-drive}) como un fondo cl\'asico o estado coherente intenso ($\langle\hat{N}_X\rangle \gg 1$, de modo que su agotamiento relativo $\sim 1/\langle\hat{N}_X\rangle$ es despreciable) con amplitud $\mathcal{E}_X$, envolvente espacial real acotada $u_X(z)$ de soporte en $[-L/2, L/2]$, n\'umero de onda $K_X$ y frecuencia angular $\Omega_X$:
+\begin{equation}
+  E_X(z,t) = \mathcal{E}_X\, u_X(z)\,\ee^{\ii(K_X z - \Omega_X t)} + \mathrm{c.c.}
+  \label{eq:fieldX_cap3}
+\end{equation}
+que corresponde directamente a la \textbf{Ec.~(2) de \texttt{preprint\_trans\_am.pdf}}. Descomponemos el campo el\'ectrico total dentro del hamiltoniano cu\'artico~\eqref{eq:cap1_final} en la suma del campo de fondo y el campo cu\'antico (que contiene el fot\'on incidente de bombeo $p$ y los modos hijos $d$):
+\begin{equation}
+  \hat{E}(\mathbf{r},t) = E_X(\mathbf{r},t) + \hat{E}_q(\mathbf{r},t).
+  \label{eq:E_decomp}
+\end{equation}
+Expandiendo la cuarta potencia mediante el teorema del binomio (asumiendo por claridad una componente polarizada dominante $\chi^{(3)} \equiv \chi^{(3)}_{xxxx}$; en el caso tensorial general se suma sobre los \'indices con simetr\'ia de Kleinman):
+\begin{equation}
+  (E_X + \hat{E}_q)^4 = E_X^4 + 4 E_X^3 \hat{E}_q + 6 E_X^2 \hat{E}_q^2 + 4 E_X \hat{E}_q^3 + \hat{E}_q^4.
+  \label{eq:binomial_4}
+\end{equation}
+Multiplicando~\eqref{eq:binomial_4} por $-\frac{\varepsilon_0}{4}\chi^{(3)}$ e integrando sobre $V$, emergen cinco contribuciones f\'isicas perfectamente diferenciadas:
+\begin{align}
+  \hat{H}_{\mathrm{int}}^{(4)}
+  &= \underbrace{-\frac{\varepsilon_0}{4}\int_V \chi^{(3)} E_X^4\,\dd^3r}_{\text{(0) energ\'ia cl\'asica (n\'umero-$c$)}}
+   \underbrace{- \varepsilon_0 \int_V \chi^{(3)} E_X^3 \hat{E}_q\,\dd^3r}_{\text{(1) desplazamiento lineal}}
+   \underbrace{- \frac{3\varepsilon_0}{2}\int_V \chi^{(3)} E_X^2 \hat{E}_q^2\,\dd^3r}_{\text{(2) efecto Kerr cruzado ($\Delta_K$)}} \nonumber \\
+  &\quad \underbrace{- \varepsilon_0 \int_V \chi^{(3)} E_X \hat{E}_q^3\,\dd^3r}_{\text{(3) v\'ertice c\'ubico inducido (SPDC)}}
+   \underbrace{- \frac{\varepsilon_0}{4}\int_V \chi^{(3)} \hat{E}_q^4\,\dd^3r}_{\text{(4) auto-Kerr cu\'antico}}.
+  \label{eq:H4_five_terms}
+\end{align}
+Analicemos el papel exacto de cada t\'ermino:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{T\'ermino (0):} constante real que solo a\~nade una fase global inobservable al estado cu\'antico.
+  \item \textbf{T\'ermino (1):} oscila a frecuencias $\pm\Omega_X$ y $\pm 3\Omega_X$. Siempre que $\Omega_X$ y $3\Omega_X$ est\'en lejos de $\omega_p$ y $\omega_0 = \omega_p/2$ (en particular para un campo est\'atico $\Omega_X = 0$), se promedia a cero en la aproximaci\'on de onda rotante (RWA).
+  \item \textbf{T\'ermino (2):} contiene la componente continua $E_X^2 \supset 2\abs{\mathcal{E}_X}^2 u_X^2(z)$, que es cuadr\'atica en $\hat{E}_q$ y desplaza las frecuencias de resonancia de los modos $p$ y $d$ mediante el efecto Kerr cruzado $\Delta_K \propto \chi^{(3)}\abs{\mathcal{E}_X}^2$ (cuyo impacto exacto calcularemos en el Cap\'itulo~\ref{cap:limites}). Si $\Omega_X$ se acercara a $\omega_0$, el t\'ermino $\mathcal{E}_X^2 \ee^{-2\ii\Omega_X t}\hat{a}_d^{\dagger 2}$ inducir\'ia mezcla de cuatro ondas espont\'anea par\'asita ($2\Omega_X \to \omega_s+\omega_i$), lo cual justifica la restricci\'on de que $\Omega_X$ est\'e alejado de $\omega_0$.
+  \item \textbf{T\'ermino (3):} es el \textbf{generador de la divisi\'on fot\'onica}. Compar\'andolo directamente con el hamiltoniano cuadr\'atico est\'andar $H_{\mathrm{int}}^{(3)} = -\frac{\varepsilon_0}{3}\int_V \chi^{(2)}_{\mathrm{eff}} \hat{E}_q^3\,\dd^3r$ deducido en~\eqref{eq:H_canonical_exact}, leemos inmediatamente la identidad exacta:
+  \begin{equation}
+    -\varepsilon_0 \chi^{(3)} E_X \hat{E}_q^3 = -\frac{\varepsilon_0}{3}\bigl(3\chi^{(3)} E_X\bigr)\hat{E}_q^3
+    \implies
+    \chi^{(2)}_{\mathrm{eff},ijk}(\mathbf{r},t) = 3\chi^{(3)}_{ijkl}\, E_{X,l}(\mathbf{r},t),
+    \label{eq:chi2eff_cap3}
+  \end{equation}
+  que demuestra exactamente la \textbf{Ec.~(3) de \texttt{preprint\_trans\_am.pdf}} y justifica de d\'onde sale el factor $3$ (proviene de $\frac{4}{4} \div \frac{1}{3} = 3$ al comparar la combinatoria del binomio cu\'artico con el factor $\frac{1}{3}$ del hamiltoniano c\'ubico can\'onico).
+  \item \textbf{T\'ermino (4):} auto-interacci\'on Kerr de un solo fot\'on, despreciable a escala de pocos fotones salvo en circuitos superconductores (donde se anula exactamente mediante el punto libre de Kerr de un acoplador SNAIL, Cap\'itulo~\ref{cap:plataformas}).
+\end{itemize}
+
+\subsection{Paso al marco de interacci\'on: demostraci\'on del lema BCH}
+
+Para aislar la evoluci\'on lenta debida a la interacci\'on $\hat{H}_{\mathrm{int}}$, pasamos de la imagen de Schr\"odinger $\ket{\psi_S(t)}$ a la \textbf{imagen de interacci\'on} mediante la transformaci\'on unitaria $\ket{\psi_I(t)} \equiv \hat{U}_0^\dagger(t)\ket{\psi_S(t)}$, donde $\hat{U}_0(t) = \ee^{-\ii\hat{H}_0 t/\hbar}$. Derivando respecto a $t$:
+\begin{align}
+  \ii\hbar\frac{\dd}{\dd t}\ket{\psi_I(t)}
+  &= \ii\hbar\left(\frac{\ii}{\hbar}\hat{H}_0 \hat{U}_0^\dagger \ket{\psi_S} + \hat{U}_0^\dagger \frac{1}{\ii\hbar}(\hat{H}_0 + \hat{H}_{\mathrm{int}})\ket{\psi_S}\right) \nonumber \\
+  &= \bigl(\hat{U}_0^\dagger(t)\hat{H}_{\mathrm{int}}\hat{U}_0(t)\bigr)\ket{\psi_I(t)} \equiv \hat{H}_I(t)\ket{\psi_I(t)}.
+  \label{eq:interaction_pic}
+\end{align}
+Necesitamos evaluar $\hat{U}_0^\dagger(t)\hat{a}_j\hat{U}_0(t) = \ee^{\ii\omega_j t\,\hat{a}_j^\dagger\hat{a}_j}\hat{a}_j\,\ee^{-\ii\omega_j t\,\hat{a}_j^\dagger\hat{a}_j}$. Para ello demostramos el \textbf{lema de Baker--Campbell--Hausdorff (BCH)} para cualesquiera operadores $\hat{A}, \hat{B}$ y par\'ametro real $\lambda$:
+\begin{equation}
+  \hat{F}(\lambda) \equiv \ee^{\lambda\hat{A}}\hat{B}\ee^{-\lambda\hat{A}}
+  = \sum_{n=0}^{\infty} \frac{\lambda^n}{n!}\,[\hat{A}, \hat{B}]_n,
+  \qquad [\hat{A},\hat{B}]_0 \equiv \hat{B},\quad [\hat{A},\hat{B}]_{n+1} \equiv [\hat{A}, [\hat{A},\hat{B}]_n].
+  \label{eq:BCH_lemma}
+\end{equation}
+\emph{Demostraci\'on:} Derivando $\hat{F}(\lambda)$ respecto a $\lambda$,
+\begin{equation}
+  \hat{F}'(\lambda) = \ee^{\lambda\hat{A}}\hat{A}\hat{B}\ee^{-\lambda\hat{A}} - \ee^{\lambda\hat{A}}\hat{B}\hat{A}\ee^{-\lambda\hat{A}} = \ee^{\lambda\hat{A}}[\hat{A},\hat{B}]\ee^{-\lambda\hat{A}}.
+  \label{eq:BCH_step1}
+\end{equation}
+Por inducci\'on, la $n$-\'esima derivada es $\hat{F}^{(n)}(\lambda) = \ee^{\lambda\hat{A}}[\hat{A},\hat{B}]_n\ee^{-\lambda\hat{A}}$, por lo que $\hat{F}^{(n)}(0) = [\hat{A},\hat{B}]_n$. La serie de Maclaurin $\hat{F}(\lambda) = \sum_{n=0}^{\infty}\frac{\lambda^n}{n!}\hat{F}^{(n)}(0)$ establece~\eqref{eq:BCH_lemma}. $\blacksquare$
+
+Aplicando~\eqref{eq:BCH_lemma} con $\hat{A} = \hat{a}_j^\dagger\hat{a}_j$, $\hat{B} = \hat{a}_j$ y $\lambda = \ii\omega_j t$:
+\begin{equation}
+  [\hat{a}_j^\dagger\hat{a}_j, \hat{a}_j] = [\hat{a}_j^\dagger, \hat{a}_j]\hat{a}_j = -\hat{a}_j \implies [\hat{A},\hat{a}_j]_n = (-1)^n \hat{a}_j.
+  \label{eq:BCH_app}
+\end{equation}
+Por consiguiente:
+\begin{equation}
+  \hat{U}_0^\dagger(t)\hat{a}_j\hat{U}_0(t) = \sum_{n=0}^\infty \frac{(-\ii\omega_j t)^n}{n!}\,\hat{a}_j = \hat{a}_j\,\ee^{-\ii\omega_j t},
+  \qquad
+  \hat{U}_0^\dagger(t)\hat{a}_j^\dagger\hat{U}_0(t) = \hat{a}_j^\dagger\,\ee^{+\ii\omega_j t}.
+  \label{eq:a_int_pic}
+\end{equation}
+
+\subsection{Expansi\'on trilineal, justificaci\'on cuantitativa de la RWA y Ec.~(4) del preprint}
+
+Sustituimos ahora el campo cuantizado $\hat{E}_q = \hat{E}_q^{(+)} + \hat{E}_q^{(-)}$ en el v\'ertice c\'ubico~\eqref{eq:H4_five_terms}:
+\begin{equation}
+  \hat{H}_I(t) = -\frac{\varepsilon_0}{3}\int_V \dd^3r\,\chi^{(2)}_{\mathrm{eff}}(\mathbf{r},t)\Bigl[\hat{E}_q^{(+)}(\mathbf{r},t) + \hat{E}_q^{(-)}(\mathbf{r},t)\Bigr]^3.
+  \label{eq:HI_cubic_raw}
+\end{equation}
+Expandiendo el cubo (teniendo en cuenta que en orden normal los operadores conmutan salvo t\'erminos lineales en $\hat{E}$ que son no resonantes), aparecen $2^3 = 8$ combinaciones de frecuencias positivas y negativas:
+\begin{align}
+  (\hat{E}^{(+)} + \hat{E}^{(-)})^3
+  &= \underbrace{(\hat{E}^{(+)})^3}_{\sim \ee^{-\ii(\omega_1+\omega_2+\omega_3)t}}
+   + \underbrace{(\hat{E}^{(-)})^3}_{\sim \ee^{+\ii(\omega_1+\omega_2+\omega_3)t}}
+   + \underbrace{3\,\hat{E}^{(+)}(\hat{E}^{(-)})^2}_{\sim \ee^{\ii(\omega_s+\omega_i-\omega_p)t}}
+   + \underbrace{3\,\hat{E}^{(-)}(\hat{E}^{(+)})^2}_{\sim \ee^{-\ii(\omega_s+\omega_i-\omega_p)t}},
+  \label{eq:cube_8terms}
+\end{align}
+donde en la \'ultima igualdad hemos agrupado los 3 ordenamientos de $\hat{E}^{(+)}(\hat{E}^{(-)})^2$ (sus conmutadores dan constantes proporcionales a $\hat{E}^{(-)}$, que oscilan a $\omega_j \neq 0$ y se promedian a cero).
+
+\textbf{Justificaci\'on cuantitativa de la Aproximaci\'on de Onda Rotante (RWA):} Un t\'ermino contrarrotante con amplitud $g_0$ y frecuencia r\'apida $\Omega_{\mathrm{rap}} \sim 2\omega_p = 4\omega_0$ contribuye en primer orden de la serie de Dyson como:
+\begin{equation}
+  \left\lvert \int_0^T g_0\,\ee^{\ii\Omega_{\mathrm{rap}} t}\,\dd t \right\rvert
+  = g_0 \left\lvert \frac{\ee^{\ii\Omega_{\mathrm{rap}} T} - 1}{\ii\Omega_{\mathrm{rap}}} \right\rvert
+  \le \frac{2 g_0}{\Omega_{\mathrm{rap}}} \sim \frac{g_0}{2\omega_0}.
+  \label{eq:RWA_error}
+\end{equation}
+En \'optica ($\omega_0/2\pi \sim 2\times 10^{14}\,\mathrm{Hz}$, $g_0/2\pi \sim 10^6\,\mathrm{Hz}$), $g_0/(2\omega_0) \sim 2.5\times 10^{-9}$; en circuitos superconductores cQED ($\omega_0/2\pi = 5\,\mathrm{GHz}$, $g_0/2\pi = 5\,\mathrm{MHz}$), $g_0/(2\omega_0) = 5\times 10^{-4}$ (error en probabilidad $< 10^{-6}$). Retener exclusivamente los t\'erminos cuasi-resonantes ($\omega_s + \omega_i \approx \omega_p - \Omega_X$) es por tanto rigurosamente exacto en todo el dominio $g_0 \ll \omega_0$.
+
+Separando el campo cu\'antico en la banda de bombeo ($p$, cerca de $\omega_p$) y la banda de fotones hijos ($d$, cerca de $\omega_0 = \omega_p/2$), el factor $-\frac{\varepsilon_0}{3} \cdot 3 = -\varepsilon_0$ se simplifica exactamente. Usando la representaci\'on continua 1D~\eqref{eq:E_1D_cont} y el campo $X$~\eqref{eq:fieldX_cap3} con la componente $\mathcal{E}_X u_X(z)\ee^{\ii(K_X z - \Omega_X t)}$ (cuya conjugada $\ee^{-\ii(K_X z - \Omega_X t)}$ quedar\'a desadaptada en fase cuando $K_X = \Delta k_0 \neq 0$), evaluamos la integral espacial sobre $z \in [-L/2, L/2]$:
+\begin{equation}
+  \int_{-L/2}^{L/2} u_X(z)\,\ee^{\ii\bigl[k(\omega_p) - k(\omega_s) - k(\omega_i) - K_X\bigr]z}\,\dd z
+  \equiv L_{\mathrm{eff}}\,\Phi_X(\Delta k_{\mathrm{eff}}),
+  \label{eq:PhiX_def}
+\end{equation}
+donde la longitud efectiva y la funci\'on de transferencia de emparejamiento de fase normalizada ($\Phi_X(0) = 1$) son:
+\begin{equation}
+  L_{\mathrm{eff}} \equiv \int_{-L/2}^{L/2} u_X(z)\,\dd z, \qquad
+  \Phi_X(\Delta k) \equiv \frac{1}{L_{\mathrm{eff}}}\int_{-L/2}^{L/2} u_X(z)\,\ee^{\ii\Delta k\,z}\,\dd z, \qquad
+  \Delta k_{\mathrm{eff}} \equiv k(\omega_p) - k(\omega_s) - k(\omega_i) - K_X.
+  \label{eq:Leff_PhiX}
+\end{equation}
+Agrupando todos los factores transversales, de normalizaci\'on del campo y la constante $3\varepsilon_0\chi^{(3)}\mathcal{E}_X L_{\mathrm{eff}}$ en la densidad espectral de acoplamiento $\tilde{g}(\omega_p;\omega_s,\omega_i)$, e introduciendo el factor expl\'icito $1/2$ para evitar doble conteo al integrar libremente sobre $(\omega_s, \omega_i) \in [0,\infty)^2$ (donde cada par no ordenado aparece dos veces como $(\omega_s,\omega_i)$ y $(\omega_i,\omega_s)$), llegamos exactamente a la \textbf{Ec.~(4) de \texttt{preprint\_trans\_am.pdf}}:
+\begin{align}
+  \hat{H}_I(t)
+  &= \frac{\hbar}{2}\iiint_0^\infty \dd\omega_p\,\dd\omega_s\,\dd\omega_i\,\tilde{g}(\omega_p;\omega_s,\omega_i)\,\Phi_X(\Delta k_{\mathrm{eff}}) \nonumber \\
+  &\quad\times \ee^{\ii(\omega_s + \omega_i - \omega_p + \Omega_X)t}\,\hat{a}_p(\omega_p)\hat{a}_d^\dagger(\omega_s)\hat{a}_d^\dagger(\omega_i) + \mathrm{H.c.}
+  \label{eq:HI_cont_cap3}
+\end{align}
+La integral temporal sobre intervalos largos $T \gg \omega_p^{-1}$ produce $\int \ee^{\ii(\omega_s+\omega_i-\omega_p+\Omega_X)t}\,\dd t = 2\pi\delta(\omega_s+\omega_i-\omega_p+\Omega_X)$: para un campo $X$ est\'atico en el tiempo ($\Omega_X = 0$), la energ\'ia se conserva estrictamente entre fotones ($\omega_s + \omega_i = \omega_p$), mientras que la modulaci\'on espacial de $X$ absorbe el desajuste de momento longitudinal ($k_s + k_i = k_p - K_X$).
+
+\subsection{Reducci\'on a cavidad discreta, factor bos\'onico \texorpdfstring{$\sqrt{2}$}{sqrt(2)} y an\'alisis combinatorio de \texorpdfstring{$g_m/g_0$}{gm/g0}}
+
+En un resonador discreto con un modo de bombeo $\hat{a}_p$ ($\omega_p$), un modo hijo degenerado $\hat{a}_0$ ($\omega_0 = \omega_p/2$) y $M$ pares sim\'etricos no degenerados $(\hat{a}_{+m}, \hat{a}_{-m})$ ($\omega_{\pm m} \approx \omega_0 \pm m D_1$), sustituimos la expansi\'on discreta del campo en~\eqref{eq:HI_cubic_raw}:
+\begin{equation}
+  \hat{E}_q^{(+)} = \mathcal{E}_p \hat{a}_p u_p(\mathbf{r}) + \mathcal{E}_0 \hat{a}_0 u_0(\mathbf{r}) + \sum_{m=1}^{M}\Bigl[\mathcal{E}_{+m}\hat{a}_{+m}u_{+m}(\mathbf{r}) + \mathcal{E}_{-m}\hat{a}_{-m}u_{-m}(\mathbf{r})\Bigr].
+  \label{eq:Eq_discrete}
+\end{equation}
+Calculemos los coeficientes combinatorios al expandir $(\hat{E}_p^{(+)} + \hat{E}_d^{(-)})^3$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Canal degenerado ($\hat{a}_p \hat{a}_0^{\dagger 2}$):} De los tres factores del cubo, elegimos en qu\'e posici\'on aparece $\hat{E}_p^{(+)}$ (hay $\binom{3}{1} = 3$ formas) y las otras dos posiciones llevan $\hat{E}_0^{(-)}$. Cancelando el $\frac{1}{3}$ de $-\frac{\varepsilon_0}{3}$, la constante de acoplamiento degenerada es:
+  \begin{equation}
+    \hbar g_0 = -\varepsilon_0 \mathcal{E}_p \mathcal{E}_0^{*2} \int_V \chi^{(2)}_{\mathrm{eff}}(\mathbf{r})\,u_p(\mathbf{r})\,[u_0^*(\mathbf{r})]^2\,\dd^3r.
+    \label{eq:g0_overlap}
+  \end{equation}
+  \item \textbf{Canal no degenerado $m \ge 1$ ($\hat{a}_p \hat{a}_{+m}^\dagger \hat{a}_{-m}^\dagger$):} Ahora los tres campos $\hat{E}_p^{(+)}$, $\hat{E}_{+m}^{(-)}$ y $\hat{E}_{-m}^{(-)}$ son operadores \emph{distintos}, por lo que aparecen en $3! = 6$ permutaciones (el doble que en el caso degenerado). Cancelando el $\frac{1}{3}$ de $-\frac{\varepsilon_0}{3}$ queda un factor $6/3 = 2$:
+  \begin{equation}
+    \hbar g_m = -2\varepsilon_0 \mathcal{E}_p \mathcal{E}_{+m}^* \mathcal{E}_{-m}^* \int_V \chi^{(2)}_{\mathrm{eff}}(\mathbf{r})\,u_p(\mathbf{r})\,u_{+m}^*(\mathbf{r})\,u_{-m}^*(\mathbf{r})\,\dd^3r.
+    \label{eq:gm_overlap}
+  \end{equation}
+\end{itemize}
+Reuniendo ambos canales (absorbiendo las fases globales en la definici\'on de $\hat{a}_p$ para que $g_0, g_m > 0$ reales), obtenemos la \textbf{Ec.~(5) de \texttt{preprint\_trans\_am.pdf}} (en el marco rotante respecto a $\omega_p$, donde los pares $\pm m$ conservan su desajuste de frecuencias $\Delta_m = \omega_{+m} + \omega_{-m} - \omega_p$):
+\begin{equation}
+  \hat{H}_{I,\mathrm{cav}} = \hbar g_0\bigl(\hat{a}_p \hat{a}_0^{\dagger 2} + \hat{a}_p^\dagger \hat{a}_0^2\bigr)
+  + \hbar \sum_{m=1}^{M} g_m \bigl(\hat{a}_p \hat{a}_{+m}^\dagger \hat{a}_{-m}^\dagger + \mathrm{H.c.}\bigr)
+  + \hbar \sum_{m=1}^{M} \Delta_m \frac{\hat{a}_{+m}^\dagger\hat{a}_{+m} + \hat{a}_{-m}^\dagger\hat{a}_{-m}}{2}.
+  \label{eq:HI_cav_cap3}
+\end{equation}
+
+\textbf{C\'alculo expl\'icito del elemento matricial bos\'onico $\sqrt{2}$:} Recordando la acci\'on del operador de creaci\'on sobre un estado de Fock, $\hat{a}^\dagger \ket{n} = \sqrt{n+1}\,\ket{n+1}$:
+\begin{align}
+  \hat{a}_0^{\dagger 2}\ket{0_0} &= \hat{a}_0^\dagger\bigl(\sqrt{1}\,\ket{1_0}\bigr) = \sqrt{2}\,\ket{2_0}
+  \implies \bra{0_p, 2_0}\hat{H}_{I,\mathrm{cav}}\ket{1_p,\mathrm{vac}} = \sqrt{2}\,\hbar g_0, \label{eq:sqrt2_deg} \\
+  \hat{a}_{+m}^\dagger \hat{a}_{-m}^\dagger \ket{0_{+m},0_{-m}} &= \ket{1_{+m}, 1_{-m}}
+  \implies \bra{0_p, 1_{+m}, 1_{-m}}\hat{H}_{I,\mathrm{cav}}\ket{1_p,\mathrm{vac}} = \hbar g_m. \label{eq:mat_nondeg}
+\end{align}
+
+\begin{notebox}{Nota combinatoria de alta precisi\'on: $g_m = g_0$ frente a $g_m = 2 g_0$ en Tipo-0 uniforme}
+  Mantener $g_0$ y $g_m$ como s\'imbolos separados en~\eqref{eq:HI_cav_cap3} es f\'isicamente esencial:
+  \begin{enumerate}[leftmargin=1.5em,itemsep=2pt]
+    \item En una cavidad de anillo monomodo Tipo-0 donde la integral de solapamiento espacial es id\'entica para todos los modos ($I_m = I_0$), las Ecs.~\eqref{eq:g0_overlap}--\eqref{eq:gm_overlap} implican exactamente $g_m = 2 g_0$. Entonces la tasa de emisi\'on al par no degenerado ($\propto \abs{g_m}^2 = 4 g_0^2$, repartida entre los dos \'indices $+m$ y $-m$, es decir $2 g_0^2$ por \'indice) es igual a la tasa del modo degenerado ($\propto (\sqrt{2}g_0)^2 = 2 g_0^2$), lo que asegura que en el l\'imite continuo la densidad espectral espont\'anea sea completamente suave sin un pico espurio en $\omega_0$.
+    \item En el r\'egimen \emph{benchmark} del preprint (\texttt{verify\_trans\_am.py}, donde se normaliza $g_m = g_0$, realizable cuando la envolvente espacial o polarizaci\'on suprime el solapamiento no degenerado en un factor $2$, o en resonadores acoplados discretamente en cQED con acoplamientos independientes), el elemento matricial degenerado ($\sqrt{2}\,g_0$) supera al no degenerado ($g_0$) en un factor $\sqrt{2}$ (factor $2$ en tasa).
+  \end{enumerate}
+  En los Cap\'itulos~\ref{cap:rabi} y~\ref{cap:cavidad} derivaremos las f\'ormulas cerradas \textbf{en funci\'on expl\'icita de $(g_m/g_0)^2$}, cubriendo rigurosamente ambos casos ($g_m = g_0$ y $g_m = 2g_0$).
+\end{notebox}

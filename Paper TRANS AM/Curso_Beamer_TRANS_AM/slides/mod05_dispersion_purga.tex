@@ -1,0 +1,122 @@
+% ==============================================================================
+% MODULO 5: DISPERSION, PURGA ESPECTRAL E INVERSION DE LAGRANGE PARA D2
+% ==============================================================================
+\section{Dispersi\'on, purga supergaussiana e inversi\'on de Lagrange para \texorpdfstring{$D_2$}{D2}}
+
+\begin{frame}{5.1 Por qu\'e sin dispersi\'on es imposible aislar la degeneraci\'on}
+  \framesubtitle{Cancelaci\'on exacta de todos los \'ordenes impares $\beta_1, \beta_3, \beta_5, \dots$}
+  \textbf{Prueba en 1 l\'inea de la necesidad de dispersi\'on:} Si $n(\omega) = n_0$ constante ($k(\omega) = n_0\omega/c$), entonces para $\omega_{s,i} = \omega_0 \pm \delta\omega$ ($\omega_0 = \omega_p/2$):
+  \begin{equation*}
+    \Delta k(\delta\omega) = k(\omega_p) - k(\omega_0+\delta\omega) - k(\omega_0-\delta\omega) = \frac{n_0}{c}\bigl[\omega_p - 2\omega_0\bigr] \equiv 0 \quad \forall\,\delta\omega!
+  \end{equation*}
+  Todos los pares no degenerados estar\'ian igualmente emparejados en fase. Ahora expandamos un medio dispersivo real alrededor de $\omega_0$ con $\beta_n \equiv \dd^n k/\dd\omega^n|_{\omega_0}$ ($\beta_1 = v_g^{-1}$, $\beta_2 = \mathrm{GVD}$):
+  \begin{align*}
+    k(\omega_0 + \delta\omega) &= k(\omega_0) + \textcolor{crimson}{\beta_1\delta\omega} + \frac{1}{2}\beta_2\delta\omega^2 + \textcolor{crimson}{\frac{1}{6}\beta_3\delta\omega^3} + \frac{1}{24}\beta_4\delta\omega^4 + \dots \\
+    k(\omega_0 - \delta\omega) &= k(\omega_0) - \textcolor{crimson}{\beta_1\delta\omega} + \frac{1}{2}\beta_2\delta\omega^2 - \textcolor{crimson}{\frac{1}{6}\beta_3\delta\omega^3} + \frac{1}{24}\beta_4\delta\omega^4 - \dots
+  \end{align*}
+  Al sumar ambas l\'ineas, \textbf{los t\'erminos impares se cancelan id\'enticamente}. Eligiendo $K_X = \Delta k_0 \equiv k(\omega_p) - 2k(\omega_0)$:
+  \begin{formulabox}{Desajuste efectivo puramente par (Ec.~6 del preprint)}
+    \vspace{-0.2cm}
+    \begin{equation*}
+      \Delta k_{\mathrm{eff}}(\delta\omega) = -\beta_2(\omega_0)\,(\delta\omega)^2 - \frac{1}{12}\beta_4(\omega_0)\,(\delta\omega)^4 - \mathcal{O}(\delta\omega^6).
+    \end{equation*}
+  \end{formulabox}
+  {\footnotesize Definiendo $u \equiv \sqrt{\abs{\beta_2}L}\,\abs{\delta\omega}$, tenemos $\abs{\Delta k_{\mathrm{eff}}}L = u^2$. Si $\beta_2\neq 0$ y $\beta_2\beta_4\ge 0$, la \'unica ra\'iz real es $\delta\omega = 0$.}
+\end{frame}
+
+\begin{frame}{5.2 Arquitectura 1: perfil uniforme (\texttt{sinc}) y origen de los l\'obulos de $-13.26\,\mathrm{dB}$}
+  \framesubtitle{Por qu\'e los bordes abruptos contaminan la pureza espectral}
+  Para $u_X(z) = 1$ en $[-L/2, L/2]$ tenemos $L_{\mathrm{eff}} = L$. Evaluando directamente la transformada de Fourier espacial:
+  \begin{equation*}
+    \Phi_{\mathrm{unif}}(\Delta k) = \frac{1}{L}\int_{-L/2}^{L/2}\ee^{\ii\Delta k z}\,\dd z
+    = \frac{1}{L}\left[\frac{\ee^{\ii\Delta k z}}{\ii\Delta k}\right]_{-L/2}^{L/2}
+    = \frac{\sin(\Delta k L/2)}{\Delta k L/2} \equiv \operatorname{sinc}\!\left(\frac{\Delta k L}{2}\right).
+  \end{equation*}
+  Sustituyendo $\abs{\Delta k_{\mathrm{eff}}}L/2 = u^2/2$ (donde $u = \sqrt{\abs{\beta_2}L}\,\abs{\delta\omega}$):
+  \begin{equation*}
+    \abs{\Phi_{\mathrm{unif}}(u)}^2 = \operatorname{sinc}^2\!\left(\frac{u^2}{2}\right).
+  \end{equation*}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{\color{navy}C\'alculo exacto del primer l\'obulo lateral:}
+      \begin{align*}
+        \frac{\dd}{\dd x}\!\left(\frac{\sin x}{x}\right) = 0 &\iff \tan x = x \implies x_1 = 4.49341, \\
+        \operatorname{sinc}^2(x_1) &= \frac{1}{1+x_1^2} = 0.04719, \\
+        10\log_{10}(0.04719) &= \mathbf{-13.26\,\mathrm{dB}}.
+      \end{align*}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{fisicabox}{¿Por qu\'e decae tan lento ($\propto \delta\omega^{-4}$)?}
+        \footnotesize Los saltos bruscos de $u_X(z)$ de $0\to 1$ en $z=-L/2$ y de $1\to 0$ en $z=+L/2$ son discontinuidades de rendija cuadrada: su espectro oscila lentamente con l\'obulos altos que dejan escapar pares no degenerados.
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{5.3 Arquitectura 2: apodizaci\'on gaussiana paso a paso y teorema de Paley--Wiener}
+  \framesubtitle{Completaci\'on de cuadrado $\to$ purga supergaussiana cu\'artica $\exp(-\sigma_z^2\beta_2^2\delta\omega^4)$}
+  Suavizamos los bordes modulando $X$ como $u_X(z) = \ee^{-z^2/(2\sigma_z^2)}$ ($L_{\mathrm{eff}} = \sqrt{2\pi}\,\sigma_z$ para $L \gg \sigma_z$).
+  \begin{enumerate}
+    \item \textbf{Completamos el cuadrado en el exponente de la integral:}
+    \begin{equation*}
+      -\frac{z^2}{2\sigma_z^2} + \ii\Delta k\,z
+      = -\frac{1}{2\sigma_z^2}\Bigl[(z - \ii\sigma_z^2\Delta k)^2 + \sigma_z^4(\Delta k)^2\Bigr]
+      = -\frac{(z - \ii\sigma_z^2\Delta k)^2}{2\sigma_z^2} - \frac{1}{2}\sigma_z^2(\Delta k)^2.
+    \end{equation*}
+    \item \textbf{Desplazamos la variable} $w = z - \ii\sigma_z^2\Delta k$ (integral gaussiana igual a $\sqrt{2\pi}\sigma_z$) y sustituimos $\Delta k = -\beta_2(\delta\omega)^2$:
+    \begin{equation*}
+      \Phi_{\mathrm{Gauss}}(\Delta k) = \exp\!\left[-\frac{1}{2}\sigma_z^2(\Delta k)^2\right]
+      \implies \mathbf{\abs{\Phi_{\mathrm{Gauss}}(\delta\omega)}^2 = \exp\!\left[-\sigma_z^2\beta_2^2(\delta\omega)^4\right]}.
+    \end{equation*}
+  \end{enumerate}
+  \begin{alertabox}{Teorema de Paley--Wiener (l\'imite de soporte finito $[-L/2,L/2]$)}
+    \footnotesize Ning\'un perfil de longitud finita $L < \infty$ puede anular $\Phi_X(\delta\omega)$ en todo $\delta\omega\neq 0$: al truncar la gaussiana en $z=\pm L/2$ con $\sigma_z = L/6$ ($\ee^{-u^4/36}$), el borde residual deja un piso de $\mathbf{-56.07\,\mathrm{dB}}$ (¡una mejora de $\mathbf{+42.8\,\mathrm{dB}}$ respecto a un perfil uniforme!).
+  \end{alertabox}
+\end{frame}
+
+\begin{frame}{5.4 Arquitectura 3 y 4: NLI de $N$ zonas e inversi\'on de Lagrange para $D_2$}
+  \framesubtitle{C\'omo un resonador dispersivo convierte $\beta_2$ en desajuste de energ\'ia $\Delta_m = m^2 D_2$}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}
+      \textbf{\color{navy}3. Interfer\'ometro no lineal (NLI, $N$ zonas):}
+      $N$ segmentos separados con fase relativa $\Theta = \Delta k\,\Lambda_{\mathrm{NLI}}$. Suma geom\'etrica exacta:
+      \begin{align*}
+        \frac{1}{N}\sum_{n=0}^{N-1}\ee^{\ii n\Theta}
+        &= \frac{1}{N}\frac{1 - \ee^{\ii N\Theta}}{1 - \ee^{\ii\Theta}} \\
+        &= \ee^{\ii\frac{N-1}{2}\Theta}\,\frac{\sin(N\Theta/2)}{N\sin(\Theta/2)}.
+      \end{align*}
+      Crea $N-1$ \textbf{ceros exactos} en $\Theta_j = 2\pi j/N$. Para $N=6$: primer cero en $u = \sqrt{2\pi} = \mathbf{2.5066}$.
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \textbf{\color{tealaccent}4. Cavidad dispersiva (inversi\'on de Lagrange):}
+      Condici\'on de vuelta completa $k(\omega_m)\mathcal{L}_{\mathrm{cav}} = 2\pi(m_0 + m)$. Proponemos $\delta\omega_m = m D_1 + \frac{1}{2}m^2 D_2 + \dots$ y sustituimos en $k(\omega_0+\delta\omega_m)\mathcal{L}_{\mathrm{cav}}$:
+      \begin{equation*}
+        \mathcal{L}_{\mathrm{cav}}\!\left[\beta_1\!\left(mD_1+\tfrac{1}{2}m^2 D_2\right) + \tfrac{1}{2}\beta_2 m^2 D_1^2\right] = 2\pi m.
+      \end{equation*}
+      Igualando coeficientes de $m^1$ y $m^2$:
+      \begin{align*}
+        D_1 &= \frac{2\pi}{\beta_1\mathcal{L}_{\mathrm{cav}}} = \frac{2\pi v_g}{\mathcal{L}_{\mathrm{cav}}}, \qquad \mathbf{D_2 = -v_g\beta_2 D_1^2}, \\
+        \Delta_m &\equiv \omega_{+m} + \omega_{-m} - 2\omega_0 = \mathbf{m^2 D_2}.
+      \end{align*}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{5.5 Visualizaci\'on verificada: comparaci\'on de los 4 mecanismos de purga}
+  \framesubtitle{Figura 1 auditada con \texttt{verify\_trans\_am.py}}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{fig1_spectral_purging.pdf}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{fisicabox}{Lectura de la figura}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Panel (a):} En onda viajera, el perfil uniforme oscila a $-13.26\,\mathrm{dB}$; el NLI ($N=6$) introduce $5$ ceros exactos; la gaussiana ($\sigma_z=L/6$) cae en picada como $\ee^{-u^4/36}$ hasta el piso de Paley--Wiener de $\mathbf{-56.07\,\mathrm{dB}}$.
+          \item \textbf{Panel (b):} En cavidad dispersiva, la fuga no degenerada $\mathcal{L}(\rho)$ sigue fielmente la ley $\pi^4/(180\rho^2)$ (que demostraremos en el M\'odulo 7), dando pureza $\mathbf{99.87\%}$ en $\rho = 20$.
+        \end{itemize}
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}

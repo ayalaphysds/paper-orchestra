@@ -1,0 +1,119 @@
+% ==============================================================================
+% MODULO 3: CUANTIZACION CANONICA Y FISICA DEL ESPACIO DE FOCK
+% ==============================================================================
+\section{Cuantizaci\'on can\'onica del campo electromagn\'etico y espacio de Fock}
+
+\begin{frame}{3.1 Descomposici\'on modal en caja peri\'odica de volumen $V = L^3$}
+  \framesubtitle{Convirtiendo un campo continuo en osciladores discretos}
+  Encerramos el campo libre ($H_0$) en un cubo de lado $L$ con condiciones peri\'odicas. Los vectores de onda son $\mathbf{k} = \frac{2\pi}{L}(n_x,n_y,n_z)$ y satisfacen ortogonalidad exacta $\int_V \ee^{\ii(\mathbf{k}\mp\mathbf{k}')\cdot\mathbf{r}}\dd^3r = V\delta_{\mathbf{k},\pm\mathbf{k}'}$.
+  \begin{itemize}
+    \item La condici\'on de calibre de Coulomb $\nabla\cdot\mathbf{A} = 0$ exige $\mathbf{k}\cdot\boldsymbol{\epsilon}_{\mathbf{k},\sigma} = 0$: existen exactamente \textbf{2 polarizaciones transversales} $\sigma\in\{1,2\}$ con $\sum_\sigma (\boldsymbol{\epsilon}_{\mathbf{k},\sigma})_i(\boldsymbol{\epsilon}_{\mathbf{k},\sigma})_j = \delta_{ij} - k_ik_j/k^2$.
+    \item Expandimos $\mathbf{A}(\mathbf{r},t)$ en ondas viajeras ($\dot{\alpha}_{\mathbf{k},\sigma} = -\ii\omega_k\alpha_{\mathbf{k},\sigma}$, donde $\omega_k = c\abs{\mathbf{k}}/n$):
+    \begin{align*}
+      \mathbf{A}(\mathbf{r},t) &= \frac{1}{\sqrt{V}}\sum_{\mathbf{k},\sigma}\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\Bigl[\alpha_{\mathbf{k},\sigma}\ee^{\ii\mathbf{k}\cdot\mathbf{r}} + \alpha_{\mathbf{k},\sigma}^*\ee^{-\ii\mathbf{k}\cdot\mathbf{r}}\Bigr], \\
+      \mathbf{E}_0 = -\dot{\mathbf{A}} &= \frac{\ii}{\sqrt{V}}\sum_{\mathbf{k},\sigma}\omega_k\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\Bigl[\alpha_{\mathbf{k},\sigma}\ee^{\ii\mathbf{k}\cdot\mathbf{r}} - \alpha_{\mathbf{k},\sigma}^*\ee^{-\ii\mathbf{k}\cdot\mathbf{r}}\Bigr], \\
+      \mathbf{B} = \nabla\times\mathbf{A} &= \frac{\ii}{\sqrt{V}}\sum_{\mathbf{k},\sigma}(\mathbf{k}\times\boldsymbol{\epsilon}_{\mathbf{k},\sigma})\Bigl[\alpha_{\mathbf{k},\sigma}\ee^{\ii\mathbf{k}\cdot\mathbf{r}} - \alpha_{\mathbf{k},\sigma}^*\ee^{-\ii\mathbf{k}\cdot\mathbf{r}}\Bigr].
+    \end{align*}
+  \end{itemize}
+  \begin{fisicabox}{¿Por qu\'e no hay doble conteo al sumar sobre todos los $\mathbf{k}$?}
+    \footnotesize El t\'ermino $+\mathbf{k}$ viaja hacia $+\mathbf{k}$ ($\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega_k t)}$), mientras que $-\mathbf{k}$ viaja en sentido opuesto ($\ee^{\ii(-\mathbf{k}\cdot\mathbf{r}-\omega_k t)}$): son modos f\'isicamente independientes.
+  \end{fisicabox}
+\end{frame}
+
+\begin{frame}{3.2 Cancelaci\'on exacta de los t\'erminos cruzados en $H_0$}
+  \framesubtitle{El equilibrio perfecto entre energ\'ia el\'ectrica y magn\'etica}
+  Sustituimos $\mathbf{E}_0$ y $\mathbf{B}$ en $H_0 = \frac{1}{2}\int_V \bigl(\varepsilon\mathbf{E}_0^2 + \frac{1}{\mu_0}\mathbf{B}^2\bigr)\dd^3r$:
+  \begin{itemize}
+    \item \textbf{Parte el\'ectrica} (usando $\ii^2 = -1$ en $\alpha\alpha$ y $-\ii^2 = +1$ en $\alpha\alpha^*$):
+    \begin{align*}
+      \frac{\varepsilon}{2}\int_V \mathbf{E}_0^2\,\dd^3r
+      &= \frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma}\omega_k^2\bigl(\alpha_{\mathbf{k},\sigma}\alpha_{\mathbf{k},\sigma}^* + \alpha_{\mathbf{k},\sigma}^*\alpha_{\mathbf{k},\sigma}\bigr) \\
+      &\quad\textcolor{crimson}{- \frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma,\sigma'}\omega_k^2(\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\cdot\boldsymbol{\epsilon}_{-\mathbf{k},\sigma'})\bigl(\alpha_{\mathbf{k},\sigma}\alpha_{-\mathbf{k},\sigma'} + \mathrm{c.c.}\bigr)}.
+    \end{align*}
+    \item \textbf{Parte magn\'etica:} con $(\mathbf{k}\times\boldsymbol{\epsilon}_{\mathbf{k},\sigma})\cdot\bigl((-\mathbf{k})\times\boldsymbol{\epsilon}_{-\mathbf{k},\sigma'}\bigr) = -k^2(\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\cdot\boldsymbol{\epsilon}_{-\mathbf{k},\sigma'})$ y $k^2/\mu_0 = \varepsilon\omega_k^2$:
+    \begin{align*}
+      \frac{1}{2\mu_0}\int_V \mathbf{B}^2\,\dd^3r
+      &= \frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma}\omega_k^2\bigl(\alpha_{\mathbf{k},\sigma}\alpha_{\mathbf{k},\sigma}^* + \alpha_{\mathbf{k},\sigma}^*\alpha_{\mathbf{k},\sigma}\bigr) \\
+      &\quad\textcolor{tealaccent}{+ \frac{\varepsilon}{2}\sum_{\mathbf{k},\sigma,\sigma'}\omega_k^2(\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\cdot\boldsymbol{\epsilon}_{-\mathbf{k},\sigma'})\bigl(\alpha_{\mathbf{k},\sigma}\alpha_{-\mathbf{k},\sigma'} + \mathrm{c.c.}\bigr)}.
+    \end{align*}
+    \item \textbf{Suma total:} los t\'erminos cruzados se \textbf{anulan id\'enticamente} $\implies H_0 = \varepsilon\sum_{\mathbf{k},\sigma}\omega_k^2(\alpha\alpha^* + \alpha^*\alpha)$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{3.3 De los osciladores arm\'onicos a los fotones ($\hat{a}_{\mathbf{k},\sigma}, \hat{a}_{\mathbf{k},\sigma}^\dagger$)}
+  \framesubtitle{Cuantizaci\'on can\'onica paso a paso}
+  Definimos cuadraturas reales $q_{\mathbf{k},\sigma} \equiv \sqrt{\varepsilon}(\alpha_{\mathbf{k},\sigma}+\alpha_{\mathbf{k},\sigma}^*)$ y $p_{\mathbf{k},\sigma} \equiv -\ii\omega_k\sqrt{\varepsilon}(\alpha_{\mathbf{k},\sigma}-\alpha_{\mathbf{k},\sigma}^*)$. Directamente:
+  \begin{equation*}
+    H_0 = \sum_{\mathbf{k},\sigma}\frac{1}{2}\bigl(p_{\mathbf{k},\sigma}^2 + \omega_k^2 q_{\mathbf{k},\sigma}^2\bigr).
+  \end{equation*}
+  \textbf{Regla de cuantizaci\'on can\'onica:} promovemos $(q, p) \mapsto (\hat{q}, \hat{p})$ con $[\hat{q}_{\mathbf{k},\sigma}, \hat{p}_{\mathbf{k}',\sigma'}] = \ii\hbar\delta_{\mathbf{k},\mathbf{k}'}\delta_{\sigma,\sigma'}$, y definimos los operadores escalera:
+  \begin{equation*}
+    \hat{a}_{\mathbf{k},\sigma} = \frac{\omega_k\hat{q}_{\mathbf{k},\sigma} + \ii\hat{p}_{\mathbf{k},\sigma}}{\sqrt{2\hbar\omega_k}}, \qquad
+    \hat{a}_{\mathbf{k},\sigma}^\dagger = \frac{\omega_k\hat{q}_{\mathbf{k},\sigma} - \ii\hat{p}_{\mathbf{k},\sigma}}{\sqrt{2\hbar\omega_k}}
+    \implies [\hat{a}_{\mathbf{k},\sigma}, \hat{a}_{\mathbf{k}',\sigma'}^\dagger] = \delta_{\mathbf{k},\mathbf{k}'}\delta_{\sigma,\sigma'}.
+  \end{equation*}
+  Comparando definiciones, $\alpha_{\mathbf{k},\sigma} \mapsto \sqrt{\frac{\hbar}{2\varepsilon\omega_k}}\,\hat{a}_{\mathbf{k},\sigma}$, lo que produce el hamiltoniano de fotones libres y el campo el\'ectrico cuantizado:
+  \begin{formulabox}{Espectro de Fock y operador de campo el\'ectrico ($\varepsilon = \varepsilon_0 n^2$)}
+    \vspace{-0.2cm}
+    \begin{equation*}
+      \hat{H}_0 = \sum_{\mathbf{k},\sigma}\hbar\omega_k\left(\hat{a}_{\mathbf{k},\sigma}^\dagger\hat{a}_{\mathbf{k},\sigma} + \frac{1}{2}\right), \qquad
+      \hat{\mathbf{E}}^{(+)}(\mathbf{r},t) = \ii\sum_{\mathbf{k},\sigma}\sqrt{\frac{\hbar\omega_k}{2\varepsilon_0 n^2 V}}\,\boldsymbol{\epsilon}_{\mathbf{k},\sigma}\,\hat{a}_{\mathbf{k},\sigma}\,\ee^{\ii(\mathbf{k}\cdot\mathbf{r}-\omega_k t)}.
+    \end{equation*}
+  \end{formulabox}
+\end{frame}
+
+\begin{frame}{3.4 F\'isica del espacio de Fock, fluctuaciones del vac\'io y escala real de $\mathcal{E}_{\mathrm{vac}}$}
+  \framesubtitle{Refuerzo f\'isico: ¿qu\'e es realmente un fot\'on y cu\'an grande es su campo?}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \textbf{\color{navy}Propiedades esenciales de los estados de Fock $\ket{n}$:}
+      \begin{itemize}
+        \item $\hat{a}\ket{0} = 0$,\; $\hat{a}\ket{n} = \sqrt{n}\ket{n-1}$,\; $\hat{a}^\dagger\ket{n} = \sqrt{n+1}\ket{n+1}$.
+        \item Valor medio del campo en un estado de Fock: $\bra{n}\hat{\mathbf{E}}\ket{n} = \mathbf{0}$ (¡fase totalmente indeterminada!).
+        \item Varianza no nula incluso en el vac\'io $\ket{0}$:
+        \begin{equation*}
+          \bra{0}\hat{E}^2\ket{0} = \sum_{\mathbf{k},\sigma} \mathcal{E}_{\mathrm{vac},k}^2, \qquad \mathcal{E}_{\mathrm{vac},k} = \sqrt{\frac{\hbar\omega_k}{2\varepsilon_0 n^2 V}}.
+        \end{equation*}
+      \end{itemize}
+      \textbf{\color{navy}Verificaci\'on dimensional SI:}
+      \begin{equation*}
+        \left[\sqrt{\frac{\hbar\omega}{\varepsilon_0 V}}\right] = \sqrt{\frac{\mathrm{C\cdot V}}{(\mathrm{C/(V\cdot m)})\,\mathrm{m}^3}} = \mathrm{V/m}. \;\checkmark
+      \end{equation*}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{fisicabox}{N\'umeros reales de un fot\'on rojo ($650\,\mathrm{nm}$)}
+        \begin{itemize}
+          \item En una caja vac\'ia de $V = 1\,\mathrm{cm}^3$:
+          \begin{equation*}
+            \mathcal{E}_{\mathrm{vac}} = \mathbf{0.131\,\mathrm{V/m}} \quad (\text{diminuto!}).
+          \end{equation*}
+          \item Confinado en un microrresonador TFLN ($V_{\mathrm{eff}} = 157\,\mu\mathrm{m}^3$, $n = 2.198$):
+          \begin{equation*}
+            \mathcal{E}_{\mathrm{vac}} = \mathbf{4.77\,\mathrm{kV/m}} \quad (36{,}000\times \text{ m\'as fuerte!}).
+          \end{equation*}
+        \end{itemize}
+        \footnotesize\textbf{Lecci\'on:} Confinar el fot\'on en un volumen diminuto $V_{\mathrm{eff}}$ multiplica $\mathcal{E}_{\mathrm{vac}} \propto V_{\mathrm{eff}}^{-1/2}$ y dispara el acoplamiento no lineal de fot\'on \'unico $g_0 \propto V_{\mathrm{eff}}^{-1/2}$.
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{3.5 Paso al continuo 1D en gu\'ia de onda dispersiva}
+  \framesubtitle{C\'omo entra la velocidad de grupo $v_g(\omega)$ en la cuantizaci\'on}
+  En una gu\'ia de onda de secci\'on efectiva $A_{\mathrm{eff}}$ y longitud $L \to \infty$, el espaciado entre modos longitudinales es $\Delta k = 2\pi/L$. Cambiando de variable de $k$ a $\omega$ mediante $\dd k = \frac{\dd k}{\dd\omega}\dd\omega = \frac{\dd\omega}{v_g(\omega)}$:
+  \begin{equation*}
+    \frac{1}{L}\sum_k f(k) \;\longrightarrow\; \int_0^\infty \frac{\dd k}{2\pi}\,f(k) = \int_0^\infty \frac{\dd\omega}{2\pi v_g(\omega)}\,f\bigl(k(\omega)\bigr).
+  \end{equation*}
+  Para pasar de Kronecker $[\hat{a}_k, \hat{a}_{k'}^\dagger] = \delta_{k,k'}$ a Dirac $[\hat{a}(\omega), \hat{a}^\dagger(\omega')] = \delta(\omega - \omega')$, imponemos la regla de reescalamiento:
+  \begin{equation*}
+    \hat{a}_k = \sqrt{\frac{2\pi v_g(\omega)}{L}}\,\hat{a}(\omega) \quad \Longleftrightarrow \quad \sum_k \hat{a}_k^\dagger\hat{a}_k = \int_0^\infty \dd\omega\,\hat{a}^\dagger(\omega)\hat{a}(\omega).
+  \end{equation*}
+  Sustituyendo en $\hat{E}^{(+)}$ con $V = A_{\mathrm{eff}}L$, \textbf{la longitud artificial $L$ se cancela exactamente}:
+  \begin{formulabox}{Campo el\'ectrico cuantizado en gu\'ia 1D dispersiva}
+    \vspace{-0.2cm}
+    \begin{equation*}
+      \hat{E}^{(+)}(z,t) = \ii\int_0^\infty \dd\omega\,\sqrt{\frac{\hbar\omega}{4\pi\varepsilon_0 n^2(\omega) v_g(\omega) A_{\mathrm{eff}}}}\,\hat{a}(\omega)\,\ee^{\ii[k(\omega)z - \omega t]}.
+    \end{equation*}
+  \end{formulabox}
+  {\footnotesize \textbf{Intuici\'on de «luz lenta»:} si $v_g(\omega)$ disminuye, el fot\'on pasa m\'as tiempo en la gu\'ia y la amplitud de campo $\propto v_g^{-1/2}$ aumenta.}
+\end{frame}

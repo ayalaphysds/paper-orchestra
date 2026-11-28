@@ -1,0 +1,359 @@
+% ==============================================================================
+% PARTE III: CAPITULOS 7, 8 Y 9
+% ==============================================================================
+
+\section{Paquetes no monocrom\'aticos, entrelazamiento de Schmidt, Kerr y selectividad multifot\'on}
+\label{cap:limites}
+
+Un fot\'on real tiene duraci\'on finita (ancho espectral $\sigma_p > 0$), un campo $X$ intenso puede introducir desplazamientos Kerr no compensados $\Delta_K$, y una fuente imperfecta puede inyectar dos fotones ($n_p = 2$). En este cap\'itulo derivamos anal\'iticamente cada uno de estos efectos.
+
+\subsection{Espectro \texorpdfstring{$\eta_{1\to 2}(\delta_p)$}{eta\_1->2(delta\_p)} en \texorpdfstring{$C_{\mathrm{nl}}=1$}{Cnl=1} y condici\'on plana de Butterworth (\texorpdfstring{$\kappa_p = 2\kappa_d$}{kp = 2 kd})}
+
+Partimos del coeficiente de reflexi\'on monomodo sin p\'erdidas~\eqref{eq:rp_general} evaluado en la condici\'on de adaptaci\'on de impedancia $C_{\mathrm{nl}} = 1$, es decir $2g_0^2 = \frac{1}{2}\kappa_p\kappa_d$:
+\begin{equation}
+  r_p(\delta_p)
+  = 1 - \frac{\kappa_p}{\frac{\kappa_p}{2} - \ii\delta_p + \frac{\kappa_p\kappa_d/2}{\kappa_d - \ii\delta_p}}
+  = 1 - \frac{2\kappa_p(\kappa_d - \ii\delta_p)}{(\kappa_p - 2\ii\delta_p)(\kappa_d - \ii\delta_p) + \kappa_p\kappa_d}.
+  \label{eq:rp_dp_step1}
+\end{equation}
+Simplifiquemos el denominador y el numerador de~\eqref{eq:rp_dp_step1} paso a paso:
+\begin{align}
+  \text{Denominador } D(\delta_p)
+  &= \bigl(\kappa_p\kappa_d - 2\delta_p^2\bigr) - \ii\delta_p(\kappa_p + 2\kappa_d) + \kappa_p\kappa_d
+   = 2\bigl(\kappa_p\kappa_d - \delta_p^2\bigr) - \ii\delta_p(\kappa_p + 2\kappa_d), \label{eq:rp_den} \\
+  \text{Numerador } N(\delta_p)
+  &= D(\delta_p) - 2\kappa_p(\kappa_d - \ii\delta_p)
+   = -2\delta_p^2 + \ii\delta_p(\kappa_p - 2\kappa_d). \label{eq:rp_num}
+\end{align}
+Calculamos ahora los m\'odulos al cuadrado $\abs{N(\delta_p)}^2$ y $\abs{D(\delta_p)}^2$:
+\begin{align}
+  \abs{N(\delta_p)}^2 &= 4\delta_p^4 + (\kappa_p - 2\kappa_d)^2\delta_p^2, \label{eq:N_sq} \\
+  \abs{D(\delta_p)}^2 &= 4(\kappa_p\kappa_d - \delta_p^2)^2 + (\kappa_p + 2\kappa_d)^2\delta_p^2 \nonumber \\
+  &= 4\kappa_p^2\kappa_d^2 - 8\kappa_p\kappa_d\delta_p^2 + 4\delta_p^4 + (\kappa_p^2 + 4\kappa_p\kappa_d + 4\kappa_d^2)\delta_p^2 \nonumber \\
+  &= 4\delta_p^4 + (2\kappa_d - \kappa_p)^2\delta_p^2 + 4\kappa_p^2\kappa_d^2. \label{eq:D_sq}
+\end{align}
+Observe la notable identidad $\abs{D(\delta_p)}^2 - \abs{N(\delta_p)}^2 = 4\kappa_p^2\kappa_d^2$! Por consiguiente, la eficiencia de conversi\'on espectral exacta en $C_{\mathrm{nl}} = 1$ es:
+\begin{equation}
+  \eta_{1\to 2}(\delta_p) = 1 - \frac{\abs{N(\delta_p)}^2}{\abs{D(\delta_p)}^2}
+  = \frac{4\kappa_d^2\kappa_p^2}{4\delta_p^4 + (2\kappa_d - \kappa_p)^2\delta_p^2 + 4\kappa_d^2\kappa_p^2}.
+  \label{eq:eta_dp_exact}
+\end{equation}
+Dividiendo numerador y denominador por $4\kappa_d^2\kappa_p^2$ y expandiendo en serie de Taylor alrededor de $\delta_p = 0$ (verificado exactamente en \texttt{SymPy}):
+\begin{equation}
+  \eta_{1\to 2}(\delta_p)
+  = \left[1 + \left(\frac{1}{\kappa_p} - \frac{1}{2\kappa_d}\right)^2\delta_p^2 + \frac{\delta_p^4}{\kappa_p^2\kappa_d^2}\right]^{-1}
+  = 1 - \left(\frac{1}{\kappa_p} - \frac{1}{2\kappa_d}\right)^2\delta_p^2 + \mathcal{O}(\delta_p^4).
+  \label{eq:eta_dp_taylor}
+\end{equation}
+
+\begin{resultbox}{Hallazgo anal\'itico: banda plana cu\'artica tipo Butterworth en $\kappa_p = 2\kappa_d$}
+  La Ec.~\eqref{eq:eta_dp_taylor} revela inmediatamente que cuando las tasas de acoplamiento cumplen $\kappa_p = 2\kappa_d$ (es decir $\kappa_d/\kappa_p = 0.5$), el coeficiente cuadr\'atico $\bigl(\frac{1}{\kappa_p} - \frac{1}{2\kappa_d}\bigr)^2$ \textbf{se anula id\'enticamente}, produciendo un filtro pasabanda \emph{maximamente plano} de segundo orden (Butterworth):
+  \begin{equation}
+    \left.\eta_{1\to 2}(\delta_p)\right|_{\kappa_p = 2\kappa_d,\;C_{\mathrm{nl}}=1} = \frac{1}{1 + 4(\delta_p/\kappa_p)^4}.
+    \label{eq:butterworth_flat}
+  \end{equation}
+  Esto explica por qu\'e en la integraci\'on de paquetes gaussianos $\bar{\eta}_{1\to 2} = \int_{-\infty}^{\infty} \frac{\dd\delta_p}{\sqrt{2\pi}\sigma_p}\,\ee^{-\delta_p^2/(2\sigma_p^2)}\eta_{1\to 2}(\delta_p)$ (Suite~4 de \texttt{verify\_trans\_am.py}), el caso $\kappa_d/\kappa_p = 0.5$ alcanza $\mathbf{99.993\%}$ en $\sigma_p/\kappa_p = 0.05$ y $\mathbf{99.882\%}$ en $\sigma_p/\kappa_p = 0.10$, superando a $\kappa_d/\kappa_p = 1.0$ ($99.936\%$ y $99.723\%$, respectivamente; $97.58\%$ en $\sigma_p/\kappa_p = 0.25$).
+\end{resultbox}
+
+\subsection{Funci\'on de onda saliente de dos fotones y pureza espectral de Schmidt}
+
+Cuando un paquete entrante normalizado $\ket{1_{\mathrm{in}}} = \int \dd\delta_p\,\phi_p(\delta_p)\,\hat{b}_p^\dagger(\omega_p + \delta_p)\ket{\mathrm{vac}}$ se convierte en un par de fotones degenerados en el modo de salida $\hat{b}_d^\dagger$, la emisi\'on ocurre en \emph{cascada} desde $\ket{0_p, 2_0} \to \ket{0_p, 1_0} + \text{fot\'on }1 \to \ket{0_p,0_0} + \text{fot\'on }2$. Mediante la teor\'ia de dispersi\'on de dos fotones de Koshino (2009), la amplitud espectral conjunta (JSA) sim\'etrica en las desinton\'ias $(\nu_1, \nu_2) \equiv (\omega_1 - \omega_0, \omega_2 - \omega_0)$ respecto a $\omega_0 = \omega_p/2$ es:
+\begin{equation}
+  \psi_{\mathrm{out}}(\nu_1, \nu_2) = \mathcal{N}\,\phi_p(\nu_1 + \nu_2)\,t_{1\to 2}(\nu_1 + \nu_2)\left[\frac{1}{\frac{\kappa_d}{2} - \ii\nu_1} + \frac{1}{\frac{\kappa_d}{2} - \ii\nu_2}\right],
+  \label{eq:JSA_cascade}
+\end{equation}
+donde $\phi_p(\nu_1+\nu_2) \propto \ee^{-(\nu_1+\nu_2)^2/(4\sigma_p^2)}$ impone la conservaci\'on de energ\'ia $\nu_1 + \nu_2 = \delta_p$, $t_{1\to 2}(\delta_p)$ es la amplitud de transmisi\'on no lineal ($\abs{t_{1\to 2}}^2 = \eta_{1\to 2}$) y la suma de lorentzianas surge del ordenamiento temporal de los dos saltos cu\'anticos de decaimiento $\hat{a}_0$ (con semiancho $\kappa_d/2$ para el segundo fot\'on que decae desde $\ket{1_0}$).
+
+Para cuantificar si los dos fotones salientes son espectralmente separables ($\ket{2_{\mathrm{puro}}}$ en un solo modo temporal) o est\'an entrelazados en tiempo--energ\'ia, aplicamos la \textbf{descomposici\'on de Schmidt}:
+\begin{equation}
+  \psi_{\mathrm{out}}(\nu_1, \nu_2) = \sum_{n=1}^{\infty} \sqrt{\lambda_n}\, u_n(\nu_1)\, u_n(\nu_2),
+  \qquad \sum_{n=1}^{\infty} \lambda_n = 1, \quad \lambda_n \ge 0,
+  \label{eq:schmidt_decomp}
+\end{equation}
+donde $\{\lambda_n\}$ son los autovalores de la matriz densidad reducida de un fot\'on,
+\begin{equation}
+  \rho_1(\nu_1,\nu_1') = \int_{-\infty}^{\infty} \dd\nu_2\,\psi_{\mathrm{out}}(\nu_1,\nu_2)\psi_{\mathrm{out}}^*(\nu_1',\nu_2).
+  \label{eq:rho1_reduced}
+\end{equation}
+La \textbf{pureza espectral} $P_{\mathrm{spec}}$ y el \textbf{n\'umero de Schmidt} $K$ se definen como:
+\begin{equation}
+  P_{\mathrm{spec}} \equiv \Tr(\rho_1^2) = \sum_{n=1}^{\infty} \lambda_n^2 = \frac{1}{K}.
+  \label{eq:Pspec_K}
+\end{equation}
+Un estado perfectamente factorizable (un \'unico modo espectral) tiene $P_{\mathrm{spec}} = K = 1$. La SVD num\'erica exacta de~\eqref{eq:JSA_cascade} (Suite~4 de \texttt{verify\_trans\_am.py}) cuantifica el \textbf{compromiso fundamental eficiencia--separabilidad}:
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+  \item En $\sigma_p/\kappa_d = 0.1$ (paquete largo, eficiencia $\bar{\eta}_{1\to 2} = 99.72\%$): la banda estrecha $\phi_p(\nu_1+\nu_2)$ anticorrelaciona fuertemente $\nu_1 \approx -\nu_2$, dando $P_{\mathrm{spec}} = 0.2733$ ($K = 3.66$).
+  \item Al ensanchar a $\sigma_p/\kappa_d = 0.5, 1.0, 2.0, 4.0$, la pureza crece a $P_{\mathrm{spec}} = 0.8084, 0.9088, 0.9483, 0.9643$ ($K = 1.24 \to 1.04$), a costa de reducir $\bar{\eta}_{1\to 2}$ de $87.8\%$ a $64.3\%$ ($\sigma_p = \kappa_p$) y menos para $\sigma_p > \kappa_p$.
+\end{itemize}
+
+\subsection{Efecto del desplazamiento Kerr cruzado \texorpdfstring{$\Delta_K$}{Delta\_K}}
+
+Del t\'ermino (2) de la expansi\'on cu\'artica~\eqref{eq:H4_five_terms}, un campo $X$ intenso induce un desplazamiento de frecuencia residual no compensado $\Delta_K \equiv 2\omega_{0,\mathrm{Kerr}} - \omega_{p,\mathrm{Kerr}}$ entre el par degenerado $\ket{0_p, 2_0}$ y el bombeo $\ket{1_p, 0_0}$. En la ecuaci\'on~\eqref{eq:scat_c0} a resonancia del bombeo ($\delta_p = 0$), el denominador $\kappa_d$ pasa a $\kappa_d - \ii\Delta_K$:
+\begin{equation}
+  \Sigma_0(0;\Delta_K) = \frac{2g_0^2}{\kappa_d - \ii\Delta_K}
+  \;\xrightarrow{\;C_{\mathrm{nl}}=1\;(2g_0^2 = \kappa_p\kappa_d/2)\;}\;
+  \frac{\kappa_p\kappa_d}{2(\kappa_d - \ii\Delta_K)}.
+  \label{eq:Sigma_Kerr}
+\end{equation}
+Sustituimos~\eqref{eq:Sigma_Kerr} en la f\'ormula de reflexi\'on~\eqref{eq:rp_general} sin p\'erdidas:
+\begin{align}
+  r_p(\Delta_K)
+  &= 1 - \frac{\kappa_p}{\frac{\kappa_p}{2} + \frac{\kappa_p\kappa_d}{2(\kappa_d - \ii\Delta_K)}}
+   = 1 - \frac{2(\kappa_d - \ii\Delta_K)}{(\kappa_d - \ii\Delta_K) + \kappa_d}
+   = 1 - \frac{2\kappa_d - 2\ii\Delta_K}{2\kappa_d - \ii\Delta_K}
+   = \frac{\ii\Delta_K}{2\kappa_d - \ii\Delta_K} = \frac{-\Delta_K}{\Delta_K + 2\ii\kappa_d}.
+  \label{eq:rp_Kerr}
+\end{align}
+(N\'otese que al cambiar el signo de $\Delta_K \to -\Delta_K$ seg\'un la convenci\'on $\kappa_d + \ii\Delta_K$, $\abs{r_p(\Delta_K)}^2$ es estrictamente par e invariante.) Calculamos inmediatamente la eficiencia exacta:
+\begin{equation}
+  \eta_{1\to 2}(\Delta_K) = 1 - \abs{r_p(\Delta_K)}^2
+  = 1 - \frac{\Delta_K^2}{\Delta_K^2 + 4\kappa_d^2}
+  = \frac{4\kappa_d^2}{\Delta_K^2 + 4\kappa_d^2}
+  = \left[1 + \frac{1}{4}\left(\frac{\Delta_K}{\kappa_d}\right)^2\right]^{-1}.
+  \label{eq:eta_Kerr_exact}
+\end{equation}
+Evaluando~\eqref{eq:eta_Kerr_exact} obtenemos los valores verificados en Suite~6: $\Delta_K/\kappa_d = 0.1 \to 99.75\%$, $0.25 \to 98.46\%$, $0.5 \to 94.12\%$, $1.0 \to 80.00\%$ y $2.0 \to 50.00\%$. Por tanto, para preservar $\eta > 99\%$, basta mantener $\abs{\Delta_K} < 0.2\,\kappa_d$ (ecuaci\'on de dise\~no \textup{(E7)}).
+
+\subsection{Diagonalizaci\'on anal\'itica exacta del bloque de dos fotones de bombeo (\texorpdfstring{$n_p = 2$}{np = 2})}
+
+¿Convierte el mismo dispositivo un pulso de $n_p = 2$ fotones en $4$ fotones con $100\%$ de eficiencia en $t_{\pi/2}$? Demostremos expl\'icitamente que \textbf{no}, revelando la selectividad intr\'inseca al n\'umero de fotones del hamiltoniano trilineal.
+
+Para $\ket{\psi(0)} = \ket{2_p, 0_0}$, la cantidad conservada~\eqref{eq:Ntot_def} es $N_{\mathrm{tot}} = 4$. En el r\'egimen monomodo, el subespacio invariante tiene dimensi\'on $3$, con base ortonormal ordenada:
+\begin{equation}
+  \ket{1} \equiv \ket{2_p, 0_0}, \qquad \ket{2} \equiv \ket{1_p, 2_0}, \qquad \ket{3} \equiv \ket{0_p, 4_0}.
+  \label{eq:basis_np2}
+\end{equation}
+Calculemos expl\'icitamente cada elemento matricial no nulo de $\hat{H} = \hbar g_0(\hat{a}_p\hat{a}_0^{\dagger 2} + \hat{a}_p^\dagger\hat{a}_0^2)$:
+\begin{align}
+  \hat{a}_p\hat{a}_0^{\dagger 2}\ket{2_p, 0_0} &= \sqrt{2}\,\ket{1_p}\otimes\sqrt{1\cdot 2}\,\ket{2_0} = 2\,\ket{1_p, 2_0}
+  \implies H_{21} = H_{12} = 2\hbar g_0, \label{eq:H12_np2} \\
+  \hat{a}_p\hat{a}_0^{\dagger 2}\ket{1_p, 2_0} &= \sqrt{1}\,\ket{0_p}\otimes\sqrt{3\cdot 4}\,\ket{4_0} = 2\sqrt{3}\,\ket{0_p, 4_0}
+  \implies H_{32} = H_{23} = 2\sqrt{3}\,\hbar g_0. \label{eq:H23_np2}
+\end{align}
+As\'i, la matriz exacta del hamiltoniano en el bloque $n_p = 2$ es:
+\begin{equation}
+  H^{(n_p=2)} = \hbar g_0 \begin{pmatrix} 0 & 2 & 0 \\ 2 & 0 & 2\sqrt{3} \\ 0 & 2\sqrt{3} & 0 \end{pmatrix}.
+  \label{eq:H_mat_np2}
+\end{equation}
+\textbf{Autovalores exactos:} Calculamos el polinomio caracter\'istico $\det\bigl(H^{(n_p=2)}/\hbar - \lambda I\bigr) = 0$:
+\begin{equation}
+  \det\begin{pmatrix} -\lambda & 2g_0 & 0 \\ 2g_0 & -\lambda & 2\sqrt{3}\,g_0 \\ 0 & 2\sqrt{3}\,g_0 & -\lambda \end{pmatrix}
+  = -\lambda(\lambda^2 - 12g_0^2) - 2g_0(-2g_0\lambda)
+  = -\lambda\bigl(\lambda^2 - 16 g_0^2\bigr) = 0.
+  \label{eq:charpoly_np2}
+\end{equation}
+Las tres frecuencias propias exactas son $\lambda_0 = 0$, $\lambda_+ = +4g_0$ y $\lambda_- = -4g_0$.
+
+\textbf{Autovectores ortonormales exactos:} Resolviendo $(H^{(n_p=2)}/\hbar - \lambda_k I)\mathbf{v}_k = \mathbf{0}$:
+\begin{equation}
+  \ket{v_0} = \frac{1}{2}\begin{pmatrix} \sqrt{3} \\ 0 \\ -1 \end{pmatrix}, \qquad
+  \ket{v_+} = \frac{1}{2\sqrt{2}}\begin{pmatrix} 1 \\ 2 \\ \sqrt{3} \end{pmatrix}, \qquad
+  \ket{v_-} = \frac{1}{2\sqrt{2}}\begin{pmatrix} 1 \\ -2 \\ \sqrt{3} \end{pmatrix}.
+  \label{eq:eigvecs_np2}
+\end{equation}
+Descomponemos el estado inicial $\ket{1} = (1, 0, 0)^{\mathsf{T}}$ en esta base propia:
+\begin{equation}
+  \braket{v_0}{1} = \frac{\sqrt{3}}{2}, \qquad \braket{v_+}{1} = \frac{1}{2\sqrt{2}}, \qquad \braket{v_-}{1} = \frac{1}{2\sqrt{2}}.
+  \label{eq:init_proj_np2}
+\end{equation}
+Aplicando $\ee^{-\ii\hat{H}t/\hbar}$ a cada autovector ($\ee^{-\ii\lambda_0 t} = 1$, $\ee^{\mp\ii 4g_0 t} = \cos(4g_0 t) \mp \ii\sin(4g_0 t)$):
+\begin{align}
+  \ket{\psi(t)}
+  &= \frac{\sqrt{3}}{2}\ket{v_0} + \frac{1}{2\sqrt{2}}\ee^{-\ii 4g_0 t}\ket{v_+} + \frac{1}{2\sqrt{2}}\ee^{+\ii 4g_0 t}\ket{v_-} \nonumber \\
+  &= \left[\frac{3}{4} + \frac{1}{4}\cos(4g_0 t)\right]\ket{2_p, 0_0}
+   - \frac{\ii}{2}\sin(4g_0 t)\ket{1_p, 2_0}
+   - \frac{\sqrt{3}}{4}\bigl[1 - \cos(4g_0 t)\bigr]\ket{0_p, 4_0}.
+  \label{eq:psi_t_np2}
+\end{align}
+Tomando los m\'odulos al cuadrado, obtenemos las probabilidades exactas para todo tiempo $t$:
+\begin{align}
+  P(2_p,0_0;t) &= \left[\frac{3}{4} + \frac{1}{4}\cos(4g_0 t)\right]^2, \qquad
+  P(1_p,2_0;t) = \frac{1}{4}\sin^2(4g_0 t), \nonumber \\
+  P(0_p,4_0;t) &= \frac{3}{16}\bigl[1 - \cos(4g_0 t)\bigr]^2.
+  \label{eq:probs_np2}
+\end{align}
+\textbf{Verificaci\'on algebraica de unitariedad para todo $t$:} Sea $c \equiv \cos(4g_0 t)$:
+\begin{equation}
+  \frac{(3+c)^2}{16} + \frac{4(1-c^2)}{16} + \frac{3(1-c)^2}{16}
+  = \frac{(9 + 6c + c^2) + (4 - 4c^2) + (3 - 6c + 3c^2)}{16}
+  = \frac{16}{16} \equiv 1.
+  \label{eq:unitarity_np2}
+\end{equation}
+Note tambi\'en que el m\'aximo absoluto que $P(0_p, 4_0; t)$ puede alcanzar jam\'as (en $\cos(4g_0 t) = -1$) es $\frac{3}{16}(2)^2 = \mathbf{75\%}$, nunca $100\%$, porque el estado oscuro $\ket{v_0}$ retiene $\abs{\braket{v_0}{1}}^2 = \frac{3}{4}$ de solapamiento con $\ket{2_p,0_0}$! Evaluando~\eqref{eq:probs_np2} en el tiempo \'optimo de un fot\'on $t_{\pi/2} = \frac{\pi}{2\sqrt{2}\,g_0}$, donde $4g_0 t_{\pi/2} = \sqrt{2}\,\pi \approx 4.44288\,\mathrm{rad}$ (inconmensurable con $\pi$, con $\cos(\sqrt{2}\pi) = -0.266255$):
+\begin{equation}
+  P(2_p,0_0) = \mathbf{46.708\%}, \qquad P(1_p,2_0) = \mathbf{23.228\%}, \qquad P(0_p,4_0) = \mathbf{30.064\%},
+  \label{eq:probs_np2_tpi2}
+\end{equation}
+en acuerdo de cinco cifras decimales con la diagonalizaci\'on num\'erica de Suite~6!
+
+% ==============================================================================
+\section{Escalas f\'isicas, acoplador SNAIL y resoluci\'on del sistema inverso \texorpdfstring{\textup{(E1)--(E8)}}{(E1)--(E8)}}
+\label{cap:plataformas}
+
+En este cap\'itulo conectamos todo el formalismo con los n\'umeros reales del laboratorio: (i) cuantificamos la inviabilidad del vac\'io QED, (ii) derivamos desde cero el potencial Josephson de un acoplador \textbf{SNAIL} y demostramos su punto exacto libre de Kerr, y (iii) resolvemos el sistema completo de 8 ecuaciones de dise\~no inverso \textup{(E1)--(E8)} tanto para un circuito superconductor \textbf{cQED} ($10\,\mathrm{GHz}\to 5\,\mathrm{GHz}$) como para un \textbf{fot\'on rojo \'optico} ($650\,\mathrm{nm}\to 1300\,\mathrm{nm}$ en TFLN).
+
+\subsection{Vac\'io QED magnetizado: escalas de Schwinger y tasa de Adler}
+
+En el vac\'io de QED, la polarizaci\'on del vac\'io por pares virtuales electr\'on--positr\'on (masa $m_e = 9.10938\times 10^{-31}\,\mathrm{kg}$, carga $e = 1.60218\times 10^{-19}\,\mathrm{C}$) viene fijada por los campos cr\'iticos de Schwinger, donde el trabajo el\'ectrico a lo largo de una longitud de onda Compton reducida $\lambdabar_C \equiv \hbar/(m_e c) = 3.86159\times 10^{-13}\,\mathrm{m}$ iguala la energ\'ia en reposo $m_e c^2 = 511.00\,\mathrm{keV}$:
+\begin{align}
+  e E_{\mathrm{cr}} \lambdabar_C = m_e c^2 &\implies E_{\mathrm{cr}} = \frac{m_e^2 c^3}{e\hbar} = \mathbf{1.3233\times 10^{18}\,\mathrm{V/m}}, \label{eq:Ecr} \\
+  B_{\mathrm{cr}} = \frac{E_{\mathrm{cr}}}{c} &= \frac{m_e^2 c^2}{e\hbar} = \mathbf{4.4140\times 10^{9}\,\mathrm{T}}. \label{eq:Bcr}
+\end{align}
+En un campo magn\'etico externo uniforme $B_X \ll B_{\mathrm{cr}}$ (que rompe la simetr\'ia de Furry como campo $X$) y para energ\'ias $\hbar\omega_p \ll m_e c^2$, Adler (1971) calcul\'o el coeficiente de absorci\'on por divisi\'on fot\'onica ($\gamma + B_X \to \gamma_1 + \gamma_2$, canal permitido $\perp \to \parallel\parallel$):
+\begin{equation}
+  \kappa_{\mathrm{split}} = \frac{\alpha^3}{10\pi^2}\,\frac{1}{\lambdabar_C}\left(\frac{13}{315}\right)^2\left(\frac{B_X \sin\theta}{B_{\mathrm{cr}}}\right)^6\left(\frac{\hbar\omega_p}{m_e c^2}\right)^5,
+  \label{eq:adler_rate}
+\end{equation}
+donde $\alpha = e^2/(4\pi\varepsilon_0\hbar c) \approx 1/137.036$. Evaluemos~\eqref{eq:adler_rate} en propagaci\'on perpendicular ($\sin\theta = 1$):
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Fot\'on \'optico en laboratorio ($\hbar\omega_p = 2\,\mathrm{eV}$, $B_X = 10\,\mathrm{T}$):}
+  \begin{equation*}
+    \frac{B_X}{B_{\mathrm{cr}}} = 2.2655\times 10^{-9}, \qquad \frac{\hbar\omega_p}{m_e c^2} = 3.9139\times 10^{-6}
+    \implies \kappa_{\mathrm{split}} = \mathbf{1.438\times 10^{-78}\,\mathrm{m}^{-1}}.
+  \end{equation*}
+  La longitud caracter\'istica de conversi\'on supera en m\'as de $50$ \'ordenes de magnitud el di\'ametro del universo observable ($\sim 8.8\times 10^{26}\,\mathrm{m}$).
+  \item \textbf{Fot\'on de rayos X en un magnetar ($\hbar\omega_p = 100\,\mathrm{keV}$, $B_X = 0.1\,B_{\mathrm{cr}} \approx 4.4\times 10^8\,\mathrm{T}$):}
+  \begin{equation*}
+    \kappa_{\mathrm{split}} = \mathbf{3.323\times 10^{-9}\,\mathrm{m}^{-1}} \quad (\text{longitud de conversi\'on }\sim 3\times 10^8\,\mathrm{m}).
+  \end{equation*}
+\end{enumerate}
+Por lo tanto, el r\'egimen \texttt{TRANS-AM} en laboratorio exige necesariamente \textbf{vac\'ios sint\'eticos dispersivos} (circuitos superconductores o diel\'ectricos no lineales), no el vac\'io QED puro.
+
+\subsection{Acoplador superconductor \texorpdfstring{\textup{SNAIL}}{SNAIL}: derivaci\'on exacta del punto libre de Kerr (\texorpdfstring{$c_4 = 0, c_3 \neq 0$}{c4 = 0, c3 != 0})}
+
+En electrodin\'amica cu\'antica de circuitos (cQED), el papel del medio no lineal y del campo $X$ lo desempe\~na un \textbf{SNAIL} (\emph{Superconducting Nonlinear Asymmetric Inductive eLement}, Frattini et al., 2017): un bucle superconductor formado por una uni\'on de Josephson peque\~na (energ\'ia $\alpha E_J$, $0 < \alpha < 1$) en paralelo con $M_J = 3$ uniones grandes id\'enticas (energ\'ia $E_J$ cada una), atravesado por un flujo magn\'etico externo $\Phi_X$ (el campo $X$ est\'atico).
+
+\textbf{Derivaci\'on del potencial efectivo:} La energ\'ia potencial de una uni\'on de Josephson con fase superconductora $\theta$ es $-E_J\cos\theta$. Por cuantizaci\'on del flujo en el bucle, la suma de las fases en las $3$ uniones grandes m\'as la fase $\varphi$ de la uni\'on peque\~na iguala la fase de flujo externo $\varphi_{\mathrm{ext}} \equiv 2\pi \Phi_X/\Phi_0$ (donde $\Phi_0 = h/(2e) \approx 2.0678\times 10^{-15}\,\mathrm{Wb}$ es el cuanto de flujo). Por simetr\'ia de las $3$ uniones grandes en serie, cada una soporta la fase $(\varphi_{\mathrm{ext}} - \varphi)/3$, por lo que la energ\'ia potencial total del SNAIL es:
+\begin{equation}
+  U_{\mathrm{SNAIL}}(\varphi) = -E_J\left[\alpha\cos\varphi + 3\cos\!\left(\frac{\varphi_{\mathrm{ext}} - \varphi}{3}\right)\right].
+  \label{eq:U_SNAIL}
+\end{equation}
+Expandamos $u(\varphi) \equiv U_{\mathrm{SNAIL}}(\varphi)/E_J$ en serie de Taylor alrededor del m\'inimo de equilibrio $\varphi_{\min}$ (que satisface $u'(\varphi_{\min}) = 0$) poniendo $\tilde{\varphi} \equiv \varphi - \varphi_{\min}$:
+\begin{equation}
+  u(\varphi_{\min} + \tilde{\varphi}) = u(\varphi_{\min}) + \frac{1}{2!} c_2\,\tilde{\varphi}^2 + \frac{1}{3!} c_3\,\tilde{\varphi}^3 + \frac{1}{4!} c_4\,\tilde{\varphi}^4 + \mathcal{O}(\tilde{\varphi}^5),
+  \label{eq:U_SNAIL_taylor}
+\end{equation}
+donde las derivadas exactas de~\eqref{eq:U_SNAIL} son:
+\begin{align}
+  u'(\varphi) &= \alpha\sin\varphi - \sin\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi}{3}\right) = 0 \quad (\text{en }\varphi = \varphi_{\min}), \label{eq:snail_d1} \\
+  c_2 \equiv u''(\varphi_{\min}) &= \alpha\cos\varphi_{\min} + \frac{1}{3}\cos\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right), \label{eq:snail_c2} \\
+  c_3 \equiv u'''(\varphi_{\min}) &= -\alpha\sin\varphi_{\min} + \frac{1}{9}\sin\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right) = -\frac{8}{9}\alpha\sin\varphi_{\min}, \label{eq:snail_c3} \\
+  c_4 \equiv u^{(4)}(\varphi_{\min}) &= -\alpha\cos\varphi_{\min} - \frac{1}{27}\cos\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right). \label{eq:snail_c4}
+\end{align}
+Observe el paso algebraico extraordinario en~\eqref{eq:snail_c3}: sustituyendo la condici\'on de equilibrio~\eqref{eq:snail_d1}, $\sin\bigl(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\bigr) = \alpha\sin\varphi_{\min}$, obtenemos exactamente $c_3 = \bigl(-1 + \frac{1}{9}\bigr)\alpha\sin\varphi_{\min} = -\frac{8}{9}\alpha\sin\varphi_{\min}$!
+
+\textbf{Existencia del punto libre de Kerr ($c_4 = 0$ con $c_3 \neq 0$ y $c_2 > 0$):}
+Igualando~\eqref{eq:snail_c4} a cero y sustituyendo en~\eqref{eq:snail_c2}:
+\begin{equation}
+  c_4 = 0 \iff \cos\!\left(\frac{\varphi_{\mathrm{ext}}-\varphi_{\min}}{3}\right) = -27\alpha\cos\varphi_{\min}
+  \implies c_2 = \alpha\cos\varphi_{\min} - 9\alpha\cos\varphi_{\min} = -8\alpha\cos\varphi_{\min}.
+  \label{eq:snail_kerr_free_cond}
+\end{equation}
+Para que $\varphi_{\min}$ sea un m\'inimo estable ($c_2 > 0$), basta que $\cos\varphi_{\min} < 0$ (es decir $\varphi_{\min} \in (\pi/2, \pi)$), donde simult\'aneamente $\sin\varphi_{\min} > 0 \implies c_3 = -\frac{8}{9}\alpha\sin\varphi_{\min} \neq 0$! Elevando al cuadrado~\eqref{eq:snail_d1} y~\eqref{eq:snail_kerr_free_cond} y sumando $\sin^2 + \cos^2 = 1$:
+\begin{equation}
+  \alpha^2\sin^2\varphi_{\min} + 729\alpha^2\cos^2\varphi_{\min} = 1
+  \implies \alpha^2\bigl(1 + 728\cos^2\varphi_{\min}\bigr) = 1
+  \implies \cos\varphi_{\min} = -\sqrt{\frac{1 - \alpha^2}{728\,\alpha^2}}.
+  \label{eq:snail_cos_exact}
+\end{equation}
+Esta ecuaci\'on tiene soluci\'on real estable siempre que $\frac{1}{\sqrt{729}} = \frac{1}{27} < \alpha < 1$ (y $\alpha < 1/3$ garantiza un solo pozo de potencial).
+
+\begin{verifybox}{Soluci\'on num\'erica exacta del punto libre de Kerr en \textup{SNAIL} ($\alpha = 0.29$, \texttt{SymPy}/\texttt{SciPy})}
+  Sustituyendo $\alpha = 0.29$ en~\eqref{eq:snail_cos_exact} y resolviendo $\varphi_{\mathrm{ext}} = \varphi_{\min} + 3\arcsin(\alpha\sin\varphi_{\min})$:
+  \begin{align*}
+    \varphi_{\min} &= \mathbf{1.6934\,\mathrm{rad}}, & \varphi_{\mathrm{ext}} &= \mathbf{2.5693\,\mathrm{rad}} \;\Longleftrightarrow\; \frac{\Phi_X}{\Phi_0} = \mathbf{0.40891}, \\
+    c_2 &= \mathbf{+0.28376} > 0, & c_3 &= \mathbf{-0.04264} \neq 0, \qquad c_4 = \mathbf{-2.89\times 10^{-19}} \equiv 0.
+  \end{align*}
+  Al cuantizar la fase como $\hat{\tilde{\varphi}} = \varphi_{\mathrm{zpf},p}(\hat{a}_p + \hat{a}_p^\dagger) + \varphi_{\mathrm{zpf},0}(\hat{a}_0 + \hat{a}_0^\dagger)$, el t\'ermino c\'ubico $\frac{1}{6}E_J c_3 \hat{\tilde{\varphi}}^3$ genera directamente el acoplamiento trilineal $\hbar g_0(\hat{a}_p\hat{a}_0^{\dagger 2} + \mathrm{H.c.})$ con $g_0 = \frac{1}{2\hbar}E_J c_3 \varphi_{\mathrm{zpf},p}\varphi_{\mathrm{zpf},0}^2$, mientras que la anulaci\'on exacta de $c_4 = 0$ suprime de ra\'iz el desplazamiento Kerr $\Delta_K$!
+\end{verifybox}
+
+\subsection{Resoluci\'on del sistema inverso \texorpdfstring{\textup{(E1)--(E8)}}{(E1)--(E8)} en dos plataformas concretas}
+
+El problema inverso de dise\~nar el elemento \texttt{GN-DRIVE} (\emph{Gaussian-apodized Nonlinear Degenerate-Resonant Impedance-matched Vacuum Element}) para operar en r\'egimen \texttt{TRANS-AM} consiste en determinar simult\'aneamente las inc\'ognitas $\mathbf{X} = \{g_0, K_X, \Omega_X, \beta_2\text{ o }D_2, \kappa_{p,\mathrm{ext}}, \kappa_{d,\mathrm{ext}}, \kappa_{\mathrm{int}}, \Delta_K\}$ que satisfacen las ocho ecuaciones acopladas \textup{(E1)--(E8)}:
+\begin{align*}
+  \text{(E1) Ruptura de simetr\'ia:}\quad & \chi^{(2)}_{\mathrm{eff}} = 3\chi^{(3)} E_X \neq 0 \;\;\text{(o }c_3(\Phi_X)\neq 0\text{ en SNAIL)},\;\; g_0 \ll \omega_0, \\
+  \text{(E2) Conservaci\'on de energ\'ia:}\quad & \Omega_X = 0 \implies \omega_s + \omega_i = \omega_p, \;\; \omega_0 = \omega_p/2, \\
+  \text{(E3) Emparejamiento degenerado:}\quad & K_X = k(\omega_p) - 2k(\omega_0) \;\;\text{(o sinton\'ia }\omega_p = 2\omega_0\text{ en cavidad)}, \\
+  \text{(E4) Purga no degenerada:}\quad & \rho \equiv \abs{D_2}/\kappa_d \ge 10\text{--}20 \;\;(\mathcal{P}_{\mathrm{deg}} > 99.4\%) \;\;\text{o}\;\; u_X(z) = \ee^{-z^2/(2\sigma_z^2)}, \\
+  \text{(E5) Conversi\'on determinista:}\quad & C_{\mathrm{nl}} \equiv \frac{4g_0^2}{\kappa_p\kappa_d} = 1 \;\;\text{(cavidad abierta)} \;\;\text{o}\;\; \mathcal{A}_* = \frac{\pi}{2\sqrt{2}} \;\;\text{(r\'afaga)}, \\
+  \text{(E6) Bajo r\'egimen de p\'erdidas:}\quad & \frac{\kappa_{p,\mathrm{ext}}}{\kappa_p}\left(\frac{\kappa_{d,\mathrm{ext}}}{\kappa_d}\right)^2 > 0.99 \iff \kappa_{\mathrm{int}} \ll \kappa_{\mathrm{ext}}, \\
+  \text{(E7) Estabilidad Kerr:}\quad & \abs{\Delta_K} < 0.2\,\kappa_d \;\;\text{(idealmente }c_4 = 0\text{ en punto libre de Kerr)}, \\
+  \text{(E8) Ancho de paquete y pureza:}\quad & \sigma_p \lesssim 0.1\text{--}0.25\,\kappa_p \;\;\text{(eficiencia }>97.5\%\text{; banda plana si }\kappa_p = 2\kappa_d\text{)}.
+\end{align*}
+
+\subsubsection{Caso A (realizable experimentalmente hoy): Circuito superconductor \texorpdfstring{\textup{cQED}}{cQED} con \texorpdfstring{\textup{SNAIL}}{SNAIL} (\texorpdfstring{$10\,\mathrm{GHz} \to 2\times 5\,\mathrm{GHz}$}{10 GHz -> 2x5 GHz})}
+
+Tomemos un resonador superconductor de dos modos ($\omega_p/2\pi = 10\,\mathrm{GHz}$, $\omega_0/2\pi = 5\,\mathrm{GHz}$) acoplado mediante un SNAIL polarizado en $\Phi_X = 0.40891\,\Phi_0$ ($\alpha = 0.29$, $c_4 = 0$). Con par\'ametros est\'andar de la literatura (Sandbo Chang et al., \emph{PRX} 2020): $g_0/2\pi = 5\,\mathrm{MHz}$, $\kappa_{p,\mathrm{ext}}/2\pi = \kappa_{d,\mathrm{ext}}/2\pi = 10\,\mathrm{MHz}$, $D_2/2\pi = 100\,\mathrm{MHz}$ y factor de calidad interno criog\'enico $Q_{\mathrm{int}} = 10^6$:
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+  \item \textbf{(E1):} $c_3 = -0.04264 \neq 0$; $g_0/\omega_0 = 5\,\mathrm{MHz}/5\,\mathrm{GHz} = 10^{-3} \ll 1$ (RWA exacta a nivel $10^{-6}$).
+  \item \textbf{(E2)--(E3):} $\Omega_X = 0$ (flujo DC est\'atico $\Phi_X$); $\omega_p = 2\omega_0 = 2\pi\times 10\,\mathrm{GHz}$.
+  \item \textbf{(E4):} $\rho = \abs{D_2}/\kappa_d = 100/10 = \mathbf{10.0} \implies \mathcal{P}_{\mathrm{deg}} = \mathbf{99.47\%}$ (y $D_2/g_0 = 20 \implies P_{\mathrm{unit}}(\ket{2_0}) = \mathbf{99.64\%}$).
+  \item \textbf{(E5):} $C_{\mathrm{nl}} = \frac{4(5)^2}{10 \times 10} = \mathbf{1.000}$ (reflexi\'on $r_p(0) = 0$); tiempo de r\'afaga unitaria $t_{\pi/2} = \frac{\pi}{2\sqrt{2}\cdot 2\pi(5\,\mathrm{MHz})} = \mathbf{35.36\,\mathrm{ns}}$.
+  \item \textbf{(E6):} Factores de calidad externos modestos $Q_{\mathrm{ext},p} = 1000$, $Q_{\mathrm{ext},d} = 500$; tasas internas $\kappa_{p,\mathrm{int}}/2\pi = 10\,\mathrm{kHz}$ y $\kappa_{d,\mathrm{int}}/2\pi = 5\,\mathrm{kHz}$. Factor de p\'erdidas~\eqref{eq:eta_loss_exact}:
+  \begin{equation*}
+    \frac{10}{10.01}\left(\frac{10}{10.005}\right)^2 = \mathbf{0.99800} \; (\mathbf{99.80\%}).
+  \end{equation*}
+  Eficiencia degenerada neta combinando~\eqref{eq:eta_loss_exact} y $\rho = 10$: $\eta_{\mathrm{deg}}^{\mathrm{net}} = 0.99305 \times 0.99800 = \mathbf{99.11\%}$!
+  \item \textbf{(E7)--(E8):} $c_4 = 0 \implies \Delta_K \approx 0$; para un paquete de microondas con $\sigma_p/2\pi = 1\,\mathrm{MHz}$ ($\sigma_p = 0.1\,\kappa_p$, duraci\'on $\sim 160\,\mathrm{ns}$), $\bar{\eta}_{1\to 2} = \mathbf{99.72\%}$.
+\end{itemize}
+
+\subsubsection{Caso B (fot\'on rojo \'optico): \texorpdfstring{$\lambda_p = 650\,\mathrm{nm} \to 2\times 1300\,\mathrm{nm}$}{650 nm -> 2x1300 nm} en \texorpdfstring{$\mathrm{LiNbO}_3$ (\textup{TFLN})}{LiNbO3 (TFLN)}}
+
+Evaluemos ahora el ejemplo \'optico concreto de un fot\'on rojo ($\lambda_p = 650\,\mathrm{nm}$, $E_p = 1.907\,\mathrm{eV}$, $f_p = 461.22\,\mathrm{THz}$) dividi\'endose en dos fotones infrarrojos ($\lambda_0 = 1300\,\mathrm{nm}$, $f_0 = 230.61\,\mathrm{THz}$) en niobato de litio congruente ($\mathrm{LiNbO}_3$, polarizaci\'on extraordinaria $e$, $d_{33} = 27\,\mathrm{pm/V} \implies \chi^{(2)}_{zzz} = 2d_{33} = 54\,\mathrm{pm/V}$). Usando las ecuaciones de Sellmeier experimentales de Zelmon et al.\ (\emph{JOSA B}\ 14, 3319, 1997):
+\begin{align*}
+  n_e(650\,\mathrm{nm}) &= 2.19843, \qquad n_e(1300\,\mathrm{nm}) = 2.14547, \qquad n_g(1300\,\mathrm{nm}) = 2.19171, \\
+  \Delta k_0 &= k(650\,\mathrm{nm}) - 2k(1300\,\mathrm{nm}) = \mathbf{5.1184\times 10^5\,\mathrm{m}^{-1}}, \\
+  \beta_2(1300\,\mathrm{nm}) &= \left.\frac{\dd^2 k}{\dd\omega^2}\right|_{\omega_0} = \mathbf{+165.46\,\mathrm{fs}^2/\mathrm{mm}} = 1.6546\times 10^{-25}\,\mathrm{s}^2/\mathrm{m}.
+\end{align*}
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{En gu\'ia de onda apodizada (onda viajera, $L = 10\,\mathrm{mm}$, $\sigma_z = L/6$):} El cuasi-emparejamiento de fase \textup{(E3)} fija el per\'iodo de inversi\'on de dominios ferroel\'ectricos en $\Lambda_{\mathrm{QPM}} = 2\pi/\Delta k_0 = \mathbf{12.276\,\mu\mathrm{m}}$. La purga supergaussiana cu\'artica~\eqref{eq:supergauss_cap4} tiene semiancho a $-3\,\mathrm{dB}$ dado por $\delta\omega_{1/2} = (\ln 2)^{1/4}/\sqrt{\sigma_z\abs{\beta_2}}$, lo que equivale a $\Delta f_{1/2} = \mathbf{8.745\,\mathrm{THz}}$ ($\Delta\lambda_{1/2} = \mathbf{49.30\,\mathrm{nm}}$ alrededor de $1300\,\mathrm{nm}$), cayendo r\'apidamente al piso de Paley--Wiener de $-56.07\,\mathrm{dB}$. Sin embargo, en un solo paso sin cavidad, la eficiencia de un fot\'on \'unico sigue siendo perturbativa ($\ll 1$).
+  \item \textbf{En microrresonador en anillo TFLN ($R = 50\,\mu\mathrm{m}$, $A_{\mathrm{eff}} = 0.5\,\mu\mathrm{m}^2$, $V_{\mathrm{eff}} = 2\pi R A_{\mathrm{eff}} = 157.1\,\mu\mathrm{m}^3$):} Incluyendo el factor de Fourier QPM de primer orden ($2/\pi$) y un solapamiento modal realista $\eta_{\mathrm{ovl}} = 0.6$, la Ec.~\eqref{eq:g0_overlap} da el acoplamiento de fot\'on \'unico:
+  \begin{equation*}
+    \frac{g_0}{2\pi} = \frac{\varepsilon_0 (\frac{2}{\pi}\chi^{(2)})\eta_{\mathrm{ovl}} V_{\mathrm{eff}}}{2\pi\hbar}\sqrt{\frac{\hbar\omega_p}{2\varepsilon_0 n_p^2 V_{\mathrm{eff}}}}\left(\frac{\hbar\omega_0}{2\varepsilon_0 n_0^2 V_{\mathrm{eff}}}\right) = \mathbf{2.463\,\mathrm{MHz}}.
+  \end{equation*}
+  Alcanzar $C_{\mathrm{nl}} = 1$ con $\kappa_p = \kappa_d = 2g_0$ exige $\kappa/2\pi = \mathbf{4.927\,\mathrm{MHz}}$, es decir, un factor de calidad cargado $Q_0 = f_0/(\kappa/2\pi) = \mathbf{4.68\times 10^7}$ (y $Q_{\mathrm{int}} \gtrsim 5\times 10^8$ para satisfacer \textup{(E6)}). Si en cambio el microrresonador actual tiene $g_0/2\pi = 1\,\mathrm{MHz}$ y $\kappa/2\pi = 20\,\mathrm{MHz}$ (Tabla~2 del preprint), resulta $C_{\mathrm{nl}} = 0.01$ y $\eta_{1\to 2} = \frac{4(0.01)}{(1.01)^2} = \mathbf{3.92\%}$. Esto cuantifica exactamente la brecha tecnol\'ogica entre \'optica integrada (mediano plazo) y cQED superconductor (viable hoy).
+\end{enumerate}
+
+% ==============================================================================
+\section{Tabla maestra de trazabilidad y verificaci\'on reproducible}
+\label{cap:traza}
+
+La Tabla~\ref{tab:traza} conecta cada resultado de este tratado con su origen en las ecuaciones de Maxwell, su ecuaci\'on exacta en \texttt{preprint\_trans\_am.pdf}, su ecuaci\'on del sistema inverso \textup{(E1)--(E8)} y su suite de auditor\'ia autom\'atica en \texttt{scripts/verify\_trans\_am.py}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Mapa maestro de trazabilidad desde las ecuaciones de Maxwell hasta el preprint y el c\'odigo de auditor\'ia.}
+  \label{tab:traza}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\linewidth}{@{}lccc>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{Resultado f\'isico} & \textbf{Tratado} & \textbf{Preprint} & \textbf{Sistema} & \textbf{Auditor\'ia reproducible} \\
+    \midrule
+    Hamiltoniano cu\'artico $H_{\mathrm{int}}^{(4)}$ ($-\varepsilon_0/4$) & Ec.~\eqref{eq:cap1_final} & Ec.~(1) & (E1) & Hillery--Mlodinow (\texttt{SymPy}) \\
+    Campo modulador $E_X(z,t)$ (\texttt{GN-drive}) & Ec.~\eqref{eq:fieldX_cap3} & Ec.~(2) & (E1)--(E3) & Definici\'on de campo cl\'asico \\
+    Susceptibilidad inducida $\chi^{(2)}_{\mathrm{eff}} = 3\chi^{(3)}E_X$ & Ec.~\eqref{eq:chi2eff_cap3} & Ec.~(3) & (E1) & Expansi\'on binomial (\texttt{SymPy}) \\
+    Hamiltoniano trilineal continuo $\hat{H}_I(t)$ & Ec.~\eqref{eq:HI_cont_cap3} & Ec.~(4) & (E2)--(E3) & Lema BCH + RWA \\
+    Hamiltoniano discreto $\hat{H}_{I,\mathrm{cav}}$ y $\sqrt{2}$ & Ec.~\eqref{eq:HI_cav_cap3} & Ec.~(5) & (E1), (E4) & An\'alisis combinatorio $g_m/g_0$ \\
+    Desajuste dispersivo $\Delta k_{\mathrm{eff}} = -\beta_2\delta\omega^2 - \frac{\beta_4}{12}\delta\omega^4$ & Ec.~\eqref{eq:dk_eff_cap4} & Ec.~(6) & (E3), (E4) & Suite~1 (\texttt{SymPy}) \\
+    Purga supergaussiana $\ee^{-\sigma_z^2\beta_2^2\delta\omega^4}$ ($-56.07\,\mathrm{dB}$) & Ec.~\eqref{eq:supergauss_cap4} & Ec.~(7) & (E4) & Suites~1 y~2 (\texttt{SciPy}) \\
+    Cota de cavidad $\mathcal{L}(\rho) < \pi^4/(180\rho^2)$ & Ec.~\eqref{eq:zeta4_bound_cap6} & Ec.~(8) & (E4) & Suites~1 y~2; Parseval $\zeta(4)$ \\
+    R\'afaga unitaria $\pi/2$ ($\mathcal{A}_* = \pi/(2\sqrt{2})$) & Ec.~\eqref{eq:rabi_cap5} & Ec.~(9) & (E5) & Suite~3 ($M=20$, err $< 10^{-15}$) \\
+    Techo del vac\'io comprimido $1/(3\sqrt{3}) = 19.25\%$ & Ec.~\eqref{eq:sq_ceiling_cap5} & Ec.~(10) & Motivaci\'on & Suite~1 (\texttt{SymPy}) \\
+    Autoenerg\'ia multimodal $\Sigma_{\mathrm{tot}}(\delta_p)$ & Ec.~\eqref{eq:self_energy_cap6} & Ec.~(11) & (E4), (E5) & Suite~4 (\emph{input--output}) \\
+    Adaptaci\'on de impedancia $C_{\mathrm{nl}}=1$, $\eta = \frac{4C_{\mathrm{nl}}}{(1+C_{\mathrm{nl}})^2}$ & Ec.~\eqref{eq:eta_res} & Ec.~(12) & (E5), (E6) & Suite~4 + Lindblad ($1.000002$) \\
+    Banda plana Butterworth ($\kappa_p = 2\kappa_d$) & Ec.~\eqref{eq:butterworth_flat} & Sec.~4.3 & (E8) & Suite~4 + Taylor (\texttt{SymPy}) \\
+    Desinton\'ia Kerr $\eta(\Delta_K) = [1 + \frac{1}{4}(\Delta_K/\kappa_d)^2]^{-1}$ & Ec.~\eqref{eq:eta_Kerr_exact} & Sec.~4.4 & (E7) & Suite~6 + \texttt{SymPy} \\
+    Bloque $n_p = 2$ ($\{-4g,0,+4g\}$, $46.7/23.2/30.1\%$) & Ec.~\eqref{eq:probs_np2} & Sec.~4.4 & Selectividad & Suite~6 + f\'ormula cerrada \\
+    Escala QED Adler y punto libre de Kerr en \textup{SNAIL} & Ecs.~\eqref{eq:adler_rate}, \eqref{eq:snail_cos_exact} & Tabla~2 & (E1)--(E8) & Suite~5 + \texttt{SciPy} ($\Phi_X/\Phi_0 = 0.40891$) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{verifybox}{Reproducci\'on completa de todas las verificaciones}
+  Desde la ra\'iz del repositorio \texttt{paper-orchestra} en PowerShell:
+  \begin{quote}\small\ttfamily
+    python "Paper TRANS AM\textbackslash scripts\textbackslash verify\_trans\_am.py"
+  \end{quote}
+  El archivo resultante \texttt{scripts/verify\_trans\_am\_results.json} contiene las seis suites simb\'olicas y num\'ericas que respaldan cada cifra de este documento y de \texttt{preprint\_trans\_am.pdf}.
+\end{verifybox}

@@ -1,0 +1,587 @@
+% ==============================================================================
+% PARTE II: CAPITULOS 4, 5 Y 6
+% ==============================================================================
+
+\section{Dispersi\'on, emparejamiento de fase y purga espectral de pares no degenerados}
+\label{cap:purga}
+
+Una vez obtenido el hamiltoniano trilineal~\eqref{eq:HI_cont_cap3}, enfrentamos el primer requisito distintivo del r\'egimen \texttt{TRANS-AM}: suprimir por interferencia destructiva todos los pares no degenerados $(\omega_0 + \delta\omega,\; \omega_0 - \delta\omega)$ con $\delta\omega \neq 0$ sin atenuar el canal degenerado $\delta\omega = 0$.
+
+\subsection{Por qu\'e la dispersi\'on es indispensable y cancelaci\'on de \'ordenes impares}
+
+Supongamos primero un medio estrictamente sin dispersi\'on, donde el \'indice de refracci\'on es constante $n(\omega) = n_0$ y $k(\omega) = n_0\omega/c$. Para cualquier par que conserve energ\'ia ($\omega_s = \omega_0 + \delta\omega$, $\omega_i = \omega_0 - \delta\omega$, con $\omega_0 = \omega_p/2$):
+\begin{equation}
+  \Delta k(\delta\omega) = k(\omega_p) - k(\omega_0 + \delta\omega) - k(\omega_0 - \delta\omega)
+  = \frac{n_0}{c}\bigl[\omega_p - (\omega_0+\delta\omega) - (\omega_0-\delta\omega)\bigr] \equiv 0 \quad \forall\,\delta\omega.
+  \label{eq:nodisp_fail}
+\end{equation}
+\textbf{Conclusi\'on:} sin dispersi\'on material o de gu\'ia de onda ($\beta_2 = 0$), el emparejamiento de fase es id\'entico para todos los pares no degenerados y ning\'un perfil espacial $u_X(z)$ puede distinguir $\delta\omega = 0$ de $\delta\omega \neq 0$.
+
+Introduzcamos ahora un medio dispersivo real con $k(\omega)$ anal\'itica en un entorno de $\omega_0 = \omega_p/2$. Definimos los coeficientes de dispersi\'on en $\omega_0$:
+\begin{equation}
+  \beta_n \equiv \left.\frac{\dd^n k(\omega)}{\dd\omega^n}\right|_{\omega = \omega_0}, \qquad n = 1, 2, 3, \dots
+  \label{eq:beta_n_def}
+\end{equation}
+donde $\beta_1 = 1/v_g(\omega_0)$ es el inverso de la velocidad de grupo y $\beta_2$ es la dispersi\'on de velocidad de grupo (GVD). Expandiendo $k(\omega_0 + \delta\omega)$ y $k(\omega_0 - \delta\omega)$ en serie de Taylor hasta orden $6$:
+\begin{align}
+  k(\omega_0 + \delta\omega) &= k(\omega_0) + \beta_1\delta\omega + \frac{1}{2!}\beta_2(\delta\omega)^2 + \frac{1}{3!}\beta_3(\delta\omega)^3 + \frac{1}{4!}\beta_4(\delta\omega)^4 + \frac{1}{5!}\beta_5(\delta\omega)^5 + \mathcal{O}(\delta\omega^6), \label{eq:k_plus} \\
+  k(\omega_0 - \delta\omega) &= k(\omega_0) - \beta_1\delta\omega + \frac{1}{2!}\beta_2(\delta\omega)^2 - \frac{1}{3!}\beta_3(\delta\omega)^3 + \frac{1}{4!}\beta_4(\delta\omega)^4 - \frac{1}{5!}\beta_5(\delta\omega)^5 + \mathcal{O}(\delta\omega^6). \label{eq:k_minus}
+\end{align}
+Sumando~\eqref{eq:k_plus} y~\eqref{eq:k_minus}, \textbf{todos los t\'erminos impares ($\beta_1, \beta_3, \beta_5, \dots$) se cancelan exactamente} por paridad $\delta\omega \leftrightarrow -\delta\omega$:
+\begin{equation}
+  k(\omega_0 + \delta\omega) + k(\omega_0 - \delta\omega) = 2k(\omega_0) + \beta_2(\delta\omega)^2 + \frac{1}{12}\beta_4(\delta\omega)^4 + \mathcal{O}(\delta\omega^6),
+  \label{eq:k_sum_even}
+\end{equation}
+donde $\frac{2}{4!} = \frac{2}{24} = \frac{1}{12}$. Sustituyendo~\eqref{eq:k_sum_even} en $\Delta k_{\mathrm{eff}} = k(\omega_p) - k(\omega_0+\delta\omega) - k(\omega_0-\delta\omega) - K_X$ y eligiendo el vector de onda del campo $X$ exactamente en la condici\'on de cuasi-emparejamiento degenerado:
+\begin{equation}
+  K_X = \Delta k_0 \equiv k(\omega_p) - 2k(\omega_0),
+  \label{eq:KX_cond}
+\end{equation}
+obtenemos directamente la \textbf{Ec.~(6) de \texttt{preprint\_trans\_am.pdf}}:
+\begin{equation}
+  \Delta k_{\mathrm{eff}}(\delta\omega) = -\beta_2(\omega_0)(\delta\omega)^2 - \frac{1}{12}\beta_4(\omega_0)(\delta\omega)^4 - \mathcal{O}(\delta\omega^6).
+  \label{eq:dk_eff_cap4}
+\end{equation}
+Siempre que $\beta_2 \neq 0$ y $\beta_2\beta_4 \ge 0$, la ecuaci\'on $\Delta k_{\mathrm{eff}}(\delta\omega) = 0$ tiene como \textbf{\'unica ra\'iz real} el punto degenerado $\delta\omega = 0$. Para comparar arquitecturas de forma universal, definimos la desinton\'ia espectral adimensional:
+\begin{equation}
+  u \equiv \sqrt{\abs{\beta_2}L}\,\abs{\delta\omega} \implies \abs{\Delta k_{\mathrm{eff}}} L = u^2 \quad (\text{despreciando }\beta_4).
+  \label{eq:u_dimless}
+\end{equation}
+
+\subsection{Arquitecturas de purga en onda viajera: uniforme, gaussiana y NLI}
+
+Evaluemos expl\'icitamente la funci\'on de transferencia $\Phi_X(\Delta k) = L_{\mathrm{eff}}^{-1}\int_{-L/2}^{L/2} u_X(z)\ee^{\ii\Delta k\,z}\,\dd z$ para tres perfiles de campo $X(z)$:
+
+\subsubsection{Caso 1: Campo \texorpdfstring{$X$}{X} espacialmente uniforme (\texorpdfstring{$u_X(z) = 1$}{uX(z) = 1} en \texorpdfstring{$[-L/2, L/2]$}{[-L/2, L/2]})}
+
+Aqu\'i $L_{\mathrm{eff}} = \int_{-L/2}^{L/2} 1\,\dd z = L$. Evaluando la integral elemental:
+\begin{equation}
+  \Phi_{\mathrm{unif}}(\Delta k)
+  = \frac{1}{L}\int_{-L/2}^{L/2} \ee^{\ii\Delta k\,z}\,\dd z
+  = \frac{1}{L}\left[\frac{\ee^{\ii\Delta k\,z}}{\ii\Delta k}\right]_{-L/2}^{L/2}
+  = \frac{\ee^{\ii\Delta k L/2} - \ee^{-\ii\Delta k L/2}}{2\ii\,(\Delta k L/2)}
+  = \frac{\sin(\Delta k L/2)}{\Delta k L/2} \equiv \operatorname{sinc}\!\left(\frac{\Delta k L}{2}\right).
+  \label{eq:phi_unif}
+\end{equation}
+En t\'erminos de $u = \sqrt{\abs{\beta_2}L}\,\abs{\delta\omega}$ (donde $\abs{\Delta k L}/2 = u^2/2$):
+\begin{equation}
+  \abs{\Phi_{\mathrm{unif}}(u)}^2 = \operatorname{sinc}^2\!\left(\frac{u^2}{2}\right) = \left[\frac{\sin(u^2/2)}{u^2/2}\right]^2.
+  \label{eq:phi_unif_u}
+\end{equation}
+\textbf{C\'alculo exacto del ancho a media potencia y del primer l\'obulo lateral:}
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Ancho a $-3\,\mathrm{dB}$:} resolvemos $\operatorname{sinc}^2(x_{1/2}) = \frac{1}{2}$, cuya soluci\'on es $x_{1/2} = 1.39156$, luego $u_{1/2} = \sqrt{2 x_{1/2}} = \mathbf{1.6683} \approx 1.669$.
+  \item \emph{Primer l\'obulo lateral:} derivamos $\frac{\dd}{\dd x}\bigl(\frac{\sin x}{x}\bigr) = \frac{x\cos x - \sin x}{x^2} = 0 \iff \tan x = x$. La primera ra\'iz positiva no nula es $x_1 = 4.49341$, donde $\operatorname{sinc}^2(x_1) = \frac{\sin^2 x_1}{x_1^2} = \frac{1}{1+x_1^2} = 0.04719$, equivalente en decibelios a $10\log_{10}(0.04719) = \mathbf{-13.26\,\mathrm{dB}}$.
+  \item \emph{Decaimiento asint\'otico:} para $u \gg 1$, la envolvente decae lentamente como $(u^2/2)^{-2} = 4/u^4 \propto (\delta\omega)^{-4}$.
+\end{itemize}
+
+\subsubsection{Caso 2: Apodizaci\'on gaussiana (\texorpdfstring{$u_X(z) = \ee^{-z^2/(2\sigma_z^2)}$}{perfil gaussiano}) y teorema de Paley--Wiener}
+
+Para eliminar las discontinuidades bruscas en los bordes $z = \pm L/2$ que causan los l\'obulos de $-13.26\,\mathrm{dB}$, modulamos la envolvente de $X$ con un perfil gaussiano $u_X(z) = \ee^{-z^2/(2\sigma_z^2)}$. En el l\'imite sin truncamiento ($L \gg \sigma_z$), la longitud efectiva es la integral gaussiana est\'andar:
+\begin{equation}
+  L_{\mathrm{eff}} = \int_{-\infty}^{\infty} \ee^{-z^2/(2\sigma_z^2)}\,\dd z = \sqrt{2\pi}\,\sigma_z.
+  \label{eq:Leff_gauss}
+\end{equation}
+Para calcular $\Phi_{\mathrm{Gauss}}(\Delta k)$, \textbf{completamos el cuadrado en el exponente paso a paso}:
+\begin{align}
+  -\frac{z^2}{2\sigma_z^2} + \ii\Delta k\,z
+  &= -\frac{1}{2\sigma_z^2}\Bigl(z^2 - 2\ii\sigma_z^2\Delta k\,z\Bigr) \nonumber \\
+  &= -\frac{1}{2\sigma_z^2}\Bigl[\bigl(z - \ii\sigma_z^2\Delta k\bigr)^2 + \sigma_z^4(\Delta k)^2\Bigr]
+   = -\frac{(z - \ii\sigma_z^2\Delta k)^2}{2\sigma_z^2} - \frac{1}{2}\sigma_z^2(\Delta k)^2.
+  \label{eq:complete_square}
+\end{align}
+Sustituyendo~\eqref{eq:complete_square} en la integral (desplazando el contorno en el plano complejo $w = z - \ii\sigma_z^2\Delta k$, leg\'itimo porque el integrando es entero y decae como $\ee^{-\RePart(w)^2/(2\sigma_z^2)}$ en $\RePart(w) \to \pm\infty$):
+\begin{equation}
+  \Phi_{\mathrm{Gauss}}(\Delta k)
+  = \frac{1}{\sqrt{2\pi}\,\sigma_z}\ee^{-\frac{1}{2}\sigma_z^2(\Delta k)^2} \int_{-\infty}^{\infty} \ee^{-w^2/(2\sigma_z^2)}\,\dd w
+  = \exp\!\left[-\frac{1}{2}\sigma_z^2(\Delta k)^2\right].
+  \label{eq:phi_gauss_dk}
+\end{equation}
+Al sustituir $\Delta k_{\mathrm{eff}} = -\beta_2(\delta\omega)^2$ y elevar al m\'odulo cuadrado, el exponente se convierte en la cuarta potencia de $\delta\omega$, dando exactamente la \textbf{Ec.~(7) de \texttt{preprint\_trans\_am.pdf}} (\textbf{purga supergaussiana cu\'artica}):
+\begin{equation}
+  \abs{\Phi_{\mathrm{Gauss}}(\delta\omega)}^2 = \exp\!\left[-\sigma_z^2\beta_2^2(\delta\omega)^4\right] = \exp\!\left[-\left(\frac{\sigma_z}{L}\right)^2 u^4\right].
+  \label{eq:supergauss_cap4}
+\end{equation}
+Para la elecci\'on $\sigma_z = L/6$, $\abs{\Phi_{\mathrm{Gauss}}(u)}^2 = \ee^{-u^4/36}$, cuyo ancho a media potencia es $u_{1/2} = (36\ln 2)^{1/4} = \mathbf{2.235}$ (y $2.245$ al incluir el truncamiento finito en $\pm L/2$, donde $\ee^{-(L/2)^2/(2\sigma_z^2)} = \ee^{-9/2} = 0.0111$).
+
+\textbf{L\'imite de Paley--Wiener por soporte finito:} Por el teorema de Paley--Wiener, la transformada de Fourier de cualquier funci\'on no nula soportada en un intervalo compacto $[-L/2, L/2]$ es una funci\'on entera de tipo exponencial; sus ceros son necesariamente aislados y no puede anularse en ning\'un intervalo continuo de $\delta\omega$. Concretamente, integrando por partes en $z = \pm L/2$ el perfil truncado $u_X(z) = \ee^{-z^2/(2\sigma_z^2)}\mathbf{1}_{[-L/2,L/2]}(z)$:
+\begin{equation}
+  \Phi_{\mathrm{trunc}}(\Delta k)
+  = \left.\frac{u_X(z)\ee^{\ii\Delta k z}}{\ii\Delta k L_{\mathrm{eff}}}\right|_{-L/2}^{L/2} - \frac{1}{\ii\Delta k L_{\mathrm{eff}}}\int_{-L/2}^{L/2} u_X'(z)\ee^{\ii\Delta k z}\,\dd z
+  \sim \frac{2 u_X(L/2)}{L_{\mathrm{eff}}\Delta k}\sin\!\left(\frac{\Delta k L}{2}\right),
+  \label{eq:paley_wiener_floor}
+\end{equation}
+cuya altura de piso residual es $\sim [u_X(L/2)]^2$ modulada por el factor geom\'etrico. La cuadratura num\'erica exacta (Suite~2 de \texttt{verify\_trans\_am.py}) demuestra que para $\sigma_z = L/6$ el piso residual cae hasta $\mathbf{-56.07\,\mathrm{dB}}$ (una ganancia de supresi\'on de $42.81\,\mathrm{dB}$ frente al perfil uniforme, con discrepancia m\'axima de solo $0.00623$ frente a~\eqref{eq:supergauss_cap4}).
+
+\subsubsection{Caso 3: Interfer\'ometro no lineal (NLI) de \texorpdfstring{$N$}{N} zonas}
+
+Consideremos $N$ zonas activas id\'enticas de longitud $\ell$, separadas entre centros por una distancia $\Lambda_{\mathrm{NLI}}$ donde cada par $(\omega_0\pm\delta\omega)$ acumula una fase relativa $\Theta(\delta\omega) = \Delta k_{\mathrm{eff}}(\delta\omega)\Lambda_{\mathrm{NLI}}$. La amplitud total es la suma coherente de las $N$ zonas:
+\begin{equation}
+  \Phi_{\mathrm{NLI}}(\delta\omega) = \Phi_{\mathrm{zona}}(\delta\omega)\cdot\frac{1}{N}\sum_{n=0}^{N-1} \ee^{\ii n\Theta}.
+  \label{eq:NLI_sum}
+\end{equation}
+Evaluamos la serie geom\'etrica exacta ($\Theta \notin 2\pi\mathbb{Z}$) factorizando la fase media $\ee^{\ii(N-1)\Theta/2}$:
+\begin{equation}
+  \frac{1}{N}\sum_{n=0}^{N-1} \ee^{\ii n\Theta}
+  = \frac{1}{N}\frac{1 - \ee^{\ii N\Theta}}{1 - \ee^{\ii\Theta}}
+  = \frac{\ee^{\ii(N-1)\Theta/2}}{N}\frac{\ee^{-\ii N\Theta/2} - \ee^{\ii N\Theta/2}}{\ee^{-\ii\Theta/2} - \ee^{\ii\Theta/2}}
+  = \ee^{\ii(N-1)\Theta/2}\,\frac{\sin(N\Theta/2)}{N\sin(\Theta/2)}.
+  \label{eq:NLI_geom}
+\end{equation}
+Tomando el m\'odulo cuadrado, el factor de arreglo es $\frac{\sin^2(N\Theta/2)}{N^2\sin^2(\Theta/2)}$, que vale $1$ en degeneraci\'on ($\Theta = 0$) y posee \textbf{$N - 1$ ceros exactos de interferencia destructiva} por per\'iodo en $\Theta_j = \frac{2\pi j}{N}$ ($j = 1, \dots, N-1$). Para $N = 6$ zonas de igual longitud ($\Lambda_{\mathrm{NLI}} = L/6$), $\Theta = \abs{\Delta k_{\mathrm{eff}}}L/6 = u^2/6$, de modo que el primer cero exacto ocurre en $N\Theta/2 = \pi \iff u^2/2 = \pi \iff u = \sqrt{2\pi} = \mathbf{2.5066}$, verificado al cuarto decimal en \texttt{verify\_trans\_am.py}.
+
+\subsection{Resonador dispersivo: inversi\'on de Lagrange para \texorpdfstring{$D_2 = -v_g\beta_2 D_1^2$}{D2 = -vg beta2 D1 cuadrado}}
+
+En un resonador en anillo (o Fabry--P\'erot) de longitud de recorrido $\mathcal{L}_{\mathrm{cav}}$, los modos longitudinales $\omega_m$ satisfacen la condici\'on de fase de vuelta completa:
+\begin{equation}
+  k(\omega_m)\,\mathcal{L}_{\mathrm{cav}} = 2\pi(m_0 + m), \qquad m \in \mathbb{Z},
+  \label{eq:cav_resonance}
+\end{equation}
+donde el modo central $m = 0$ est\'a sintonizado exactamente en la degeneraci\'on $\omega_0 = \omega_p/2$ (con $k(\omega_0)\mathcal{L}_{\mathrm{cav}} = 2\pi m_0$). Buscamos la expansi\'on de $\delta\omega_m \equiv \omega_m - \omega_0$ como funci\'on del \'indice entero $m$:
+\begin{equation}
+  \delta\omega_m = m D_1 + \frac{1}{2}m^2 D_2 + \frac{1}{6}m^3 D_3 + \mathcal{O}(m^4).
+  \label{eq:omega_m_ansatz}
+\end{equation}
+Expandimos el lado izquierdo de~\eqref{eq:cav_resonance} usando la serie de Taylor de $k(\omega_0 + \delta\omega_m)$:
+\begin{equation}
+  \bigl[k(\omega_0) + \beta_1 \delta\omega_m + \tfrac{1}{2}\beta_2(\delta\omega_m)^2 + \mathcal{O}(\delta\omega_m^3)\bigr]\mathcal{L}_{\mathrm{cav}} = 2\pi m_0 + 2\pi m.
+  \label{eq:cav_step1}
+\end{equation}
+Restando $k(\omega_0)\mathcal{L}_{\mathrm{cav}} = 2\pi m_0$ y sustituyendo~\eqref{eq:omega_m_ansatz} en~\eqref{eq:cav_step1}:
+\begin{equation}
+  \mathcal{L}_{\mathrm{cav}}\left[\beta_1\left(m D_1 + \frac{1}{2}m^2 D_2\right) + \frac{1}{2}\beta_2\bigl(m^2 D_1^2\bigr) + \mathcal{O}(m^3)\right] = 2\pi m.
+  \label{eq:cav_step2}
+\end{equation}
+Igualando los coeficientes de $m^1$ y $m^2$ a ambos lados de~\eqref{eq:cav_step2}:
+\begin{align}
+  \text{Orden } m^1:\quad &\mathcal{L}_{\mathrm{cav}}\beta_1 D_1 = 2\pi \implies D_1 = \frac{2\pi}{\beta_1\mathcal{L}_{\mathrm{cav}}} = \frac{2\pi v_g(\omega_0)}{\mathcal{L}_{\mathrm{cav}}}, \label{eq:D1_exact} \\
+  \text{Orden } m^2:\quad &\frac{1}{2}\bigl(\beta_1 D_2 + \beta_2 D_1^2\bigr) = 0 \implies D_2 = -\frac{\beta_2}{\beta_1} D_1^2 = -v_g(\omega_0)\,\beta_2(\omega_0)\,D_1^2. \label{eq:D2_exact}
+\end{align}
+Ahora calculamos inmediatamente el \textbf{desajuste de energ\'ia} de cualquier par sim\'etrico de modos resonantes $(+m, -m)$ respecto al fot\'on incidente $\omega_p = 2\omega_0$:
+\begin{align}
+  \Delta_m \equiv \omega_{+m} + \omega_{-m} - \omega_p
+  &= \left(\omega_0 + m D_1 + \frac{1}{2}m^2 D_2\right) + \left(\omega_0 - m D_1 + \frac{1}{2}m^2 D_2\right) - 2\omega_0 + \mathcal{O}(m^4 D_4) \nonumber \\
+  &= m^2 D_2 + \mathcal{O}(m^4 D_4).
+  \label{eq:Delta_m_exact}
+\end{align}
+Nuevamente, el t\'ermino lineal $m D_1$ (y toda potencia impar de $m$) se cancela exactamente, dejando una ley cuadr\'atica pura $\Delta_m = m^2 D_2$ que aleja r\'apidamente de resonancia a todos los canales no degenerados $m \ge 1$!
+
+% ==============================================================================
+\section{Din\'amica unitaria con bombeo cuantizado, fuga multimodal y techo del vac\'io comprimido}
+\label{cap:rabi}
+
+Resolvemos ahora la ecuaci\'on de Schr\"odinger dependiente del tiempo para el hamiltoniano discreto~\eqref{eq:HI_cav_cap3} con el bombeo \textbf{completamente cuantizado}, demostrando c\'omo se supera el techo del $19.25\%$ del vac\'io comprimido y probando desde cero la identidad de Euler $\zeta(4) = \pi^4/90$.
+
+\subsection{Conservaci\'on exacta de \texorpdfstring{$\hat{N}_{\mathrm{tot}}$}{Ntot} y partici\'on en bloques finitos}
+
+Definimos el operador herm\'itico de n\'umero ponderado de excitaciones:
+\begin{equation}
+  \hat{N}_{\mathrm{tot}} \equiv 2\hat{a}_p^\dagger\hat{a}_p + \hat{a}_0^\dagger\hat{a}_0 + \sum_{m=1}^{M}\bigl(\hat{a}_{+m}^\dagger\hat{a}_{+m} + \hat{a}_{-m}^\dagger\hat{a}_{-m}\bigr).
+  \label{eq:Ntot_def}
+\end{equation}
+Verifiquemos su conmutador con cada t\'ermino de~\eqref{eq:HI_cav_cap3} utilizando las identidades $[\hat{n}, \hat{a}] = -\hat{a}$ y $[\hat{n}, \hat{a}^\dagger] = +\hat{a}^\dagger$:
+\begin{align}
+  [\hat{N}_{\mathrm{tot}}, \hat{a}_p \hat{a}_0^{\dagger 2}]
+  &= 2[\hat{n}_p, \hat{a}_p]\hat{a}_0^{\dagger 2} + \hat{a}_p[\hat{n}_0, \hat{a}_0^{\dagger 2}]
+   = 2(-\hat{a}_p)\hat{a}_0^{\dagger 2} + \hat{a}_p\bigl([\hat{n}_0,\hat{a}_0^\dagger]\hat{a}_0^\dagger + \hat{a}_0^\dagger[\hat{n}_0,\hat{a}_0^\dagger]\bigr) \nonumber \\
+  &= -2\hat{a}_p\hat{a}_0^{\dagger 2} + 2\hat{a}_p\hat{a}_0^{\dagger 2} = 0, \label{eq:comm_Ntot_0} \\
+  [\hat{N}_{\mathrm{tot}}, \hat{a}_p \hat{a}_{+m}^\dagger \hat{a}_{-m}^\dagger]
+  &= 2(-\hat{a}_p)\hat{a}_{+m}^\dagger\hat{a}_{-m}^\dagger + \hat{a}_p(+\hat{a}_{+m}^\dagger)\hat{a}_{-m}^\dagger + \hat{a}_p\hat{a}_{+m}^\dagger(+\hat{a}_{-m}^\dagger) = 0. \label{eq:comm_Ntot_m}
+\end{align}
+Tomando los adjuntos herm\'iticos, concluimos que $[\hat{H}_{I,\mathrm{cav}}, \hat{N}_{\mathrm{tot}}] = 0$ exactamente. En consecuencia, el espacio de Hilbert de dimensi\'on infinita se descompone en suma directa de subespacios invariantes finitos caracterizados por $N_{\mathrm{tot}} = 0, 1, 2, \dots$ (lo cual garantiza tambi\'en la autoadjunci\'on esencial de $\hat{H}_{I,\mathrm{cav}}$ y la unitariedad estricta de la evoluci\'on). En particular:
+\begin{itemize}[leftmargin=1.5em]
+  \item \textbf{Sector $N_{\mathrm{tot}} = 0$ ($\ket{0_p,\mathrm{vac}}$):} dimensi\'on $1$. $\hat{H}_{I,\mathrm{cav}}\ket{0_p,\mathrm{vac}} = 0$: \textbf{no hay emisi\'on espont\'anea desde el vac\'io}, a diferencia de un amplificador param\'etrico con bombeo cl\'asico.
+  \item \textbf{Sector $N_{\mathrm{tot}} = 2$ (un fot\'on incidente $\ket{1_p,\mathrm{vac}}$):} dimensi\'on finita $M + 2$, generado exactamente por la base ortonormal
+  \begin{equation}
+    \mathcal{B}_1 = \Bigl\{\ket{e_p} \equiv \ket{1_p,\mathrm{vac}},\;\; \ket{e_0} \equiv \ket{0_p, 2_0},\;\; \ket{e_m} \equiv \ket{0_p, 1_{+m}, 1_{-m}}\;(m = 1,\dots,M)\Bigr\}.
+    \label{eq:basis_np1}
+  \end{equation}
+\end{itemize}
+
+\subsection{R\'afaga unitaria \texorpdfstring{$\pi/2$}{pi/2} en el l\'imite monomodo y \'area cr\'itica \texorpdfstring{$\mathcal{A}_* = \pi/(2\sqrt{2})$}{A* = pi/(2 sqrt(2))}}
+
+Cuando $\abs{D_2} \gg g_m$, los estados $\ket{e_m}$ ($m \ge 1$) quedan fuertemente desintonizados y la din\'amica se restringe al subespacio bidimensional $\{\ket{e_p}, \ket{e_0}\}$. Por~\eqref{eq:sqrt2_deg}, la representaci\'on matricial del hamiltoniano (permitiendo una envolvente temporal real arbitraria $g_0(t)$ del campo $X$) es:
+\begin{equation}
+  H_{2\times 2}(t) = \hbar g_0(t) \begin{pmatrix} 0 & \sqrt{2} \\ \sqrt{2} & 0 \end{pmatrix} = \sqrt{2}\,\hbar g_0(t)\,\hat{\sigma}_x.
+  \label{eq:H_2x2}
+\end{equation}
+Como $H_{2\times 2}(t)$ conmuta consigo mismo a tiempos distintos ($[H(t_1), H(t_2)] = 0$), el operador de evoluci\'on temporal es exactamente $\hat{U}(T) = \exp\bigl(-\ii\sqrt{2}\,\mathcal{A}\,\hat{\sigma}_x\bigr)$, donde $\mathcal{A} \equiv \int_0^T g_0(t)\,\dd t$ es el \'area de pulso. Usando $\hat{\sigma}_x^{2k} = \hat{I}$ y $\hat{\sigma}_x^{2k+1} = \hat{\sigma}_x$:
+\begin{align}
+  \hat{U}(T)
+  &= \sum_{k=0}^\infty \frac{(-\ii\sqrt{2}\,\mathcal{A})^{2k}}{(2k)!}\,\hat{I} + \sum_{k=0}^\infty \frac{(-\ii\sqrt{2}\,\mathcal{A})^{2k+1}}{(2k+1)!}\,\hat{\sigma}_x \nonumber \\
+  &= \cos\bigl(\sqrt{2}\,\mathcal{A}\bigr)\hat{I} - \ii\sin\bigl(\sqrt{2}\,\mathcal{A}\bigr)\hat{\sigma}_x
+   = \begin{pmatrix} \cos(\sqrt{2}\,\mathcal{A}) & -\ii\sin(\sqrt{2}\,\mathcal{A}) \\ -\ii\sin(\sqrt{2}\,\mathcal{A}) & \cos(\sqrt{2}\,\mathcal{A}) \end{pmatrix}.
+  \label{eq:U_2x2_exact}
+\end{align}
+Aplicando~\eqref{eq:U_2x2_exact} al estado inicial $\ket{\psi(0)} = \ket{1_p, 0_0} = (1, 0)^{\mathsf{T}}$, obtenemos exactamente la \textbf{Ec.~(9) de \texttt{preprint\_trans\_am.pdf}}:
+\begin{equation}
+  \ket{\psi(T)} = \cos\!\bigl(\sqrt{2}\,\mathcal{A}\bigr)\ket{1_p, 0_0} - \ii\sin\!\bigl(\sqrt{2}\,\mathcal{A}\bigr)\ket{0_p, 2_0}.
+  \label{eq:rabi_cap5}
+\end{equation}
+La probabilidad de generar el estado de Fock degenerado puro $\ket{0_p, 2_0}$ es $P(\ket{2_0}) = \sin^2(\sqrt{2}\,\mathcal{A})$, que alcanza exactamente $\mathbf{100\%}$ cuando $\sqrt{2}\,\mathcal{A}_* = \frac{\pi}{2}$, es decir:
+\begin{equation}
+  \mathcal{A}_* = \frac{\pi}{2\sqrt{2}} \approx 1.1107207, \qquad t_{\pi/2} = \frac{\pi}{2\sqrt{2}\,g_0}\quad (\text{para } g_0 \text{ constante}).
+  \label{eq:A_star_cap5}
+\end{equation}
+Si el campo $X(t)$ no se apaga en $T = t_{\pi/2}$, la evoluci\'on unitaria contin\'ua y el par $\ket{0_p, 2_0}$ se reconvierte coherentemente en $\ket{1_p, 0_0}$ en $T = 2t_{\pi/2}$ (esta reconversi\'on ser\'a suprimida de manera irreversible en el Cap\'itulo~\ref{cap:cavidad}).
+
+\subsection{Fuga multimodal unitaria y demostraci\'on desde cero de \texorpdfstring{$\zeta(4) = \pi^4/90$}{zeta(4) = pi4/90}}
+
+Incluyamos ahora los $M$ canales no degenerados $\ket{e_m}$ con desajuste $\Delta_m = m^2 D_2$. Escribiendo $\ket{\psi(t)} = c_p(t)\ket{e_p} + c_0(t)\ket{e_0} + \sum_{m=1}^M c_m(t)\ee^{-\ii\Delta_m t}\ket{e_m}$ (en el marco de interacci\'on respecto a $\Delta_m$), la ecuaci\'on de Schr\"odinger $\ii\hbar\dot{\ket{\psi}} = \hat{H}\ket{\psi}$ da el sistema exacto:
+\begin{align}
+  \dot{c}_p &= -\ii\sqrt{2}\,g_0 c_0 - \ii\sum_{m=1}^M g_m c_m \ee^{-\ii\Delta_m t}, \label{eq:sch_cp} \\
+  \dot{c}_0 &= -\ii\sqrt{2}\,g_0 c_p, \label{eq:sch_c0} \\
+  \dot{c}_m &= -\ii g_m c_p(t)\,\ee^{+\ii\Delta_m t} \qquad (m = 1,\dots,M). \label{eq:sch_cm}
+\end{align}
+En el r\'egimen dispersivo $\abs{\Delta_m} \gg g_0, g_m$, podemos sustituir en~\eqref{eq:sch_cm} la soluci\'on de orden cero $c_p^{(0)}(t) = \cos(\sqrt{2}\,g_0 t)$ e integrar por partes desde $t = 0$ hasta $t_{\pi/2} = \frac{\pi}{2\sqrt{2}g_0}$ (donde $c_p^{(0)}(0) = 1$ y $c_p^{(0)}(t_{\pi/2}) = 0$):
+\begin{align}
+  c_m(t_{\pi/2})
+  &= -\ii g_m \int_0^{t_{\pi/2}} \cos(\sqrt{2}\,g_0 t)\,\ee^{\ii\Delta_m t}\,\dd t \nonumber \\
+  &= -\ii g_m \left\{\left[\frac{\ee^{\ii\Delta_m t}}{\ii\Delta_m}\cos(\sqrt{2}\,g_0 t)\right]_0^{t_{\pi/2}}
+     + \frac{\sqrt{2}\,g_0}{\ii\Delta_m}\int_0^{t_{\pi/2}} \sin(\sqrt{2}\,g_0 t)\,\ee^{\ii\Delta_m t}\,\dd t\right\} \nonumber \\
+  &= \frac{g_m}{\Delta_m} + \mathcal{O}\!\left(\frac{g_m g_0}{\Delta_m^2}\right).
+  \label{eq:cm_ibp}
+\end{align}
+Notemos el resultado extraordinariamente limpio del t\'ermino de borde: en $t = t_{\pi/2}$, $\cos(\sqrt{2}g_0 t_{\pi/2}) = 0$, mientras que en $t = 0$, $\cos(0) = 1$, por lo que el t\'ermino dominante es simplemente $c_m(t_{\pi/2}) \approx g_m/\Delta_m$ (sin factor oscilatorio $2$ en el t\'ermino l\'ider; la cota estricta para tiempos arbitrarios $t$ usa $\abs{\ee^{\ii\Delta_m t}\cos(\sqrt{2}g_0 t) - 1} \le 2$, dando $\abs{c_m(t)}^2 \le 4 g_m^2/\Delta_m^2$). Sumando $\abs{c_m(t_{\pi/2})}^2$ sobre todos los canales $m = 1, 2, \dots$:
+\begin{equation}
+  P_{\mathrm{no\text{-}deg}}(t_{\pi/2}) = \sum_{m=1}^{\infty} \abs{c_m(t_{\pi/2})}^2 \approx \sum_{m=1}^{\infty} \frac{g_m^2}{m^4 D_2^2}.
+  \label{eq:P_nondeg_sum}
+\end{equation}
+Para el caso benchmark $g_m = g_0$, la suma es exactamente $\zeta(4)(g_0/D_2)^2$, donde $\zeta(4) \equiv \sum_{m=1}^\infty m^{-4}$ es la funci\'on zeta de Riemann en $s = 4$ (y para el caso uniforme Tipo-0 $g_m = 2g_0$, simplemente se multiplica por $4$).
+
+\textbf{Demostraci\'on completa desde cero de $\zeta(4) = \pi^4/90$:}
+Consideremos la funci\'on par $f(x) = x^2$ en el intervalo $[-\pi, \pi]$, extendida peri\'odicamente con per\'iodo $2\pi$. Su serie de Fourier de cosenos es $f(x) = \frac{a_0}{2} + \sum_{m=1}^{\infty} a_m \cos(mx)$, donde:
+\begin{equation}
+  a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi} x^2\,\dd x = \frac{2}{\pi}\left[\frac{x^3}{3}\right]_0^\pi = \frac{2\pi^2}{3},
+  \label{eq:a0_fourier}
+\end{equation}
+y para $m \ge 1$, integrando dos veces por partes:
+\begin{align}
+  a_m &= \frac{2}{\pi}\int_0^\pi x^2\cos(mx)\,\dd x
+       = \frac{2}{\pi}\left(\left[\frac{x^2\sin(mx)}{m}\right]_0^\pi - \frac{2}{m}\int_0^\pi x\sin(mx)\,\dd x\right) \nonumber \\
+      &= -\frac{4}{\pi m}\left(\left[-\frac{x\cos(mx)}{m}\right]_0^\pi + \frac{1}{m}\int_0^\pi \cos(mx)\,\dd x\right)
+       = \frac{4\cos(m\pi)}{m^2} = \frac{4(-1)^m}{m^2}.
+  \label{eq:am_fourier}
+\end{align}
+Aplicamos ahora la \textbf{identidad de Parseval} $\frac{1}{\pi}\int_{-\pi}^{\pi} [f(x)]^2\,\dd x = \frac{a_0^2}{2} + \sum_{m=1}^{\infty} a_m^2$:
+\begin{align}
+  \text{Lado izquierdo:}\quad &\frac{1}{\pi}\int_{-\pi}^{\pi} x^4\,\dd x = \frac{2}{\pi}\left[\frac{x^5}{5}\right]_0^\pi = \frac{2\pi^4}{5}, \label{eq:parseval_L} \\
+  \text{Lado derecho:}\quad &\frac{1}{2}\left(\frac{2\pi^2}{3}\right)^2 + \sum_{m=1}^{\infty} \left(\frac{4(-1)^m}{m^2}\right)^2 = \frac{2\pi^4}{9} + 16\sum_{m=1}^{\infty} \frac{1}{m^4}. \label{eq:parseval_R}
+\end{align}
+Igualando~\eqref{eq:parseval_L} y~\eqref{eq:parseval_R} y despejando $\zeta(4)$:
+\begin{equation}
+  16\,\zeta(4) = \pi^4\left(\frac{2}{5} - \frac{2}{9}\right) = \pi^4\,\frac{18 - 10}{45} = \frac{8\pi^4}{45}
+  \implies \zeta(4) = \sum_{m=1}^{\infty}\frac{1}{m^4} = \frac{\pi^4}{90} \approx 1.0823232. \quad \blacksquare
+  \label{eq:zeta4_proved}
+\end{equation}
+Por lo tanto, la fuga unitaria asint\'otica en $t_{\pi/2}$ obedece exactamente $P_{\mathrm{no\text{-}deg}} \approx \frac{\pi^4}{90}(g_0/D_2)^2$.
+
+\begin{verifybox}{Auditor\'ia num\'erica exacta ($M = 20$ canales, Suite~3 de \texttt{verify\_trans\_am.py})}
+  Diagonalizando exactamente la matriz $(M+2)\times(M+2)$ ($22\times 22$, error de unitariedad $< 7\times 10^{-16}$):
+  \begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+    \item $D_2/g_0 = 10$: $P(\ket{2_0}) = 98.320\%$, $P_{\mathrm{no\text{-}deg}} = 1.226\%$ (f\'ormula asint\'otica $\frac{\pi^4}{90}\cdot 10^{-2} = 1.082\%$).
+    \item $D_2/g_0 = 20$: $P(\ket{2_0}) = 99.638\%$, $P_{\mathrm{no\text{-}deg}} = 0.278\%$ (asint\'otica $0.271\%$).
+    \item $D_2/g_0 = 50$: $P(\ket{2_0}) = 99.942\%$, $P_{\mathrm{no\text{-}deg}} = 0.0444\%$ (asint\'otica $0.0433\%$).
+  \end{itemize}
+\end{verifybox}
+
+\subsection{Demostraci\'on del techo universal de \texorpdfstring{$19.25\%$}{19.25\%} en vac\'io comprimido (y \texorpdfstring{$25\%$}{25\%} en TMSV)}
+
+¿Por qu\'e es imposible alcanzar $100\%$ de generaci\'on del estado de Fock $\ket{2}$ en la SPDC convencional con bombeo cl\'asico? En la aproximaci\'on de bombeo cl\'asico no agotado, se reemplaza $\hat{a}_p \mapsto \alpha_p \in \mathbb{C}$ en el hamiltoniano degenerado~\eqref{eq:HI_cav_cap3}, obteniendo un hamiltoniano \textbf{cuadr\'atico} (gaussiano) cuyo operador de evoluci\'on es el operador de compresi\'on de un modo (\emph{squeezing}):
+\begin{equation}
+  \hat{S}(r) \equiv \exp\!\left[\frac{r}{2}\bigl(\hat{a}^{\dagger 2} - \hat{a}^2\bigr)\right], \qquad r \in \mathbb{R}_{\ge 0}.
+  \label{eq:squeeze_op}
+\end{equation}
+Para hallar exactamente el estado de vac\'io comprimido $\ket{\xi(r)} \equiv \hat{S}(r)\ket{0}$ en la base de Fock, derivamos primero la \textbf{transformaci\'on de Bogoliubov} de $\hat{a}$ usando el lema BCH~\eqref{eq:BCH_lemma} con $\hat{A} = \frac{1}{2}(\hat{a}^{\dagger 2} - \hat{a}^2)$:
+\begin{equation}
+  [\hat{A}, \hat{a}] = \frac{1}{2}[\hat{a}^{\dagger 2}, \hat{a}] = -\hat{a}^\dagger, \qquad
+  [\hat{A}, \hat{a}^\dagger] = -\frac{1}{2}[\hat{a}^2, \hat{a}^\dagger] = -\hat{a}.
+  \label{eq:su11_comm}
+\end{equation}
+Por inducci\'on, los conmutadores iterados alternan exactamente: $[\hat{A},\hat{a}]_{2k} = +\hat{a}$ y $[\hat{A},\hat{a}]_{2k+1} = -\hat{a}^\dagger$. Aplicando~\eqref{eq:BCH_lemma} con $\lambda = -r$ (para $\hat{S}^\dagger(r)\hat{a}\hat{S}(r) = \hat{S}(-r)\hat{a}\hat{S}(r)$):
+\begin{equation}
+  \hat{S}^\dagger(r)\hat{a}\hat{S}(r) = \hat{a}\cosh r + \hat{a}^\dagger\sinh r, \qquad
+  \hat{S}(r)\hat{a}\hat{S}^\dagger(r) = \hat{a}\cosh r - \hat{a}^\dagger\sinh r.
+  \label{eq:bogoliubov}
+\end{equation}
+Ahora aplicamos $\hat{S}(r)\hat{a}\hat{S}^\dagger(r)$ al estado $\ket{\xi(r)} = \hat{S}(r)\ket{0}$. Como $\hat{a}\ket{0} = 0$, obtenemos una ecuaci\'on de recurrencia exacta:
+\begin{equation}
+  \bigl(\hat{a}\cosh r - \hat{a}^\dagger\sinh r\bigr)\ket{\xi(r)} = \hat{S}(r)\hat{a}\ket{0} = 0.
+  \label{eq:sq_annihilator}
+\end{equation}
+Expandiendo $\ket{\xi(r)} = \sum_{n=0}^{\infty} c_n \ket{n}$ y proyectando~\eqref{eq:sq_annihilator} sobre $\bra{n-1}$ (usando $\bra{n-1}\hat{a}\ket{n} = \sqrt{n}$ y $\bra{n-1}\hat{a}^\dagger\ket{n-2} = \sqrt{n-1}$):
+\begin{itemize}[leftmargin=1.5em]
+  \item Para $n = 1$: $\sqrt{1}\,\cosh r\, c_1 = 0 \implies c_1 = 0$, y por recurrencia $c_{2k+1} = 0$ para todo $k$ (solo existen estados pares).
+  \item Para $n = 2k \ge 2$:
+  \begin{equation}
+    \sqrt{2k}\,\cosh r\, c_{2k} = \sqrt{2k-1}\,\sinh r\, c_{2k-2}
+    \implies c_{2k} = \sqrt{\frac{2k-1}{2k}}\,\tanh r\, c_{2k-2}.
+    \label{eq:sq_recurrence}
+  \end{equation}
+\end{itemize}
+Iterando~\eqref{eq:sq_recurrence} desde $c_0$ (y notando que $\frac{(2k-1)!!}{(2k)!!} = \frac{(2k)!}{2^{2k}(k!)^2}$):
+\begin{equation}
+  c_{2k} = \sqrt{\frac{(2k)!}{2^{2k}(k!)^2}}\,(\tanh r)^k\, c_0.
+  \label{eq:sq_c2k}
+\end{equation}
+Determinamos $\abs{c_0}^2$ mediante la condici\'on de normalizaci\'on $\sum_{k=0}^\infty \abs{c_{2k}}^2 = 1$ y la serie binomial exacta $(1 - x)^{-1/2} = \sum_{k=0}^\infty \frac{(2k)!}{2^{2k}(k!)^2} x^k$ con $x = \tanh^2 r < 1$:
+\begin{equation}
+  1 = \abs{c_0}^2 \sum_{k=0}^{\infty} \frac{(2k)!}{2^{2k}(k!)^2}(\tanh^2 r)^k = \frac{\abs{c_0}^2}{\sqrt{1 - \tanh^2 r}} = \abs{c_0}^2 \cosh r
+  \implies \abs{c_0}^2 = \frac{1}{\cosh r}.
+  \label{eq:sq_norm}
+\end{equation}
+Por tanto, la probabilidad exacta de encontrar $2k$ fotones en el vac\'io comprimido es $P_{\mathrm{sq}}(2k) = \frac{(2k)!}{2^{2k}(k!)^2}\frac{\tanh^{2k}r}{\cosh r}$. Evaluando para $k = 1$ (un par degenerado $\ket{2}$):
+\begin{equation}
+  P_{\mathrm{sq}}(2) = \frac{2!}{2^2 (1!)^2}\frac{\tanh^2 r}{\cosh r} = \frac{1}{2}\frac{\tanh^2 r}{\cosh r}.
+  \label{eq:Psq2_exact}
+\end{equation}
+\textbf{Maximizaci\'on exacta de $P_{\mathrm{sq}}(2)$:} Hacemos el cambio de variable $w \equiv \frac{1}{\cosh r} \in (0, 1]$, de modo que $\tanh^2 r = 1 - \frac{1}{\cosh^2 r} = 1 - w^2$. Entonces:
+\begin{equation}
+  P_{\mathrm{sq}}(2) = \frac{1}{2}\,w(1 - w^2) = \frac{1}{2}(w - w^3).
+  \label{eq:Psq2_w}
+\end{equation}
+Derivamos respecto a $w$ e igualamos a cero:
+\begin{equation}
+  \frac{\dd P_{\mathrm{sq}}(2)}{\dd w} = \frac{1}{2}(1 - 3w^2) = 0
+  \implies w_* = \frac{1}{\sqrt{3}} \iff \cosh r_* = \sqrt{3} \iff r_* = \operatorname{arccosh}\sqrt{3} \approx 1.146216.
+  \label{eq:Psq2_opt}
+\end{equation}
+Como $\dd^2 P_{\mathrm{sq}}(2)/\dd w^2 = -3w_* < 0$, es el m\'aximo global \'unico, cuyo valor exacto demuestra la \textbf{Ec.~(10) de \texttt{preprint\_trans\_am.pdf}}:
+\begin{equation}
+  P_{\mathrm{sq}}^{\max}(2) = \frac{1}{2}\cdot\frac{1}{\sqrt{3}}\left(1 - \frac{1}{3}\right) = \frac{1}{3\sqrt{3}} \approx \mathbf{0.192450} \; (\mathbf{19.25\%}).
+  \label{eq:sq_ceiling_cap5}
+\end{equation}
+\textbf{Caso an\'alogo no degenerado (vac\'io comprimido de dos modos, TMSV):} Para $\hat{S}_2(r)\ket{0,0} = \frac{1}{\cosh r}\sum_{n=0}^{\infty}(\tanh r)^n\ket{n_s, n_i}$, la probabilidad de un solo par $\ket{1_s,1_i}$ es $P_{\mathrm{TMSV}}(1,1) = \frac{\tanh^2 r}{\cosh^2 r} = w^2(1-w^2)$, cuyo m\'aximo ocurre en $w^2 = 1/2$ ($\cosh r = \sqrt{2}$) con valor exacto $P_{\mathrm{TMSV}}^{\max}(1,1) = \frac{1}{4} = \mathbf{25\%}$. El r\'egimen \texttt{TRANS-AM} con bombeo cuantizado rompe ambos techos universales ($19.25\%$ y $25\%$) porque el n\'umero de fotones del bombeo ($n_p = 1$) trunca exactamente el espacio de Fock en $\ket{2}$, prohibiendo la emisi\'on multipar $\ket{4}, \ket{6}, \dots$!
+
+% ==============================================================================
+\section{Conversi\'on determinista irreversible en cavidad abierta}
+\label{cap:cavidad}
+
+La r\'afaga unitaria $\pi/2$ del Cap\'itulo~\ref{cap:rabi} exige apagar el campo $X(t)$ exactamente en $t_{\pi/2}$ para evitar la reconversi\'on $\ket{0_p,2_0} \to \ket{1_p,0_0}$. En este cap\'itulo deducimos desde primeros principios el formalismo \emph{input--output} de Gardiner--Collett y demostramos que una cavidad acoplada a una gu\'ia de onda con $C_{\mathrm{nl}} = 1$ realiza la conversi\'on $1 \to 2$ con $100\%$ de eficiencia de forma \textbf{irreversible y en estado estacionario}, sin necesidad de apagado r\'apido de $X$.
+
+\subsection{Deducci\'on desde cero de la teor\'ia \emph{input--output} de Gardiner--Collett}
+
+Consideremos un modo de cavidad $\hat{a}$ (que representa aqu\'i tanto a $\hat{a}_p$ como a $\hat{a}_d$) acoplado a un continuo bos\'onico unidimensional (gu\'ia de onda) con operadores $\hat{b}(\omega)$ que satisfacen $[\hat{b}(\omega), \hat{b}^\dagger(\omega')] = \delta(\omega - \omega')$. El hamiltoniano total del sistema m\'as el ba\~no es:
+\begin{equation}
+  \hat{H}_{\mathrm{tot}} = \hat{H}_S + \hbar\int_{-\infty}^{\infty}\dd\omega\,\omega\,\hat{b}^\dagger(\omega)\hat{b}(\omega)
+  + \ii\hbar\int_{-\infty}^{\infty}\dd\omega\,\sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\Bigl[\hat{b}^\dagger(\omega)\hat{a} - \hat{a}^\dagger\hat{b}(\omega)\Bigr],
+  \label{eq:GC_Htot}
+\end{equation}
+donde se ha aplicado la \emph{primera aproximaci\'on de Markov} (acoplamiento plano $\sqrt{\kappa_{\mathrm{ext}}/(2\pi)}$ alrededor de la frecuencia del modo) y se ha extendido el l\'imite inferior a $-\infty$ al estar el acoplamiento centrado en la frecuencia \'optica/microondas $\omega_c \gg \kappa_{\mathrm{ext}}$.
+
+Escribimos las ecuaciones de Heisenberg $\dot{\hat{O}} = \frac{1}{\ii\hbar}[\hat{O}, \hat{H}_{\mathrm{tot}}]$ para $\hat{b}(\omega, t)$ y para un operador arbitrario $\hat{a}(t)$ de la cavidad:
+\begin{align}
+  \frac{\dd\hat{b}(\omega,t)}{\dd t} &= -\ii\omega\hat{b}(\omega,t) + \sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\,\hat{a}(t), \label{eq:GC_bdot} \\
+  \frac{\dd\hat{a}(t)}{\dd t} &= -\frac{\ii}{\hbar}[\hat{a}(t), \hat{H}_S] - \sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\int_{-\infty}^{\infty}\dd\omega\,\hat{b}(\omega,t). \label{eq:GC_adot}
+\end{align}
+La ecuaci\'on~\eqref{eq:GC_bdot} es lineal de primer orden con factor integrante $\ee^{\ii\omega t}$, por lo que se integra exactamente de dos formas equivalentes:
+\begin{enumerate}[leftmargin=1.5em]
+  \item \textbf{Hacia adelante desde el pasado remoto $t_0 < t$} (en funci\'on del campo entrante):
+  \begin{equation}
+    \hat{b}(\omega,t) = \ee^{-\ii\omega(t-t_0)}\hat{b}(\omega,t_0) + \sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\int_{t_0}^{t}\dd t'\,\ee^{-\ii\omega(t-t')}\hat{a}(t').
+    \label{eq:GC_b_fwd}
+  \end{equation}
+  \item \textbf{Hacia atr\'as desde el futuro remoto $t_1 > t$} (en funci\'on del campo saliente):
+  \begin{equation}
+    \hat{b}(\omega,t) = \ee^{-\ii\omega(t-t_1)}\hat{b}(\omega,t_1) - \sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\int_{t}^{t_1}\dd t'\,\ee^{-\ii\omega(t-t')}\hat{a}(t').
+    \label{eq:GC_b_bwd}
+  \end{equation}
+\end{enumerate}
+Definimos los campos temporales de entrada (\emph{input}) y salida (\emph{output}) en el plano de la cavidad:
+\begin{equation}
+  \hat{a}_{\mathrm{in}}(t) \equiv \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\dd\omega\,\ee^{-\ii\omega(t-t_0)}\hat{b}(\omega,t_0), \qquad
+  \hat{a}_{\mathrm{out}}(t) \equiv \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\dd\omega\,\ee^{-\ii\omega(t-t_1)}\hat{b}(\omega,t_1).
+  \label{eq:ain_aout_def}
+\end{equation}
+Integremos~\eqref{eq:GC_b_fwd} y~\eqref{eq:GC_b_bwd} sobre $\omega \in (-\infty,\infty)$ usando $\int_{-\infty}^{\infty}\ee^{-\ii\omega(t-t')}\dd\omega = 2\pi\delta(t-t')$ y la convenci\'on sim\'etrica de integral en el borde $\int_{t_0}^{t}\delta(t-t')f(t')\,\dd t' = \int_{t}^{t_1}\delta(t-t')f(t')\,\dd t' = \frac{1}{2}f(t)$:
+\begin{align}
+  \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\dd\omega\,\hat{b}(\omega,t) &= \hat{a}_{\mathrm{in}}(t) + \frac{\sqrt{\kappa_{\mathrm{ext}}}}{2}\,\hat{a}(t), \label{eq:GC_int_fwd} \\
+  \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\dd\omega\,\hat{b}(\omega,t) &= \hat{a}_{\mathrm{out}}(t) - \frac{\sqrt{\kappa_{\mathrm{ext}}}}{2}\,\hat{a}(t). \label{eq:GC_int_bwd}
+\end{align}
+Restando~\eqref{eq:GC_int_fwd} de~\eqref{eq:GC_int_bwd} y sustituyendo~\eqref{eq:GC_int_fwd} en~\eqref{eq:GC_adot} (incluyendo tambi\'en un puerto interno de p\'erdidas $\kappa_{\mathrm{int}}$ con entrada en vac\'io $\hat{f}_{\mathrm{in}}$ y tasa total $\kappa \equiv \kappa_{\mathrm{ext}} + \kappa_{\mathrm{int}}$), obtenemos las dos ecuaciones fundamentales de Gardiner--Collett:
+\begin{align}
+  \frac{\dd\hat{a}(t)}{\dd t} &= -\frac{\ii}{\hbar}[\hat{a}(t), \hat{H}_S] - \frac{\kappa}{2}\hat{a}(t) - \sqrt{\kappa_{\mathrm{ext}}}\,\hat{a}_{\mathrm{in}}(t) - \sqrt{\kappa_{\mathrm{int}}}\,\hat{f}_{\mathrm{in}}(t), \label{eq:GC_langevin} \\
+  \hat{a}_{\mathrm{out}}(t) &= \hat{a}_{\mathrm{in}}(t) + \sqrt{\kappa_{\mathrm{ext}}}\,\hat{a}(t). \label{eq:GC_boundary}
+\end{align}
+Note la consistencia de signos: para una cavidad vac\'ia en resonancia ($\hat{H}_S = 0$, $\kappa_{\mathrm{int}} = 0$, $\dot{\hat{a}} = 0$), \eqref{eq:GC_langevin} da $\hat{a} = -\frac{2}{\sqrt{\kappa_{\mathrm{ext}}}}\hat{a}_{\mathrm{in}}$, y~\eqref{eq:GC_boundary} da $\hat{a}_{\mathrm{out}} = \hat{a}_{\mathrm{in}} - 2\hat{a}_{\mathrm{in}} = -\hat{a}_{\mathrm{in}}$, reproduciendo el desfase exacto de $\pi$ en reflexi\'on sobre-acoplada ($\abs{r} = 1$).
+
+\subsection{Dispersi\'on exacta de un fot\'on incidente y autoenerg\'ia \texorpdfstring{$\Sigma_{\mathrm{tot}}(\delta_p)$}{Sigma\_tot(delta\_p)}}
+
+Consideremos un \'unico fot\'on incidente en el modo de bombeo con desinton\'ia $\delta_p = \omega_{\mathrm{in}} - \omega_p$ respecto a la resonancia de la cavidad, entrando en el puerto externo ($\kappa_{p,\mathrm{ext}}$) mientras los puertos de los modos hijos $d$ (y los puertos internos de p\'erdida) se encuentran en vac\'io. En el formalismo de hamiltoniano efectivo no herm\'itico equivalente a~\eqref{eq:GC_langevin} (v\'alido exactamente en el sector de una excitaci\'on entrante porque el bombeo $\hat{a}_p$ y los hijos $\hat{a}_m$ nunca se repueblan desde un puerto de ruido t\'ermico en vac\'io):
+\begin{equation}
+  \hat{H}_{\mathrm{eff}} = \hat{H}_{I,\mathrm{cav}} - \ii\hbar\frac{\kappa_p}{2}\hat{a}_p^\dagger\hat{a}_p - \ii\hbar\frac{\kappa_d}{2}\left(\hat{a}_0^\dagger\hat{a}_0 + \sum_{m=1}^{M}\bigl(\hat{a}_{+m}^\dagger\hat{a}_{+m} + \hat{a}_{-m}^\dagger\hat{a}_{-m}\bigr)\right).
+  \label{eq:Heff_nonherm}
+\end{equation}
+
+\textbf{Por qu\'e el estado de dos fotones $\ket{0_p, 2_0}$ decae a tasa $\kappa_d$ y NO $\kappa_d/2$:}
+Apliquemos directamente el operador de decaimiento de~\eqref{eq:Heff_nonherm} sobre cada estado de la base $\mathcal{B}_1$ de~\eqref{eq:basis_np1}:
+\begin{align}
+  -\ii\hbar\frac{\kappa_p}{2}\hat{a}_p^\dagger\hat{a}_p \ket{1_p,\mathrm{vac}} &= -\ii\hbar\frac{\kappa_p}{2}\ket{1_p,\mathrm{vac}}, \label{eq:decay_1p} \\
+  -\ii\hbar\frac{\kappa_d}{2}\hat{a}_0^\dagger\hat{a}_0 \ket{0_p, 2_0} &= -\ii\hbar\frac{\kappa_d}{2}(2)\ket{0_p, 2_0} = -\ii\hbar\,\kappa_d\,\ket{0_p, 2_0}, \label{eq:decay_20} \\
+  -\ii\hbar\frac{\kappa_d}{2}\bigl(\hat{a}_{+m}^\dagger\hat{a}_{+m} + \hat{a}_{-m}^\dagger\hat{a}_{-m}\bigr)\ket{0_p, 1_{+m}, 1_{-m}} &= -\ii\hbar\frac{\kappa_d}{2}(1+1)\ket{0_p, 1_{+m}, 1_{-m}} = -\ii\hbar\,\kappa_d\,\ket{0_p, 1_{+m}, 1_{-m}}. \label{eq:decay_1m1m}
+\end{align}
+F\'isicamente, cualquiera de los dos fotones hijos puede escapar de la cavidad con tasa $\kappa_d$, de modo que la amplitud del estado de dos fotones intracavidad decae con tasa $\kappa_d$ (y su poblaci\'on $\abs{c_0}^2$ decae con tasa $2\kappa_d$).
+
+Con un fot\'on monocrom\'atico entrante de amplitud espectral $s_{\mathrm{in}}(\delta_p)$ (dependencia temporal $\ee^{-\ii\delta_p t}$ en el marco rotante de $\omega_p$), las ecuaciones de movimiento acopladas para las amplitudes $c_p, c_0, c_m$ son:
+\begin{align}
+  -\ii\delta_p c_p &= -\frac{\kappa_p}{2} c_p - \ii\sqrt{2}\,g_0 c_0 - \ii\sum_{m=1}^{M} g_m c_m - \sqrt{\kappa_{p,\mathrm{ext}}}\,s_{\mathrm{in}}, \label{eq:scat_cp} \\
+  -\ii\delta_p c_0 &= -\kappa_d c_0 - \ii\sqrt{2}\,g_0 c_p, \label{eq:scat_c0} \\
+  -\ii\delta_p c_m &= -(\kappa_d + \ii\Delta_m) c_m - \ii g_m c_p \qquad (m = 1,\dots,M). \label{eq:scat_cm}
+\end{align}
+Despejamos algebraicamente $c_0$ y $c_m$ de~\eqref{eq:scat_c0} y~\eqref{eq:scat_cm}:
+\begin{equation}
+  c_0 = \frac{-\ii\sqrt{2}\,g_0}{\kappa_d - \ii\delta_p}\,c_p, \qquad
+  c_m = \frac{-\ii g_m}{\kappa_d - \ii(\delta_p - \Delta_m)}\,c_p.
+  \label{eq:c0_cm_solved}
+\end{equation}
+Sustituimos~\eqref{eq:c0_cm_solved} en~\eqref{eq:scat_cp} (notando que $(-\ii)(-\ii) = -1$, por lo que $-\ii\sqrt{2}g_0 c_0 = -\frac{2g_0^2}{\kappa_d - \ii\delta_p}c_p$):
+\begin{equation}
+  \left[\frac{\kappa_p}{2} - \ii\delta_p + \underbrace{\frac{2g_0^2}{\kappa_d - \ii\delta_p} + \sum_{m=1}^{M}\frac{g_m^2}{\kappa_d - \ii(\delta_p - m^2 D_2)}}_{\Sigma_{\mathrm{tot}}(\delta_p)}\right] c_p = -\sqrt{\kappa_{p,\mathrm{ext}}}\,s_{\mathrm{in}}.
+  \label{eq:cp_self_energy}
+\end{equation}
+Esto demuestra exactamente la \textbf{autoenerg\'ia no lineal $\Sigma_{\mathrm{tot}}(\delta_p)$ (Ec.~(11) de \texttt{preprint\_trans\_am.pdf})}:
+\begin{equation}
+  \Sigma_{\mathrm{tot}}(\delta_p) = \frac{2g_0^2}{\kappa_d - \ii\delta_p} + \sum_{m=1}^{M}\frac{g_m^2}{\kappa_d - \ii(\delta_p - m^2 D_2)}.
+  \label{eq:self_energy_cap6}
+\end{equation}
+Aplicando la relaci\'on de contorno de Gardiner--Collett~\eqref{eq:GC_boundary}, $s_{\mathrm{out}} = s_{\mathrm{in}} + \sqrt{\kappa_{p,\mathrm{ext}}}\,c_p$, obtenemos el coeficiente exacto de reflexi\'on el\'astica del fot\'on incidente sin convertir:
+\begin{equation}
+  r_p(\delta_p) \equiv \frac{s_{\mathrm{out}}(\delta_p)}{s_{\mathrm{in}}(\delta_p)} = 1 - \frac{\kappa_{p,\mathrm{ext}}}{\frac{\kappa_p}{2} - \ii\delta_p + \Sigma_{\mathrm{tot}}(\delta_p)}.
+  \label{eq:rp_general}
+\end{equation}
+
+\subsection{Adaptaci\'on de impedancia cu\'antica (\texorpdfstring{$C_{\mathrm{nl}} = 1$}{Cnl = 1}), robustez y p\'erdidas internas}
+
+Evaluemos~\eqref{eq:rp_general} en resonancia exacta ($\delta_p = 0$) y en el r\'egimen monomodo ($\Sigma_{\mathrm{tot}}(0) = \Sigma_0(0) = 2g_0^2/\kappa_d$). Definimos la \textbf{cooperatividad no lineal adimensional}:
+\begin{equation}
+  C_{\mathrm{nl}} \equiv \frac{4 g_0^2}{\kappa_p \kappa_d} \implies \Sigma_0(0) = \frac{2 g_0^2}{\kappa_d} = \frac{\kappa_p}{2}\,C_{\mathrm{nl}}.
+  \label{eq:Cnl_def}
+\end{equation}
+En el caso ideal sin p\'erdidas internas ($\kappa_{p,\mathrm{ext}} = \kappa_p$, $\kappa_{d,\mathrm{ext}} = \kappa_d$), sustituimos~\eqref{eq:Cnl_def} en~\eqref{eq:rp_general}:
+\begin{equation}
+  r_p(0) = 1 - \frac{\kappa_p}{\frac{\kappa_p}{2} + \frac{\kappa_p}{2}C_{\mathrm{nl}}} = 1 - \frac{2}{1 + C_{\mathrm{nl}}} = \frac{C_{\mathrm{nl}} - 1}{C_{\mathrm{nl}} + 1}.
+  \label{eq:rp_res}
+\end{equation}
+Por conservaci\'on unitaria del flujo fot\'onico en la gu\'ia sin p\'erdidas, toda la probabilidad no reflejada el\'asticamente se convierte en un par de fotones hijos salientes $\ket{2_{\mathrm{out}}}$:
+\begin{equation}
+  \eta_{1\to 2}(0) = 1 - \abs{r_p(0)}^2 = 1 - \left(\frac{C_{\mathrm{nl}} - 1}{C_{\mathrm{nl}} + 1}\right)^2
+  = \frac{(C_{\mathrm{nl}}+1)^2 - (C_{\mathrm{nl}}-1)^2}{(C_{\mathrm{nl}}+1)^2}
+  = \frac{4 C_{\mathrm{nl}}}{(1 + C_{\mathrm{nl}})^2},
+  \label{eq:eta_res}
+\end{equation}
+demostrando exactamente la \textbf{Ec.~(12) de \texttt{preprint\_trans\_am.pdf}}.
+
+\textbf{Robustez cuadr\'atica alrededor de $C_{\mathrm{nl}} = 1$:} Escribiendo $C_{\mathrm{nl}} = 1 + \epsilon$ ($\abs{\epsilon} \ll 1$):
+\begin{equation}
+  \eta_{1\to 2}(1+\epsilon) = \frac{4(1+\epsilon)}{(2+\epsilon)^2} = \frac{4+4\epsilon}{4+4\epsilon+\epsilon^2}
+  = 1 - \frac{\epsilon^2}{4 + 4\epsilon + \epsilon^2} = 1 - \frac{1}{4}\epsilon^2 + \mathcal{O}(\epsilon^3).
+  \label{eq:Cnl_robust}
+\end{equation}
+No existe correcci\'on lineal en $\epsilon$: incluso un error del $\pm 20\%$ en $C_{\mathrm{nl}}$ ($C_{\mathrm{nl}} = 0.8$ o $1.25$) mantiene $\eta_{1\to 2} = \mathbf{98.77\%}$!
+
+\textbf{Derivaci\'on exacta con p\'erdidas internas ($\kappa_{p,\mathrm{int}} > 0$, $\kappa_{d,\mathrm{int}} > 0$):}
+El flujo total de fotones de bombeo que entra a la cavidad y es convertido en pares intracavidad (no reflejado ni perdido como fot\'on $p$ en el puerto interno) se calcula directamente por balance de flujos desde~\eqref{eq:cp_self_energy} y~\eqref{eq:c0_cm_solved}:
+\begin{equation}
+  \abs{c_p(0)}^2 = \frac{\kappa_{p,\mathrm{ext}}}{\left[\frac{\kappa_p}{2}(1+C_{\mathrm{nl}})\right]^2}\abs{s_{\mathrm{in}}}^2, \qquad
+  \abs{c_0(0)}^2 = \frac{2g_0^2}{\kappa_d^2}\abs{c_p(0)}^2.
+  \label{eq:cp_c0_loss}
+\end{equation}
+La tasa a la que los pares intracavidad decaen (en total, entre puerto externo e interno) es $2\kappa_d\abs{c_0(0)}^2$ fotones hijos por segundo, lo que equivale a $\kappa_d\abs{c_0(0)}^2$ \emph{pares} por segundo:
+\begin{equation}
+  \frac{\kappa_d\abs{c_0(0)}^2}{\abs{s_{\mathrm{in}}}^2}
+  = \frac{2g_0^2}{\kappa_d}\cdot\frac{4\kappa_{p,\mathrm{ext}}}{\kappa_p^2(1+C_{\mathrm{nl}})^2}
+  = \frac{\kappa_{p,\mathrm{ext}}}{\kappa_p}\cdot\frac{4 C_{\mathrm{nl}}}{(1+C_{\mathrm{nl}})^2}.
+  \label{eq:pair_gen_loss}
+\end{equation}
+Para que \emph{ambos} fotones del par salgan por la gu\'ia de onda \'util (puerto externo $\kappa_{d,\mathrm{ext}}$) en lugar de absorberse internamente ($\kappa_{d,\mathrm{int}}$), cada uno de los dos fotones independientes tiene probabilidad de extracci\'on $\kappa_{d,\mathrm{ext}}/\kappa_d$. Por lo tanto, la probabilidad de detectar un par intacto en la salida es:
+\begin{equation}
+  \eta_{1\to 2}^{\mathrm{loss}}(0) = \left(\frac{\kappa_{p,\mathrm{ext}}}{\kappa_p}\right)\left(\frac{\kappa_{d,\mathrm{ext}}}{\kappa_d}\right)^2 \frac{4 C_{\mathrm{nl}}}{(1 + C_{\mathrm{nl}})^2}.
+  \label{eq:eta_loss_exact}
+\end{equation}
+Este resultado fundamenta directamente la ecuaci\'on de dise\~no de p\'erdidas internas \textup{(E6)} y muestra que las p\'erdidas en la frecuencia hija ($d$) penalizan al cuadrado.
+
+\subsection{Cota cerrada de pureza degenerada en cavidad multimodal: \texorpdfstring{$\mathcal{L}(\rho) < \pi^4/(180\rho^2)$}{L(rho) < pi4/(180 rho2)}}
+
+Incluyendo ahora los $M$ pares no degenerados en~\eqref{eq:self_energy_cap6} en resonancia ($\delta_p = 0$), descomponemos la parte real de la autoenerg\'ia en contribuciones por canal (ya que la tasa de generaci\'on de pares en el canal $k$ es $2\RePart[\Sigma_k(0)]\abs{c_p(0)}^2$):
+\begin{align}
+  \Gamma_0 &\propto \RePart\bigl[\Sigma_0(0)\bigr] = \frac{2 g_0^2}{\kappa_d}, \label{eq:Gamma0} \\
+  \Gamma_m &\propto \RePart\bigl[\Sigma_m(0)\bigr] = \RePart\!\left[\frac{g_m^2}{\kappa_d + \ii m^2 D_2}\right] = \frac{g_m^2 \kappa_d}{\kappa_d^2 + m^4 D_2^2} = \frac{g_m^2}{\kappa_d(1 + m^4 \rho^2)}, \label{eq:Gammam}
+\end{align}
+donde $\rho \equiv \abs{D_2}/\kappa_d$. La raz\'on total de fuga no degenerada a degenerada $\mathcal{L}(\rho) \equiv (\sum_{m=1}^{\infty}\Gamma_m)/\Gamma_0$ es por tanto:
+\begin{equation}
+  \mathcal{L}(\rho) = \frac{1}{2}\sum_{m=1}^{\infty} \frac{(g_m/g_0)^2}{1 + m^4 \rho^2}.
+  \label{eq:L_rho_general}
+\end{equation}
+Como $1 + m^4\rho^2 > m^4\rho^2$ para todo $m \ge 1$ y $\rho > 0$, obtenemos de inmediato la cota superior estricta usando $\zeta(4) = \pi^4/90$ demostrada en~\eqref{eq:zeta4_proved}:
+\begin{align}
+  \text{Benchmark } (g_m = g_0):\quad &\mathcal{L}(\rho) = \frac{1}{2}\sum_{m=1}^{\infty}\frac{1}{1 + m^4\rho^2} < \frac{\zeta(4)}{2\rho^2} = \frac{\pi^4}{180\,\rho^2} \approx \frac{0.54116}{\rho^2}, \label{eq:zeta4_bound_cap6} \\
+  \text{Tipo-0 uniforme } (g_m = 2g_0):\quad &\mathcal{L}_{\mathrm{Tipo\text{-}0}}(\rho) = 2\sum_{m=1}^{\infty}\frac{1}{1 + m^4\rho^2} < \frac{2\zeta(4)}{\rho^2} = \frac{\pi^4}{45\,\rho^2} \approx \frac{2.16465}{\rho^2}. \label{eq:zeta4_bound_type0}
+\end{align}
+La Ec.~\eqref{eq:zeta4_bound_cap6} demuestra exactamente la \textbf{Ec.~(8) de \texttt{preprint\_trans\_am.pdf}}. La pureza de ramificaci\'on degenerada $\mathcal{P}_{\mathrm{deg}} = [1 + \mathcal{L}(\rho)]^{-1}$ satisface $\mathcal{P}_{\mathrm{deg}} = 99.47\%$ ($\rho = 10$) y $99.87\%$ ($\rho = 20$) en el benchmark $g_m = g_0$ (y $97.90\%$ en $\rho=10$, $99.46\%$ en $\rho=20$ incluso en el l\'imite m\'as exigente de solapamiento Tipo-0 uniforme $g_m = 2g_0$).
+
+\subsection{Prueba rigurosa de causalidad anal\'itica (\texorpdfstring{$\ImPart\delta_p < 0$}{Im(delta\_p) < 0})}
+
+Para que la respuesta del sistema sea estrictamente causal (el fot\'on saliente no puede preceder al entrante), todos los polos del coeficiente de reflexi\'on $r_p(\delta_p)$ en~\eqref{eq:rp_general} deben residir en el semiplano complejo inferior $\ImPart(\delta_p) < 0$ (bajo la convenci\'on $\ee^{-\ii\delta_p t}$, un polo en $\delta_p = \Omega - \ii\gamma$ decae como $\ee^{-\gamma t}$ para $t > 0$ con $\gamma > 0$). En el r\'egimen monomodo, los polos son las ra\'ices de:
+\begin{equation}
+  \frac{\kappa_p}{2} - \ii\delta_p + \frac{2g_0^2}{\kappa_d - \ii\delta_p} = 0.
+  \label{eq:poles_eq}
+\end{equation}
+Introduciendo la variable de Laplace $s \equiv -\ii\delta_p$ (de modo que $\RePart(s) = \ImPart(\delta_p)$), multiplicamos~\eqref{eq:poles_eq} por $(s + \kappa_d)$:
+\begin{equation}
+  P(s) \equiv s^2 + \left(\frac{\kappa_p}{2} + \kappa_d\right)s + \left(\frac{\kappa_p\kappa_d}{2} + 2g_0^2\right) = 0.
+  \label{eq:char_poly_causal}
+\end{equation}
+Las dos ra\'ices son $s_\pm = -\frac{1}{2}\bigl(\frac{\kappa_p}{2}+\kappa_d\bigr) \pm \sqrt{\frac{1}{4}\bigl(\frac{\kappa_p}{2}-\kappa_d\bigr)^2 - 2g_0^2}$. Como $a_1 \equiv \frac{\kappa_p}{2}+\kappa_d > 0$ y $a_0 \equiv \frac{\kappa_p\kappa_d}{2}+2g_0^2 > 0$ para cualesquiera $\kappa_p,\kappa_d > 0$ y $g_0 \in \mathbb{R}$, el criterio de Routh--Hurwitz (o la inspecci\'on directa de $s_\pm$: tanto si el discriminante es negativo como si es positivo, $\sqrt{\frac{1}{4}(\frac{\kappa_p}{2}-\kappa_d)^2 - 2g_0^2} < \frac{1}{2}(\frac{\kappa_p}{2}+\kappa_d)$) garantiza:
+\begin{equation}
+  \ImPart(\delta_{p,\pm}) = \RePart(s_\pm) < 0 \quad \forall\,\kappa_p > 0,\;\kappa_d > 0,\;g_0 \in \mathbb{R}. \quad \blacksquare
+  \label{eq:causal_proved}
+\end{equation}
+Incluso con $M$ modos no degenerados, la funci\'on $Z(s) \equiv s + \frac{\kappa_p}{2} + \Sigma_{\mathrm{tot}}(\ii s)$ es una \emph{funci\'on real positiva} ($\RePart Z(s) > 0$ siempre que $\RePart s \ge 0$), por lo que $Z(s) = 0$ no puede tener ninguna ra\'iz en el semiplano derecho $\RePart s \ge 0$. La causalidad es absolutamente incondicional.
+
+\subsection{Ecuaci\'on maestra de Lindblad: resoluci\'on de la aparente paradoja \texorpdfstring{$40\%$ vs.\ $100\%$}{40\% vs. 100\%}}
+
+¿Qu\'e ocurre si, en lugar de inyectar un fot\'on desde la gu\'ia externa, \emph{inicializamos} el fot\'on $\ket{1_p, 0_0}$ ya dentro de la cavidad en $t = 0$ y lo dejamos decaer libremente? La matriz densidad $\hat{\rho}(t)$ obedece la ecuaci\'on maestra de Gorini--Kossakowski--Sudarshan--Lindblad:
+\begin{equation}
+  \frac{\dd\hat{\rho}}{\dd t} = -\frac{\ii}{\hbar}[\hat{H}_{I,\mathrm{cav}}, \hat{\rho}] + \kappa_p\,\mathcal{D}[\hat{a}_p]\hat{\rho} + \kappa_d\,\mathcal{D}[\hat{a}_0]\hat{\rho},
+  \qquad \mathcal{D}[\hat{L}]\hat{\rho} \equiv \hat{L}\hat{\rho}\hat{L}^\dagger - \frac{1}{2}\{\hat{L}^\dagger\hat{L}, \hat{\rho}\}.
+  \label{eq:lindblad_eq}
+\end{equation}
+En el subespacio cerrado de la condici\'on inicial $\hat{\rho}(0) = \ket{1_p,0_0}\bra{1_p,0_0}$, la evoluci\'on coherente sin salto cu\'antico est\'a gobernada exactamente por $\hat{H}_{\mathrm{eff}}$~\eqref{eq:Heff_nonherm}. Proyectando $\ii\hbar\dot{\ket{\psi_{\mathrm{ns}}}} = \hat{H}_{\mathrm{eff}}\ket{\psi_{\mathrm{ns}}}$ con $\ket{\psi_{\mathrm{ns}}(t)} = c_p(t)\ket{1_p,0_0} + c_0(t)\ket{0_p,2_0}$, $c_p(0) = 1$, $c_0(0) = 0$:
+\begin{equation}
+  \dot{c}_p = -\frac{\kappa_p}{2} c_p - \ii\sqrt{2}\,g_0 c_0, \qquad
+  \dot{c}_0 = -\kappa_d c_0 - \ii\sqrt{2}\,g_0 c_p.
+  \label{eq:ns_odes}
+\end{equation}
+La probabilidad total de que el sistema emita un par por el canal $d$ es el flujo integrado de salto desde $\ket{0_p,2_0}$:
+\begin{equation}
+  P_{\mathrm{par,int}} = \int_0^\infty 2\kappa_d \abs{c_0(t)}^2\,\dd t, \qquad
+  P_{p,\mathrm{int}} = \int_0^\infty \kappa_p \abs{c_p(t)}^2\,\dd t, \qquad P_{\mathrm{par,int}} + P_{p,\mathrm{int}} = 1.
+  \label{eq:int_fluxes}
+\end{equation}
+Evaluamos~\eqref{eq:int_fluxes} \textbf{de forma algebraica cerrada sin siquiera resolver las exponenciales}: definimos las tres integrales reales $I_{pp} \equiv \int_0^\infty \abs{c_p}^2\dd t$, $I_{00} \equiv \int_0^\infty \abs{c_0}^2\dd t$ y $J \equiv \int_0^\infty \ImPart(c_p^* c_0)\,\dd t$. Usando~\eqref{eq:ns_odes} y que $c_p(\infty) = c_0(\infty) = 0$:
+\begin{align}
+  -1 &= \int_0^\infty \frac{\dd}{\dd t}\abs{c_p}^2\dd t = -\kappa_p I_{pp} + 2\sqrt{2}\,g_0 J, \label{eq:lyap1} \\
+  0 &= \int_0^\infty \frac{\dd}{\dd t}\abs{c_0}^2\dd t = -2\kappa_d I_{00} - 2\sqrt{2}\,g_0 J, \label{eq:lyap2} \\
+  0 &= \int_0^\infty \frac{\dd}{\dd t}\ImPart(c_p^* c_0)\,\dd t = -\left(\frac{\kappa_p}{2}+\kappa_d\right)J + \sqrt{2}\,g_0(I_{00} - I_{pp}). \label{eq:lyap3}
+\end{align}
+De~\eqref{eq:lyap2} despejamos $J = -\frac{\kappa_d}{\sqrt{2}g_0}I_{00}$. Sustituyendo en~\eqref{eq:lyap1} resulta $\kappa_p I_{pp} + 2\kappa_d I_{00} = 1$, luego $I_{pp} = \frac{1 - 2\kappa_d I_{00}}{\kappa_p}$. Sustituyendo ambos en~\eqref{eq:lyap3}:
+\begin{equation}
+  \left(\frac{\kappa_p}{2} + \kappa_d\right)\frac{\kappa_d}{\sqrt{2}g_0}I_{00} + \sqrt{2}\,g_0\left(I_{00} - \frac{1 - 2\kappa_d I_{00}}{\kappa_p}\right) = 0.
+  \label{eq:lyap_solve}
+\end{equation}
+Multiplicando~\eqref{eq:lyap_solve} por $\sqrt{2}\,g_0\kappa_p$ y despejando $P_{\mathrm{par,int}} = 2\kappa_d I_{00}$ (verificado exactamente en \texttt{SymPy}):
+\begin{equation}
+  P_{\mathrm{par,int}} = 2\kappa_d I_{00} = \frac{8 g_0^2 \kappa_d}{\bigl(4g_0^2 + \kappa_p\kappa_d\bigr)\bigl(2\kappa_d + \kappa_p\bigr)}
+  \;\xrightarrow{\;C_{\mathrm{nl}}=1\;(4g_0^2=\kappa_p\kappa_d)\;}\;
+  \frac{\kappa_d}{\kappa_p + 2\kappa_d}.
+  \label{eq:P_pair_int_exact}
+\end{equation}
+
+\begin{resultbox}{Resoluci\'on f\'isica de la paradoja: por qu\'e $40\%$ interno convive con $100\%$ externo}
+  Para los par\'ametros de auditor\'ia de Suite~4 ($\kappa_p = 1$, $\kappa_d = 2$, $g_0 = 1/\sqrt{2} \implies C_{\mathrm{nl}} = 1$), la Ec.~\eqref{eq:P_pair_int_exact} predice exactamente:
+  \begin{equation*}
+    P_{\mathrm{par,int}} = \frac{2}{1 + 2(2)} = \frac{2}{5} = \mathbf{0.400000}\;(\mathbf{40\%}), \qquad
+    P_{p,\mathrm{int}} = \frac{3}{5} = \mathbf{0.600000}\;(\mathbf{60\%}),
+  \end{equation*}
+  en acuerdo exacto con la integraci\'on num\'erica de Lindblad ($F_{2d} = 0.40000$, $F_p = 0.60000$). ¿Por qu\'e entonces un fot\'on \textbf{entrante desde la gu\'ia de onda} se convierte al $\mathbf{100\%}$ con exactamente los mismos par\'ametros? Porque en el experimento de dispersi\'on externa~\eqref{eq:GC_boundary}, el campo que intenta escapar por el puerto $p$ ($\sqrt{\kappa_p}\,c_p$) \textbf{interfiere destructivamente} con el campo reflejado directamente en el acoplador ($s_{\mathrm{in}}$) hasta anularse exactamente ($r_p(0) = 0$ en $C_{\mathrm{nl}} = 1$). Un fot\'on ya creado dentro de la cavidad no tiene onda incidente externa con la cual interferir destructivamente, por lo que escapa libremente con probabilidad $60\%$!
+\end{resultbox}

@@ -1,0 +1,201 @@
+% ==============================================================================
+% MODULO 7: CAVIDAD ABIERTA, TEORIA INPUT-OUTPUT, C_NL=1 Y LINDBLAD
+% ==============================================================================
+\section{Cavidad abierta: Gardiner--Collett, \texorpdfstring{$C_{\mathrm{nl}}=1$}{Cnl=1} y paradoja de Lindblad}
+
+\begin{frame}{7.1 F\'isica de sistemas abiertos: modelo sistema--ba\~no de Gardiner--Collett}
+  \framesubtitle{C\'omo eliminar la reconversi\'on $2\to 1$ de forma irreversible}
+  Para evitar que el par $\ket{0_p,2_0}$ vuelva a convertirse en $\ket{1_p,0_0}$, conectamos la cavidad a una \textbf{gu\'ia de onda externa} (un continuo de modos $\hat{b}(\omega)$ con $[\hat{b}(\omega),\hat{b}^\dagger(\omega')] = \delta(\omega-\omega')$) que extrae los fotones apenas se crean:
+  \begin{equation*}
+    \hat{H}_{\mathrm{tot}} = \hat{H}_S + \hbar\int_{-\infty}^{\infty}\dd\omega\,\omega\,\hat{b}^\dagger(\omega)\hat{b}(\omega)
+    + \ii\hbar\int_{-\infty}^{\infty}\dd\omega\,\sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\Bigl[\hat{b}^\dagger(\omega)\hat{a} - \hat{a}^\dagger\hat{b}(\omega)\Bigr].
+  \end{equation*}
+  \textbf{Ecuaciones de Heisenberg} ($\dot{\hat{O}} = \frac{1}{\ii\hbar}[\hat{O},\hat{H}_{\mathrm{tot}}]$):
+  \begin{align*}
+    \frac{\dd\hat{b}(\omega,t)}{\dd t} &= -\ii\omega\hat{b}(\omega,t) + \sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\,\hat{a}(t), \\
+    \frac{\dd\hat{a}(t)}{\dd t} &= -\frac{\ii}{\hbar}[\hat{a}(t),\hat{H}_S] - \sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\int_{-\infty}^{\infty}\dd\omega\,\hat{b}(\omega,t).
+  \end{align*}
+  \begin{fisicabox}{Primera aproximaci\'on de Markov}
+    \footnotesize Suponemos que la constante de acoplamiento $\sqrt{\kappa_{\mathrm{ext}}/(2\pi)}$ no var\'ia con $\omega$ en el ancho de banda estrecho de la cavidad ($\kappa_{\mathrm{ext}} \ll \omega_c$). Eso significa que la gu\'ia «no tiene memoria»: el fot\'on que sale nunca regresa.
+  \end{fisicabox}
+\end{frame}
+
+\begin{frame}{7.2 Integraci\'on hacia adelante y atr\'as: de d\'onde sale el factor $\frac{1}{2}$}
+  \framesubtitle{Derivaci\'on exacta de la ecuaci\'on de Langevin y la relaci\'on de contorno}
+  Multiplicando la ecuaci\'on de $\hat{b}(\omega,t)$ por el factor integrante $\ee^{\ii\omega t}$, la integramos de dos formas exactas:
+  \begin{align*}
+    \text{Desde } t_0 < t:\quad \hat{b}(\omega,t) &= \ee^{-\ii\omega(t-t_0)}\hat{b}(\omega,t_0) + \sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\int_{t_0}^{t}\dd t'\,\ee^{-\ii\omega(t-t')}\hat{a}(t'), \\
+    \text{Desde } t_1 > t:\quad \hat{b}(\omega,t) &= \ee^{-\ii\omega(t-t_1)}\hat{b}(\omega,t_1) - \sqrt{\frac{\kappa_{\mathrm{ext}}}{2\pi}}\int_{t}^{t_1}\dd t'\,\ee^{-\ii\omega(t-t')}\hat{a}(t').
+  \end{align*}
+  Integramos sobre $\omega \in (-\infty,\infty)$ usando $\int_{-\infty}^{\infty}\ee^{-\ii\omega(t-t')}\dd\omega = 2\pi\delta(t-t')$. Como $t$ est\'a justo en el \textbf{extremo} del intervalo de integraci\'on, la funci\'on delta aporta exactamente \textbf{la mitad} ($\int_{t_0}^t \delta(t-t')f(t')\dd t' = \frac{1}{2}f(t)$):
+  \begin{equation*}
+    \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\hat{b}(\omega,t)\,\dd\omega
+    = \hat{a}_{\mathrm{in}}(t) + \frac{\sqrt{\kappa_{\mathrm{ext}}}}{2}\hat{a}(t)
+    = \hat{a}_{\mathrm{out}}(t) - \frac{\sqrt{\kappa_{\mathrm{ext}}}}{2}\hat{a}(t).
+  \end{equation*}
+  \begin{formulabox}{Las dos leyes fundamentales de Gardiner--Collett ($\kappa = \kappa_{\mathrm{ext}} + \kappa_{\mathrm{int}}$)}
+    \vspace{-0.2cm}
+    \begin{align*}
+      \frac{\dd\hat{a}}{\dd t} &= -\frac{\ii}{\hbar}[\hat{a},\hat{H}_S] - \frac{\kappa}{2}\hat{a} - \sqrt{\kappa_{\mathrm{ext}}}\,\hat{a}_{\mathrm{in}} - \sqrt{\kappa_{\mathrm{int}}}\,\hat{f}_{\mathrm{in}}, \\
+      \hat{a}_{\mathrm{out}}(t) &= \hat{a}_{\mathrm{in}}(t) + \sqrt{\kappa_{\mathrm{ext}}}\,\hat{a}(t).
+    \end{align*}
+  \end{formulabox}
+\end{frame}
+
+\begin{frame}{7.3 Hamiltoniano efectivo no herm\'itico: ¿por qu\'e $\ket{0_p,2_0}$ decae a tasa $\kappa_d$?}
+  \framesubtitle{Un factor $2$ que decide todo el acoplamiento no lineal}
+  En el sector de una excitaci\'on entrante, la evoluci\'on sin salto est\'a gobernada por el hamiltoniano efectivo:
+  \begin{equation*}
+    \hat{H}_{\mathrm{eff}} = \hat{H}_{I,\mathrm{cav}} - \ii\hbar\frac{\kappa_p}{2}\hat{a}_p^\dagger\hat{a}_p - \ii\hbar\frac{\kappa_d}{2}\left(\hat{a}_0^\dagger\hat{a}_0 + \sum_{m=1}^M(\hat{n}_{+m}+\hat{n}_{-m})\right).
+  \end{equation*}
+  Evaluemos la parte imaginaria de $\hat{H}_{\mathrm{eff}}$ sobre cada vector de la base $\mathcal{B}_1$:
+  \begin{align*}
+    -\ii\hbar\frac{\kappa_p}{2}\hat{a}_p^\dagger\hat{a}_p\ket{1_p,\mathrm{vac}} &= -\ii\hbar\,\mathbf{\frac{\kappa_p}{2}}\,\ket{1_p,\mathrm{vac}}, \\
+    -\ii\hbar\frac{\kappa_d}{2}\hat{a}_0^\dagger\hat{a}_0\ket{0_p,2_0} &= -\ii\hbar\frac{\kappa_d}{2}(\mathbf{2})\ket{0_p,2_0} = -\ii\hbar\,\mathbf{\kappa_d}\,\ket{0_p,2_0}, \\
+    -\ii\hbar\frac{\kappa_d}{2}(\hat{n}_{+m}+\hat{n}_{-m})\ket{0_p,1_{+m},1_{-m}} &= -\ii\hbar\frac{\kappa_d}{2}(\mathbf{1+1})\ket{0_p,1_{+m},1_{-m}} = -\ii\hbar\,\mathbf{\kappa_d}\,\ket{0_p,1_{+m},1_{-m}}.
+  \end{align*}
+  \begin{fisicabox}{Significado f\'isico inmediato}
+    \footnotesize Un estado con \textbf{2 fotones} intracavidad tiene el doble de probabilidad por unidad de tiempo de emitir su primer fot\'on que un estado con 1 fot\'on: la amplitud decae con tasa $\kappa_d$ (y su poblaci\'on con tasa $2\kappa_d$).
+  \end{fisicabox}
+\end{frame}
+
+\begin{frame}{7.4 Dispersi\'on en frecuencia y autoenerg\'ia no lineal $\Sigma_{\mathrm{tot}}(\delta_p)$}
+  \framesubtitle{Derivaci\'on exacta de la Ec.~(11) del preprint}
+  Para un fot\'on monocrom\'atico incidente $s_{\mathrm{in}}\ee^{-\ii\delta_p t}$ ($\delta_p = \omega_{\mathrm{in}}-\omega_p$), las ecuaciones estacionarias de amplitud son:
+  \begin{align*}
+    \left(\frac{\kappa_p}{2}-\ii\delta_p\right)c_p + \ii\sqrt{2}\,g_0 c_0 + \ii\sum_{m=1}^M g_m c_m &= -\sqrt{\kappa_{p,\mathrm{ext}}}\,s_{\mathrm{in}}, \\
+    (\kappa_d - \ii\delta_p)c_0 = -\ii\sqrt{2}\,g_0 c_p, \qquad
+    \bigl[\kappa_d - \ii(\delta_p-\Delta_m)\bigr]c_m &= -\ii g_m c_p.
+  \end{align*}
+  Despejamos $c_0 = \frac{-\ii\sqrt{2}g_0}{\kappa_d-\ii\delta_p}c_p$ y $c_m = \frac{-\ii g_m}{\kappa_d-\ii(\delta_p-\Delta_m)}c_p$, y sustituimos en la primera ecuaci\'on (con $(\ii)(-\ii) = +1$):
+  \begin{formulabox}{Autoenerg\'ia multimodal y coeficiente de reflexi\'on $r_p(\delta_p)$}
+    \vspace{-0.15cm}
+    \begin{align*}
+      \Sigma_{\mathrm{tot}}(\delta_p) &= \frac{2g_0^2}{\kappa_d - \ii\delta_p} + \sum_{m=1}^{M}\frac{g_m^2}{\kappa_d - \ii(\delta_p - m^2 D_2)}, \\
+      r_p(\delta_p) &= \frac{s_{\mathrm{out}}(\delta_p)}{s_{\mathrm{in}}(\delta_p)} = 1 - \frac{\kappa_{p,\mathrm{ext}}}{\frac{\kappa_p}{2}-\ii\delta_p+\Sigma_{\mathrm{tot}}(\delta_p)}.
+    \end{align*}
+  \end{formulabox}
+\end{frame}
+
+\begin{frame}{7.5 Adaptaci\'on de impedancia cu\'antica ($C_{\mathrm{nl}}=1$), robustez y p\'erdidas internas}
+  \framesubtitle{Interferencia destructiva perfecta que anula la reflexi\'on $r_p(0) = 0$}
+  En resonancia ($\delta_p=0$, monomodo), definimos la \textbf{cooperatividad no lineal} $C_{\mathrm{nl}} \equiv \frac{4g_0^2}{\kappa_p\kappa_d}$, tal que $\Sigma_0(0) = \frac{2g_0^2}{\kappa_d} = \frac{\kappa_p}{2}C_{\mathrm{nl}}$. Sin p\'erdidas internas:
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{equation*}
+        r_p(0) = 1 - \frac{\kappa_p}{\frac{\kappa_p}{2}(1+C_{\mathrm{nl}})} = \mathbf{\frac{C_{\mathrm{nl}}-1}{C_{\mathrm{nl}}+1}},
+      \end{equation*}
+      \begin{equation*}
+        \eta_{1\to 2}(0) = 1 - \abs{r_p(0)}^2 = \mathbf{\frac{4 C_{\mathrm{nl}}}{(1+C_{\mathrm{nl}})^2}}.
+      \end{equation*}
+      \begin{itemize}
+        \item \textbf{Robustez cuadr\'atica:} para $C_{\mathrm{nl}} = 1+\epsilon$, $\eta = 1 - \frac{1}{4}\epsilon^2 + \mathcal{O}(\epsilon^3)$ ($\pm 20\% \implies \mathbf{98.77\%}$!).
+        \item \textbf{Con p\'erdidas internas} ($\kappa = \kappa_{\mathrm{ext}}+\kappa_{\mathrm{int}}$): cada fot\'on hijo debe escapar por $\kappa_{d,\mathrm{ext}}$:
+        \begin{equation*}
+          \eta_{1\to 2}^{\mathrm{loss}} = \left(\frac{\kappa_{p,\mathrm{ext}}}{\kappa_p}\right)\left(\frac{\kappa_{d,\mathrm{ext}}}{\kappa_d}\right)^2\frac{4C_{\mathrm{nl}}}{(1+C_{\mathrm{nl}})^2}.
+        \end{equation*}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.84]
+        \draw[thick,navy] (-2.4,1.15) -- (2.4,1.15);
+        \draw[->,very thick,crimson] (-2.3,1.35) -- (-0.5,1.35) node[midway,above,font=\scriptsize] {$s_{\mathrm{in}}$ ($\omega_p$)};
+        \draw[->,very thick,crimson,dashed] (0.5,1.35) -- (2.3,1.35) node[midway,above,font=\scriptsize] {$r_p(0)=0$};
+        \draw[very thick,navy,fill=softblue] (0,0) circle (0.95);
+        \node[navy,font=\scriptsize\bfseries,align=center] at (0,0.22) {Cavidad + $X$};
+        \node[tealaccent,font=\scriptsize] at (0,-0.22) {$\Sigma_0 = \frac{\kappa_p}{2}$};
+        \draw[<->,thick,amberbox] (0,0.95) -- (0,1.15) node[right,font=\tiny] {$\kappa_p$};
+        \draw[->,very thick,tealaccent] (-0.3,-0.95) -- (-0.3,-1.75) node[below,font=\scriptsize] {$\omega_0$};
+        \draw[->,very thick,tealaccent] (0.3,-0.95) -- (0.3,-1.75) node[below,font=\scriptsize] {$\omega_0$};
+        \node[tealaccent,font=\tiny] at (0.85,-1.35) {$\kappa_d$ (2 fotones)};
+      \end{tikzpicture}
+      \begin{fisicabox}{Analog\'ia de impedancia}
+        \scriptsize El canal no lineal act\'ua como una carga de resistencia $\Sigma_0 = 2g_0^2/\kappa_d$ conectada a la l\'inea $\kappa_p/2$. Cuando $\Sigma_0 = \kappa_p/2$ ($C_{\mathrm{nl}}=1$), la impedancia queda acoplada y $r_p = 0$!
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{7.6 Cota de pureza $\pi^4/(180\rho^2)$ y prueba rigurosa de causalidad}
+  \framesubtitle{Selectividad multimodal y estabilidad anal\'itica incondicional}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \textbf{\color{navy}1. Pureza degenerada en cavidad multimodal:}
+      La tasa de generaci\'on en cada canal es $\propto \RePart[\Sigma_k(0)]$:
+      \begin{align*}
+        \RePart\Sigma_0(0) &= \frac{2g_0^2}{\kappa_d}, \\
+        \RePart\Sigma_m(0) &= \frac{g_m^2}{\kappa_d(1+m^4\rho^2)}\quad (\rho \equiv \abs{D_2}/\kappa_d).
+      \end{align*}
+      La fuga relativa $\mathcal{L}(\rho) = \sum_{m\ge 1}\Gamma_m/\Gamma_0$ satisface:
+      \begin{equation*}
+        \mathcal{L}(\rho) = \frac{1}{2}\sum_{m=1}^{\infty}\frac{(g_m/g_0)^2}{1+m^4\rho^2}
+        < \begin{cases}
+          \frac{\pi^4}{180\rho^2} & (g_m = g_0), \\[4pt]
+          \frac{\pi^4}{45\rho^2} & (g_m = 2g_0).
+        \end{cases}
+      \end{equation*}
+      {\footnotesize En $\rho = 20$: $\mathcal{P}_{\mathrm{deg}} = \mathbf{99.87\%}$ ($g_m=g_0$) y $\mathbf{99.46\%}$ ($g_m=2g_0$).}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \textbf{\color{tealaccent}2. Prueba exacta de causalidad ($\ImPart\delta_p < 0$):}
+      Ponemos $s \equiv -\ii\delta_p$ ($\RePart s = \ImPart\delta_p$). Los polos de $r_p(\delta_p)$ son ra\'ices de:
+      \begin{equation*}
+        P(s) = s^2 + \underbrace{\left(\frac{\kappa_p}{2}+\kappa_d\right)}_{a_1 > 0}s + \underbrace{\left(\frac{\kappa_p\kappa_d}{2}+2g_0^2\right)}_{a_0 > 0} = 0.
+      \end{equation*}
+      Por \textbf{Routh--Hurwitz}, $a_1 > 0$ y $a_0 > 0$ aseguran $\RePart(s_\pm) = \ImPart(\delta_{p,\pm}) < 0$ para todo $\kappa_p,\kappa_d > 0$ y $g_0 \in \mathbb{R}$.
+      \begin{fisicabox}{Significado f\'isico}
+        \scriptsize Ning\'un polo cruza al semiplano superior: la respuesta es estrictamente causal y sin inestabilidades.
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{7.7 Ecuaci\'on de Lindblad: resoluci\'on de la paradoja $40\%$ vs.\ $100\%$ (Paso 1/2)}
+  \framesubtitle{Sistema integral de Lyapunov para un fot\'on inicializado dentro de la cavidad}
+  Si \textbf{inicializamos} $\ket{1_p,0_0}$ \emph{ya dentro} de la cavidad ($c_p(0)=1, c_0(0)=0$) sin onda incidente, las ecuaciones sin salto de la ecuaci\'on maestra de Lindblad son:
+  \begin{equation*}
+    \dot{c}_p = -\frac{\kappa_p}{2}c_p - \ii\sqrt{2}\,g_0 c_0, \qquad
+    \dot{c}_0 = -\kappa_d c_0 - \ii\sqrt{2}\,g_0 c_p.
+  \end{equation*}
+  Definimos $I_{pp} \equiv \int_0^\infty \abs{c_p}^2\dd t$,\; $I_{00} \equiv \int_0^\infty \abs{c_0}^2\dd t$ y $J \equiv \int_0^\infty \ImPart(c_p^* c_0)\,\dd t$. Integrando las derivadas exactas $\frac{\dd}{\dd t}\abs{c_p}^2$, $\frac{\dd}{\dd t}\abs{c_0}^2$ y $\frac{\dd}{\dd t}\ImPart(c_p^* c_0)$ desde $t=0$ hasta $\infty$:
+  \begin{align*}
+    -1 &= -\kappa_p I_{pp} + 2\sqrt{2}\,g_0 J, \\
+    0 &= -2\kappa_d I_{00} - 2\sqrt{2}\,g_0 J \implies J = -\frac{\kappa_d}{\sqrt{2}\,g_0}I_{00}, \\
+    0 &= -\left(\frac{\kappa_p}{2}+\kappa_d\right)J + \sqrt{2}\,g_0(I_{00} - I_{pp}).
+  \end{align*}
+\end{frame}
+
+\begin{frame}{7.8 Ecuaci\'on de Lindblad: resoluci\'on de la paradoja $40\%$ vs.\ $100\%$ (Paso 2/2)}
+  \framesubtitle{Por qu\'e la interferencia destructiva externa eleva $40\% \to 100\%$}
+  De las dos primeras ecuaciones obtenemos $I_{pp} = (1 - 2\kappa_d I_{00})/\kappa_p$. Sustituyendo $J$ e $I_{pp}$ en la tercera ecuaci\'on y despejando la probabilidad total de emitir un par $P_{\mathrm{par,int}} = 2\kappa_d I_{00}$:
+  \begin{equation*}
+    P_{\mathrm{par,int}} = \frac{8g_0^2\kappa_d}{(4g_0^2+\kappa_p\kappa_d)(2\kappa_d+\kappa_p)}
+    \;\xrightarrow{\;C_{\mathrm{nl}}=1\;(4g_0^2=\kappa_p\kappa_d)\;}\; \mathbf{\frac{\kappa_d}{\kappa_p + 2\kappa_d}}.
+  \end{equation*}
+  \begin{alertabox}{Resoluci\'on f\'isica completa (Suite~4: $\kappa_p = 1$, $\kappa_d = 2$, $g_0 = 1/\sqrt{2} \implies C_{\mathrm{nl}}=1$)}
+    \begin{itemize}
+      \item \textbf{Fot\'on inicializado dentro:} $P_{\mathrm{par,int}} = \frac{2}{1 + 4} = \mathbf{40.00\%}$ y $P_{p,\mathrm{int}} = \mathbf{60.00\%}$ (integraci\'on num\'erica de Lindblad: $F_{2d}=0.40000$, $F_p=0.60000$).
+      \item \textbf{Fot\'on incidente desde la gu\'ia (mismos par\'ametros):} la onda que intenta escapar por $\kappa_p$ ($\sqrt{\kappa_p}c_p$) \textbf{interfiere destructivamente} con la reflexi\'on directa $s_{\mathrm{in}}$, anulando $r_p(0) = 0$ y forzando $\mathbf{100.00\%}$ hacia el canal de pares!
+    \end{itemize}
+  \end{alertabox}
+\end{frame}
+
+\begin{frame}{7.9 Visualizaci\'on verificada: adaptaci\'on de impedancia y compromiso de Schmidt}
+  \framesubtitle{Figura 3 auditada con \texttt{verify\_trans\_am.py}}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{fig3_impedance_schmidt.pdf}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{fisicabox}{Puntos clave de la figura}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Panel (a):} Pico plano cuadr\'atico en $C_{\mathrm{nl}}=1$ ($100\%$ ideal; $98.77\%$ en $C_{\mathrm{nl}}=0.8$ o $1.25$), degradaci\'on por Kerr ($\Delta_K=0.5\kappa_d \to 94.12\%$) y p\'erdida interna ($\eta_{\mathrm{ext}}=0.95$).
+          \item \textbf{Panel (b):} Compromiso entre eficiencia media $\bar{\eta}_{1\to 2}$ de paquetes gaussianos (que exige $\sigma_p \lesssim 0.25\kappa_p$) y pureza espectral de Schmidt $P_{\mathrm{spec}}$ (que crece al aumentar $\sigma_p/\kappa_d$).
+        \end{itemize}
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}

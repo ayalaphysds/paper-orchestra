@@ -17,6 +17,16 @@ Paper TRANS AM/
 ├── References/                            # 21 PDFs de acceso abierto (arXiv) descargados y verificados
 │   ├── README.md                          # Catálogo anotado de referencias descargadas
 │   └── *.pdf
+├── Step_by_Step_Derivations/              # Tratado completo desde ecuaciones de Maxwell hasta (E1)–(E8)
+│   ├── README.md                          # Mapa de capítulos y comando de compilación
+│   ├── Trans_Am_First_Principles_Step_by_Step.tex  # Maestro LaTeX (9 capítulos)
+│   ├── Trans_Am_First_Principles_Step_by_Step.pdf  # PDF compilado (0 errores / 0 advertencias)
+│   └── chapters/                          # Módulos LaTeX (Partes I, II y III)
+├── Curso_Beamer_TRANS_AM/                 # Curso completo en diapositivas Beamer (10 módulos, 16:9)
+│   ├── README.md                          # Programa del curso y comando de compilación
+│   ├── Curso_TRANS_AM_Beamer.tex          # Maestro Beamer 16:9 con diagramas TikZ y figuras
+│   ├── Curso_TRANS_AM_Beamer.pdf          # Diapositivas compiladas (0 errores / 0 desbordamientos)
+│   └── slides/                            # 10 módulos didácticos paso a paso (mod01..mod10)
 ├── figures/
 │   ├── fig1_spectral_purging.pdf          # Purga supergaussiana cuártica y cota zeta(4) en cavidad
 │   ├── fig2_unitary_rabi_fock.pdf         # Ráfaga unitaria pi/2 vs techo de vacío comprimido (19.25%)

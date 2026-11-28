@@ -1,0 +1,247 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+
+% ==============================================================================
+% PAQUETES BASE Y TIPOGRAFIA
+% ==============================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing,shapes.geometric}
+
+% ==============================================================================
+% PALETA Y ESTILO PERSONALIZADO (LIMPIO, MODERNO, CERO DESBORDAMIENTOS)
+% ==============================================================================
+\definecolor{navy}{RGB}{20,52,102}
+\definecolor{tealaccent}{RGB}{15,105,110}
+\definecolor{amberbox}{RGB}{145,82,12}
+\definecolor{crimson}{RGB}{155,28,49}
+\definecolor{softblue}{RGB}{238,244,252}
+\definecolor{softgreen}{RGB}{236,248,244}
+\definecolor{softamber}{RGB}{253,245,234}
+\definecolor{lightgraybg}{RGB}{246,248,251}
+\definecolor{slate}{RGB}{85,98,118}
+
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.55cm, text margin right=0.55cm}
+
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{4.5pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{4.5pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{2.5pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{2.5pt plus 1pt minus 1pt}%
+}
+
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{subtitle}{fg=tealaccent}
+\setbeamercolor{author}{fg=black}
+\setbeamercolor{institute}{fg=slate}
+\setbeamercolor{date}{fg=slate}
+\setbeamercolor{normal text}{fg=black!90,bg=white}
+
+% Bloques limpios y planos
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{bg=navy,fg=white}
+\setbeamercolor{block body}{bg=softblue,fg=black!90}
+\setbeamercolor{block title example}{bg=tealaccent,fg=white}
+\setbeamercolor{block body example}{bg=softgreen,fg=black!90}
+\setbeamercolor{block title alerted}{bg=amberbox,fg=white}
+\setbeamercolor{block body alerted}{bg=softamber,fg=black!90}
+
+% Entornos semanticos para el curso
+\newenvironment{fisicabox}[1]{\begin{exampleblock}{\textbf{Intuici\'on f\'isica:} #1}}{\end{exampleblock}}
+\newenvironment{alertabox}[1]{\begin{alertblock}{\textbf{Punto cr\'itico:} #1}}{\end{alertblock}}
+\newenvironment{formulabox}[1]{\begin{block}{\textbf{Resultado clave:} #1}}{\end{block}}
+
+% Encabezado delgado con nombre del modulo actual
+\setbeamertemplate{headline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.4ex,dp=1.0ex,leftskip=0.35cm,rightskip=0.35cm]{palette primary}%
+      \setbeamercolor{palette primary}{bg=navy!12,fg=navy}%
+      \tiny\color{navy}\textbf{CURSO PAPER TRANS AM} \hfill \insertsectionhead
+    \end{beamercolorbox}%
+  }%
+  \vspace{-1pt}
+  {\color{tealaccent}\hrule height 0.9pt}
+}
+
+% Titulo de diapositiva compacto y elegante
+\setbeamertemplate{frametitle}{%
+  \vspace{0.05cm}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.4ex,dp=1.1ex,leftskip=0.35cm,rightskip=0.35cm]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle%
+    \ifx\insertframesubtitle\@empty\else%
+      \hfill{\footnotesize\color{white!80}\insertframesubtitle}%
+    \fi%
+  \end{beamercolorbox}%
+}
+
+% Pie de pagina con numeracion de diapositiva
+\setbeamertemplate{footline}{%
+  {\color{navy!20}\hrule height 0.5pt}
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.65\paperwidth,ht=2.3ex,dp=0.9ex,leftskip=0.35cm]{footline}%
+      \tiny\color{slate}Sebasti\'an Ayala \;|\; Divisi\'on Fot\'onica Determinista (\texttt{TRANS-AM} / \texttt{GN-drive})
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.35\paperwidth,ht=2.3ex,dp=0.9ex,rightskip=0.35cm]{footline}%
+      \hfill\tiny\color{navy}\textbf{Diapositiva \insertframenumber\ / \inserttotalframenumber}
+    \end{beamercolorbox}%
+  }%
+}
+
+% Portada automatica al inicio de cada Modulo
+\AtBeginSection[]{%
+  \begin{frame}[plain]
+    \vspace*{0.8cm}
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[navy] (current page.north west) rectangle ([yshift=-0.28\paperheight]current page.north east);
+      \fill[tealaccent] ([yshift=-0.28\paperheight]current page.north west) rectangle ([yshift=-0.292\paperheight]current page.north east);
+    \end{tikzpicture}
+    \vspace{-0.2cm}
+    {\color{white!80}\large\textsc{M\'odulo \insertsectionnumber\ de 10}}\\[0.25cm]
+    {\color{white}\LARGE\bfseries\insertsectionhead}\\[1.3cm]
+    \begin{columns}[T]
+      \begin{column}{0.48\textwidth}
+        \scriptsize\tableofcontents[sections={1-5},currentsection,hideothersubsections]
+      \end{column}
+      \begin{column}{0.48\textwidth}
+        \scriptsize\tableofcontents[sections={6-10},currentsection,hideothersubsections]
+      \end{column}
+    \end{columns}
+  \end{frame}
+}
+
+% Macros matematicas consistentes
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+
+\setbeamertemplate{itemize item}{\color{tealaccent}\tiny$\blacksquare$}
+\setbeamertemplate{itemize subitem}{\color{navy}\tiny$\blacktriangleright$}
+\setbeamertemplate{enumerate item}{\color{navy}\textbf{\insertenumlabel.}}
+
+% Metadatos del curso
+\title[Curso Paper TRANS AM]{\textbf{Divisi\'on Fot\'onica Determinista Selectiva en Degeneraci\'on}}
+\subtitle{Curso completo paso a paso: de las ecuaciones de Maxwell y la f\'isica de osciladores hasta el r\'egimen \texttt{TRANS-AM} y el sistema inverso \textup{(E1)--(E8)}}
+\author{Sebasti\'an Ayala}
+\institute{Repositorio \texttt{paper-orchestra / Paper TRANS AM} \;|\; \texttt{ayala.phys.ds@gmail.com}}
+\date{28 de noviembre de 2026}
+
+\begin{document}
+
+% ==============================================================================
+% DIAPOSITIVA 1: PORTADA
+% ==============================================================================
+\begin{frame}[plain]
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-0.42\paperheight]current page.north east);
+    \fill[tealaccent] ([yshift=-0.42\paperheight]current page.north west) rectangle ([yshift=-0.435\paperheight]current page.north east);
+  \end{tikzpicture}
+  \vspace*{0.25cm}
+  {\color{white!80}\small\textsc{Curso de Posgrado e Investigaci\'on --- Paper TRANS AM}}\\[0.25cm]
+  {\color{white}\Large\bfseries Divisi\'on Fot\'onica Determinista Selectiva en Degeneraci\'on}\\[0.15cm]
+  {\color{softblue}\normalsize De las ecuaciones de Maxwell al r\'egimen \texttt{TRANS-AM}, campo \texttt{GN-drive}, acoplador \texttt{SNAIL} y dise\~no inverso \textup{(E1)--(E8)}}\\[1.15cm]
+
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      {\normalsize\textbf{\color{navy}Sebasti\'an Ayala}}\\
+      {\footnotesize\color{slate}\texttt{ayala.phys.ds@gmail.com} \;|\; ORCID: 0009-0003-7348-3883}\\
+      {\footnotesize\color{slate}28 de noviembre de 2026}\\[0.35cm]
+      \begin{fisicabox}{C\'omo usar este curso}
+        \footnotesize Cada m\'odulo refuerza primero la \textbf{f\'isica subyacente} (osciladores, simetr\'ias, interferencia, circuitos LC/Josephson) y luego ejecuta \textbf{cada paso algebraico} sin omitir ning\'un signo ni factor.
+      \end{fisicabox}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{block}{\textbf{Ruta de los 10 M\'odulos}}
+        \scriptsize
+        \textbf{1.} Maxwell y oscilador de Lorentz\\
+        \textbf{2.} Simetr\'ias, Poynting y Legendre\\
+        \textbf{3.} Cuantizaci\'on y espacio de Fock\\
+        \textbf{4.} Campo $X$ (\texttt{GN-drive}), BCH y RWA\\
+        \textbf{5.} Dispersi\'on, purga y $D_2$\\
+        \textbf{6.} Rabi unitario, $\zeta(4)$ y techo $19.25\%$\\
+        \textbf{7.} Cavidad abierta, $C_{\mathrm{nl}}=1$ y Lindblad\\
+        \textbf{8.} Butterworth, Schmidt, Kerr y $n_p=2$\\
+        \textbf{9.} QED, \texttt{SNAIL} y sistema \textup{(E1)--(E8)}\\
+        \textbf{10.} S\'intesis maestra y ejercicios guiados
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% DIAPOSITIVA 2: PREGUNTA CENTRAL DEL CURSO
+% ==============================================================================
+\begin{frame}{La pregunta central del curso: ¿puede un fot\'on dividirse al 100\% en dos?}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{\color{navy}El objetivo f\'isico del «horno de generaci\'on» (\texttt{GN-DRIVE}):}
+      \begin{itemize}
+        \item \textbf{Entrada:} exactamente \textbf{1 fot\'on} de frecuencia $\omega_p$, estado $\ket{1_{\omega_p}}$.
+        \item \textbf{Salida deseada:} exactamente \textbf{2 fotones id\'enticos} (degenerados) de frecuencia $\omega_0 = \omega_p/2$, estado $\ket{2_{\omega_p/2}}$.
+        \item \textbf{Dos exigencias simult\'aneas:}
+        \begin{enumerate}
+          \item \emph{Determinismo:} eficiencia $\eta_{1\to 2} \to 100\%$ (sin fot\'on sobrante ni reconversi\'on $2\to 1$).
+          \item \emph{Purga espectral:} suprimir todos los pares no degenerados $(\omega_0 + \delta\omega, \omega_0 - \delta\omega)$ con $\delta\omega \neq 0$.
+        \end{enumerate}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{center}
+      \begin{tikzpicture}[scale=0.80]
+        \draw[->,very thick,crimson] (-2.4,0) -- (-1.0,0) node[midway,above,font=\scriptsize] {$\ket{1_{\omega_p}}$};
+        \draw[rounded corners=4pt,fill=softblue,draw=navy,very thick] (-0.95,-1.0) rectangle (1.05,1.0);
+        \node[navy,font=\footnotesize\bfseries,align=center] at (0.05,0.22) {Medio + $X$\\(\texttt{GN-DRIVE})};
+        \node[tealaccent,font=\scriptsize] at (0.05,-0.52) {\texttt{TRANS-AM}};
+        \draw[->,very thick,navy] (1.15,0.35) -- (2.45,0.35) node[midway,above,font=\scriptsize] {$\omega_p/2$};
+        \draw[->,very thick,navy] (1.15,-0.35) -- (2.45,-0.35) node[midway,below,font=\scriptsize] {$\omega_p/2$};
+        \draw[->,dashed,slate] (1.15,0.82) -- (2.25,1.18) node[right,font=\tiny] {$\omega_0+\delta\omega$};
+        \draw[->,dashed,slate] (1.15,-0.82) -- (2.25,-1.18) node[right,font=\tiny] {$\omega_0-\delta\omega$};
+        \draw[crimson,thick] (1.68,0.88) -- (1.96,1.16) (1.96,0.88) -- (1.68,1.16);
+        \draw[crimson,thick] (1.68,-0.88) -- (1.96,-1.16) (1.96,-0.88) -- (1.68,-1.16);
+      \end{tikzpicture}
+      \end{center}
+      \vspace{0.1cm}
+      \begin{alertabox}{¿Por qu\'e la SPDC cl\'asica no lo logra?}
+        \footnotesize En SPDC est\'andar: (i) la probabilidad por fot\'on es $\sim 10^{-10}$, (ii) el bombeo cl\'asico nunca pasa de $19.25\%$ en $\ket{2}$, y (iii) emite un espectro ancho no degenerado.
+      \end{alertabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ==============================================================================
+% MODULOS 1 A 10
+% ==============================================================================
+\input{slides/mod01_fundamentos_maxwell}
+\input{slides/mod02_simetrias_poynting_legendre}
+\input{slides/mod03_cuantizacion_fock}
+\input{slides/mod04_campo_X_trilineal}
+\input{slides/mod05_dispersion_purga}
+\input{slides/mod06_rabi_zeta4_techo}
+\input{slides/mod07_cavidad_input_output}
+\input{slides/mod08_butterworth_schmidt_kerr_np2}
+\input{slides/mod09_qed_snail_diseno_inverso}
+\input{slides/mod10_sintesis_ejercicios}
+
+\end{document}

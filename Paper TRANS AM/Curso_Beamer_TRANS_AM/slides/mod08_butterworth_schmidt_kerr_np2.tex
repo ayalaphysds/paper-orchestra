@@ -1,0 +1,156 @@
+% ==============================================================================
+% MODULO 8: BUTTERWORTH, SCHMIDT, KERR Y DIAGONALIZACION DEL BLOQUE np=2
+% ==============================================================================
+\section{Banda plana Butterworth, Schmidt, Kerr y selectividad \texorpdfstring{$n_p = 2$}{np = 2}}
+
+\begin{frame}{8.1 Paquetes reales: espectro exacto $\eta_{1\to 2}(\delta_p)$ y banda plana Butterworth}
+  \framesubtitle{Un hallazgo algebraico exacto en $C_{\mathrm{nl}} = 1$}
+  Sustituyendo $2g_0^2 = \frac{1}{2}\kappa_p\kappa_d$ ($C_{\mathrm{nl}} = 1$) en $r_p(\delta_p) = 1 - \kappa_p\bigl[\frac{\kappa_p}{2}-\ii\delta_p + \frac{\kappa_p\kappa_d/2}{\kappa_d-\ii\delta_p}\bigr]^{-1} = \frac{N(\delta_p)}{D(\delta_p)}$:
+  \begin{align*}
+    N(\delta_p) &= -2\delta_p^2 + \ii\delta_p(\kappa_p - 2\kappa_d) &\implies \abs{N}^2 &= 4\delta_p^4 + (\kappa_p - 2\kappa_d)^2\delta_p^2, \\
+    D(\delta_p) &= 2(\kappa_p\kappa_d - \delta_p^2) - \ii\delta_p(\kappa_p + 2\kappa_d) &\implies \abs{D}^2 &= 4\delta_p^4 + (2\kappa_d - \kappa_p)^2\delta_p^2 + 4\kappa_p^2\kappa_d^2.
+  \end{align*}
+  Como $\abs{D}^2 - \abs{N}^2 = 4\kappa_p^2\kappa_d^2$ exactamente, obtenemos la f\'ormula espectral cerrada:
+  \begin{equation*}
+    \eta_{1\to 2}(\delta_p) = \frac{4\kappa_d^2\kappa_p^2}{4\delta_p^4 + (2\kappa_d - \kappa_p)^2\delta_p^2 + 4\kappa_d^2\kappa_p^2}
+    = 1 - \left(\frac{1}{\kappa_p} - \frac{1}{2\kappa_d}\right)^2\delta_p^2 + \mathcal{O}(\delta_p^4).
+  \end{equation*}
+  \begin{formulabox}{Condici\'on de banda plana cu\'artica tipo Butterworth: $\kappa_p = 2\kappa_d$}
+    \footnotesize Si elegimos $\kappa_d/\kappa_p = \mathbf{0.5}$, el t\'ermino cuadr\'atico en $\delta_p^2$ \textbf{se anula id\'enticamente}, dejando $\eta_{1\to 2}(\delta_p) = \bigl[1 + 4(\delta_p/\kappa_p)^4\bigr]^{-1}$!
+    Por eso, para un paquete gaussiano con $\sigma_p/\kappa_p = 0.05$, $\bar{\eta}_{1\to 2} = \mathbf{99.993\%}$ en $\kappa_d/\kappa_p = 0.5$ frente a $99.936\%$ en $\kappa_d/\kappa_p = 1.0$.
+  \end{formulabox}
+\end{frame}
+
+\begin{frame}{8.2 Emisi\'on en cascada, entrelazamiento tiempo--energ\'ia y pureza de Schmidt}
+  \framesubtitle{¿Los dos fotones salientes son separables o entrelazados en frecuencia?}
+  Al decaer $\ket{0_p,2_0} \to \ket{0_p,1_0} + \gamma_1 \to \ket{0_p,0_0} + \gamma_2$, la amplitud espectral conjunta (JSA) de los dos fotones salientes ($\nu_j = \omega_j - \omega_0$) es:
+  \begin{equation*}
+    \psi_{\mathrm{out}}(\nu_1,\nu_2) = \mathcal{N}\,\underbrace{\phi_p(\nu_1+\nu_2)}_{\text{conserva energ\'ia}}\,t_{1\to 2}(\nu_1+\nu_2)
+    \underbrace{\left[\frac{1}{\frac{\kappa_d}{2}-\ii\nu_1} + \frac{1}{\frac{\kappa_d}{2}-\ii\nu_2}\right]}_{\text{decaimiento en cascada}}.
+  \end{equation*}
+  Aplicando la \textbf{descomposici\'on de Schmidt} $\psi_{\mathrm{out}}(\nu_1,\nu_2) = \sum_n \sqrt{\lambda_n}\,u_n(\nu_1)u_n(\nu_2)$ ($\sum_n\lambda_n = 1$), la \textbf{pureza espectral} es $P_{\mathrm{spec}} = \sum_n \lambda_n^2 = K^{-1}$ ($P_{\mathrm{spec}} = 1 \iff$ un solo modo puro separable).
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{center}
+      \footnotesize
+      \begin{tabular}{@{}ccc@{}}
+        \toprule
+        $\sigma_p/\kappa_d$ & $P_{\mathrm{spec}}$ & $K = P_{\mathrm{spec}}^{-1}$ \\
+        \midrule
+        $0.10$ & $0.2733$ & $3.66$ \\
+        $0.25$ & $0.5853$ & $1.71$ \\
+        $0.50$ & $0.8084$ & $1.24$ \\
+        $1.00$ & $0.9088$ & $1.10$ \\
+        $4.00$ & $0.9643$ & $1.04$ \\
+        \bottomrule
+      \end{tabular}
+      \end{center}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{fisicabox}{Compromiso eficiencia--separabilidad}
+        \footnotesize
+        \begin{itemize}
+          \item \textbf{Pulso largo ($\sigma_p \ll \kappa_d$):} $\bar{\eta} > 99.7\%$, pero $\nu_1+\nu_2 \approx 0$ impone fuerte entrelazamiento tiempo--energ\'ia ($K = 3.66$).
+          \item \textbf{Pulso corto ($\sigma_p \gtrsim \kappa_d$):} el par se vuelve casi factorizable ($P_{\mathrm{spec}} > 90\%$), pero parte del espectro excede el ancho de banda $\kappa_p$.
+        \end{itemize}
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{8.3 Efecto del desplazamiento Kerr cruzado $\Delta_K$}
+  \framesubtitle{Derivaci\'on exacta de la tolerancia al desajuste inducido por $E_X^2$}
+  Recordemos del M\'odulo 4 que el t\'ermino $-\frac{3}{2}\varepsilon_0\chi^{(3)}E_X^2\hat{E}_q^2$ desplaza la resonancia en $\Delta_K \equiv 2\omega_{0,\mathrm{Kerr}} - \omega_{p,\mathrm{Kerr}}$. En $\delta_p = 0$ y $C_{\mathrm{nl}} = 1$ ($2g_0^2 = \frac{1}{2}\kappa_p\kappa_d$):
+  \begin{equation*}
+    \Sigma_0(0;\Delta_K) = \frac{2g_0^2}{\kappa_d - \ii\Delta_K} = \frac{\kappa_p\kappa_d}{2(\kappa_d - \ii\Delta_K)}.
+  \end{equation*}
+  Sustituyendo directamente en $r_p = 1 - \kappa_p/(\frac{\kappa_p}{2} + \Sigma_0)$:
+  \begin{align*}
+    r_p(\Delta_K) &= 1 - \frac{2(\kappa_d - \ii\Delta_K)}{(\kappa_d - \ii\Delta_K) + \kappa_d}
+    = 1 - \frac{2\kappa_d - 2\ii\Delta_K}{2\kappa_d - \ii\Delta_K} = \frac{\ii\Delta_K}{2\kappa_d - \ii\Delta_K}, \\
+    \eta_{1\to 2}(\Delta_K) &= 1 - \abs{r_p(\Delta_K)}^2 = 1 - \frac{\Delta_K^2}{\Delta_K^2 + 4\kappa_d^2}
+    = \mathbf{\left[1 + \frac{1}{4}\left(\frac{\Delta_K}{\kappa_d}\right)^2\right]^{-1}}.
+  \end{align*}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    $\Delta_K/\kappa_d$ & $0$ & $0.10$ & $0.25$ & $0.50$ & $1.00$ & $2.00$ \\
+    \midrule
+    $\eta_{1\to 2}(\Delta_K)$ & $100.00\%$ & $\mathbf{99.75\%}$ & $98.46\%$ & $94.12\%$ & $80.00\%$ & $50.00\%$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  {\footnotesize \textbf{Regla pr\'actica (E7):} basta mantener $\abs{\Delta_K} < 0.2\,\kappa_d$ (o anularlo exactamente con $c_4=0$ en SNAIL) para conservar $\eta > 99\%$.}
+\end{frame}
+
+\begin{frame}{8.4 Selectividad multifot\'on ($n_p = 2$, Paso 1/2): matriz $3\times 3$ y estado oscuro}
+  \framesubtitle{¿Por qu\'e 2 fotones de entrada NO se convierten al 100\% en 4 fotones?}
+  Si entran \textbf{2 fotones} ($\ket{2_p,0_0}$), la conservaci\'on $N_{\mathrm{tot}} = 4$ restringe la din\'amica a la base 3D $\{\ket{2_p,0_0},\;\ket{1_p,2_0},\;\ket{0_p,4_0}\}$. Calculamos cada elemento matricial de $\hat{H} = \hbar g_0(\hat{a}_p\hat{a}_0^{\dagger 2} + \mathrm{H.c.})$:
+  \begin{align*}
+    \hat{a}_p\hat{a}_0^{\dagger 2}\ket{2_p,0_0} &= \sqrt{2}\cdot\sqrt{1\cdot 2}\,\ket{1_p,2_0} = \mathbf{2}\,\ket{1_p,2_0}, \\
+    \hat{a}_p\hat{a}_0^{\dagger 2}\ket{1_p,2_0} &= \sqrt{1}\cdot\sqrt{3\cdot 4}\,\ket{0_p,4_0} = \mathbf{2\sqrt{3}}\,\ket{0_p,4_0}.
+  \end{align*}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      Matriz exacta y polinomio caracter\'istico:
+      \begin{equation*}
+        \frac{H^{(2)}}{\hbar g_0} = \begin{pmatrix} 0 & 2 & 0 \\ 2 & 0 & 2\sqrt{3} \\ 0 & 2\sqrt{3} & 0 \end{pmatrix},
+      \end{equation*}
+      \begin{align*}
+        -\lambda(\lambda^2 - 12) + 4\lambda &= -\lambda(\lambda^2 - 16) = 0 \\
+        \implies \mathbf{\lambda} &\in \mathbf{\{-4g_0,\; 0,\; +4g_0\}}.
+      \end{align*}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      Autovectores ortonormales exactos:
+      \begin{equation*}
+        \ket{v_0} = \frac{1}{2}\begin{pmatrix}\sqrt{3}\\0\\-1\end{pmatrix},\quad
+        \ket{v_\pm} = \frac{1}{2\sqrt{2}}\begin{pmatrix}1\\\pm 2\\\sqrt{3}\end{pmatrix}.
+      \end{equation*}
+      \begin{alertabox}{¡El estado oscuro $\ket{v_0}$ ($\lambda=0$)!}
+        \scriptsize $\ket{v_0}$ no evoluciona en el tiempo y bloquea la transferencia total: el m\'aximo absoluto de $P(0_p,4_0)$ para \emph{cualquier} tiempo $t$ es solo $\mathbf{75\%}$!
+      \end{alertabox}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{8.5 Selectividad multifot\'on ($n_p = 2$, Paso 2/2): evoluci\'on cerrada en $t_{\pi/2}$}
+  \framesubtitle{Inconmensurabilidad de frecuencias de Rabi ($\pm 4g_0$ vs.\ $\sqrt{2}g_0$)}
+  Proyectando el estado inicial $\ket{2_p,0_0} = \frac{\sqrt{3}}{2}\ket{v_0} + \frac{1}{2\sqrt{2}}(\ket{v_+} + \ket{v_-})$ y aplicando $\ee^{-\ii\hat{H}t/\hbar}$:
+  \begin{equation*}
+    \ket{\psi(t)} = \left[\frac{3}{4} + \frac{1}{4}\cos(4g_0 t)\right]\ket{2_p,0_0}
+    - \frac{\ii}{2}\sin(4g_0 t)\ket{1_p,2_0}
+    - \frac{\sqrt{3}}{4}\bigl[1 - \cos(4g_0 t)\bigr]\ket{0_p,4_0}.
+  \end{equation*}
+  \textbf{Verificaci\'on exacta de unitariedad} (con $c \equiv \cos(4g_0 t)$):
+  \begin{equation*}
+    \frac{(3+c)^2 + 4(1-c^2) + 3(1-c)^2}{16} = \frac{(9+6c+c^2) + (4-4c^2) + (3-6c+3c^2)}{16} = \frac{16}{16} \equiv 1. \;\checkmark
+  \end{equation*}
+  Evaluando en el tiempo de r\'afaga \'optimo para 1 fot\'on $t_{\pi/2} = \frac{\pi}{2\sqrt{2}g_0}$, el argumento es $4g_0 t_{\pi/2} = \mathbf{\sqrt{2}\pi} \approx 4.4429\,\mathrm{rad}$ ($\cos(\sqrt{2}\pi) = -0.266255$):
+  \begin{formulabox}{Distribuci\'on de salida para $n_p = 2$ en $t = t_{\pi/2}$ (auditada en Suite~6)}
+    \begin{equation*}
+      P(2_p,0_0) = \mathbf{46.71\%}, \qquad P(1_p,2_0) = \mathbf{23.23\%}, \qquad P(0_p,4_0) = \mathbf{30.06\%}.
+    \end{equation*}
+  \end{formulabox}
+  {\footnotesize \textbf{Conclusi\'on f\'isica:} el dispositivo es intr\'insecamente \textbf{selectivo al n\'umero de fotones}: convierte $n_p=1 \to 2$ al $100\%$, pero refleja/mezcla pulsos de $n_p \ge 2$!}
+\end{frame}
+
+\begin{frame}{8.6 Visualizaci\'on verificada: diagrama de fase y ruptura en $n_p = 2$}
+  \framesubtitle{Figura 4 auditada con \texttt{verify\_trans\_am.py}}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=0.66\textheight,keepaspectratio]{fig4_phase_diagram_selectivity.pdf}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{fisicabox}{Mapa operativo}
+        \scriptsize
+        \begin{itemize}
+          \item \textbf{Panel (a):} Regi\'on de eficiencia degenerada $\eta_{\mathrm{deg}} > 99\%$ ($C_{\mathrm{nl}} \approx 1$, $\rho \gtrsim 10$). La estrella marca la plataforma \textbf{cQED con SNAIL} (viable hoy); nanofot\'onica ($C_{\mathrm{nl}} \sim 0.01$) requiere subir $Q$.
+          \item \textbf{Panel (b):} Din\'amica exacta para $n_p = 2$ mostrando que $P(0_p,4_0)$ nunca supera $75\%$ y cae a $30.06\%$ en $t_{\pi/2}$.
+        \end{itemize}
+      \end{fisicabox}
+    \end{column}
+  \end{columns}
+\end{frame}
