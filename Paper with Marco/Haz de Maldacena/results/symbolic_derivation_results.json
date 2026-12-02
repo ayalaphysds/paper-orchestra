@@ -1,0 +1,74 @@
+{
+  "suite1": {
+    "R4_ads2": "0",
+    "R4_back_O_alpha": "0",
+    "R4_rn_mouth": "0",
+    "alpha_matching": "4*r_e/(pi*ell)",
+    "photon_sphere_r": "2*r_e",
+    "photon_sphere_V_over_ll1": "1/(16*r_e**2)",
+    "passed": true
+  },
+  "suite2": {
+    "R0": "r_e + 2*r_e**2/(pi*ell)",
+    "dR0": "0",
+    "ddR0": "4*r_e**2/(pi*ell)",
+    "f0": "pi*r_e**2/(ell*(pi*ell + 2*r_e))",
+    "R_large_rho": "r_e + r_e**2*rho_p/ell + 2*r_e**2/(3*pi*ell*rho_p**2)",
+    "mouth_match_defect": "0",
+    "passed": true
+  },
+  "suite3": {
+    "V_eff_scalar": "f(r_*)*l*(l+1)/R(r_*)^2 + R''(r_*)/R(r_*)",
+    "symbolic_residual": "0",
+    "passed": true
+  },
+  "suite4": {
+    "V_eff_maxwell": "f(r_*)*l*(l+1)/R(r_*)^2",
+    "trivial_components": [
+      "0",
+      "0",
+      "0"
+    ],
+    "symbolic_residual": "0",
+    "Rdd_over_R_cancelled": true,
+    "passed": true
+  },
+  "suite5": {
+    "formula": "Psi_{n,l}(x) = cos^(l+1)(x/ell) * C_n^(l+1)(sin(x/ell)), omega_{n,l} = (n+l+1)/ell",
+    "checks": {
+      "l=1,n=0": {
+        "omega_times_ell": 2,
+        "residual": "0"
+      },
+      "l=1,n=1": {
+        "omega_times_ell": 3,
+        "residual": "0"
+      },
+      "l=1,n=2": {
+        "omega_times_ell": 4,
+        "residual": "0"
+      },
+      "l=1,n=3": {
+        "omega_times_ell": 5,
+        "residual": "0"
+      },
+      "l=2,n=0": {
+        "omega_times_ell": 3,
+        "residual": "0"
+      },
+      "l=2,n=1": {
+        "omega_times_ell": 4,
+        "residual": "0"
+      },
+      "l=2,n=2": {
+        "omega_times_ell": 5,
+        "residual": "0"
+      },
+      "l=2,n=3": {
+        "omega_times_ell": 6,
+        "residual": "0"
+      }
+    },
+    "passed": true
+  }
+}

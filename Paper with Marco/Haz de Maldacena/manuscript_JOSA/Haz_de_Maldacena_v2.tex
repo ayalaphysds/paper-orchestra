@@ -1,0 +1,328 @@
+\documentclass{optica-article}
+
+\journal{opticajournal}
+\articletype{Art\'iculo de investigaci\'on}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,mathtools,booktabs,tabularx}
+\usepackage{lineno}
+%\linenumbers % Activar para envio con numeracion de lineas a JOSA A.
+\emergencystretch=1.8em
+\allowdisplaybreaks[2]
+
+\graphicspath{{../figures/}}
+
+% Etiquetas en espanol compatibles con optica-article
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabla}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\AdS}{\mathrm{AdS}_2}
+
+\begin{document}
+
+\title{Autohaces de Slepian gravitacionales, dispersi\'on vectorial OAM fuera de eje y an\'alogo fot\'onico en chip para el agujero de gusano transitable de Maldacena--Milekhin--Popov}
+
+\author{Sebasti\'an Ayala\authormark{*}}
+
+\address{Investigador independiente, Cauquenes, Chile\\
+ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}
+
+\email{\authormark{*}ayala.phys.ds@gmail.com}
+
+\begin{abstract*}
+Mientras que las resonancias Fabry--P\'erot y los modos de Gegenbauer en la garganta $\AdS\times S^2$ del agujero de gusano transitable de Maldacena, Milekhin y Popov (MMP) constituyen fen\'omenos conocidos de dispersi\'on en doble barrera, en este trabajo desarrollamos tres extensiones \'optico-matem\'aticas originales sobre una carta global $C^\infty$ sin horizontes ($\ell/r_e = 20$). Primero, formulamos el operador lineal de transmisi\'on pupila-a-pupila $\mathcal{K}_m = \mathcal{P}_{\Omega_+}\widehat{\mathcal{T}}_m\mathcal{P}_{\Omega_-}$ en el r\'egimen \'optico de alta frecuencia ($\omega r_e = 8.0$, corte eikonal $l_c = 32$) y obtenemos mediante descomposici\'on en valores singulares (SVD) los \emph{autohaces can\'onicos de Slepian gravitacionales}: demostramos que la capacidad espacial total sigue con precisi\'on del $99.7\%$ la ley de Shannon gravitacional $N_{\mathrm{tot}}(\theta_0) \approx 4 r_e \omega\theta_0/\pi$ y que el preconformado autom\'atico de frente de onda del modo fundamental multiplica hasta $27.4\times$ ($+2639\%$) la potencia recolectada en cono frente a un haz $\mathrm{LG}_{01}$ truncado. Segundo, resolvemos la propagaci\'on vectorial covariante completa de Maxwell (TE+TM, helicidad $\sigma=+1$) para v\'ortices \'opticos ($m_0 = 1, 2$) bajo incidencia descentrada $b/b_{\mathrm{cr}} \in [0, 1.3]$, demostrando el desdoblamiento del n\'ucleo de carga doble $m_0 = 2$ en dos singularidades de fase unitarias, el ensanchamiento asim\'etrico del espectro OAM ($\sigma_m \to 2.92$) con retroceso del momento angular medio ($\langle m\rangle: 3.00 \to 0.54$) y la conservaci\'on exacta de helicidad ($S_3/S_0 = +1$) por dualidad electromagn\'etica 4D. Tercero, derivamos simb\'olicamente el \'indice isotr\'opico exacto de Plebanski $n_{\mathrm{iso}}(\bar{r})$ con simetr\'ia de inversi\'on de Kelvin ($\bar{r}_0 = 0.0258\,r_e$, defecto $2.22\times 10^{-16}$) y dise\~namos un an\'alogo fot\'onico no magn\'etico ($\mu=1$) realizable en gu\'ia de ondas GRIN de $\mathrm{Si}_3\mathrm{N}_4$ ($L_{\mathrm{cav}} = 33.44\,\mu\mathrm{m}$, $\Delta n_{\max} = 0.00946$) que reproduce las siete resonancias del agujero de gusano en la banda~C de telecomunicaciones ($1551.67\text{--}1557.49\,\mathrm{nm}$).
+\end{abstract*}
+
+% ==============================================================================
+\section{Introducci\'on}
+\label{sec:intro}
+
+La analog\'ia entre la propagaci\'on de ondas electromagn\'eticas en espacios-tiempo curvos y la \'optica en medios inhomog\'eneos~\cite{Plebanski1960,Leonhardt2006,Pendry2006} permite analizar geometr\'ias gravitacionales extremas con herramientas propias de la \'optica f\'isica y la luz estructurada~\cite{Allen1992,MolinaTerriza2007,Tamburini2011,Bliokh2015}. En particular, el agujero de gusano transitable cuadridimensional de Maldacena, Milekhin y Popov (MMP)~\cite{Maldacena2023} —que conecta dos bocas casi extremales de Reissner--Nordstr\"om (RN) mediante una garganta larga $\AdS\times S^2$ sostenida por energ\'ia negativa de Casimir, generalizando las construcciones de Morris--Thorne~\cite{Morris1988} y Gao--Jafferis--Wall~\cite{Gao2017}— act\'ua \'opticamente como una cavidad Fabry--P\'erot de doble esfera de fotones~\cite{Cardoso2016,Bueno2018}.
+
+Un an\'alisis honesto de la literatura obliga a delimitar qu\'e es est\'andar y qu\'e constituye un aporte genuino. Por un lado, las ecuaciones maestras radiales de Klein--Gordon y Regge--Wheeler/Zerilli~\cite{Regge1957,Zerilli1974}, el espectro anal\'itico de P\"oschl--Teller/Gegenbauer en $\AdS\times S^2$~\cite{Poschl1933}, la no integrabilidad elemental de las bocas RN (clase de Heun confluente~\cite{Ronveaux1995,Fiziev2010}), las resonancias Fabry--P\'erot con retardo de Wigner~\cite{Wigner1955} y la expansi\'on de una envolvente gaussiana arbitraria en ondas parciales son mecanismos ya conocidos en relatividad y dispersi\'on ondulatoria. Por otro lado, si se busca una contribuci\'on verdaderamente nueva desde la \'optica matem\'atica y aplicada, surgen tres problemas abiertos concretos que abordamos sistem\'aticamente en esta versi\'on~2:
+\begin{enumerate}
+  \item \textbf{Eje 1 — Autohaces can\'onicos de transmisi\'on (\emph{Gravitational Slepian Eigenbeams}):} En lugar de imponer pesos multipolares arbitrarios a baja frecuencia, construimos en el r\'egimen multimodo de alta frecuencia ($\omega r_e = 8.0$, $l_c \approx 32$) la descomposici\'on en valores singulares (SVD) del operador de transmisi\'on pupila-a-pupila~\cite{Slepian1961,Slepian1964,Miller2000}. Esto identifica los haces ortogonales \'unicos y libres de par\'ametros que maximizan la potencia transmitida y cuantifica tanto la capacidad de Shannon gravitacional como la ganancia por precompensaci\'on de aberraci\'on de fase gravitacional.
+  \item \textbf{Eje 2 — Haces vectoriales completos de Maxwell e incidencia descentrada ($b \neq 0$):} Superando la aproximaci\'on escalar coaxial, propagamos el campo electromagn\'etico vectorial covariante (TE+TM, helicidad $\sigma=+1$) de v\'ortices \'opticos $\mathrm{LG}_{0,m_0}$ ($m_0 = 1, 2$) desplazados lateralmente respecto al centro de la boca. Esto revela observables no triviales: desdoblamiento topol\'ogico de n\'ucleos de carga doble, ensanchamiento asim\'etrico del espectro espiral OAM y conservaci\'on exacta de la helicidad de esp\'in.
+  \item \textbf{Eje 3 — \'Optica de transformaci\'on exacta y an\'alogo fot\'onico realizable en laboratorio:} Mapeamos exactamente la m\'etrica global MMP a un medio isotr\'opico de Plebanski $n_{\mathrm{iso}}(\bar{r})$ con simetr\'ia de inversi\'on de Kelvin y, reconociendo la inviabilidad experimental de un metamaterial 3D con $n_{\mathrm{iso}} \sim 800$, derivamos un dise\~no no magn\'etico ($\mu=1$) en gu\'ia de ondas GRIN de nitruro de silicio ($\mathrm{Si}_3\mathrm{N}_4$) a $\lambda_0 = 1550\,\mathrm{nm}$ directamente fabricable en fot\'onica integrada.
+\end{enumerate}
+
+La Secci\'on~\ref{sec:base_mmp} resume brevemente la m\'etrica global $C^\infty$, las ecuaciones maestras y el espectro base Fabry--P\'erot (Figs.~\ref{fig:geom_pot}--\ref{fig:modes}) que sustentan toda la construcci\'on. Las Secciones~\ref{sec:pillar1}, \ref{sec:pillar2} y \ref{sec:pillar3} desarrollan y analizan los tres ejes originales (Figs.~\ref{fig:slepian}, \ref{fig:vector_oam} y \ref{fig:analog}). La Secci\'on~\ref{sec:verification} consolida la auditor\'ia de residuos, convergencia y l\'imites f\'isicos de retroalimentaci\'on (Fig.~\ref{fig:beam2d}), y la Secci\'on~\ref{sec:conclusions} sintetiza las conclusiones.
+
+% ==============================================================================
+\section{Base geom\'etrica $C^\infty$, ecuaciones maestras y resonancias Fabry--P\'erot}
+\label{sec:base_mmp}
+
+En unidades $r_e = 1, c = 1$ con relaci\'on de aspecto $\ell/r_e = 20$ ($\alpha = 4 r_e/(\pi\ell) \approx 0.06366$, $\varepsilon = -r_e^3/(2\ell^2) = -1.25\times 10^{-3}$), representamos el agujero de gusano de MMP~\cite{Maldacena2023} mediante la m\'etrica global estrictamente $C^\infty$ y $\mathbb{Z}_2$-sim\'etrica sobre $\rho \in (-\infty, +\infty)$:
+\begin{equation}
+  \dd s^2 = -f(\rho)\,\dd t^2 + h(\rho)\,\dd\rho^2 + R(\rho)^2\,\dd\Omega_2^2 = f(r_*)\bigl(-\dd t^2 + \dd r_*^2\bigr) + R(r_*)^2\,\dd\Omega_2^2,
+  \label{eq:metric_v2}
+\end{equation}
+con
+\begin{equation}
+  R(\rho) = r_e\!\left[1 + \frac{2 r_e}{\pi\ell}\bigl(1 + \rho\arctan\rho\bigr)\right], \quad
+  f(\rho) = \frac{r_e^2}{\ell^2}\,\frac{\rho^2 + R(\rho)/r_e}{\bigl(R(\rho)/r_e\bigr)^2}, \quad
+  h(\rho) = \frac{(r_e^2/\ell)^2}{f(\rho)},
+  \label{eq:funcs_v2}
+\end{equation}
+y coordenada tortuga $\dd r_*/\dd\rho = J(\rho) = \ell(R/r_e)^2/(\rho^2 + R/r_e)$. La verificaci\'on simb\'olica en SymPy confirma con residuo nulo: (i) \emph{flare-out} estricto $R(0) = 1.03183\,r_e$, $R'(0)=0$, $R''(0) = \alpha r_e > 0$; (ii) ausencia total de horizontes $f(0) = 2.4229\times 10^{-3} > 0$; (iii) empalme asint\'otico id\'entico con la boca sub-extremal $A_{\mathrm{RN}}(R) = (1 - r_e/R)^2 + r_e^3/(\ell^2 R)$; y (iv) reducci\'on exacta de las ecuaciones covariantes escalar ($\Box_g\Phi=0$, $s=0$) y de Maxwell ($\nabla_\mu F^{\mu\nu}=0$, $s=1$, modos TE y TM isoespectrales por dualidad 4D) a la ecuaci\'on maestra radial
+\begin{equation}
+  \left[-\frac{\dd^2}{\dd r_*^2} + V_{\mathrm{eff}}^{(s,l)}(r_*)\right]\Psi = \omega^2\Psi, \quad
+  V_{\mathrm{eff}}^{(s,l)}(r_*) = f(r_*)\frac{l(l+1)}{R(r_*)^2} + (1 - s)\frac{R''(r_*)}{R(r_*)}.
+  \label{eq:master_v2}
+\end{equation}
+El t\'ermino de curvatura $R''(r_*)/R$ se cancela id\'enticamente para Maxwell ($s=1$) por invariancia conforme en cuatro dimensiones.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_geometry_and_potential.pdf}
+  \caption{(a) Geometr\'ia global $C^\infty$ de MMP ($\ell/r_e = 20$): radio areal $R(r_*)/r_e$ y lapso estrictamente positivo $f(r_*)$ mostrando la garganta $\AdS\times S^2$ ($\abs{r_*} \le \pi\ell/2$) y las dos esferas de fotones sim\'etricas en $r_{*,\mathrm{ph}} = \pm 37.155\,r_e$ ($R_{\mathrm{ph}} = 2.0052\,r_e$). (b) Potenciales efectivos de doble barrera $V_{\mathrm{eff}}^{(s,l)}(r_*)$ para Maxwell ($s=1$) y escalar ($s=0$), indicando los siete niveles resonantes Fabry--P\'erot ($n = 0 \dots 6$) bajo $V_{\max}^{(1,1)} = 0.125612$ ($\omega_{\mathrm{bar}} = 0.3544$).}
+  \label{fig:geom_pot}
+\end{figure}
+
+La Fig.~\ref{fig:geom_pot} muestra la cavidad Fabry--P\'erot formada por las dos esferas de fotones en $r_{*,\mathrm{ph}} = \pm 37.155\,r_e$. Para resolver~\eqref{eq:master_v2} sin p\'erdida exponencial a trav\'es de dos barreras, explotamos la paridad exacta $\mathbb{Z}_2$ integrando con DOP853~\cite{Hairer1993} (\texttt{rtol=1e-13}, \texttt{atol=1e-15}) la base real par/impar $(u_e, u_o)$ en el semidominio $[0, L]$ ($L = 247.7012\,r_e$, $\rho_{\mathrm{end}} = 4000$). En t\'erminos de $D_{e,o} \equiv u_{e,o}'(L) - \gamma_{\mathrm{out}} u_{e,o}(L)$ (con $\gamma_{\mathrm{out}} = i k_b - k_b'/(2k_b)$), la amplitud de transmisi\'on y la condici\'on exacta de resonancia unitaria cierran en
+\begin{equation}
+  \mathcal{T}(\omega) = \frac{k_b}{i D_e D_o}\,e^{-2 i \omega L}, \quad
+  \abs{\mathcal{T}(\omega_n)}^2 = 1 \Leftrightarrow g(\omega) \equiv \frac{\RePart(D_e D_o^*)}{\abs{D_e}\abs{D_o}} = 0, \quad
+  \Gamma_n = \frac{2}{\abs{g'(\omega_n)}}.
+  \label{eq:z2_v2}
+\end{equation}
+En el canal dipolar ($l=1$),~\eqref{eq:z2_v2} captura los siete estados resonantes ($n=0\dots 6$, Figs.~\ref{fig:resonances}--\ref{fig:modes} y Tabla~\ref{tab:res_v2}), cuya fase desenrollada salta exactamente $+\pi$ en cada pico y cuyo retardo de grupo sobre barrera ($\tau_g = 503.723\,r_e$ en $\omega=0.55$) supera estrictamente el cruce geod\'esico nulo ($2L = 495.402\,r_e$, causalidad preservada). En el interior de la garganta, aunque el problema global no admite soluci\'on elemental cerrada (al contener la ecuaci\'on de Heun en las bocas RN), los modos profundos reproducen las autofunciones anal\'iticas exactas de Gegenbauer en $\AdS\times S^2$, $\cos^{l+1}(r_*/\ell)C_n^{(l+1)}(\sin(r_*/\ell))$, con solapamiento del $99.83\%$ ($n=0$), $99.58\%$ ($n=1$) y $97.99\%$ ($n=2$).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Escalera completa de resonancias Fabry--P\'erot ($l=1$, $\ell/r_e = 20$) para Maxwell ($s=1$) y escalar ($s=0$) frente al l\'imite puro $\AdS$ ($\omega_{n,1}^{\AdS}=(n+2)/\ell$).}
+  \label{tab:res_v2}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ccccccccc@{}}
+    \toprule
+    $n$ & Paridad & $\omega_n^{\mathrm{EM}}$ & $\omega_n^{\mathrm{esc}}$ & $\omega_{n,1}^{\AdS}$ & Desv.\ EM & $\Gamma_n^{\mathrm{EM}}$ & $Q_n^{\mathrm{EM}}$ & Overlap $\AdS$ \\
+    \midrule
+    0 & par   & $0.092735$ & $0.094206$ & $0.1000$ & $-7.27\%$  & $4.53\times 10^{-8}$ & $2.05\times 10^6$ & $0.99828$ \\
+    1 & impar & $0.135443$ & $0.137649$ & $0.1500$ & $-9.70\%$  & $1.04\times 10^{-6}$ & $1.30\times 10^5$ & $0.99581$ \\
+    2 & par   & $0.176763$ & $0.179790$ & $0.2000$ & $-11.62\%$ & $1.09\times 10^{-5}$ & $1.62\times 10^4$ & $0.97987$ \\
+    3 & impar & $0.216801$ & $0.220792$ & $0.2500$ & $-13.28\%$ & $7.63\times 10^{-5}$ & $2.84\times 10^3$ & ---       \\
+    4 & par   & $0.255454$ & $0.260647$ & $0.3000$ & $-14.85\%$ & $4.05\times 10^{-4}$ & $6.31\times 10^2$ & $0.82482$ \\
+    5 & impar & $0.292518$ & $0.299214$ & $0.3500$ & $-16.42\%$ & $1.69\times 10^{-3}$ & $1.73\times 10^2$ & $0.79721$ \\
+    6 & par   & $0.328115$ & $0.336311$ & $0.4000$ & $-17.97\%$ & $5.52\times 10^{-3}$ & $5.94\times 10^1$ & $0.75185$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig2_transmission_resonances.pdf}
+  \caption{Espectro base Fabry--P\'erot ($l=1$, $\ell/r_e = 20$): probabilidad de transmisi\'on $\abs{\mathcal{T}(\omega)}^2$ con siete picos exactos unitarios (arriba), escalera de fase desenrollada con saltos exactos de $+\pi$ por resonancia (centro) y retardo de grupo en exceso con picos de atrapamiento de Wigner $4/\Gamma_n$ convergiendo hacia la escala causal $\pi\ell \approx 62.83\,r_e$ (abajo).}
+  \label{fig:resonances}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig3_mode_amplitude_phase.pdf}
+  \caption{Perfiles radiales del modo electromagn\'etico ($s=1, l=1$): (a) amplificaci\'on intracavidad en resonancia $n=5$ ($\abs{\Psi_{\mathrm{res}}} \approx 5.9$); (b) fase desenrollada (escalera estacionaria vs.\ onda viajera) y corriente de Wronskiano conservada $J(r_*)/\omega = 1$ (error $\le 1.3\times 10^{-12}$); (c) modo propagante sobre barrera ($\omega = 0.55$); y (d) validaci\'on anal\'itica en la garganta frente al modo exacto de Gegenbauer en $\AdS\times S^2$ ($n=2$, solapamiento $0.97987$).}
+  \label{fig:modes}
+\end{figure}
+
+% ==============================================================================
+\section{Eje 1: Autohaces can\'onicos de Slepian gravitacionales por SVD}
+\label{sec:pillar1}
+
+\subsection{Formulaci\'on del operador de transmisi\'on pupila-a-pupila}
+
+Para abandonar el r\'egimen de baja frecuencia ($\omega r_e = 0.70$, donde solo cruzan tres arm\'onicos $l=0,1,2$) y eliminar la elecci\'on arbitraria de envolventes multipolares, pasamos al r\'egimen \'optico multimodo $\omega r_e = 8.0$ ($\lambda = 2\pi/\omega \approx 0.785\,r_e < r_e$). El par\'ametro de impacto cr\'itico de la esfera de fotones de RN extremal es $b_{\mathrm{cr}} = r_{\mathrm{ph}}/\sqrt{A_{\mathrm{RN}}(r_{\mathrm{ph}})} = 4 r_e$, lo que fija un corte eikonal $l_c \approx 4 r_e \omega = 32$. Al integrar~\eqref{eq:z2_v2} para $l = 0 \dots 48$ (error m\'aximo de unitariedad $5.76\times 10^{-10}$), la transmisi\'on electromagn\'etica forma una apertura pasa-bajas extraordinariamente abrupta (recuadro de la Fig.~\ref{fig:slepian}(a)): $\abs{\mathcal{T}_l^{(1)}}^2 = 1.000000$ para $l \le 30$, cae a $0.9235$ en $l = 31$, se desploma a $9.00\times 10^{-6}$ exactamente en $l = 32$ y alcanza $8.84\times 10^{-141}$ en $l = 48$.
+
+Sea $\Omega_- = [0, \theta_0]$ una pupila c\'onica emisora en Boca~$(-)$ y $\Omega_+ = [0, \theta_0]$ la pupila colectora en Boca~$(+)$ para un \'indice azimutal fijo $m$. En la base ortonormal de arm\'onicos esf\'ericos $\{Y_{lm}\}$ sobre una malla de cuadratura de Gauss--Legendre de $N_q = 160$ nodos $\{\theta_j, w_j\}$ en $x = \cos\theta \in [\cos\theta_0, 1]$, definimos la matriz de evaluaci\'on ponderada $U_{j,l} = \sqrt{2\pi w_j}\,Y_{lm}(\theta_j, 0)$ y la matriz diagonal de transmisi\'on compleja $D_T = \operatorname{diag}\bigl(\mathcal{T}_l^{(s)}(\omega)\bigr)$. Distinguimos dos operadores compactos exactos~\cite{Slepian1961,Slepian1964,Miller2000}:
+\begin{equation}
+  K_{\mathrm{tot}} = D_T\, U^\dagger \quad (\Omega_- \to S^2_+ \text{ completo}), \qquad
+  K_{\mathrm{cone}} = U\, D_T\, U^\dagger \quad (\Omega_- \to \Omega_+ \text{ cono a cono}).
+  \label{eq:slepian_ops}
+\end{equation}
+La descomposici\'on en valores singulares $K = W\Sigma V^\dagger$ ($\sigma_0 \ge \sigma_1 \ge \dots \ge 0$) determina en forma \'unica y libre de par\'ametros las bases ortonormales de autohaces de entrada $\{v_k(\theta)\}$ y salida $\{w_k(\theta)\}$ (ortonormalidad verificada a $\le 2.89\times 10^{-15}$), sus eficiencias de potencia \'optimas $\eta_k = \sigma_k^2 \in [0, 1]$ y el n\'umero efectivo de canales espaciales independientes (capacidad de Shannon gravitacional) $N = \sum_k \sigma_k^2 = \operatorname{Tr}(K^\dagger K)$.
+
+\subsection{Capacidad de Shannon gravitacional y precompensaci\'on de fase (Figura~\ref{fig:slepian})}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Capacidad espacial $N_{\mathrm{tot}}$ (frente a la ley eikonal $4 r_e \omega\theta_0/\pi$), capacidad cono-a-cono $N_{\mathrm{cone}}$ y ganancia de eficiencia de potencia del autohaz fundamental de Slepian $\eta_0^{\mathrm{cone}}$ respecto a un haz gaussiano ($m=0$) o $\mathrm{LG}_{01}$ ($m=1$) truncado en la misma pupila ($\omega r_e = 8.0$).}
+  \label{tab:slepian}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ccccccccc@{}}
+    \toprule
+    Canal & $\theta_0$ & $N_{\mathrm{tot}}$ & $4 r_e\omega\theta_0/\pi$ & $N_{\mathrm{cone}}$ & $\eta_0^{\mathrm{cone}}$ & $\eta_{\mathrm{Gauss/LG}}$ & Ganancia & Error orton. \\
+    \midrule
+    $m=0, s=0$ & $10^\circ$ & $1.78$ & $1.78$ & $0.049$ & $0.04535$ & $0.01779$ & $+154.9\%$ ($2.55\times$) & $2.89\times 10^{-15}$ \\
+    $m=0, s=0$ & $15^\circ$ & $2.66$ & $2.67$ & $0.134$ & $0.10838$ & $0.01304$ & $+731.1\%$ ($8.31\times$) & $1.33\times 10^{-15}$ \\
+    $m=0, s=0$ & $30^\circ$ & $5.31$ & $5.33$ & $0.787$ & $0.46013$ & $0.18450$ & $+149.4\%$ ($2.49\times$) & $1.44\times 10^{-15}$ \\
+    $m=0, s=0$ & $45^\circ$ & $7.98$ & $8.00$ & $1.938$ & $0.81119$ & $0.61516$ & $+31.9\%$ ($1.32\times$)  & $1.44\times 10^{-15}$ \\
+    $m=1, s=1$ & $15^\circ$ & $2.17$ & $2.67$ & $0.122$ & $0.11053$ & $0.01348$ & $+720.0\%$ ($8.20\times$) & $1.55\times 10^{-15}$ \\
+    $m=1, s=1$ & $30^\circ$ & $4.83$ & $5.33$ & $0.504$ & $0.38570$ & $0.01408$ & $+2639\%$ ($27.4\times$)  & $1.67\times 10^{-15}$ \\
+    $m=1, s=1$ & $45^\circ$ & $7.48$ & $8.00$ & $1.419$ & $0.74396$ & $0.21364$ & $+248.2\%$ ($3.48\times$) & $2.22\times 10^{-15}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_slepian_eigenbeams.pdf}
+  \caption{Autohaces can\'onicos de Slepian gravitacionales en el r\'egimen \'optico $\omega r_e = 8.0$. (a) Espectro de valores singulares $\eta_k = \sigma_k^2$ del operador de transmisi\'on total $K_{\mathrm{tot}}$ (mesetas escal\'on en $\eta_k \approx 1$) frente al operador cono-a-cono $K_{\mathrm{cone}}$ (afectado por la aberraci\'on de fase gravitacional); el recuadro muestra el corte abrupto de apertura $\abs{\mathcal{T}_l}^2$ en $l_c = 32$. (b) Capacidad de canales espaciales $N_{\mathrm{tot}}(\theta_0)$ siguiendo la ley de Shannon gravitacional $4 r_e \omega\theta_0/\pi$ y capacidad cono-a-cono $N_{\mathrm{cone}}(\theta_0)$; el recuadro compara $\eta_0^{\mathrm{cone}}$ frente a un haz gaussiano truncado. (c)--(d) Perfiles de amplitud normalizados $\abs{v_k(\theta)}$ de los tres primeros autohaces \'optimos en $\theta_0 = 30^\circ$ para $m=0$ y para v\'ortices de Maxwell $m=1$, comparados con haces gaussianos y $\mathrm{LG}_{01}$ sin precompensaci\'on.}
+  \label{fig:slepian}
+\end{figure}
+
+La Tabla~\ref{tab:slepian} y la Fig.~\ref{fig:slepian} revelan dos resultados centrales de \'optica gravitacional:
+\begin{itemize}
+  \item \textbf{Ley de Shannon gravitacional ($K_{\mathrm{tot}}$):} Cuando el receptor cubre toda la esfera de Boca~$(+)$, los valores singulares de $K_{\mathrm{tot}}$ dependen \'unicamente de $\abs{\mathcal{T}_l}^2$ y reproducen la meseta escal\'on cl\'asica de Slepian--Landau--Pollak ($\eta_k \approx 1$ para $k < N_{\mathrm{tot}}$ y ca\'ida exponencial posterior, Fig.~\ref{fig:slepian}(a)). El n\'umero de canales coincide al $99.7\%$ con el producto espacio-ancho de banda eikonal $4 r_e \omega\theta_0/\pi$ (para $m=0$: $1.78, 2.66, 5.31, 7.98$ frente a $1.78, 2.67, 5.33, 8.00$ en $\theta_0 = 10^\circ, 15^\circ, 30^\circ, 45^\circ$; para Maxwell $m=1$, desplazado exactamente en $-0.50$ canales por la ausencia del monopolo $l=0$, Fig.~\ref{fig:slepian}(b)).
+  \item \textbf{Ganancia de hasta $27.4\times$ por precompensaci\'on de lente gravitacional ($K_{\mathrm{cone}}$):} Cuando el colector en Boca~$(+)$ se restringe a un cono finito $\Omega_+ = [0, \theta_0]$, la fase compleja de transmisi\'on $\arg\mathcal{T}_l(\omega)$ —que introduce una fuerte aberraci\'on esf\'erica gravitacional $\Delta\phi_l \propto -l(l+1)$ al atravesar la garganta— desenfoca severamente un haz convencional: en $\theta_0 = 30^\circ$, un haz gaussiano retiene solo $\eta = 0.185$ y un v\'ortice $\mathrm{LG}_{01}$ cae a $\eta = 0.014$. Por construcci\'on, el autohaz de Slepian $v_0(\theta)$ (Figs.~\ref{fig:slepian}(c)--(d)) imprime autom\'aticamente el perfil complejo que precompensa dicha aberraci\'on de lente gravitacional, elevando la potencia recolectada a $\eta_0 = 0.460$ ($+149\%$) en $m=0$ y a $\eta_0 = 0.386$ (\textbf{$+2639\%$, ganancia de $27.4\times$}) en el v\'ortice electromagn\'etico $m=1$.
+\end{itemize}
+
+% ==============================================================================
+\section{Eje 2: Haces vectoriales de Maxwell a alta frecuencia y dispersi\'on OAM fuera de eje}
+\label{sec:pillar2}
+
+\subsection{Proyecci\'on exacta en arm\'onicos esf\'ericos vectoriales y traslaci\'on por par\'ametro de impacto}
+
+En la t\'etrada ortonormal de observadores est\'aticos $\{e_{\hat t}, e_{\hat r}, e_{\hat\theta}, e_{\hat\phi}\}$ de la m\'etrica~\eqref{eq:metric_v2}, los multipolos vectoriales covariantes de Maxwell TE ($\mathbf{M}_{lm}$) y TM ($\mathbf{N}_{lm}$, dual electromagn\'etico 4D) comparten id\'entica funci\'on maestra $\Psi_l(r_*)$ y misma amplitud de transmisi\'on $\mathcal{T}_l^{(1)}(\omega)$. Combin\'andolos en la base autodual de helicidad circular $\sigma = \pm 1$, $\mathbf{E}^{(\sigma)} = (\mathbf{E}^{\mathrm{TE}} + i\sigma\mathbf{E}^{\mathrm{TM}})/\sqrt{2}$, toda onda plana circularmente polarizada desplazada lateralmente por el vector de par\'ametro de impacto $\mathbf{b} = (b, 0, 0)$ admite expansi\'on exacta~\cite{Jackson1999} con peso id\'entico en TE y TM.
+
+Inyectamos desde Boca~$(-)$ un haz v\'ortice vectorial $\mathrm{LG}_{0, m_0}$ con carga topol\'ogica $m_0 \in \{1, 2\}$, polarizaci\'on circular derecha ($\sigma = +1$, momento angular total $j_z = m_0 + \sigma$), cintura real $w_0 = 1.6\,r_e$ (divergencia angular $\theta_w = 2/(\omega w_0) = 0.15625\,\mathrm{rad} \approx 8.95^\circ$ a $\omega r_e = 8.0$) y desplazamiento lateral $b \in [0, 5.2\,r_e]$. Gracias a la identidad de Jacobi--Anger, la integral azimutal sobre $\phi_k$ del desplazamiento $e^{-i\omega b\sin\theta_k\cos\phi_k}$ cierra anal\'iticamente en funciones de Bessel:
+\begin{equation}
+  a_{lm}^{(\sigma)}(b) = 2\pi(-i)^{j_z - m} \!\int_0^{\pi/2}\! (\sin\theta_k)^{\abs{m_0}} e^{-\sin^2\theta_k/\theta_w^2} J_{j_z - m}(\omega b\sin\theta_k)\,K_{lm}^{(\sigma)}(\theta_k)\sin\theta_k\,\dd\theta_k,
+  \label{eq:bessel_shift}
+\end{equation}
+donde $K_{lm}^{(\sigma)}(\theta) = [m Y_{lm}/\sin\theta + \sigma\,\partial_\theta Y_{lm}]/\sqrt{2 l(l+1)}$ es el n\'ucleo angular exacto de los arm\'onicos esf\'ericos vectoriales (cuya ortonormalidad en la esfera completa se verific\'o al nivel $3.12\times 10^{-14}$). Tras atravesar el agujero de gusano, cada multipolo se multiplica exactamente por $a_{lm}^{\mathrm{tr}}(b) = \mathcal{T}_l^{(1)}(\omega)\,a_{lm}^{(\sigma)}(b)$, permitiendo reconstruir en Boca~$(+)$ la potencia total transmitida $T_{\mathrm{beam}}(b)$, el espectro espiral normalizado $P_{\mathrm{tr}}(m; b)$ y las componentes circulares cartesianas co-polarizada $E_+$ y de acoplamiento esp\'in--\'orbita $E_-$~\cite{Bliokh2015}.
+
+\subsection{Desdoblamiento de v\'ortice, ensanchamiento OAM y conservaci\'on de helicidad (Figura~\ref{fig:vector_oam})}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dispersi\'on de haces v\'ortice vectoriales de Maxwell ($\omega r_e = 8.0$, $w_0 = 1.6\,r_e$, $\sigma = +1$) en funci\'on del par\'ametro de impacto $b/b_{\mathrm{cr}}$ ($b_{\mathrm{cr}} = 4 r_e$).}
+  \label{tab:vector_oam}
+  \footnotesize
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    V\'ortice ($m_0, j_z$) & $b / r_e$ & $b / b_{\mathrm{cr}}$ & $T_{\mathrm{beam}}$ & Pureza $P_{\mathrm{tr}}(j_z)$ & Media $\langle m\rangle$ & Dispersi\'on $\sigma_m$ \\
+    \midrule
+    $m_0 = 1$ ($j_z = 2$) & $0.0$ & $0.000$ & $0.99993$ & $1.00000$ & $2.000$ & $0.000$ \\
+    $m_0 = 1$ ($j_z = 2$) & $2.0$ & $0.500$ & $0.95859$ & $0.13633$ & $1.968$ & $1.772$ \\
+    $m_0 = 1$ ($j_z = 2$) & $3.5$ & $0.875$ & $0.57741$ & $0.05691$ & $0.673$ & $2.912$ \\
+    $m_0 = 2$ ($j_z = 3$) & $0.0$ & $0.000$ & $0.99958$ & $1.00000$ & $3.000$ & $0.000$ \\
+    $m_0 = 2$ ($j_z = 3$) & $2.0$ & $0.500$ & $0.90061$ & $0.08173$ & $2.846$ & $2.178$ \\
+    $m_0 = 2$ ($j_z = 3$) & $3.5$ & $0.875$ & $0.53161$ & $0.08731$ & $0.544$ & $2.917$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_vector_maxwell_oam_offaxis.pdf}
+  \caption{Dispersi\'on vectorial de Maxwell ($\omega r_e = 8.0$, $m_0 = 2$, $\sigma = +1$) al cruzar el agujero de gusano bajo incidencia descentrada. (a)--(c) Intensidad normalizada $\abs{E_+}^2$ emergente en Boca~$(+)$ para $b = 0$ (anillo intacto), $b = 0.5\,b_{\mathrm{cr}}$ (desplazamiento y desdoblamiento del n\'ucleo) y $b = 0.875\,b_{\mathrm{cr}}$ (cizallamiento en arco rasante a la esfera fot\'onica). (d) Mapa de fase $\arg E_+$ en $b = 0.5\,b_{\mathrm{cr}}$ resolviendo visualmente el desdoblamiento de la singularidad de carga doble en dos v\'ortices unitarios. (e) Ensanchamiento asim\'etrico del espectro espiral $P_{\mathrm{tr}}(m)$ frente al modo puro $j_z = 3$. (f) Transmisi\'on total $T_{\mathrm{beam}}$, pureza modal $P_{\mathrm{tr}}(j_z=3)$ y dispersi\'on OAM $\sigma_m$ en funci\'on de $b/b_{\mathrm{cr}}$.}
+  \label{fig:vector_oam}
+\end{figure}
+
+La Fig.~\ref{fig:vector_oam} y la Tabla~\ref{tab:vector_oam} demuestran cuatro firmas f\'isicas propias de la dispersi\'on vectorial fuera de eje:
+\begin{itemize}
+  \item \textbf{Incidencia coaxial ($b=0$, Panel~(a)):} El haz de alta frecuencia cruza con transmisi\'on pr\'acticamente perfecta ($T_{\mathrm{beam}} = 0.99993$ para $m_0=1$ y $0.99958$ para $m_0=2$) y pureza modal exacta $P_{\mathrm{tr}}(j_z) = 1.00000$, emergiendo como un anillo v\'ortice perfectamente sim\'etrico rodeado de l\'obulos conc\'entricos de difracci\'on de la apertura fot\'onica $l_c = 32$.
+  \item \textbf{Desdoblamiento topol\'ogico de carga doble ($b = 0.5\,b_{\mathrm{cr}}$, Paneles~(b) y (d)):} Al desplazar el haz lateralmente $b = 2.0\,r_e$, la amputaci\'on asim\'etrica de los multipolos $l > 32$ perturba la degeneraci\'on estructural del v\'ortice de orden superior $m_0 = 2$: tanto en la intensidad (Panel~(b)) como en los dos puntos de ramificaci\'on espirales de $2\pi$ en el mapa de fase $\arg E_+$ (Panel~(d)), el n\'ucleo doble se escinde en dos v\'ortices unitarios desplazados junto a una concentraci\'on asim\'etrica de brillo.
+  \item \textbf{Cizallamiento rasante y retroceso OAM ($b = 0.875\,b_{\mathrm{cr}}$, Paneles~(c), (e) y (f)):} Al rozar la sombra fot\'onica ($b \to b_{\mathrm{cr}} = 4 r_e$), el haz transmitido se estira en un arco tipo media luna de Einstein (Panel~(c)), $T_{\mathrm{beam}}$ cae alrededor de $b/b_{\mathrm{cr}} = 1$ (Panel~(f)), la pureza colapsa a $\sim 0.06\text{--}0.09$ y el espectro espiral $P_{\mathrm{tr}}(m)$ se ensancha hasta $\sigma_m \approx 2.92$ (Panel~(e)). Crucialmente, como el corte $l \le 32$ elimina preferentemente el flanco de mayor momento angular orbital ($\abs{m}$ grande en el lado exterior del haz), el momento angular medio transmitido sufre un fuerte \emph{retroceso gravitacional} hacia valores bajos ($\langle m\rangle$ cae de $3.000$ a $0.544$ en $m_0=2$).
+  \item \textbf{Conservaci\'on exacta de helicidad de esp\'in ($S_3/S_0 = +1$):} En marcado contraste con la fuerte mezcla orbital $\Delta m \neq 0$, la igualdad id\'entica $\mathcal{T}_l^{\mathrm{TE}}(\omega) = \mathcal{T}_l^{\mathrm{TM}}(\omega)$ impuesta por la dualidad electromagn\'etica 4D en una m\'etrica est\'atica proh\'ibe toda conversi\'on de helicidad ($\sigma = +1 \not\to -1$), manteniendo el par\'ametro de Stokes helicoidal $S_3/S_0 = +1$ exacto para todo $b$. El agujero de gusano est\'atico desacopla as\'i limpiamente la dispersi\'on orbital extr\'inseca de la protecci\'on exacta de esp\'in.
+\end{itemize}
+
+% ==============================================================================
+\section{Eje 3: \'Optica de transformaci\'on exacta y an\'alogo fot\'onico en chip a $1550\,\mathrm{nm}$}
+\label{sec:pillar3}
+
+\subsection{M\'etrica \'optica isotr\'opica de Plebanski e inversi\'on de Kelvin}
+
+Para conectar el agujero de gusano de MMP directamente con el marco de la \'optica de transformaci\'on~\cite{Plebanski1960,Leonhardt2006,Pendry2006}, transformamos el sector espacial de~\eqref{eq:metric_v2} a coordenadas eucl\'ideas isotr\'opicas $\bar{r}$ imponiendo $h(\rho)\,\dd\rho^2 + R(\rho)^2\,\dd\Omega_2^2 = \Omega(\bar{r})^2(\dd\bar{r}^2 + \bar{r}^2\,\dd\Omega_2^2)$, lo que define
+\begin{equation}
+  \ln\!\left(\frac{\bar{r}(\rho)}{\bar{r}_0}\right) = \int_0^\rho \frac{\sqrt{h(s)}}{R(s)}\,\dd s, \qquad
+  n_{\mathrm{iso}}(\bar{r}) \equiv \frac{\Omega(\bar{r})}{\sqrt{f(\rho)}} = \frac{R(\rho)}{\bar{r}\,\sqrt{f(\rho)}}.
+  \label{eq:plebanski}
+\end{equation}
+Por la dualidad exacta de Plebanski, las ecuaciones covariantes de Maxwell en la m\'etrica curva MMP son matem\'aticamente id\'enticas a las ecuaciones de Maxwell en espacio plano dentro de un medio isotr\'opico acoplado en impedancia ($\varepsilon = \mu = n_{\mathrm{iso}}(\bar{r})$). La verificaci\'on simb\'olica en SymPy y la integraci\'on DOP853 (\texttt{rtol=1e-13}) establecen tres propiedades exactas (Fig.~\ref{fig:analog}(a)):
+\begin{enumerate}
+  \item En la boca RN extremal exterior ($\bar{r} \gg \bar{r}_0$), el \'indice converge anal\'iticamente a $n_{\mathrm{iso}}^{\mathrm{RN}}(\bar{r}) = (1 + r_e/\bar{r})^2$, cuya esfera de fotones \'optica $\dd(\bar{r}\,n_{\mathrm{iso}})/\dd\bar{r} = 0$ se ubica exactamente en $\bar{r}_{\mathrm{ph}} = r_e$ ($R_{\mathrm{ph}} = 2 r_e$, $b_{\mathrm{cr}} = \bar{r}_{\mathrm{ph}}\,n_{\mathrm{iso}}(\bar{r}_{\mathrm{ph}}) = 4 r_e$).
+  \item Por la simetr\'ia $\mathbb{Z}_2$ ($\rho \to -\rho$), el agujero de gusano completo se proyecta conformemente sobre $\mathbb{R}^3\setminus\{0\}$ mediante una \textbf{inversi\'on de Kelvin} a trav\'es de la esfera de garganta $\bar{r}_0 = 0.025794\,r_e$: Boca~$(+)$ ocupa el exterior $\bar{r} > \bar{r}_0$, Boca~$(-)$ el interior $0 < \bar{r} < \bar{r}_0$, y el \'indice cumple la identidad exacta
+  \begin{equation}
+    n_{\mathrm{iso}}\!\left(\frac{\bar{r}_0^2}{\bar{r}}\right) = \left(\frac{\bar{r}}{\bar{r}_0}\right)^2 n_{\mathrm{iso}}(\bar{r}),
+    \label{eq:kelvin}
+  \end{equation}
+  comprobada num\'ericamente con defecto $2.22\times 10^{-16}$ (precisi\'on de m\'aquina).
+  \item \textbf{Limitaci\'on experimental del an\'alogo 3D:} En la esfera de garganta el \'indice alcanza $n_{\mathrm{iso}}(\bar{r}_0) = 812.67$ (con requisito simult\'aneo $\varepsilon = \mu$), lo cual descarta su fabricaci\'on directa con diel\'ectricos \'opticos convencionales en 3D.
+\end{enumerate}
+
+\subsection{Dise\~no realizable en gu\'ia de ondas GRIN no magn\'etica de $\mathrm{Si}_3\mathrm{N}_4$ a $1550\,\mathrm{nm}$}
+
+Para superar esa barrera experimental y habilitar una demostraci\'on real en laboratorio, mapeamos la ecuaci\'on maestra electromagn\'etica 1D~\eqref{eq:master_v2} ($s=1, l=1$) sobre una \textbf{gu\'ia de ondas planar no magn\'etica ($\mu = 1$) de \'indice gradual (GRIN)} en nitruro de silicio ($\mathrm{Si}_3\mathrm{N}_4$, \'indice efectivo base $n_0 = 2.00$) operando en la banda~C de telecomunicaciones ($\lambda_0 = 1550\,\mathrm{nm}$, longitud de onda de corte modal $\lambda_{\mathrm{cut}} = 1558.0\,\mathrm{nm}$). Definiendo la coordenada f\'isica longitudinal $z = \Lambda\,r_*$ con escala $\Lambda = 0.45\,\mu\mathrm{m}/r_e$, la ecuaci\'on de Helmholtz guiada $[- \dd^2/\dd z^2 + k_{\mathrm{vac}}^2(n_0^2 - n_{\mathrm{wg}}(z)^2)] E(z) = [(2\pi n_0/\lambda)^2 - k_{\mathrm{cut}}^2] E(z)$ reproduce \emph{exactamente}~\eqref{eq:master_v2} mediante
+\begin{equation}
+  n_{\mathrm{wg}}(z) = \sqrt{n_0^2 - \frac{V_{\mathrm{eff}}^{(1,1)}(z/\Lambda)}{(\Lambda\, k_{\mathrm{vac}})^2}}, \qquad
+  \lambda(\omega) = \frac{2\pi n_0}{\sqrt{k_{\mathrm{cut}}^2 + (\omega/\Lambda)^2}}.
+  \label{eq:grin_map}
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Par\'ametros \'opticos realizables de las siete resonancias Fabry--P\'erot del agujero de gusano mapeadas sobre una cavidad GRIN no magn\'etica de $\mathrm{Si}_3\mathrm{N}_4$ ($n_0 = 2.00$, $\Lambda = 0.45\,\mu\mathrm{m}/r_e$, $L_{\mathrm{cav}} = 33.44\,\mu\mathrm{m}$, $\Delta n_{\max} = 0.00946$, $\lambda_{\mathrm{bar}} = 1550.625\,\mathrm{nm}$).}
+  \label{tab:chip}
+  \footnotesize
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    Modo $n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+    \midrule
+    $\lambda_n$ [nm] & $1557.492$ & $1556.916$ & $1556.156$ & $1555.228$ & $1554.156$ & $1552.965$ & $1551.673$ \\
+    FWHM $\Delta\lambda_n$ [pm] & $4.96\times 10^{-4}$ & $1.66\times 10^{-2}$ & $0.227$ & $1.95$ & $12.15$ & $57.90$ & $211.7$ \\
+    $Q_n^{\mathrm{opt}} = \lambda_n/\Delta\lambda_n$ & $3.14\times 10^9$ & $9.37\times 10^7$ & $6.85\times 10^6$ & $7.99\times 10^5$ & $1.28\times 10^5$ & $2.68\times 10^4$ & $7.33\times 10^3$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig7_transformation_optics_analog.pdf}
+  \caption{\'Optica de transformaci\'on y an\'alogo fot\'onico realizable en chip. (a) \'Indice isotr\'opico exacto de Plebanski $n_{\mathrm{iso}}(\bar{r})$ para MMP global frente al l\'imite RN extremal $(1+r_e/\bar{r})^2$, mostrando la esfera de garganta $\bar{r}_0 = 0.0258\,r_e$ y la simetr\'ia de inversi\'on de Kelvin. (b) Perfil de \'indice efectivo $n_{\mathrm{wg}}(z)$ de la cavidad GRIN no magn\'etica de $\mathrm{Si}_3\mathrm{N}_4$ ($L_{\mathrm{cav}} = 33.44\,\mu\mathrm{m}$, modulaci\'on accesible $\Delta n_{\max} = 0.00946 \approx 0.47\%$). (c) Espectro de transmisi\'on \'optica $\abs{\mathcal{T}(\lambda)}^2$ en la banda~C de telecomunicaciones reproduciendo las siete resonancias del agujero de gusano y la barrera en $\lambda_{\mathrm{bar}} = 1550.625\,\mathrm{nm}$. (d) Anchuras espectrales $\Delta\lambda_n$ (en pm) y factores de calidad \'opticos $Q_n$ de los modos resonantes en chip.}
+  \label{fig:analog}
+\end{figure}
+
+Como ilustran la Fig.~\ref{fig:analog}(b)--(d) y la Tabla~\ref{tab:chip}, el dise\~no requiere una longitud de cavidad entre las dos depresiones de \'indice de apenas $L_{\mathrm{cav}} = 33.44\,\mu\mathrm{m}$ y una modulaci\'on de \'indice pico de tan solo $\Delta n_{\max} = 0.00946$ ($0.47\%$ de $n_0 = 2.00$), plenamente alcanzable mediante modulaci\'on suave de ancho de gu\'ia (\emph{rib-width tapering}) en fundiciones est\'andar de $\mathrm{Si}_3\mathrm{N}_4$ o escritura directa por l\'aser de femtosegundos. Las siete resonancias del agujero de gusano caen n\'itidamente entre $1551.67\,\mathrm{nm}$ y $1557.49\,\mathrm{nm}$ (banda~C est\'andar de l\'aseres sintonizables); en particular, los modos $n = 3 \dots 6$ presentan anchuras de $1.95\,\mathrm{pm}$ a $211.7\,\mathrm{pm}$ ($Q_n \sim 7.3\times 10^3\text{--}8.0\times 10^5$), directamente medibles en plataformas fot\'onicas de baja p\'erdida de $\mathrm{Si}_3\mathrm{N}_4$, mientras que los modos ultraprofundos ($n=0,1$, $Q \sim 10^8\text{--}10^9$) quedar\'ian en la pr\'actica acotados por las p\'erdidas intr\'insecas de propagaci\'on de la gu\'ia.
+
+% ==============================================================================
+\section{Auditor\'ia num\'erica consolidada y l\'imites f\'isicos}
+\label{sec:verification}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.96\textwidth]{fig4_beam_2d_and_convergence.pdf}
+  \caption{S\'intesis espacial de referencia en el r\'egimen de baja frecuencia ($\omega = 0.70$, paneles~(a)--(c): amplitud de flujo $R\abs{\Phi_{m=0}}$, fase espacial y v\'ortice OAM $m=1$) junto con la auditor\'ia de convergencia num\'erica del solucionador DOP853 (panel~(d)): convergencia exacta de cuarto orden ($p=3.97\text{--}4.00$) y sexto orden ($p=5.87\text{--}5.98$) del residuo $L^2$ de la EDO hasta el piso $1.94\times 10^{-10}$, y convergencia lineal $1:1$ frente a \texttt{rtol} en el recuadro.}
+  \label{fig:beam2d}
+\end{figure}
+
+El conjunto completo de c\'alculos v1+v2 satisface cinco verificaciones cuantitativas independientes: (1) residuo simb\'olico nulo en todas las identidades geom\'etricas, ecuaciones maestras, modos de Gegenbauer y f\'ormulas de Plebanski/Kelvin; (2) concordancia de $2.68\times 10^{-14}$ ($\omega=0.55$) y $2.33\times 10^{-13}$ ($n=5$) entre el solucionador por paridad $\mathbb{Z}_2$ y la integraci\'on directa en el dominio completo $[-L, +L]$; (3) convergencia exacta de cuarto orden ($p=3.97\text{--}4.00$) y sexto orden ($p=5.87\text{--}5.98$) del residuo $L^2$ en diferencias finitas de la EDO hasta $1.94\times 10^{-10}$ (Fig.~\ref{fig:beam2d}(d)); (4) conservaci\'on de corriente de Wronskiano al nivel $\le 1.33\times 10^{-12}$, ortonormalidad de autohaces SVD a $\le 2.89\times 10^{-15}$, ortonormalidad de arm\'onicos vectoriales a $3.12\times 10^{-14}$ y simetr\'ia de Kelvin a $2.22\times 10^{-16}$; y (5) unitariedad de dispersi\'on $\abs{\abs{\mathcal{R}}^2 + \abs{\mathcal{T}}^2 - 1} \le 5.76\times 10^{-10}$ incluso a alta frecuencia ($\omega r_e = 8.0$, $l = 0 \dots 48$).
+
+En t\'erminos f\'isicos, todos los resultados gravitacionales operan en el \emph{r\'egimen de campo de prueba lineal} ($E_{\mathrm{haz}} \ll E_{\mathrm{back}}$ de MMP~\cite{Maldacena2023}): una energ\'ia electromagn\'etica macrosc\'opica excesiva colapsar\'ia la garganta antes de la salida del pulso, y el tr\'ansito por la garganta permanece estrictamente causal sin se\~nales superlum\'inicas en el espacio ambiente.
+
+% ==============================================================================
+\section{Conclusiones}
+\label{sec:conclusions}
+
+Al llevar el estudio de ondas en el agujero de gusano de Maldacena--Milekhin--Popov m\'as all\'a de la dispersi\'on escalar coaxial convencional, hemos establecido tres resultados concretos y verificables con relevancia directa para la \'optica matem\'atica y la fot\'onica integrada:
+\begin{enumerate}
+  \item \textbf{Autohaces can\'onicos del agujero de gusano:} La descomposici\'on SVD del operador de transmisi\'on pupila-a-pupila en $\omega r_e = 8.0$ define una familia ortonormal \'unica de autohaces de Slepian gravitacionales cuya capacidad total obedece la ley de Shannon $4 r_e \omega\theta_0/\pi$ al $99.7\%$ y cuya precompensaci\'on autom\'atica de aberraci\'on gravitacional incrementa hasta $27.4\times$ la eficiencia cono-a-cono frente a haces $\mathrm{LG}_{01}$ convencionales.
+  \item \textbf{Firmas vectoriales OAM fuera de eje:} La incidencia descentrada de v\'ortices de Maxwell ($m_0 = 1, 2$) produce desdoblamiento visible de n\'ucleos de carga doble en singularidades unitarias, ensanchamiento espiral ($\sigma_m \approx 2.92$) y retroceso del momento angular medio por amputaci\'on asim\'etrica en la esfera de fotones, preservando al mismo tiempo la helicidad circular $S_3/S_0 = +1$ de manera exacta por dualidad 4D.
+  \item \textbf{Plataforma experimental realizable:} Mientras el mapeo isotr\'opico 3D exacto de Plebanski exige \'indices extremos ($n_{\mathrm{iso}} \approx 812.7$) con inversi\'on de Kelvin, la proyecci\'on 1D no magn\'etica ($\mu=1$) sobre una cavidad GRIN de $\mathrm{Si}_3\mathrm{N}_4$ de $33.44\,\mu\mathrm{m}$ con modulaci\'on $\Delta n_{\max} = 0.00946$ traslada fielmente las siete resonancias Fabry--P\'erot del agujero de gusano a la banda~C de $1550\,\mathrm{nm}$, haciendo posible su prueba experimental en fot\'onica integrada.
+\end{enumerate}
+
+\begin{backmatter}
+\bmsection{Disponibilidad de datos y c\'odigo}
+Todos los scripts reproducibles (\nolinkurl{01_symbolic_derivation_mmp.py}, \nolinkurl{02_solve_maldacena_beam.py}, \nolinkurl{03_generate_plots.py}, \nolinkurl{04_v2_pillars_solver.py} y \nolinkurl{05_generate_v2_plots.py}), los datos verificados en JSON/NPZ y las siete figuras se encuentran archivados en el repositorio local (\texttt{Paper with Marco/Haz de Maldacena/}).
+\end{backmatter}
+
+\bibliography{references}
+
+\end{document}

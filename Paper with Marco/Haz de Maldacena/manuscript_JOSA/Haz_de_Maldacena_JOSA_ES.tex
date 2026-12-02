@@ -1,0 +1,323 @@
+\documentclass{optica-article}
+
+\journal{opticajournal}
+\articletype{Art\'iculo de investigaci\'on}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,mathtools,booktabs,tabularx}
+\usepackage{lineno}
+%\linenumbers % Activar para envio con numeracion de lineas a JOSA A.
+\emergencystretch=1.8em
+\allowdisplaybreaks[2]
+
+\graphicspath{{../figures/}}
+
+% Etiquetas en espanol compatibles con optica-article
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabla}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\AdS}{\mathrm{AdS}_2}
+
+\begin{document}
+
+\title{Propagaci\'on coherente de haces \'opticos y resonancias Fabry--P\'erot en el agujero de gusano transitable de Maldacena--Milekhin--Popov: an\'alisis anal\'itico, filtrado gravitacional y transporte de v\'ortices}
+
+\author{Sebasti\'an Ayala\authormark{*}}
+
+\address{Investigador independiente, Cauquenes, Chile\\
+ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}
+
+\email{\authormark{*}ayala.phys.ds@gmail.com}
+
+\begin{abstract*}
+Estudiamos la propagaci\'on de ondas escalares covariantes ($\Box_g\Phi = 0$) y electromagn\'eticas de Maxwell ($\nabla_\mu F^{\mu\nu}=0$) a trav\'es del agujero de gusano transitable cuadridimensional de Maldacena, Milekhin y Popov (MMP) con el objetivo de responder dos preguntas fundamentales: si el problema admite soluci\'on anal\'itica y si existe un haz coherente capaz de atravesar la garganta de extremo a extremo. Construimos una carta global $C^\infty$, sin horizontes y $\mathbb{Z}_2$-sim\'etrica que interpola anal\'iticamente entre la garganta $\AdS\times S^2$ retroalimentada y dos bocas asint\'oticamente planas de Reissner--Nordstr\"om, verificando simb\'olicamente las identidades geom\'etricas y las ecuaciones maestras en coordenada tortuga. Mostramos que, aunque la ecuaci\'on global carece de soluci\'on elemental cerrada (al contener la ecuaci\'on confluente de Heun en las bocas), el interior de la garganta admite modos anal\'iticos exactos en polinomios de Gegenbauer que coinciden en hasta un $99.83\%$ con las soluciones globales num\'ericas. Demostramos la existencia de dos familias f\'isicas de haces transitables en el r\'egimen de campo de prueba lineal: (i) haces monocrom\'aticos sintonizados a siete resonancias Fabry--P\'erot discretas bajo la barrera fot\'onica con transmisi\'on unitaria exacta ($\abs{\mathcal{T}(\omega_n)}^2 = 1$) y factores de calidad hasta $Q_0 \approx 2.05\times 10^6$; y (ii) haces coherentes de banda ancha sobre la barrera ($\omega > \omega_{\mathrm{bar}}$) filtrados por la apertura gravitacional $l < l_c \approx 4 r_e \omega$, incluyendo v\'ortices con momento angular orbital ($m=1$) cuyo n\'ucleo oscuro axial se preserva \'integro al cruzar la garganta. La validaci\'on num\'erica confirma conservaci\'on de corriente al nivel $10^{-12}$, concordancia de $2.68\times 10^{-14}$ entre m\'etodos independientes y convergencia exacta de cuarto y sexto orden en el residuo de la ecuaci\'on diferencial.
+\end{abstract*}
+
+% ==============================================================================
+\section{Introducci\'on}
+\label{sec:intro}
+
+La propagaci\'on de luz estructurada en espacios-tiempo curvos ofrece un puente directo entre la \'optica f\'isica y la relatividad general~\cite{Leonhardt2006,Tamburini2011}. En particular, los agujeros de gusano transitables —introducidos como soluciones geom\'etricas sin horizontes por Morris y Thorne~\cite{Morris1988} y elevados al terreno de la teor\'ia cu\'antica de campos controlada mediante acoplamientos no locales~\cite{Gao2017}— recibieron una realizaci\'on cuadridimensional expl\'icita en el modelo de Maldacena, Milekhin y Popov (MMP)~\cite{Maldacena2023}. En dicha construcci\'on, dos agujeros negros magn\'eticamente cargados casi extremales de Reissner--Nordstr\"om (RN) se conectan mediante una garganta larga de geometr\'ia $\AdS\times S^2$ sostenida por la energ\'ia negativa de Casimir de fermiones sin masa que se propagan a lo largo de las l\'ineas de campo magn\'etico.
+
+Desde la perspectiva de la \'optica ondulatoria en espacios-tiempo curvos, la geometr\'ia MMP plantea dos interrogantes concretos que trascienden el trazado elemental de rayos geod\'esicos:
+\begin{enumerate}
+  \item \emph{¿Admite la propagaci\'on de un haz a trav\'es del agujero de gusano de Maldacena una soluci\'on anal\'itica cerrada?}
+  \item \emph{¿Existe f\'isicamente un haz coherente —tanto colimado ($m=0$) como portador de momento angular orbital ($m \neq 0$)~\cite{Allen1992}— capaz de cruzar de una boca a otra, y qu\'e firmas espectrales, de amplitud y de fase imprime la geometr\'ia sobre \'el?}
+\end{enumerate}
+
+El prop\'osito de este trabajo es responder ambas preguntas con rigor matem\'atico y f\'isico, presentando e interpretando en detalle las cuatro figuras de referencia obtenidas mediante derivaci\'on simb\'olica exacta (SymPy) y resoluci\'on num\'erica de alta precisi\'on (Runge--Kutta expl\'icito DOP853~\cite{Hairer1993} con descomposici\'on exacta por paridad $\mathbb{Z}_2$). La Secci\'on~\ref{sec:geometry} introduce la m\'etrica global $C^\infty$ sin horizontes, deriva las ecuaciones maestras covariantes escalar y de Maxwell, y analiza la Fig.~\ref{fig:geom_pot}. La Secci\'on~\ref{sec:analytical} responde expl\'icitamente la cuesti\'on de la solubilidad anal\'itica (exacta en la garganta $\AdS\times S^2$, tipo Heun en las bocas RN y formulaci\'on exacta de paridad $\mathbb{Z}_2$). La Secci\'on~\ref{sec:resonances} interpreta el espectro completo de resonancias Fabry--P\'erot, la escalera de fase y el retardo de grupo causal mostrados en la Fig.~\ref{fig:resonances}. La Secci\'on~\ref{sec:profiles} examina los perfiles radiales de amplitud, fase, corriente conservada y el ajuste anal\'itico de Gegenbauer en la Fig.~\ref{fig:modes}. La Secci\'on~\ref{sec:beam2d} responde la existencia f\'isica de haces transitables (incluyendo los l\'imites de retroalimentaci\'on gravitacional y causalidad), interpreta la s\'intesis bidimensional del \emph{Haz de Maldacena} colimado y de v\'ortice OAM junto con la auditor\'ia de residuos y convergencia en la Fig.~\ref{fig:beam2d}, y la Secci\'on~\ref{sec:conclusions} sintetiza las conclusiones principales.
+
+% ==============================================================================
+\section{M\'etrica global $C^\infty$ de MMP y potencial efectivo de doble barrera}
+\label{sec:geometry}
+
+\subsection{Construcci\'on anal\'itica sin horizontes y ecuaciones maestras}
+
+En unidades naturales $c = 1$ escaladas al radio extremal $r_e = 1$, la garganta del agujero de gusano de MMP~\cite{Maldacena2023} posee longitud propia caracter\'istica controlada por el cociente adimensional $\ell / r_e \gg 1$ (en todo el estudio num\'erico fijamos el valor representativo $\ell / r_e = 20$). En el interior de la garganta, la m\'etrica es $\AdS \times S^2$ deformada a primer orden en el par\'ametro de empalme $\alpha = 4 r_e / (\pi\ell) \approx 0.06366$ por la retroalimentaci\'on de Casimir, mientras que en las regiones exteriores se empalma con dos bocas sim\'etricas de Reissner--Nordstr\"om sub-extremales de funci\'on m\'etrica
+\begin{equation}
+  A_{\mathrm{RN}}(R) = \left(1 - \frac{r_e}{R}\right)^2 + \frac{r_e^3}{\ell^2 R} = 1 - \frac{2M}{R} + \frac{r_e^2}{R^2}, \qquad M = r_e - \frac{r_e^3}{2\ell^2},
+  \label{eq:rn_mouth}
+\end{equation}
+donde $\varepsilon = -r_e^3/(2\ell^2) = -1.25\times 10^{-3}$ representa el defecto de masa negativo que mantiene abierta la garganta sin formar horizontes de sucesos.
+
+Para evitar discontinuidades artificiales de pegado $C^1$ que contaminar\'ian el c\'alculo de dispersi\'on y el potencial escalar, construimos una m\'etrica global estrictamente $C^\infty$ y $\mathbb{Z}_2$-sim\'etrica sobre toda la recta real $\rho \in (-\infty, +\infty)$:
+\begin{equation}
+  \dd s^2 = -f(\rho)\,\dd t^2 + h(\rho)\,\dd\rho^2 + R(\rho)^2\,\dd\Omega_2^2,
+  \label{eq:metric_global}
+\end{equation}
+con radio areal $R(\rho)$ y funciones m\'etricas $(f, h)$ dadas en forma cerrada por
+\begin{equation}
+  R(\rho) = r_e\!\left[1 + \frac{2 r_e}{\pi\ell}\bigl(1 + \rho\arctan\rho\bigr)\right], \quad
+  f(\rho) = \frac{r_e^2}{\ell^2}\,\frac{\rho^2 + R(\rho)/r_e}{\bigl(R(\rho)/r_e\bigr)^2}, \quad
+  h(\rho) = \frac{(r_e^2/\ell)^2}{f(\rho)}.
+  \label{eq:metric_funcs}
+\end{equation}
+Esta parametrizaci\'on satisface simult\'aneamente todas las exigencias geom\'etricas de MMP: (i) en $\rho = 0$ alcanza su m\'inimo estricto $R(0) = r_e + 2 r_e^2/(\pi\ell) \approx 1.03183\,r_e$ con $R'(0) = 0$ y condici\'on de ensanchamiento (\emph{flare-out}) estricta $R''(0) = 4 r_e^2/(\pi\ell) = \alpha r_e > 0$; (ii) el lapso temporal permanece estrictamente positivo en la garganta, $f(0) = \pi r_e^2 / [\ell(\pi\ell + 2 r_e)] \approx 2.4229\times 10^{-3} > 0$, garantizando la ausencia total de horizontes; (iii) para $\abs{\rho} \ll \ell/r_e$ reproduce la garganta $\AdS\times S^2$ retroalimentada a $\mathcal{O}(\alpha)$; y (iv) para $\abs{\rho} \to \infty$ cumple $R(\rho) = r_e + (r_e^2/\ell)\abs{\rho} + \mathcal{O}(\rho^{-2})$ y reduce $f(\rho)$ \emph{id\'enticamente} a la boca sub-extremal $A_{\mathrm{RN}}(R)$ de la Ec.~\eqref{eq:rn_mouth}.
+
+Introduciendo la coordenada tortuga global $r_* \in (-\infty, +\infty)$ mediante el jacobiano exacto
+\begin{equation}
+  J(\rho) \equiv \frac{\dd r_*}{\dd\rho} = \sqrt{\frac{h(\rho)}{f(\rho)}} = \ell\,\frac{\bigl(R(\rho)/r_e\bigr)^2}{\rho^2 + R(\rho)/r_e}, \qquad r_*(0) = 0,
+  \label{eq:tortoise}
+\end{equation}
+el elemento de l\'inea~\eqref{eq:metric_global} adopta la forma conforme en el sector $(t, r_*)$:
+\begin{equation}
+  \dd s^2 = f(r_*)\bigl(-\dd t^2 + \dd r_*^2\bigr) + R(r_*)^2\bigl(\dd\theta^2 + \sin^2\theta\,\dd\phi^2\bigr).
+  \label{eq:conformal_metric}
+\end{equation}
+A partir de~\eqref{eq:conformal_metric}, la separaci\'on de variables en arm\'onicos esf\'ericos $Y_{lm}(\theta,\phi)$ y dependencia temporal $e^{-i\omega t}$ —con $\Phi = [\Psi(r_*)/R(r_*)] Y_{lm} e^{-i\omega t}$ para el campo escalar sin masa ($s=0, l \ge 0$) y $A_\phi = \Psi_{\mathrm{EM}}(r_*)\sin\theta\,\partial_\theta Y_{lm} e^{-i\omega t}$ para los modos electromagn\'eticos transversales el\'ectricos de Maxwell ($s=1, l \ge 1$, siendo los modos transversales magn\'eticos isoespectrales por dualidad electromagn\'etica en cuatro dimensiones~\cite{Regge1957,Zerilli1974})— conduce a una \'unica ecuaci\'on maestra tipo Schr\"odinger:
+\begin{equation}
+  \left[-\frac{\dd^2}{\dd r_*^2} + V_{\mathrm{eff}}^{(s,l)}(r_*)\right]\Psi(r_*) = \omega^2\,\Psi(r_*),
+  \label{eq:master_ode}
+\end{equation}
+con potenciales efectivos respectivos
+\begin{equation}
+  V_{\mathrm{eff}}^{(0,l)}(r_*) = f(r_*)\frac{l(l+1)}{R(r_*)^2} + \frac{1}{R(r_*)}\frac{\dd^2 R}{\dd r_*^2}, \qquad
+  V_{\mathrm{eff}}^{(1,l)}(r_*) = f(r_*)\frac{l(l+1)}{R(r_*)^2}.
+  \label{eq:veff}
+\end{equation}
+El t\'ermino de curvatura $R''(r_*)/R = (R''J - R'J')/(R J^3)$ se eval\'ua de manera anal\'itica exacta a partir de~\eqref{eq:metric_funcs}--\eqref{eq:tortoise} y se cancela id\'enticamente en las ecuaciones de Maxwell por invariancia conforme en cuatro dimensiones. Todas las identidades anteriores fueron comprobadas simb\'olicamente mediante cinco suites automatizadas en SymPy con residuo exactamente nulo (Tabla~\ref{tab:sympy}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resumen de la verificaci\'on simb\'olica en SymPy y par\'ametros de la geometr\'ia global MMP para $r_e = 1$, $\ell / r_e = 20$.}
+  \label{tab:sympy}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.45cm}c@{}}
+    \toprule
+    Suite / Magnitud & Resultado simb\'olico exacto & Valor ($\ell/r_e = 20$) & Res. \\
+    \midrule
+    Suite 1: $R^{(4)}$ ($\AdS$, MMP, RN) & $0$, $0 + \mathcal{O}(\alpha^2)$, $0$ & $0$ & $0$ \\
+    Suite 1: empalme y esfera fot\'onica & $\alpha = 4 r_e/(\pi\ell)$, $r_{\mathrm{ph}} = 2 r_e$ & $\alpha = 0.06366$, $R_{\mathrm{ph}} = 2.0052$ & $0$ \\
+    Suite 2: garganta $C^\infty$, \emph{flare-out} & $R'(0)=0$, $R''(0) = 4 r_e^2/(\pi\ell) > 0$ & $R(0) = 1.0318$, $f(0) = 2.42\times 10^{-3}$ & $0$ \\
+    Suite 2: paridad $\mathbb{Z}_2$ y boca RN & $f_{\mathrm{glob}}(R) - A_{\mathrm{RN}}(R) = 0$ & Defecto $(R,f,h) = (0,0,0)$ & $0$ \\
+    Suite 3: onda escalar $\Box_g\Phi = 0$ & $V_{\mathrm{eff}}^{(0,l)} = f\,l(l+1)/R^2 + R''/R$ & $V_{\max}^{(0,1)} \approx 0.157$ & $0$ \\
+    Suite 4: Maxwell $\nabla_\mu F^{\mu\nu} = 0$ & $V_{\mathrm{eff}}^{(1,l)} = f\,l(l+1)/R^2$ ($R''/R$ nulo) & $V_{\max}^{(1,1)} = 0.1256$, $\omega_{\mathrm{bar}} = 0.3544$ & $0$ \\
+    Suite 5: 8 modos $\AdS\times S^2$ & $\cos^{l+1}(r_*/\ell)\,C_n^{(l+1)}(\sin(r_*/\ell))$ & $\omega_{n,l}^{\AdS} = (n+l+1)/\ell$ & $0$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Interpretaci\'on f\'isica de la Figura~\ref{fig:geom_pot}}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_geometry_and_potential.pdf}
+  \caption{(a) Geometr\'ia global $C^\infty$ del agujero de gusano de MMP para $\ell/r_e = 20$ en funci\'on de la coordenada tortuga $r_*/r_e$: radio areal $R(r_*)/r_e$ (curva azul continua, eje izquierdo) y funci\'on de lapso $f(r_*)$ (curva roja discontinua, eje derecho). La franja sombreada indica la regi\'on de garganta $\AdS\times S^2$ ($\abs{r_*} \le \pi\ell/2 \approx 31.42\,r_e$) y las l\'ineas punteadas verticales ubican las dos esferas de fotones sim\'etricas en $r_{*,\mathrm{ph}} = \pm 37.155\,r_e$. (b) Potenciales efectivos de doble barrera $V_{\mathrm{eff}}^{(s,l)}(r_*)$ para ondas de Maxwell ($s=1, l=1,2$) y escalares ($s=0, l=0,1$). Los segmentos rojos horizontales muestran los siete niveles resonantes Fabry--P\'erot $\omega_n^2$ ($n = 0 \dots 6$) confinados en el pozo gravitacional de Maxwell ($s=1, l=1$).}
+  \label{fig:geom_pot}
+\end{figure}
+
+La Fig.~\ref{fig:geom_pot} sintetiza la estructura \'optico-geom\'etrica del agujero de gusano:
+\begin{itemize}
+  \item \textbf{Panel (a) — Garganta sin horizontes y simetr\'ia de bocas:} El radio areal $R(r_*)$ forma una meseta casi constante de valor $R(0) \approx 1.032\,r_e$ a lo largo de la garganta $\abs{r_*} \lesssim \pi\ell/2 \approx 31.42\,r_e$, abri\'endose suavemente hacia dos universos asint\'oticamente planos —Boca~$(-)$ a la izquierda y Boca~$(+)$ a la derecha— donde $R \sim \abs{r_*}$. De manera crucial, el lapso temporal $f(r_*)$ desciende hasta un m\'inimo peque\~no pero \emph{estrictamente positivo} ($f(0) = 2.423\times 10^{-3} > 0$), lo que certifica que no existe horizonte de sucesos y que la luz experimenta un fuerte corrimiento al rojo gravitacional en la garganta pero puede salir hacia la boca opuesta.
+  \item \textbf{Panel (b) — Cavidad gravitacional Fabry--P\'erot y diferencia escalar vs. Maxwell:} Cada boca de RN aporta su propia barrera centr\'ifuga de esfera de fotones en $R_{\mathrm{ph}} = 2.0052\,r_e$ ($r_{*,\mathrm{ph}} = \pm 37.155\,r_e$). En el caso electromagn\'etico dipolar ($s=1, l=1$), ambas barreras alcanzan $V_{\max}^{(1,1)} = 0.125612\,r_e^{-2}$ (en estrecho acuerdo con el valor extremal anal\'itico $l(l+1)/(16 r_e^2) = 0.125$), definiendo una frecuencia cr\'itica de barrera $\omega_{\mathrm{bar}} = \sqrt{V_{\max}^{(1,1)}} = 0.3544\,r_e^{-1}$ y encerrando un pozo profundo cuyo fondo en la garganta es $V^{(1,1)}(0) = 0.004551\,r_e^{-2}$ ($\omega_{\min} = 0.0675$). Esta doble barrera act\'ua exactamente como dos espejos parcialmente reflectores separados por la garganta, creando una \textbf{cavidad \'optica Fabry--P\'erot gravitacional}~\cite{Cardoso2016,Bueno2018} capaz de albergar exactamente siete niveles cuasiligados ($n = 0 \dots 6$, l\'ineas rojas). La comparaci\'on con las curvas escalares ($s=0$) revela el papel f\'isico del t\'ermino de curvatura $R''(r_*)/R$: para el modo monopolar $l=0$ (curva verde de punto y raya), aunque desaparece la barrera centr\'ifuga, persiste una doble barrera puramente geom\'etrica de altura $\approx 0.031$; para $l=1$ (curva naranja discontinua), ese mismo t\'ermino se suma a la barrera centr\'ifuga elevando el pico por encima del caso electromagn\'etico, lo cual desplazar\'a hacia el azul y estrechar\'a todas las resonancias escalares.
+\end{itemize}
+
+% ==============================================================================
+\section{¿Existe una soluci\'on anal\'itica? An\'alisis exacto por regiones}
+\label{sec:analytical}
+
+Responder con honestidad cient\'ifica si el \emph{Haz de Maldacena} posee soluci\'on anal\'itica exige distinguir entre la ecuaci\'on global completa y los reg\'imenes asint\'oticos o regionales:
+
+\subsection{Por qu\'e no existe una soluci\'on global elemental en una sola f\'ormula}
+
+La ecuaci\'on radial global~\eqref{eq:master_ode} con el potencial~\eqref{eq:veff} interpola de manera continua entre la garganta $\AdS\times S^2$ retroalimentada (donde $R(\rho)$ contiene la funci\'on trascendente $\rho\arctan\rho$) y dos bocas de Reissner--Nordstr\"om~\eqref{eq:rn_mouth}. Incluso si se restringe la ecuaci\'on de Regge--Wheeler/Maxwell exclusivamente a una sola boca de Reissner--Nordstr\"om pura, la ecuaci\'on diferencial radial posee dos singularidades irregulares (o una regular y una irregular en el caso sub-extremal) y pertenece a la clase de la \textbf{ecuaci\'on diferencial de Heun confluente / doblemente confluente}~\cite{Ronveaux1995,Fiziev2010}, cuyas soluciones no se expresan en t\'erminos de funciones elementales ni hipergeom\'etricas cl\'asicas. Al acoplar dos bocas RN mediante la garganta no racional de MMP, no existe por tanto una expresi\'on anal\'itica elemental global \'unica para $\Psi(r_*)$ en todo $r_* \in (-\infty, +\infty)$.
+
+\subsection{Soluciones anal\'iticas exactas en cada regi\'on f\'isica}
+
+No obstante, el problema es \emph{anal\'iticamente controlable por regiones}, lo que proporciona puntos de referencia exactos para validar la integraci\'on num\'erica:
+\begin{enumerate}
+  \item \textbf{Interior de la garganta ($\AdS\times S^2$, $\abs{r_*} < \pi\ell/2$): soluci\'on anal\'itica cerrada exacta.} En el l\'imite $\ell \gg r_e$ ($\alpha \to 0$), dentro de la garganta se tiene $R \approx r_e$, $r_* \approx \ell\arctan\rho$ y $f(r_*) \approx (r_e^2/\ell^2)\sec^2(r_*/\ell)$. La ecuaci\'on~\eqref{eq:master_ode} se reduce exactamente al potencial de P\"oschl--Teller trigonom\'etrico~\cite{Poschl1933}:
+  \begin{equation}
+    \left[-\frac{\dd^2}{\dd r_*^2} + \frac{l(l+1)}{\ell^2}\sec^2\!\left(\frac{r_*}{\ell}\right)\right]\Psi = \omega^2\Psi.
+    \label{eq:ads2_pt}
+  \end{equation}
+  Para cualquier frecuencia continua $\omega$, su soluci\'on general se expresa en funciones hipergeom\'etricas de Gauss ${}_2 F_1$ en la variable $\sin^2(r_*/\ell)$; y bajo las condiciones de regularidad en los bordes de $\AdS$ ($\abs{r_*} \to \pi\ell/2$), el espectro discreto y las autofunciones cierran en \textbf{polinomios de Gegenbauer} $C_n^{(l+1)}$:
+  \begin{equation}
+    \Psi_{n,l}^{\AdS}(r_*) = \cos^{l+1}\!\left(\frac{r_*}{\ell}\right)\,C_n^{(l+1)}\!\left(\sin\frac{r_*}{\ell}\right), \quad \omega_{n,l}^{\AdS} = \frac{n + l + 1}{\ell}, \quad n = 0, 1, 2, \dots
+    \label{eq:gegenbauer}
+  \end{equation}
+  Como comprobaremos en la Secci\'on~\ref{sec:profiles}, estos modos anal\'iticos describen el interior real del agujero de gusano MMP con un solapamiento del $99.83\%$ ($n=0$) y $97.99\%$ ($n=2$).
+  \item \textbf{Bocas exteriores ($R \gg r_e$) y l\'imite de \'optica geom\'etrica ($\omega r_e \gg 1$).} Lejos de las bocas ($f \to 1$, $R \to \infty$), la ecuaci\'on~\eqref{eq:master_ode} se reduce a la ecuaci\'on de Bessel esf\'erica con correcci\'on logar\'itmica de Coulomb gravitacional en $r_* \approx R + 2 M\ln(R/r_e)$, cuyas soluciones exactas son ondas de Hankel esf\'ericas $h_l^{(1,2)}(\omega R)$. En el r\'egimen eikonal de alta frecuencia, la altura de la barrera fot\'onica fija un par\'ametro de impacto cr\'itico anal\'itico exacto:
+  \begin{equation}
+    b_{\mathrm{cr}} = \frac{r_{\mathrm{ph}}}{\sqrt{A_{\mathrm{RN}}(r_{\mathrm{ph}})}} \approx \frac{2 r_e}{1/2} = 4 r_e \implies l_c(\omega) \approx b_{\mathrm{cr}}\,\omega = 4 r_e \omega.
+    \label{eq:eikonal_cutoff}
+  \end{equation}
+  Todo arm\'onico con $l < l_c(\omega)$ atraviesa la barrera cl\'asicamente, mientras que los modos con $l > l_c(\omega)$ quedan suprimidos exponencialmente por tunelaje WKB.
+  \item \textbf{Reducci\'on anal\'itica exacta por paridad $\mathbb{Z}_2$ para la dispersi\'on global.} Dado que $V_{\mathrm{eff}}(-r_*) = V_{\mathrm{eff}}(r_*)$, basta definir la base real par/impar $(u_e, u_o)$ sobre el semidominio $[0, L]$ ($L \equiv r_{*,\mathrm{end}} = 247.7012\,r_e$, $\rho_{\mathrm{end}} = 4000$) con $u_e(0)=1, u_e'(0)=0$ y $u_o(0)=0, u_o'(0)=1$ (Wronskiano unitario $u_e u_o' - u_e' u_o = 1$). Si $\gamma_{\mathrm{out}} = i k_b - k_b'/(2 k_b)$ es la derivada logar\'itmica WKB de la onda puramente saliente en $+L$, los coeficientes $D_e \equiv u_e'(L) - \gamma_{\mathrm{out}} u_e(L)$ y $D_o \equiv u_o'(L) - \gamma_{\mathrm{out}} u_o(L)$ determinan en forma cerrada exacta la matriz de dispersi\'on:
+  \begin{equation}
+    \mathcal{T}(\omega) = \frac{k_b}{i\, D_e(\omega) D_o(\omega)}\,e^{-2 i \omega L}, \qquad
+    \mathcal{R}(\omega) = -\frac{\RePart\bigl(D_e(\omega) D_o(\omega)^*\bigr)}{D_e(\omega) D_o(\omega)}\,e^{-2 i \omega L},
+    \label{eq:z2_scattering}
+  \end{equation}
+  satisfaciendo $\abs{\mathcal{T}}^2 + \abs{\mathcal{R}}^2 = 1$ id\'enticamente gracias a $\ImPart(D_e D_o^*) = -k_b$. De~\eqref{eq:z2_scattering} se deduce el criterio exacto de resonancia Fabry--P\'erot y la anchura lorentziana FWHM:
+  \begin{equation}
+    \abs{\mathcal{T}(\omega_n)}^2 = 1 \iff g(\omega) \equiv \frac{\RePart(D_e D_o^*)}{\abs{D_e}\,\abs{D_o}} = 0, \qquad \Gamma_n = \frac{2}{\abs{g'(\omega_n)}}.
+    \label{eq:res_cond}
+  \end{equation}
+  A diferencia de un barrido ingenuo sobre $\abs{\mathcal{T}(\omega)}^2$ —que pasar\'ia por alto picos ultraestrechos con $\Gamma_n \ll 10^{-4}$—, la funci\'on acotada $g(\omega) \in [-1, +1]$ cambia permanentemente de signo al cruzar \emph{cada} resonancia (alternando paridad par e impar), garantizando la detecci\'on del $100\%$ del espectro sin p\'erdida exponencial de doble barrera.
+\end{enumerate}
+
+% ==============================================================================
+\section{Espectro Fabry--P\'erot, fase desenrollada y retardo causal (Figura~\ref{fig:resonances})}
+\label{sec:resonances}
+
+La aplicaci\'on del criterio exacto~\eqref{eq:res_cond} mediante integraci\'on DOP853 (\texttt{rtol=1e-13}, \texttt{atol=1e-15}) revela la escalera completa de siete resonancias Fabry--P\'erot por debajo de la barrera fot\'onica $\omega_{\mathrm{bar}} = 0.3544$ para el canal dipolar $l = 1$ (Tabla~\ref{tab:resonances}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Escalera completa de resonancias Fabry--P\'erot ($l = 1$, $\ell/r_e = 20$) para campos de Maxwell ($s=1$) y escalares ($s=0$), comparadas con el espectro anal\'itico $\AdS$ ($\omega_{n,1}^{\AdS} = (n+2)/\ell$).}
+  \label{tab:resonances}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}ccccccccc@{}}
+    \toprule
+    $n$ & Paridad & $\omega_n^{\mathrm{EM}}$ & $\omega_n^{\mathrm{esc}}$ & $\omega_{n,1}^{\AdS}$ & Desv. EM & $\Gamma_n^{\mathrm{EM}}$ & $Q_n^{\mathrm{EM}}$ & Overlap $\AdS$ \\
+    \midrule
+    0 & par   & $0.092735$ & $0.094206$ & $0.1000$ & $-7.27\%$  & $4.53\times 10^{-8}$ & $2.05\times 10^6$ & $0.99828$ \\
+    1 & impar & $0.135443$ & $0.137649$ & $0.1500$ & $-9.70\%$  & $1.04\times 10^{-6}$ & $1.30\times 10^5$ & $0.99581$ \\
+    2 & par   & $0.176763$ & $0.179790$ & $0.2000$ & $-11.62\%$ & $1.09\times 10^{-5}$ & $1.62\times 10^4$ & $0.97987$ \\
+    3 & impar & $0.216801$ & $0.220792$ & $0.2500$ & $-13.28\%$ & $7.63\times 10^{-5}$ & $2.84\times 10^3$ & ---       \\
+    4 & par   & $0.255454$ & $0.260647$ & $0.3000$ & $-14.85\%$ & $4.05\times 10^{-4}$ & $6.31\times 10^2$ & $0.82482$ \\
+    5 & impar & $0.292518$ & $0.299214$ & $0.3500$ & $-16.42\%$ & $1.69\times 10^{-3}$ & $1.73\times 10^2$ & $0.79721$ \\
+    6 & par   & $0.328115$ & $0.336311$ & $0.4000$ & $-17.97\%$ & $5.52\times 10^{-3}$ & $5.94\times 10^1$ & $0.75185$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig2_transmission_resonances.pdf}
+  \caption{Caracterizaci\'on espectral de la transmisi\'on a trav\'es del agujero de gusano MMP ($\ell/r_e = 20$). Panel superior: probabilidad de transmisi\'on $\abs{\mathcal{T}(\omega)}^2$ para Maxwell ($s=1, l=1$, azul), escalar ($s=0, l=1$, naranja discontinuo) y escalar monopolar ($s=0, l=0$, verde); los c\'irculos rojos marcan los siete picos exactos de transmisi\'on unitaria ($\abs{\mathcal{T}(\omega_n)}^2 = 1$) y las l\'ineas punteadas rojas indican las frecuencias puras $\AdS$. Panel central: fase desenrollada en exceso $\Phi_{\mathrm{ex}}(\omega)/\pi$ mostrando un salto exacto de $+\pi$ radianes por cada resonancia. Panel inferior: retardo de grupo en exceso de la garganta $\Delta t_{\mathrm{throat}}(\omega)$ en escala logar\'itmica, los picos de atrapamiento de Wigner $4/\Gamma_n$ (c\'irculos rojos) y la escala causal de cruce luminoso de $\AdS$ ($\pi\ell \approx 62.83\,r_e$, l\'inea verde).}
+  \label{fig:resonances}
+\end{figure}
+
+La Fig.~\ref{fig:resonances} despliega tres firmas \'opticas complementarias de la cavidad gravitacional:
+\begin{itemize}
+  \item \textbf{Panel superior — Transmisi\'on unitaria resonante y corrimiento al rojo $\mathcal{O}(\alpha)$:} Por debajo de $\omega_{\mathrm{bar}} = 0.3544$ (l\'inea punteada negra), un haz gen\'erico resulta casi totalmente reflejado ($\abs{\mathcal{T}}^2 \ll 1$), pero exactamente en las siete frecuencias $\omega_n$ la interferencia constructiva de m\'ultiples reflexiones internas cancela la onda reflejada ($\mathcal{R}=0$) y produce \textbf{transmisi\'on perfecta $\abs{\mathcal{T}(\omega_n)}^2 = 1.000000000000$}. Todas las frecuencias $\omega_n^{\mathrm{EM}}$ aparecen desplazadas al rojo entre $-7.27\%$ ($n=0$) y $-17.97\%$ ($n=6$) respecto al l\'imite $\AdS$ puro $(n+2)/\ell$: f\'isicamente, el ensanchamiento finito $\mathcal{O}(\alpha)$ y la apertura de las bocas RN incrementan la longitud efectiva de la cavidad ($\pm r_{*,\mathrm{ph}} = \pm 37.155\,r_e$ frente a $\pi\ell/2 = 31.416\,r_e$), reduciendo el espaciado entre modos. A su vez, el campo escalar ($s=0, l=1$) exhibe un desplazamiento hacia el azul de $+1.6\%$ a $+2.5\%$ respecto a Maxwell y factores de calidad $\sim 3.5\times$ mayores ($Q_0^{\mathrm{esc}} = 7.36\times 10^6$ vs. $Q_0^{\mathrm{EM}} = 2.05\times 10^6$) debido al aumento de altura y espesor de barrera inducido por $+R''/R$. Por encima de $\omega_{\mathrm{bar}}$, la transmisi\'on oscila suavemente (resonancias sobre barrera tipo Ramsauer--Townsend) y satura r\'apidamente a la unidad para $\omega \gtrsim 0.50$.
+  \item \textbf{Panel central — Escalera de fase $\Phi_{\mathrm{ex}}(\omega)/\pi$:} Al sustraer la fase geom\'etrica asint\'otica de las bocas exteriores ($2 R_{\mathrm{end}} + 4 r_e \ln(R_{\mathrm{end}}/r_e)$), la fase desenrollada de transmisi\'on forma una escalera n\'itida donde cada pelda\~no mide exactamente $+\pi$ radianes al cruzar una resonancia Fabry--P\'erot, reproduciendo el teorema de conteo espectral de Breit--Wigner. Por encima de $\omega_{\mathrm{bar}}$, la escalera se funde en una pendiente lineal constante cuya derivada define el tiempo de cruce de la garganta.
+  \item \textbf{Panel inferior — Tiempo de atrapamiento de Wigner y causalidad estricta:} El retardo de grupo $\Delta t = \dd\arg\mathcal{T}/\dd\omega$~\cite{Wigner1955} alcanza en cada pico resonante el valor anal\'itico de atrapamiento $\tau_n \approx 4/\Gamma_n$, escalando desde $\approx 7.2\times 10^2\,r_e$ en $n=6$ hasta $\approx 8.8\times 10^7\,r_e$ en el estado fundamental $n=0$ (millones de rebotes coherentes entre las dos esferas de fotones antes de tunelar hacia Boca~$+$). Entre resonancias, la onda evanescente muestra ca\'idas por efecto Hartman; por encima de la barrera, el retardo converge limpiamente desde arriba hacia la escala de cruce luminoso $\pi\ell \approx 62.83\,r_e$. En particular, para $\omega = 0.55$, el tiempo total de tr\'ansito del paquete es $\tau_g = 503.723\,r_e$, estrictamente superior al tiempo exacto de la geod\'esica nula $2 r_{*,\mathrm{end}} = 495.402\,r_e$ (exceso dispersivo positivo $+8.321\,r_e > 0$), confirmando la preservaci\'on estricta de la causalidad.
+\end{itemize}
+
+% ==============================================================================
+\section{Perfiles de amplitud, fase, corriente y ajuste anal\'itico (Figura~\ref{fig:modes})}
+\label{sec:profiles}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig3_mode_amplitude_phase.pdf}
+  \caption{Estructura espacial de los modos electromagn\'eticos ($s=1, l=1$). (a) Modo de tunelaje resonante $n=5$ ($\omega = 0.29252$): m\'odulo $\abs{\Psi_{\mathrm{res}}(r_*)}$ (azul) y parte real $\RePart\Psi_{\mathrm{res}}(r_*)$ (naranja), mostrando amplificaci\'on intracavidad de factor $\sim 5.9$ dentro de la garganta y transmisi\'on exacta unitaria en ambas bocas. (b) Fase desenrollada $\arg\Psi(r_*)/\pi$ (eje izquierdo) contrastando la escalera de onda estacionaria en resonancia frente a la pendiente lineal sobre barrera ($\omega = 0.55$), junto a la corriente conservada del Wronskiano $J(r_*)/\omega$ (eje derecho, error relativo $\le 1.3\times 10^{-12}$). (c) Modo propagante sobre barrera ($\omega = 0.55$): m\'odulo y partes real/imaginaria con modulaci\'on WKB suave sobre las esferas de fotones. (d) Comparaci\'on directa en el interior de la garganta ($\abs{r_*} \le 20$) entre el modo global num\'erico MMP $n=2$ y la autofunci\'on anal\'itica exacta de Gegenbauer en $\AdS\times S^2$ (solapamiento $0.97987$).}
+  \label{fig:modes}
+\end{figure}
+
+La Fig.~\ref{fig:modes} descompone la f\'isica local del campo $\Psi(r_*)$ en los dos reg\'imenes de tr\'ansito:
+\begin{itemize}
+  \item \textbf{Panel (a) — Amplificaci\'on resonante intracavidad ($n=5$, paridad impar):} Aunque la onda incidente desde Boca~$(-)$ tiene amplitud unidad ($\abs{\Psi} = 1$) y la onda transmitida en Boca~$(+)$ emerge igualmente con amplitud exactamente unidad (reflexi\'on nula), en el interior de la garganta la interferencia constructiva acumula energ\'ia hasta un pico de $\abs{\Psi_{\mathrm{res}}} \approx 5.9$ (factor de intensidad $\approx 35\times$), con cinco nodos cuasiestacionarios y antisimetr\'ia exacta alrededor de $r_* = 0$.
+  \item \textbf{Panel (b) — Firma de fase y conservaci\'on de flujo:} En el modo resonante $n=5$ (curva azul), la fase espacial $\arg\Psi(r_*)$ forma mesetas horizontales separadas por saltos bruscos de $\approx \pi/2$ a $\pi$ en los m\'inimos nodales dentro de la garganta —firma inequ\'ivoca de una onda cuasiestacionaria acoplada a un flujo neto peque\~no—, mientras que en el modo sobre barrera $\omega = 0.55$ (curva verde discontinua) la fase crece linealmente como una onda viajera pura $e^{+i\omega r_*}$. Superpuestas en el eje derecho, las corrientes de probabilidad $J(r_*) = \ImPart(\Psi^*\Psi')$ normalizadas por $\omega$ forman rectas perfectamente planas en $J/\omega = 1$, con desviaci\'on relativa m\'axima de $1.29\times 10^{-12}$ ($n=5$) y $4.93\times 10^{-13}$ ($\omega = 0.55$), verificando la ausencia de fuentes o sumideros num\'ericos en la garganta.
+  \item \textbf{Panel (c) — Propagaci\'on sobre barrera ($\omega = 0.55$):} Las partes real e imaginaria oscilan en cuadratura exacta ($\RePart\Psi, \ImPart\Psi$) a trav\'es de todo el dominio. Las dos peque\~nas protuberancias sim\'etricas de $\abs{\Psi(r_*)}$ alrededor de $r_* = \pm 37\,r_e$ reflejan el efecto WKB $1/\sqrt{k(r_*)}$ al reducirse el n\'umero de onda local $k(r_*) = \sqrt{\omega^2 - V_{\mathrm{eff}}(r_*)}$ sobre las crestas de las esferas de fotones.
+  \item \textbf{Panel (d) — Validaci\'on anal\'itica contra Gegenbauer en $\AdS\times S^2$:} Al proyectar el modo resonante global MMP $n=2$ sobre la f\'ormula cerrada~\eqref{eq:gegenbauer}, $\cos^2(r_*/\ell)\,C_2^{(2)}(\sin(r_*/\ell))$, la coincidencia en norma $L^2$ sobre $\abs{r_*} \le 20$ alcanza $0.97987$ (y asciende a $0.99581$ para $n=1$ y $0.99828$ para $n=0$). La banda rosada entre ambas curvas visualiza directamente el ligero ensanchamiento espacial debido a la retroalimentaci\'on de orden $\mathcal{O}(\alpha) \approx 6.4\%$ de la m\'etrica MMP frente a $\AdS\times S^2$ puro.
+\end{itemize}
+
+% ==============================================================================
+\section{¿Existe un haz transitable? S\'intesis 2D del Haz de Maldacena y auditor\'ia num\'erica (Figura~\ref{fig:beam2d})}
+\label{sec:beam2d}
+
+\subsection{Respuesta f\'isica: dos familias de haces transitables y l\'imite de retroalimentaci\'on}
+
+Los resultados anteriores permiten responder de manera categ\'orica a la segunda pregunta: \textbf{s\'i existe un haz coherente capaz de atravesar el agujero de gusano de Maldacena}, y de hecho existen \emph{dos mecanismos f\'isicos distintos} para lograrlo:
+\begin{enumerate}
+  \item \textbf{Haces de banda ancha sobre la barrera (Haz de Maldacena propiamente dicho):} A una frecuencia $\omega > \omega_{\mathrm{bar}}$, sintetizamos un haz colimado ($m=0$) o un v\'ortice con momento angular orbital ($m=1$) superponiendo ondas parciales exactas con envolvente angular gaussiana en el espacio multipolar ($l = 0 \dots 12$, ancho $l_0 = 3.2$, $\omega_{\mathrm{beam}} = 0.70\,r_e^{-1}$):
+  \begin{equation}
+    \Phi_m(r_*, \theta, \phi) = \sum_{l=\abs{m}}^{l_{\max}} i^l \sqrt{2l+1}\,\exp\!\left[-\frac{l(l+1)}{2 l_0^2}\right]\,\frac{\Psi_l(r_*)}{R(r_*)}\,Y_{lm}(\theta,\phi).
+    \label{eq:beam_synth}
+  \end{equation}
+  De acuerdo con el corte eikonal~\eqref{eq:eikonal_cutoff}, para $\omega_{\mathrm{beam}} = 0.70$ resulta $l_c \approx 4 r_e \omega = 2.8$. Como confirma el c\'alculo exacto, los arm\'onicos $l = 0, 1, 2$ cruzan eficientemente ($\abs{\mathcal{T}_0}^2 = 1.00000$, $\abs{\mathcal{T}_1}^2 = 0.99984$ escalar / $0.99997$ Maxwell, $\abs{\mathcal{T}_2}^2 = 0.78251$ escalar / $0.87386$ Maxwell), mientras que todos los modos con $l \ge 3$ caen abruptamente ($\abs{\mathcal{T}_3}^2 = 4.56\times 10^{-7}$ escalar / $1.40\times 10^{-6}$ Maxwell, descendiendo hasta $1.39\times 10^{-107}$ en $l = 12$). El agujero de gusano opera as\'i como un \textbf{filtro pasa-bajas espacial en momento angular}, dejando pasar un haz coherente bien definido cuyo perfil emergente en Boca~$(+)$ est\'a dominado por los modos $l \le 2$.
+  \item \textbf{Haces monocrom\'aticos resonantes bajo la barrera:} Incluso ondas con longitud de onda mayor que el radio de la garganta ($\omega < \omega_{\mathrm{bar}}$) pueden cruzar con transmisi\'on del $100\%$ si su espectro se sintoniza dentro del ancho $\Gamma_n$ de una de las resonancias Fabry--P\'erot de la Tabla~\ref{tab:resonances}.
+\end{enumerate}
+
+\textbf{Limitaci\'on f\'isica esencial (r\'egimen de campo de prueba lineal):} En estricto apego a Maldacena, Milekhin y Popov~\cite{Maldacena2023}, la transitabilidad demostrada aqu\'i rige en el \emph{l\'imite de campo de prueba lineal}, donde la energ\'ia total del pulso enviado satisface $E_{\mathrm{haz}} \ll E_{\mathrm{back}}$ (energ\'ia disponible por la carga magn\'etica $q$ y el acoplamiento de Casimir que sostienen la garganta). Si se inyecta un haz cl\'asico de energ\'ia macrosc\'opica excesiva, la retroalimentaci\'on gravitacional de su tensor energ\'ia-impulso sobre la m\'etrica viola la condici\'on de energ\'ia nula promedio modificada y colapsa la garganta formando un horizonte de sucesos antes de que el haz alcance la Boca~$(+)$. Asimismo, el cruce nunca permite comunicaci\'on superlum\'inica en el espacio ambiente, pues el tiempo de tr\'ansito por la garganta ($\sim \pi\ell$) excede la distancia directa entre las bocas en la geometr\'ia embebida~\cite{Maldacena2023}.
+
+\subsection{Interpretaci\'on f\'isica de la Figura~\ref{fig:beam2d} y auditor\'ia de convergencia}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig4_beam_2d_and_convergence.pdf}
+  \caption{S\'intesis espacial bidimensional del \emph{Haz de Maldacena} ($\omega_{\mathrm{beam}} = 0.70$, $l_0 = 3.2$) y auditor\'ia num\'erica de convergencia. (a) Amplitud de flujo radial $R(r_*)\abs{\Phi_{m=0}(r_*,\theta)}$ para el haz colimado fundamental desde Boca~$(-)$ hacia Boca~$(+)$; las l\'ineas blancas discontinuas delimitan la garganta ($\abs{r_*} = \pi\ell/2$). (b) Fase espacial c\'iclica $\arg\Phi_{m=0}(r_*,\theta) \in [-\pi, \pi]$. (c) Amplitud de flujo $R(r_*)\abs{\Phi_{m=1}(r_*,\theta)}$ de un v\'ortice \'optico con carga topol\'ogica $m=1$, preservando su n\'ucleo oscuro axial en $\theta = 0^\circ, 180^\circ$; el recuadro muestra el filtro de apertura gravitacional $\abs{\mathcal{T}_l}^2$ frente a $l$ para $s=0$ y $s=1$. (d) Convergencia del residuo $L^2$ relativo de la EDO en diferencias finitas de cuarto orden (azul) y sexto orden (rojo) frente al espaciado de malla $h = \Delta r_*/r_e$, comparada con pendientes paralelas exactas $\mathcal{O}(h^4)$ y $\mathcal{O}(h^6)$; el recuadro muestra la convergencia lineal en tolerancia $\abs{\mathcal{T}-\mathcal{T}_{\mathrm{ref}}}$ frente a \texttt{rtol}.}
+  \label{fig:beam2d}
+\end{figure}
+
+Cada panel de la Fig.~\ref{fig:beam2d} ilustra un aspecto concreto del transporte del haz y su certificaci\'on num\'erica:
+\begin{itemize}
+  \item \textbf{Panel (a) — Flujo del haz colimado ($m=0$) y c\'austica de reflexi\'on:} Para eliminar el atenuamiento geom\'etrico trivial $1/R(r_*)$ en las bocas, graficamos la amplitud de flujo angular $R(r_*)\abs{\Phi_{m=0}(r_*,\theta)}$ (cuyo cuadrado da directamente la densidad de potencia por \'angulo s\'olido $\dd P/\dd\Omega$). En Boca~$(-)$ se distingue una zona brillante de interferencia cerca de $r_* \approx -40\,r_e$, producida por la reflexi\'on en la esfera de fotones de las componentes de alto momento angular ($l \ge 3$). La fracci\'on filtrada ($l = 0,1,2$) atraviesa la garganta de forma continua y emerge claramente iluminada en Boca~$(+)$.
+  \item \textbf{Panel (b) — Coherencia de frentes de onda:} La fase espacial $\arg\Phi_{m=0}(r_*,\theta)$ muestra dislocaciones y franjas oblicuas en Boca~$(-)$ debidas a la superposici\'on entre el haz incidente y las componentes $l \ge 3$ retrodispersadas; una vez atravesada la primera barrera fot\'onica, los frentes de onda se regularizan dentro de la garganta y emergen coherentemente en Boca~$(+)$ como ondas salientes propag\'andose hacia $r_* \to +\infty$.
+  \item \textbf{Panel (c) — Transporte intacto de un v\'ortice OAM ($m=1$) y filtro de apertura:} Al sustituir $Y_{l0}$ por $Y_{l1}$, la simetr\'ia axial exacta de la m\'etrica MMP ($\partial_\phi$ es vector de Killing) conserva el n\'umero cu\'antico azimutal $m = 1$ sin mezcla modal. En consecuencia, el v\'ortice mantiene una l\'inea nodal oscura estricta en los ejes polares ($\theta = 0^\circ$ y $\theta = 180^\circ$) durante todo el recorrido Boca~$(-)$ $\to$ Garganta $\to$ Boca~$(+)$, mientras que el recuadro cuantifica el escal\'on abrupto de corte gravitacional entre $l = 2$ y $l = 3$.
+  \item \textbf{Panel (d) y Tabla~\ref{tab:convergence} — Auditor\'ia de residuos y convergencia:} Evaluando independientemente la soluci\'on num\'erica sobre mallas uniformes de $N = 501$ hasta $N = 16\,001$ puntos mediante operadores centrales de diferencias finitas de cuarto y sexto orden, el residuo $L^2$ relativo de la ecuaci\'on diferencial~\eqref{eq:master_ode} decae con \'ordenes emp\'iricos exactos $p = 3.97\text{--}4.00$ (4.\textordmasculine\ orden) y $p = 5.87\text{--}5.98$ (6.\textordmasculine\ orden), alcanzando $1.94\times 10^{-10}$ en $N = 4001$ antes de tocar el piso de interpolaci\'on densa de DOP853 en $N \ge 8001$. El recuadro superior derecho confirma una reducci\'on estrictamente lineal $1:1$ del error de amplitud $\abs{\mathcal{T} - \mathcal{T}_{\mathrm{ref}}}$ al refinar \texttt{rtol} de $10^{-5}$ a $10^{-11}$, y la validaci\'on cruzada independiente frente a la integraci\'on directa en el dominio completo $[-L, +L]$ arroja una discrepancia de apenas $2.68\times 10^{-14}$ ($\omega=0.55$) y $2.33\times 10^{-13}$ (resonancia $n=5$).
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Auditor\'ia cuantitativa de residuos de la EDO, conservaci\'on de corriente y convergencia.}
+  \label{tab:convergence}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.85cm}@{}}
+    \toprule
+    Prueba de verificaci\'on & Par\'ametro / Malla & Resultado medido & Orden / Est\'andar \\
+    \midrule
+    Cruce $\mathbb{Z}_2$ vs.\ dominio completo & $\omega = 0.55$ / $n=5$ & $2.68\times 10^{-14}$ / $2.33\times 10^{-13}$ & Precisi\'on m\'aquina \\
+    Residuo FD 4.\textordmasculine\ orden ($\omega=0.55$) & $N = 501 \to 16\,001$ & $9.10\times 10^{-4} \to 9.66\times 10^{-10}$ & $p = 3.97\text{--}4.00$ \\
+    Residuo FD 6.\textordmasculine\ orden ($\omega=0.55$) & $N = 501 \to 4001$ & $4.41\times 10^{-5} \to 1.94\times 10^{-10}$ & $p = 5.87\text{--}5.98$ \\
+    Residuo FD 6.\textordmasculine\ orden (res.) & $N = 8001$ ($n=2, 5$) & $5.23\times 10^{-10}$ / $4.21\times 10^{-10}$ & $< 10^{-9}$ \\
+    Convergencia en \texttt{rtol} ($n=5$) & $10^{-5} \to 10^{-11}$ & $2.89\times 10^{-4} \to 4.33\times 10^{-10}$ & Lineal $1:1$ \\
+    Corriente $J(r_*)$ ($N=8001$) & $\omega=0.55$, $n=2, 5$ & $4.9\times 10^{-13}$, $1.3\times 10^{-12}$, $1.3\times 10^{-12}$ & $< 2\times 10^{-12}$ \\
+    Unitariedad $\abs{\mathcal{R}}^2 + \abs{\mathcal{T}}^2 = 1$ & Resonancias $n=0\dots 6$ & Error m\'aximo $1.46\times 10^{-12}$ & Nivel $10^{-12}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Conclusiones}
+\label{sec:conclusions}
+
+Hemos analizado de manera simb\'olica y num\'erica la propagaci\'on de ondas escalares y electromagn\'eticas a trav\'es del agujero de gusano transitable de Maldacena--Milekhin--Popov, respondiendo expl\'icitamente a las dos preguntas rectoras:
+\begin{enumerate}
+  \item \textbf{Estatuto anal\'itico:} No existe una soluci\'on elemental cerrada global en una sola f\'ormula debido al car\'acter tipo Heun de las bocas de Reissner--Nordstr\"om y a la retroalimentaci\'on no racional $\mathcal{O}(\alpha)$ de la garganta. Sin embargo, el interior de la garganta posee \emph{soluciones anal\'iticas exactas} en polinomios de Gegenbauer ($\AdS\times S^2$) que reproducen los modos globales MMP con una fidelidad de hasta el $99.83\%$, complementadas por la reducci\'on exacta de paridad $\mathbb{Z}_2$ y el corte eikonal $l_c \approx 4 r_e \omega$.
+  \item \textbf{Existencia de haces transitables:} En el r\'egimen de campo de prueba lineal ($E_{\mathrm{haz}} \ll E_{\mathrm{back}}$), \emph{s\'i existen haces coherentes transitables} tanto en banda ancha sobre la barrera (filtrados por la apertura gravitacional $l < l_c$) como en banda ultraestrecha bajo la barrera sintonizando una de las siete resonancias Fabry--P\'erot ($\abs{\mathcal{T}(\omega_n)}^2 = 1$). La simetr\'ia axial preserva el momento angular orbital, permitiendo que un v\'ortice \'optico ($m=1$) atraviese la garganta con su n\'ucleo oscuro axial intacto y respetando estrictamente la causalidad ($\tau_g > 2 r_{*,\mathrm{end}}$).
+\end{enumerate}
+
+Como extensiones directas de este marco quedan abiertas la s\'intesis de haces vectoriales de Maxwell polarizados arbitrariamente, el acoplamiento de haces de v\'ortice perfecto (PVB) con carga topol\'ogica superior ($m > 1$) a la apertura fot\'onica del agujero de gusano y la evaluaci\'on perturbativa del umbral de retroalimentaci\'on gravitacional sobre la garganta.
+
+\begin{backmatter}
+\bmsection{Disponibilidad de datos y c\'odigo}
+Todos los scripts reproducibles en Python (\nolinkurl{01_symbolic_derivation_mmp.py}, \nolinkurl{02_solve_maldacena_beam.py} y \nolinkurl{03_generate_plots.py}), los resultados verificados en formato JSON/NPZ y las figuras vectoriales se encuentran archivados en el repositorio local del proyecto (\texttt{Paper with Marco/Haz de Maldacena/}).
+\end{backmatter}
+
+\bibliography{references}
+
+\end{document}

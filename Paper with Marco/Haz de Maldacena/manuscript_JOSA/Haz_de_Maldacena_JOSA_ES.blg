@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: Haz_de_Maldacena_JOSA_ES.aux
+Reallocating 'name_of_file' (item size: 1) to 10 items.
+The style file: opticajnl.bst
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+Database file #1: references.bib
+You've used 15 entries,
+            2666 wiz_defined-function locations,
+            718 strings with 6403 characters,
+and the built_in function-call counts, 5210 in all, are:
+= -- 397
+> -- 158
+< -- 2
++ -- 72
+- -- 36
+* -- 374
+:= -- 608
+add.period$ -- 28
+call.type$ -- 15
+change.case$ -- 15
+chr.to.int$ -- 6
+cite$ -- 15
+duplicate$ -- 495
+empty$ -- 525
+format.name$ -- 47
+if$ -- 1158
+int.to.chr$ -- 0
+int.to.str$ -- 15
+missing$ -- 126
+newline$ -- 49
+num.names$ -- 16
+pop$ -- 173
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 0
+skip$ -- 83
+stack$ -- 0
+substring$ -- 294
+swap$ -- 314
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 0
+warning$ -- 0
+while$ -- 36
+width$ -- 17
+write$ -- 135
