@@ -1,0 +1,53 @@
+\begin{thebibliography}{10}
+\newcommand{\enquote}[1]{``#1''}
+
+\bibitem{Maldacena2023}
+J.~Maldacena, A.~Milekhin, and F.~Popov, \enquote{Traversable wormholes in four
+  dimensions,} {\protect\JournalTitle{Classical and Quantum Gravity}}
+  \textbf{40}, 155016 (2023).
+
+\bibitem{Mondal2025}
+R.~Mondal and A.~Sadhukhan, \enquote{Echoes of the
+  {M}aldacena--{M}ilekhin--{P}opov traversable wormhole,} arXiv:2511.22671
+  (2025).
+
+\bibitem{Couch1984}
+W.~E. Couch and R.~J. Torrence, \enquote{Conformal invariance under spatial
+  inversion of extreme {R}eissner--{N}ordstr\"om black holes,}
+  {\protect\JournalTitle{General Relativity and Gravitation}} \textbf{16},
+  789--792 (1984).
+
+\bibitem{Slepian1961}
+D.~Slepian and H.~O. Pollak, \enquote{Prolate spheroidal wave functions,
+  {F}ourier analysis and uncertainty---{I},} {\protect\JournalTitle{Bell System
+  Technical Journal}} \textbf{40}, 43--63 (1961).
+
+\bibitem{Miller2000}
+D.~A.~B. Miller, \enquote{Communicating with waves between volumes: evaluating
+  orthogonal spatial channels and limits on coupling strengths,}
+  {\protect\JournalTitle{Applied Optics}} \textbf{39}, 1681--1699 (2000).
+
+\bibitem{Regge1957}
+T.~Regge and J.~A. Wheeler, \enquote{Stability of a {S}chwarzschild
+  singularity,} {\protect\JournalTitle{Physical Review}} \textbf{108},
+  1063--1069 (1957).
+
+\bibitem{Zerilli1974}
+F.~J. Zerilli, \enquote{Perturbation analysis for gravitational and
+  electromagnetic radiation in a {R}eissner--{N}ordstr\"om geometry,}
+  {\protect\JournalTitle{Physical Review D}} \textbf{9}, 860--868 (1974).
+
+\bibitem{Chandrasekhar1983}
+S.~Chandrasekhar, \emph{The Mathematical Theory of Black Holes} (Oxford
+  University Press, Oxford, 1983).
+
+\bibitem{Poschl1933}
+G.~P\"oschl and E.~Teller, \enquote{Bemerkungen zur {Q}uantenmechanik des
+  anharmonischen {O}szillators,} {\protect\JournalTitle{Zeitschrift f\"ur
+  Physik}} \textbf{83}, 143--151 (1933).
+
+\bibitem{Ronveaux1995}
+A.~Ronveaux, ed., \emph{Heun's Differential Equations} (Oxford University
+  Press, Oxford, 1995).
+
+\end{thebibliography}

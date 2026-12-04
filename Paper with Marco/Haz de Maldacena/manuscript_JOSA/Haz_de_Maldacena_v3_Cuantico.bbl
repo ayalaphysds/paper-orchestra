@@ -1,0 +1,62 @@
+\begin{thebibliography}{10}
+\newcommand{\enquote}[1]{``#1''}
+
+\bibitem{Maldacena2023}
+J.~Maldacena, A.~Milekhin, and F.~Popov, \enquote{Traversable wormholes in four
+  dimensions,} {\protect\JournalTitle{Classical and Quantum Gravity}}
+  \textbf{40}, 155016 (2023).
+
+\bibitem{Slepian1961}
+D.~Slepian and H.~O. Pollak, \enquote{Prolate spheroidal wave functions,
+  {F}ourier analysis and uncertainty---{I},} {\protect\JournalTitle{Bell System
+  Technical Journal}} \textbf{40}, 43--63 (1961).
+
+\bibitem{Miller2000}
+D.~A.~B. Miller, \enquote{Communicating with waves between volumes: evaluating
+  orthogonal spatial channels and limits on coupling strengths,}
+  {\protect\JournalTitle{Applied Optics}} \textbf{39}, 1681--1699 (2000).
+
+\bibitem{Peres1996}
+A.~Peres, \enquote{Separability criterion for density matrices,}
+  {\protect\JournalTitle{Physical Review Letters}} \textbf{77}, 1413--1415
+  (1996).
+
+\bibitem{Horodecki1996}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki, \enquote{Separability of mixed
+  states: necessary and sufficient conditions,} {\protect\JournalTitle{Physics
+  Letters A}} \textbf{223}, 1--8 (1996).
+
+\bibitem{Vidal2002}
+G.~Vidal and R.~F. Werner, \enquote{Computable measure of entanglement,}
+  {\protect\JournalTitle{Physical Review A}} \textbf{65}, 032314 (2002).
+
+\bibitem{Yu2009}
+T.~Yu and J.~H. Eberly, \enquote{Sudden death of entanglement,}
+  {\protect\JournalTitle{Science}} \textbf{323}, 598--601 (2009).
+
+\bibitem{Weedbrook2012}
+C.~Weedbrook, S.~Pirandola, R.~Garc\'ia-Patr\'on, \emph{et~al.},
+  \enquote{Gaussian quantum information,} {\protect\JournalTitle{Reviews of
+  Modern Physics}} \textbf{84}, 621--669 (2012).
+
+\bibitem{Hairer1993}
+E.~Hairer, S.~P. N{\o}rsett, and G.~Wanner, \emph{Solving Ordinary Differential
+  Equations I: Nonstiff Problems} (Springer, Berlin, 1993), 2nd ed.
+
+\bibitem{Holevo2001}
+A.~S. Holevo and R.~F. Werner, \enquote{Evaluating capacities of bosonic
+  {G}aussian channels,} {\protect\JournalTitle{Physical Review A}} \textbf{63},
+  032312 (2001).
+
+\bibitem{Clauser1969}
+J.~F. Clauser, M.~A. Horne, A.~Shimony, and R.~A. Holt, \enquote{Proposed
+  experiment to test local hidden-variable theories,}
+  {\protect\JournalTitle{Physical Review Letters}} \textbf{23}, 880--884
+  (1969).
+
+\bibitem{Bennett1996}
+C.~H. Bennett, H.~J. Bernstein, S.~Popescu, and B.~Schumacher,
+  \enquote{Concentrating partial entanglement by local operations,}
+  {\protect\JournalTitle{Physical Review A}} \textbf{53}, 2046--2052 (1996).
+
+\end{thebibliography}

@@ -1,0 +1,435 @@
+\documentclass{optica-article}
+
+\journal{opticajournal}
+\articletype{Art\'iculo de investigaci\'on}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,mathtools,booktabs,tabularx}
+\usepackage{lineno}
+%\linenumbers
+\emergencystretch=1.8em
+\allowdisplaybreaks[2]
+
+\graphicspath{{../figures/}}
+
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabla}
+
+\newcounter{teorema}
+\newenvironment{teorema}[1][]{%
+  \refstepcounter{teorema}\par\medskip\noindent%
+  \textbf{Teorema~\theteorema\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ \itshape%
+}{\par\medskip}
+
+\newcounter{corolario}
+\newenvironment{corolario}[1][]{%
+  \refstepcounter{corolario}\par\medskip\noindent%
+  \textbf{Corolario~\thecorolario\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ \itshape%
+}{\par\medskip}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\AdS}{\mathrm{AdS}_2}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\Boxg}{\square_g}
+
+\begin{document}
+
+\title{Descripci\'on matem\'atica del Haz de Maldacena: soluciones anal\'iticas por cartas, simetr\'ia de Couch--Torrence, reducci\'on paraxial conforme y s\'intesis espectral en el agujero de gusano transitable cuadridimensional}
+
+\author{Sebasti\'an Ayala\authormark{*}}
+
+\address{Investigador independiente, Cauquenes, Chile\\
+ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}
+
+\email{\authormark{*}ayala.phys.ds@gmail.com}
+
+\begin{abstract*}
+Resolvemos rigurosamente las ecuaciones de onda covariantes sin masa ---escalar ($\Boxg\Phi = 0$) y electromagn\'etica vectorial de Maxwell ($\nabla_\mu F^{\mu\nu} = 0$)--- sobre la m\'etrica del agujero de gusano transitable cuadridimensional de Maldacena, Milekhin y Popov (MMP), con el objetivo de establecer la descripci\'on matem\'atica exacta del haz monocrom\'atico coherente que atraviesa dicha geometr\'ia (el \emph{Haz de Maldacena}). Demostramos cuatro resultados estructurales verificados simb\'olicamente con residuo id\'enticamente nulo (SymPy) y contrastados num\'ericamente mediante integraci\'on DOP853 de alta precisi\'on: (i) la dualidad de Hodge en 4D garantiza isoespectralidad exacta entre los sectores axial (TE) y polar (TM) de Maxwell con potencial maestro $V_l^{(1)} = f\,l(l+1)/R^2$ (anul\'andose el t\'ermino de curvatura $R''/R$ presente en $s=0$); (ii) la ecuaci\'on radial admite soluciones cerradas en t\'erminos de funciones hipergeom\'etricas de Gauss ${}_2F_1$ y polinomios de Gegenbauer en la garganta $\AdS\times S^2$, mientras que en las bocas de Reissner--Nordstr\"om extremales adopta la forma autodual de Heun doblemente confluente $y''(\xi) + [16\hat{\omega}^2\cosh^4(\xi/2) - (l+\tfrac{1}{2})^2 + \tfrac{s}{2}\sech^2(\xi/2)]y = 0$, manifiestamente invariante bajo la inversi\'on conforme de Couch--Torrence $\xi \mapsto -\xi$, lo que permite derivar mediante empalme asint\'otico (MAE) la ley anal\'itica exacta de anchuras de resonancia $\Gamma_{n,l}^{(s)} \propto \ell^{-1}(r_e/\ell)^{4l+2}$ y la raz\'on universal de esp\'in $\lim_{\ell/r_e\to\infty}\Gamma_{n,l}^{(1)}/\Gamma_{n,l}^{(0)} = [(l+1)/l]^2$; (iii) al introducir la coordenada \'optica conforme gravitacional $\zeta(x) = \int_0^x (f/R^2)\,\dd x'$, que compactifica la variedad infinita $x\in(-\infty,\infty)$ en el intervalo finito $(-\zeta_\infty,\zeta_\infty)$ con invariante universal $r_e\zeta_\infty = 1 - \mathcal{O}((r_e/\ell)^2)$, la ecuaci\'on de onda covariante se reduce en el r\'egimen paraxial exactamente a la ecuaci\'on parab\'olica libre $2i\omega\partial_\zeta\tilde{U} + \nabla_\theta^2\tilde{U} = 0$, cuya soluci\'on anal\'itica cerrada es la familia ortonormal de \emph{haces de Maldacena--Laguerre--Gauss} (MLG) con cintura \'optima en la garganta $w_0^* = \sqrt{2\zeta_\infty/\omega}$ y fase de Gouy gravitacional saturada $\Delta\psi_G^{\mathrm{tot}} = (2p+\abs{m}+1)\pi/2$; y (iv) para $\omega r_e \in [4,24]$, la f\'ormula cerrada MLG y su extensi\'on parab\'olica esf\'erica satisfacen $\Boxg\Phi=0$ con residuo $\mathcal{O}((\omega r_e)^{-2})$ (alcanzando $1.96\times 10^{-5}$ y $3.99\times 10^{-6}$ a $\omega r_e=24$), transmisi\'on $T=1.000000$ y fidelidad global 2D respecto a la soluci\'on exacta de onda completa de $99.96\%$ ($m=0$) y $99.94\%$ ($m=1$), complet\'andose la descripci\'on no paraxial mediante la ecuaci\'on integral de Fredholm de los autohaces de Slepian gravitacionales.
+\end{abstract*}
+
+% ==============================================================================
+\section{Introducci\'on y planteamiento matem\'atico}
+\label{sec:intro}
+
+La construcci\'on de agujeros de gusano transitables en cuatro dimensiones sin materia ex\'otica cl\'asica fue establecida por Maldacena, Milekhin y Popov (MMP) \cite{Maldacena2023} al acoplar dos bocas de Reissner--Nordstr\"om (RN) magn\'eticamente cargadas y casi extremales mediante una garganta larga con geometr\'ia local $\AdS\times S^2$ sostenida por la energ\'ia de Casimir negativa de fermiones quirales sin masa. Desde el punto de vista de la f\'isica matem\'atica y de la \'optica ondulatoria en variedades curvas, esta geometr\'ia ofrece un laboratorio anal\'itico excepcional: es est\'atica, esf\'ericamente sim\'etrica, libre de horizontes de eventos, asint\'oticamente plana en ambas hojas $\mathcal{M}_\pm$ y dotada de una simetr\'ia de reflexi\'on exacta $\mathbb{Z}_2$ respecto al plano de la garganta. Estudios recientes han analizado las ondas parciales radiales unidimensionales y los ecos cuasinormales sobre este fondo \cite{Mondal2025}; sin embargo, la cuesti\'on fundamental desde la teor\'ia de ecuaciones en derivadas parciales y la \'optica matem\'atica ---\emph{cu\'al es la descripci\'on matem\'atica expl\'icita del haz tridimensional coherente que resuelve globalmente la ecuaci\'on de onda sobre la m\'etrica MMP}--- requiere integrar en un mismo marco el an\'alisis espectral exacto por cartas, la reducci\'on asint\'otica paraxial en espacio curvo y la s\'intesis de onda completa.
+
+El prop\'osito del presente trabajo es estrictamente matem\'atico: resolver las ecuaciones de onda covariantes sin masa
+\begin{equation}
+  \Boxg \Phi \equiv \frac{1}{\sqrt{-g}}\partial_\mu\!\left(\sqrt{-g}\,g^{\mu\nu}\partial_\nu\Phi\right) = 0, \qquad
+  \nabla_\mu F^{\mu\nu} = 0, \qquad \partial_{[\alpha}F_{\beta\gamma]} = 0,
+  \label{eq:cov_waves}
+\end{equation}
+sobre la variedad global MMP y caracterizar con precisi\'on la estructura anal\'itica del haz que la atraviesa en sus tres niveles naturales de descripci\'on:
+\begin{enumerate}
+  \item \textbf{R\'egimen espectral de baja frecuencia ($\omega r_e \ll 1$, $\omega\ell = \mathcal{O}(1)$):} soluciones anal\'iticas exactas en funciones hipergeom\'etricas de Gauss ${}_2F_1$ y polinomios de Gegenbauer dentro de la garganta $\AdS\times S^2$, acopladas a la ecuaci\'on autodual de Heun doblemente confluente (con simetr\'ia exacta de Couch--Torrence \cite{Couch1984}) en las bocas RN extremales, produciendo la f\'ormula anal\'itica cerrada de las anchuras de resonancia Fabry--P\'erot $\Gamma_{n,l}^{(s)}$ y su raz\'on universal de esp\'in.
+  \item \textbf{R\'egimen de haz direccional ($\omega r_e \gg 1$, paraxial y parab\'olico esf\'erico):} descubrimiento de la \emph{coordenada \'optica conforme gravitacional} $\zeta(x) = \int_0^x (f/R^2)\,\dd x'$, que compactifica la variedad infinita a $(-\zeta_\infty, \zeta_\infty)$ con invariante $r_e\zeta_\infty \to 1$ y transforma exactamente la ecuaci\'on paraxial curva en la ecuaci\'on libre de Schr\"odinger bidimensional $2i\omega\partial_\zeta \tilde{U} + \nabla_\theta^2\tilde{U} = 0$. Su soluci\'on anal\'itica cerrada define los \emph{haces de Maldacena--Laguerre--Gauss} (MLG), con un teorema exacto de cintura \'optima en la garganta y fase de Gouy gravitacional saturada.
+  \item \textbf{R\'egimen general no paraxial de onda completa:} s\'intesis espectral exacta mediante el operador de dispersi\'on boca-a-boca y caracterizaci\'on variacional del haz can\'onico como autofunci\'on de la ecuaci\'on integral de Fredholm de los autohaces de Slepian gravitacionales \cite{Slepian1961,Miller2000}, auditando cuantitativamente el residuo covariante $\norm{\Boxg\Phi}/\norm{\omega^2 f^{-1}\Phi}$ y la fidelidad $L^2$ frente a soluciones DOP853 de precisi\'on de m\'aquina.
+\end{enumerate}
+
+% ==============================================================================
+\section{Geometr\'ia global MMP y desacoplamiento covariante}
+\label{sec:geometry_decoupling}
+
+\subsection{Variedad global $C^\infty$ sin horizontes}
+En unidades geom\'etricas ($c = 1$), la geometr\'ia MMP depende de dos escalas: el radio de la garganta $r_e > 0$ y la longitud efectiva de la garganta $\ell \gg r_e$, con par\'ametro de retroacci\'on de empalme $\alpha = 4r_e/(\pi\ell)$ \cite{Maldacena2023}. Para construir un problema de contorno global $C^\infty$ sobre $\mathcal{M} = \mathbb{R}_t \times \mathbb{R}_\rho \times S^2$ que reproduzca simult\'aneamente la expansi\'on de garganta $\AdS\times S^2$ hasta $\mathcal{O}(\alpha)$ para $\abs{\rho} \ll \ell/r_e$ y las dos bocas RN subextremales $f_{\mathrm{RN}}(r) = (1 - r_e/r)^2 + r_e^3/(\ell^2 r)$ para $\abs{\rho} \gg 1$, adoptamos la m\'etrica est\'atica $\mathbb{Z}_2$-sim\'etrica
+\begin{equation}
+  \dd s^2 = -f(\rho)\,\dd t^2 + h(\rho)\,\dd\rho^2 + R(\rho)^2\left(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2\right), \qquad \rho \in (-\infty, +\infty),
+  \label{eq:global_metric}
+\end{equation}
+donde el radio areal $R(\rho)$, la funci\'on de lapso $f(\rho)$ y $h(\rho)$ est\'an dados en forma cerrada por
+\begin{equation}
+  R(\rho) = r_e\!\left[1 + \frac{2r_e}{\pi\ell}\bigl(1 + \rho\arctan\rho\bigr)\right], \qquad
+  f(\rho) = \frac{r_e^2}{\ell^2}\,\frac{\rho^2 + R(\rho)/r_e}{\bigl(R(\rho)/r_e\bigr)^2}, \qquad
+  h(\rho) = \frac{(r_e^2/\ell)^2}{f(\rho)}.
+  \label{eq:Rfh_defs}
+\end{equation}
+La verificaci\'on simb\'olica (Suite \texttt{S1}) confirma que $R(-\rho) = R(\rho)$, $f(-\rho) = f(\rho)$, $f(\rho) > 0$ para todo $\rho\in\mathbb{R}$ (ausencia estricta de horizontes), y que en la garganta $\rho = 0$ se cumplen $R'(0) = 0$ y la condici\'on de apertura (\emph{flare-out}) $R''(0) = 4r_e^2/(\pi\ell) > 0$. Al introducir la coordenada tortuga global $x \equiv r_*(\rho) \in (-\infty, +\infty)$ mediante el jacobiano estrictamente positivo
+\begin{equation}
+  \frac{\dd x}{\dd\rho} \equiv J(\rho) = \sqrt{\frac{h(\rho)}{f(\rho)}} = \frac{r_e^2/\ell}{f(\rho)} = \ell\,\frac{\bigl(R(\rho)/r_e\bigr)^2}{\rho^2 + R(\rho)/r_e}, \qquad x(0) = 0,
+  \label{eq:tortoise_map}
+\end{equation}
+la m\'etrica \eqref{eq:global_metric} adopta la forma can\'onica conforme en el plano $(t, x)$:
+\begin{equation}
+  \dd s^2 = f(x)\left(-\dd t^2 + \dd x^2\right) + R(x)^2\left(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2\right).
+  \label{eq:tortoise_metric}
+\end{equation}
+
+\subsection{Desacoplamiento exacto de los campos escalar y de Maxwell}
+\begin{teorema}[Ecuaciones maestras de Sturm--Liouville e isoespectralidad TE--TM]
+\label{thm:master_eqs}
+Sobre toda variedad est\'atica esf\'ericamente sim\'etrica de la forma \eqref{eq:tortoise_metric}:
+\begin{enumerate}
+  \item Toda soluci\'on monocrom\'atica de la ecuaci\'on escalar $\Boxg\Phi = 0$ se separa en $\Phi(t,x,\theta,\varphi) = e^{-i\omega t} R(x)^{-1} \psi_l^{(0)}(x) Y_{lm}(\theta,\varphi)$, donde $\psi_l^{(0)}$ satisface
+  \begin{equation}
+    -\frac{\dd^2\psi_l^{(s)}}{\dd x^2} + V_l^{(s)}(x)\,\psi_l^{(s)}(x) = \omega^2 \psi_l^{(s)}(x), \qquad
+    V_l^{(s)}(x) = f(x)\frac{l(l+1)}{R(x)^2} + (1 - s)\frac{R''(x)}{R(x)},
+    \label{eq:master_ode}
+  \end{equation}
+  con $s = 0$ y $l \in \mathbb{N}_0$.
+  \item Toda soluci\'on monocrom\'atica de las ecuaciones covariantes de Maxwell $\nabla_\mu F^{\mu\nu} = 0$, $\partial_{[\alpha}F_{\beta\gamma]} = 0$ ($l \ge 1$) se descompone en dos sectores desacoplados ---axial (TE) y polar (TM)--- relacionados exactamente por dualidad de Hodge en 4D, $F^{\mathrm{TM}}_{\mu\nu} = (*F^{\mathrm{TE}})_{\mu\nu} = \frac{1}{2}\sqrt{-g}\,\varepsilon_{\mu\nu\alpha\beta}F_{\mathrm{TE}}^{\alpha\beta}$. Ambos potenciales maestros $\psi_l^{\mathrm{TE}}$ y $\psi_l^{\mathrm{TM}}$ obedecen id\'enticamente \eqref{eq:master_ode} con $s = 1$, sin t\'ermino de curvatura $R''/R$.
+\end{enumerate}
+\end{teorema}
+
+Para un modo axisim\'etrico de arm\'onico $Y_l(\theta)$ (y su generalizaci\'on directa a $Y_{lm}(\theta,\varphi)$ por invariancia $\mathrm{SO}(3)$ \cite{Regge1957,Zerilli1974,Chandrasekhar1983}), las componentes covariantes no nulas del tensor de Faraday en los sectores TE y TM son
+\begin{align}
+  F_{t\varphi}^{\mathrm{TE}} &= -i\omega\,\psi_l^{\mathrm{TE}}\sin\theta\,Y_l'\,e^{-i\omega t}, &
+  F_{x\varphi}^{\mathrm{TE}} &= (\psi_l^{\mathrm{TE}})'\sin\theta\,Y_l'\,e^{-i\omega t}, \nonumber\\
+  F_{\theta\varphi}^{\mathrm{TE}} &= -l(l+1)\,\psi_l^{\mathrm{TE}}\sin\theta\,Y_l\,e^{-i\omega t}, \label{eq:F_TE}\\
+  F_{tx}^{\mathrm{TM}} &= -\frac{f}{R^2}l(l+1)\,\psi_l^{\mathrm{TM}}\,Y_l\,e^{-i\omega t}, &
+  F_{t\theta}^{\mathrm{TM}} &= -(\psi_l^{\mathrm{TM}})'\,Y_l'\,e^{-i\omega t}, \nonumber\\
+  F_{x\theta}^{\mathrm{TM}} &= i\omega\,\psi_l^{\mathrm{TM}}\,Y_l'\,e^{-i\omega t}. \label{eq:F_TM}
+\end{align}
+Las Suites \texttt{S2} y \texttt{S3} verifican simb\'olicamente en SymPy que las 16 ecuaciones tensoriales ($\nabla_\mu F^{\mu\nu} = 0$ para $\nu=0,1,2,3$ y las cuatro identidades de Bianchi, tanto para $F^{\mathrm{TE}}$ como para $F^{\mathrm{TM}}$) se anulan id\'enticamente bajo \eqref{eq:master_ode} con $s=1$. Como consecuencia directa de la dualidad de Hodge, la combinaci\'on compleja autodual $\mathcal{F}_{\mu\nu}^{(\sigma)} = F_{\mu\nu}^{\mathrm{TE}} + i\sigma F_{\mu\nu}^{\mathrm{TM}}$ ($\sigma = \pm 1$) define modos electromagn\'eticos exactos de helicidad circular pura $\sigma$ en toda la variedad curva, proyectados sobre la t\'etrada ortonormal $\{e_{\hat t} = f^{-1/2}\partial_t,\, e_{\hat x} = f^{-1/2}\partial_x,\, e_{\hat\theta} = R^{-1}\partial_\theta,\, e_{\hat\varphi} = (R\sin\theta)^{-1}\partial_\varphi\}$ con $\mathbf{B}^{(\sigma)} = -i\sigma\mathbf{E}^{(\sigma)}$.
+
+\subsection{\'Algebra exacta de dispersi\'on bajo simetr\'ia $\mathbb{Z}_2$}
+Puesto que $V_l^{(s)}(-x) = V_l^{(s)}(x)$ y $V_l^{(s)}(x) \to 0$ cuando $\abs{x}\to\infty$, el operador de Hamilton $\hat{\mathcal{H}}_l^{(s)} = -\dd^2/\dd x^2 + V_l^{(s)}(x)$ conmuta con el operador de paridad $\hat{\Pi}: x \mapsto -x$. Fijando la base real de soluciones de paridad par $\psi_l^{(+)}(0)=1,\psi_l^{(+)\prime}(0)=0$ e impar $\psi_l^{(-)}(0)=0,\psi_l^{(-)\prime}(0)=1$, con comportamiento asint\'otico $\psi_l^{(\pm)}(x) \sim A_\pm \cos(\omega x + \delta_l^{(\pm)})$ cuando $x \to +\infty$, la combinaci\'on de onda incidente desde la hoja $\mathcal{M}_-$ ($x\to-\infty$) y puramente saliente en $\mathcal{M}_+$ ($x\to+\infty$) determina las amplitudes exactas de transmisi\'on y reflexi\'on (verificadas en la Suite \texttt{S7}):
+\begin{align}
+  t_l^{(s)}(\omega) &= \frac{1}{2}\!\left(e^{2i\delta_l^{(+)}} - e^{2i\delta_l^{(-)}}\right) = i\,e^{i(\delta_l^{(+)}+\delta_l^{(-)})}\sin\!\left(\delta_l^{(+)} - \delta_l^{(-)}\right), \nonumber\\
+  r_l^{(s)}(\omega) &= \frac{1}{2}\!\left(e^{2i\delta_l^{(+)}} + e^{2i\delta_l^{(-)}}\right),
+  \label{eq:z2_scattering}
+\end{align}
+cumpliendo id\'enticamente la unitariedad $\abs{t_l}^2 + \abs{r_l}^2 = 1$, la ortogonalidad $\operatorname{Re}(t_l r_l^*) = 0$, y la condici\'on exacta de transparencia resonante $\abs{t_l(\omega)} = 1 \iff \delta_l^{(+)}(\omega) - \delta_l^{(-)}(\omega) = (k + \tfrac{1}{2})\pi$.
+
+% ==============================================================================
+\section{Soluciones anal\'iticas por cartas, simetr\'ia de Couch--Torrence y empalme asint\'otico}
+\label{sec:analytical_regions}
+
+La geometr\'ia MMP exhibe un potencial maestro de doble barrera [Fig.~\ref{fig:fig11}(a)]: un pozo central correspondiente a la garganta $\AdS\times S^2$ flanqueado por dos barreras sim\'etricas situadas en las esferas fot\'onicas de ambas bocas ($R_{\mathrm{ph}} \approx 2 r_e$, $x_{\mathrm{ph}} \approx \pm 37.16\,r_e$ para $\ell/r_e = 20$), con altura $V_{\mathrm{pico}}^{(1)} \simeq l(l+1)/(16 r_e^2)$. El problema radial \eqref{eq:master_ode} admite una resoluci\'on anal\'itica completa mediante el empalme de sus dos cartas asint\'oticas exactas.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig11_v4_analytical_regions_and_ct.pdf}
+  \caption{An\'alisis anal\'itico por cartas de la ecuaci\'on de onda sobre la m\'etrica MMP. (a)~Potenciales efectivos maestros $V_{l=1}^{(1)}(x)$ (Maxwell) y $V_{l=1}^{(0)}(x)$ (escalar) en la variedad global ($\ell/r_e = 20$), destacando el t\'ermino de curvatura $R''/R$ y los primeros niveles resonantes $\omega_{n,1}^2$. (b)~Simetr\'ia exacta de inversi\'on conforme de Couch--Torrence $\xi \mapsto -\xi$ en la EDO autodual exterior \eqref{eq:ern_selfdual}, mostrando el pozo de P\"oschl--Teller sin reflexi\'on $\tfrac{1}{2}\sech^2(\xi/2)$ que distingue Maxwell ($s=1$) de escalar ($s=0$). (c)~Convergencia asint\'otica exacta entre las anchuras de resonancia DOP853 y la ley MAE anal\'itica \eqref{eq:mae_fwhm} ($\propto \ell^{-7}$) para $\ell/r_e \in \{20,40,80\}$; el recuadro muestra la convergencia de la raz\'on de esp\'in $\Gamma_{0,1}^{(1)}/\Gamma_{0,1}^{(0)} \to [(l+1)/l]^2 = 4$. (d)~Autofunciones exactas de Gegenbauer en la garganta $\AdS\times S^2$ ($n=0,1,2$) junto con su fidelidad $L^2$ respecto a los modos DOP853 globales.}
+  \label{fig:fig11}
+\end{figure*}
+
+\subsection{Carta interior ($\AdS \times S^2$): funciones hipergeom\'etricas de Gauss y polinomios de Gegenbauer}
+En el interior de la garganta ($\abs{\rho} \ll \ell/r_e$), la m\'etrica tiende a $\dd s^2 = r_e^2[-(1+\rho^2)\dd\tau^2 + (1+\rho^2)^{-1}\dd\rho^2 + \dd\Omega_2^2]$ con $t = \ell\tau$ y $R = r_e = \mathrm{const}$. Al definir la coordenada angular de $\AdS$, $\sigma = \arctan\rho \in (-\tfrac{\pi}{2}, \tfrac{\pi}{2})$ (de modo que $x \simeq \ell\sigma$) y la frecuencia adimensional $\tilde{\omega} = \omega\ell$, el t\'ermino $R''/R$ se anula y \eqref{eq:master_ode} se reduce para \emph{ambos} espines $s \in \{0,1\}$ a la ecuaci\'on trigonom\'etrica de P\"oschl--Teller \cite{Poschl1933}:
+\begin{equation}
+  \frac{\dd^2\psi_l}{\dd\sigma^2} + \left[\tilde{\omega}^2 - \frac{l(l+1)}{\cos^2\sigma}\right]\psi_l(\sigma) = 0.
+  \label{eq:ads2_ode}
+\end{equation}
+Efectuando el cambio $y = \sin^2\sigma \in [0, 1)$, la Suite \texttt{S4} demuestra simb\'olicamente (residuo $0$) que la base fundamental de paridad $\mathbb{Z}_2$ de \eqref{eq:ads2_ode} est\'a dada en forma cerrada por funciones hipergeom\'etricas de Gauss ${}_2F_1$:
+\begin{align}
+  \psi_l^{(+)}(\sigma) &= (\cos\sigma)^{l+1}\,{}_2F_1\!\left(\frac{l+1-\tilde{\omega}}{2},\,\frac{l+1+\tilde{\omega}}{2};\,\frac{1}{2};\,\sin^2\sigma\right), \label{eq:ads2_even}\\
+  \psi_l^{(-)}(\sigma) &= (\cos\sigma)^{l+1}\sin\sigma\,{}_2F_1\!\left(\frac{l+2-\tilde{\omega}}{2},\,\frac{l+2+\tilde{\omega}}{2};\,\frac{3}{2};\,\sin^2\sigma\right). \label{eq:ads2_odd}
+\end{align}
+Cuando $\tilde{\omega}$ satisface la condici\'on de cuantizaci\'on $\tilde{\omega}_{n,l}^{\AdS} = l + 1 + n$ ($n \in \mathbb{N}_0$), uno de los par\'ametros superiores de ${}_2F_1$ se convierte en entero no positivo, la serie hipergeom\'etrica termina y la soluci\'on colapsa exactamente a los polinomios ortogonales de Gegenbauer [Fig.~\ref{fig:fig11}(d)]:
+\begin{equation}
+  \psi_{n,l}^{\AdS}(\sigma) = (\cos\sigma)^{l+1}\,C_n^{(l+1)}(\sin\sigma), \qquad
+  \omega_{n,l}^{\AdS} = \frac{l + 1 + n}{\ell}.
+  \label{eq:gegenbauer}
+\end{equation}
+
+\subsection{Carta exterior (bocas RN extremales): EDO autodual de Heun doblemente confluente y simetr\'ia de Couch--Torrence}
+En las bocas exteriores ($r > r_e$, $f(r) = (1 - r_e/r)^2$), introduzcamos la variable radial desplazada $z = (r - r_e)/r_e \in (0,\infty)$, la frecuencia adimensional $\hat{\omega} = \omega r_e$ y la coordenada logar\'itmica de Couch--Torrence $\xi = \ln z \in (-\infty,+\infty)$. La coordenada tortuga exterior satisface $r_*(z) = r_e(z + 2\ln z - 1/z)$, con $\dd r_*/\dd\xi = 4 r_e \cosh^2(\xi/2)$ y reflexi\'on impar exacta $r_*(1/z) = -r_*(z)$ alrededor de la esfera fot\'onica $\xi = 0$ ($r = 2 r_e$).
+
+\begin{teorema}[Ecuaci\'on autodual unificada y soluciones est\'aticas de Darboux en RN extremal]
+\label{thm:couch_torrence}
+Bajo la transformaci\'on $\psi_l^{(s)}(\xi) = 2\cosh(\xi/2)\,y_l^{(s)}(\xi)$, tanto la ecuaci\'on escalar ($s=0$) como la de Maxwell ($s=1$) sobre la geometr\'ia exterior RN extremal se unifican exactamente en la ecuaci\'on diferencial en forma normal autodual (equivalente a una Ecuaci\'on Doblemente Confluente de Heun \cite{Ronveaux1995} con dos singularidades irregulares de rango de Poincar\'e $1$ en $z=0$ y $z=\infty$):
+\begin{equation}
+  \frac{\dd^2 y_l^{(s)}}{\dd\xi^2} + \left[16\,\hat{\omega}^2\cosh^4\!\left(\frac{\xi}{2}\right) - \left(l + \frac{1}{2}\right)^2 + \frac{s}{2}\sech^2\!\left(\frac{\xi}{2}\right)\right]y_l^{(s)}(\xi) = 0, \qquad s \in \{0, 1\}.
+  \label{eq:ern_selfdual}
+\end{equation}
+En consecuencia:
+\begin{enumerate}
+  \item Ambos sectores ($s=0$ y $s=1$) son estrictamente invariantes bajo la inversi\'on discreta de Couch--Torrence $\xi \mapsto -\xi$ ($z \mapsto 1/z$) \cite{Couch1984}, que intercambia la entrada de la garganta ($\xi\to-\infty$) con el infinito espacial ($\xi\to+\infty$).
+  \item La \'unica diferencia entre la propagaci\'on electromagn\'etica y la escalar en RN extremal es el potencial hiperb\'olico de P\"oschl--Teller sin reflexi\'on de grado $\nu = 1$, $+\tfrac{1}{2}\sech^2(\xi/2)$ [Fig.~\ref{fig:fig11}(b)].
+  \item En el r\'egimen est\'atico ($\hat{\omega}\to 0$), las soluciones exactas en $z$ son elementales (obtenidas por transformaci\'on de Darboux para $s=1$):
+  \begin{align}
+    \psi_l^{(0,+)}(z) &= (1+z)z^l, & \psi_l^{(0,-)}(z) &= (1+z)z^{-l-1}, \nonumber\\
+    \psi_l^{(1,+)}(z) &= z^l(l z + l + 1), & \psi_l^{(1,-)}(z) &= z^{-l-1}\bigl((l+1)z + l\bigr).
+    \label{eq:static_ern}
+  \end{align}
+\end{enumerate}
+\end{teorema}
+
+La demostraci\'on simb\'olica completa se valida con residuo nulo en la Suite \texttt{S5}. Un corolario notable de \eqref{eq:static_ern} es el cociente asint\'otico entre los l\'imites $z \to 0^+$ (garganta) y $z \to +\infty$ (infinito): mientras que el modo escalar creciente conecta $z^l \mapsto z^{l+1}$ con factor $\kappa_0(l) = 1$, el modo electromagn\'etico conecta $(l+1)z^l \mapsto l\,z^{l+1}$, introduciendo el factor de esp\'in exacto
+\begin{equation}
+  \kappa_s(l) = \begin{cases} 1, & s = 0\ \text{(escalar)}, \\ \dfrac{l}{l+1}, & s = 1\ \text{(Maxwell)}. \end{cases}
+  \label{eq:kappa_spin}
+\end{equation}
+
+\subsection{Empalme asint\'otico anal\'itico (MAE) y ley exacta de anchuras resonantes}
+En el l\'imite de garganta larga ($\ell/r_e \gg 1$) con $\tilde{\omega} = \omega\ell = \mathcal{O}(1)$ (luego $\hat{\omega} = \tilde{\omega}\,r_e/\ell \ll 1$), existen dos regiones de solapamiento: $1 \ll \rho \ll \ell/r_e$ (donde $\cos\sigma \simeq \rho^{-1} = r_e/(\ell z)$ acopla \eqref{eq:ads2_even}--\eqref{eq:ads2_odd} con \eqref{eq:static_ern}) y $1 \ll z \ll \hat{\omega}^{-1}$ (donde \eqref{eq:static_ern} acopla con las funciones esf\'ericas de Riccati--Bessel en la zona plana). Aplicando la f\'ormula de conexi\'on lineal de Gauss para ${}_2F_1(a,b;c;1-\cos^2\sigma)$ en $\sigma \to \tfrac{\pi}{2}^-$, $\psi_l^{(p)}(\sigma) \simeq \mathcal{A}_l^{(p)}(\tilde{\omega})(\cos\sigma)^{-l} + \mathcal{B}_l^{(p)}(\tilde{\omega})(\cos\sigma)^{l+1}$, y simplificando el residuo $\abs{\mathcal{B}_l^{(p)}/\mathcal{A}_l^{(p)\prime}}$ en $\tilde{\omega}_{n,l} = l+1+n$ mediante las f\'ormulas de reflexi\'on de Euler y duplicaci\'on de Legendre (verificado simb\'olicamente para los 24 pares $(l,n)\in\{0,\dots,3\}\times\{0,\dots,5\}$ en la Suite \texttt{S5}), obtenemos:
+\begin{equation}
+  \left|\frac{\mathcal{B}_l^{(p)}(\tilde{\omega}_{n,l})}{\mathcal{A}_l^{(p)\prime}(\tilde{\omega}_{n,l})}\right| = \frac{2}{\pi\,(2l+1)!!(2l-1)!!}\,\frac{(n+2l+1)!}{n!},
+  \label{eq:mae_residue}
+\end{equation}
+donde $(-1)!! \equiv 1$. Al empalmar con \eqref{eq:static_ern}--\eqref{eq:kappa_spin} y extraer la anchura a media altura (FWHM) de la resonancia lorentziana $\abs{t_l(\omega)}^2 = [1 + \cot^2(\delta_l^{(+)} - \delta_l^{(-)})]^{-1}$, resulta la ley anal\'itica cerrada:
+\begin{equation}
+  \Gamma_{n,l}^{(s)} = \frac{4}{\pi\,\kappa_s(l)^2\,\ell}\,\frac{(n+2l+1)!}{n!\,\bigl[(2l+1)!!(2l-1)!!\bigr]^2}\,\tilde{\omega}_{n,l}^{2l+1}\left(\frac{r_e}{\ell}\right)^{4l+2}\left[1 + \mathcal{O}\!\left(\frac{r_e}{\ell}\right)\right].
+  \label{eq:mae_fwhm}
+\end{equation}
+\begin{corolario}[Raz\'on universal electromagn\'etica-escalar]
+\label{cor:spin_ratio}
+Para toda resonancia Fabry--P\'erot $(n,l)$ ($l\ge 1$) en el r\'egimen de t\'unel, la raz\'on entre la anchura de transmisi\'on electromagn\'etica y la escalar obedece la ley exacta independiente de $n$:
+\begin{equation}
+  \lim_{\ell/r_e \to \infty} \frac{\Gamma_{n,l}^{\mathrm{Maxwell}}}{\Gamma_{n,l}^{\mathrm{Escalar}}} = \frac{1}{\kappa_1(l)^2} = \left(\frac{l+1}{l}\right)^2.
+  \label{eq:spin_ratio}
+\end{equation}
+\end{corolario}
+
+La Tabla~\ref{tab:mae_conv} y la Fig.~\ref{fig:fig11}(c) confirman cuantitativamente \eqref{eq:mae_fwhm} y \eqref{eq:spin_ratio} frente a integraciones DOP853 exactas de la variedad global \eqref{eq:Rfh_defs} a lo largo de cinco \'ordenes de magnitud en $\Gamma_{0,1}^{(s)}$ ($\ell/r_e = 20, 40, 80$): la desviaci\'on de $\tilde{\omega}_{0,1}$ respecto a $2$ decrece exactamente como $\mathcal{O}(r_e/\ell)$, el cociente $\Gamma_{\mathrm{num}}/\Gamma_{\mathrm{MAE}}$ converge mon\'otonamente hacia $1$, y la raz\'on de esp\'in $\Gamma_{0,1}^{(1)}/\Gamma_{0,1}^{(0)}$ progresa de $3.578 \to 3.793 \to 3.889$, reduciendo su distancia al valor exacto $4$ a la mitad cada vez que $\ell/r_e$ se duplica.
+
+\begin{table}[t]
+  \centering
+  \caption{Convergencia asint\'otica exacta de la resonancia fundamental $n=0$, $l=1$ (paridad par, $\tilde{\omega}_{0,1}^{\AdS}=2$) entre la integraci\'on global DOP853 y la f\'ormula anal\'itica MAE \eqref{eq:mae_fwhm} para $\ell/r_e \in \{20, 40, 80\}$.}
+  \label{tab:mae_conv}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}c *{7}{>{\centering\arraybackslash}X}@{}}
+    \toprule
+    $\ell/r_e$ & $\tilde{\omega}_{0,1}^{(1)}$ & $r_e\Gamma_{0,1}^{(1)}$ & $\Gamma^{(1)}/\Gamma_{\mathrm{MAE}}^{(1)}$ & $\tilde{\omega}_{0,1}^{(0)}$ & $r_e\Gamma_{0,1}^{(0)}$ & $\Gamma^{(0)}/\Gamma_{\mathrm{MAE}}^{(0)}$ & $\Gamma^{(1)}/\Gamma^{(0)}$ \\
+    \midrule
+    $20$ & $1.85470$ & $4.525\times 10^{-8}$ & $2.674$ & $1.88411$ & $1.265\times 10^{-8}$ & $2.851$ & $3.578$ \\
+    $40$ & $1.92592$ & $2.398\times 10^{-10}$ & $1.620$ & $1.94122$ & $6.322\times 10^{-11}$ & $1.668$ & $3.793$ \\
+    $80$ & $1.96259$ & $1.545\times 10^{-12}$ & $1.263$ & $1.97039$ & $3.974\times 10^{-13}$ & $1.283$ & $3.889$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Reducci\'on paraxial conforme exacta: el Haz de Maldacena--Laguerre--Gauss}
+\label{sec:conformal_paraxial}
+
+Si bien las ondas parciales de la Secci\'on~\ref{sec:analytical_regions} resuelven el problema multipolar a frecuencias bajas, un \emph{haz} direccional requiere superponer m\'ultiples ondas parciales en el r\'egimen de longitudes de onda cortas ($\omega r_e \gg 1$). Demostramos a continuaci\'on que la ecuaci\'on de onda covariante completa en la m\'etrica MMP admite una reducci\'on paraxial conforme sorprendentemente limpia que produce una expresi\'on anal\'itica cerrada para el Haz de Maldacena.
+
+\subsection{Identidad covariante y compactificaci\'on \'optica conforme}
+Consid\'erese un campo monocrom\'atico que se propaga a lo largo del eje $\theta = 0$ desde $\mathcal{M}_-$ ($x\to-\infty$) hacia $\mathcal{M}_+$ ($x\to+\infty$), factorizado mediante la envolvente lentamente variable $U(x, \theta, \varphi)$:
+\begin{equation}
+  \Phi(t, x, \theta, \varphi) = \frac{1}{R(x)}\,e^{i\omega(x - t)}\,U(x, \theta, \varphi).
+  \label{eq:beam_ansatz}
+\end{equation}
+Al sustituir \eqref{eq:beam_ansatz} en la ecuaci\'on de onda covariante $\Boxg\Phi = 0$ sobre la m\'etrica \eqref{eq:tortoise_metric}, la Suite \texttt{S6} establece la siguiente \emph{identidad exacta} (sin aproximaci\'on alguna):
+\begin{equation}
+  f(x)\,R(x)\,e^{-i\omega(x-t)}\,\Boxg\Phi = 2i\omega\frac{\partial U}{\partial x} + \frac{\partial^2 U}{\partial x^2} + \frac{f(x)}{R(x)^2}\,\Delta_{S^2} U - \frac{R''(x)}{R(x)}\,U = 0,
+  \label{eq:exact_envelope_pde}
+\end{equation}
+donde $\Delta_{S^2} = \partial_\theta^2 + \cot\theta\,\partial_\theta + \sin^{-2}\theta\,\partial_\varphi^2$ es el operador de Laplace--Beltrami en la esfera unitaria $S^2$. En el sector electromagn\'etico ($s=1$), por el Teorema~\ref{thm:master_eqs}, el potencial escalar maestro satisface id\'enticamente \eqref{eq:exact_envelope_pde} con el t\'ermino $-R''/R$ ausente; unificamos ambos casos escribiendo $-(1-s)(R''/R)U$.
+
+Despreciando \'unicamente la segunda derivada longitudinal $\abs{\partial_x^2 U} \ll 2\omega\abs{\partial_x U}$ (aproximaci\'on parab\'olica de envolvente lenta) y absorbiendo la fase de curvatura escalar mediante
+\begin{equation}
+  U(x, \theta, \varphi) = \tilde{U}\!\bigl(\zeta(x), \theta, \varphi\bigr)\,e^{-i\chi_s(x)}, \qquad
+  \chi_s(x) = \frac{1 - s}{2\omega}\int_0^x \frac{R''(x')}{R(x')}\,\dd x',
+  \label{eq:chi_phase}
+\end{equation}
+introducimos la \textbf{coordenada de propagaci\'on \'optica conforme gravitacional}:
+\begin{equation}
+  \zeta(x) \equiv \int_0^x \frac{f(x')}{R(x')^2}\,\dd x' = \int_0^\rho \frac{r_e^2/\ell}{R(\rho')^2}\,\dd\rho'.
+  \label{eq:zeta_def}
+\end{equation}
+N\'otese la cancelaci\'on algebraica exacta de la funci\'on de lapso $f(\rho)$ en la segunda igualdad de \eqref{eq:zeta_def} gracias a $\dd x/\dd\rho = (r_e^2/\ell)/f(\rho)$ (Suite \texttt{S6}).
+
+\begin{teorema}[Compactificaci\'on conforme y reducci\'on exacta del Haz de Maldacena]
+\label{thm:conformal_paraxial}
+La funci\'on $\zeta(x)$ es un difeomorfismo impar y estrictamente creciente que compactifica la coordenada tortuga infinita $x\in(-\infty,+\infty)$ en el intervalo acotado $(-\zeta_\infty, +\zeta_\infty)$, cuyo extremo satisface el invariante geom\'etrico universal:
+\begin{equation}
+  r_e\,\zeta_\infty = \int_0^\infty \frac{\dd u}{\left[1 + \frac{2}{\pi(\ell/r_e)} + \frac{2}{\pi}u\arctan\!\left(\frac{\ell}{r_e}u\right)\right]^2} = 1 - \mathcal{O}\!\left(\frac{r_e^2}{\ell^2}\right) \qquad (\ell/r_e \to \infty),
+  \label{eq:zeta_inf_limit}
+\end{equation}
+anul\'andose id\'enticamente la correcci\'on $\mathcal{O}(r_e/\ell)$ por la identidad $\arctan(\ell u/r_e) = \tfrac{\pi}{2} - \frac{r_e}{\ell u} + \mathcal{O}(\ell^{-3})$. En t\'erminos de $\zeta$, la ecuaci\'on \eqref{eq:exact_envelope_pde} se reduce en el r\'egimen parab\'olico a:
+\begin{enumerate}
+  \item \textbf{Forma parab\'olica esf\'erica (exacta para todo $\theta \in [0,\pi]$):}
+  \begin{equation}
+    2i\omega\frac{\partial\tilde{U}}{\partial\zeta} + \Delta_{S^2}\tilde{U} = 0
+    \quad\Longrightarrow\quad
+    \tilde{U}_{\mathrm{PE}}(\zeta,\theta,\varphi) = \sum_{l=\abs{m}}^\infty c_l\,\exp\!\left(-i\frac{l(l+1)}{2\omega}\,\zeta(x)\right) Y_{lm}(\theta,\varphi).
+    \label{eq:spherical_parabolic}
+  \end{equation}
+  \item \textbf{Forma paraxial cerrada ($\theta \ll 1$, $\Delta_{S^2} \to \nabla_\theta^2 = \partial_\theta^2 + \theta^{-1}\partial_\theta + \theta^{-2}\partial_\varphi^2$):}
+  \begin{equation}
+    2i\omega\frac{\partial\tilde{U}}{\partial\zeta} + \nabla_\theta^2 \tilde{U} = 0,
+    \label{eq:flat_paraxial_zeta}
+  \end{equation}
+  cuya base ortonormal completa en forma anal\'itica cerrada es la familia de \textbf{haces de Maldacena--Laguerre--Gauss (MLG)} ($p\in\mathbb{N}_0$, $m\in\mathbb{Z}$):
+  \begin{align}
+    \Phi_{p,m}^{\mathrm{MLG}}(t, x, \theta, \varphi) &= \frac{\mathcal{C}_{p,m}}{R(x)}\,\frac{w_0}{w(\zeta)}\left(\frac{\sqrt{2}\,\theta}{w(\zeta)}\right)^{\abs{m}} L_p^{\abs{m}}\!\left(\frac{2\theta^2}{w(\zeta)^2}\right) \nonumber\\
+    &\times \exp\!\left[-\frac{\theta^2}{w(\zeta)^2} + i\frac{\omega\,\theta^2}{2\mathcal{R}(\zeta)} - i\psi_G^{(p,m)}(\zeta) + i m\varphi + i\omega(x-t) - i\chi_s(x)\right],
+    \label{eq:mlg_beam}
+  \end{align}
+  con $\mathcal{C}_{p,m} = \sqrt{2p!/[\pi(p+\abs{m})!]}\,w_0^{-1}$, longitud de Rayleigh angular $\zeta_R = \frac{1}{2}\omega w_0^2$, cintura angular $w(\zeta) = w_0\sqrt{1 + (\zeta/\zeta_R)^2}$, radio f\'isico transversal $W_{\mathrm{phys}}(x) = R(x)\,w(\zeta(x))$, curvatura de frente de onda $\mathcal{R}(\zeta) = \zeta + \zeta_R^2/\zeta$ y fase de Gouy gravitacional $\psi_G^{(p,m)}(\zeta) = (2p + \abs{m} + 1)\arctan(\zeta/\zeta_R)$.
+\end{enumerate}
+\end{teorema}
+
+La Suite \texttt{S6} verifica simb\'olicamente que \eqref{eq:mlg_beam} satisface \eqref{eq:flat_paraxial_zeta} con residuo id\'enticamente nulo para m\'ultiples \'ordenes $(p,m)$. La Tabla~\ref{tab:zeta_inf} confirma por cuadratura de alta precisi\'on la convergencia exacta $1 - r_e\zeta_\infty \propto (r_e/\ell)^2$ predicha por \eqref{eq:zeta_inf_limit} [v\'ease tambi\'en el recuadro de la Fig.~\ref{fig:fig12}(a)].
+
+\begin{table}[t]
+  \centering
+  \caption{Convergencia del invariante \'optico conforme gravitacional $r_e\zeta_\infty(\ell/r_e)$ definido en \eqref{eq:zeta_def}--\eqref{eq:zeta_inf_limit}, verificando la cancelaci\'on exacta del t\'ermino $\mathcal{O}(r_e/\ell)$ y la ley asint\'otica $1 - r_e\zeta_\infty = \mathcal{O}((r_e/\ell)^2)$.}
+  \label{tab:zeta_inf}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}c *{6}{>{\centering\arraybackslash}X}@{}}
+    \toprule
+    $\ell/r_e$ & $5$ & $10$ & $20$ & $40$ & $80$ & $160$ \\
+    \midrule
+    $r_e\zeta_\infty$ & $0.97697902$ & $0.99286425$ & $0.99795811$ & $0.99944534$ & $0.99985422$ & $0.99996246$ \\
+    $1 - r_e\zeta_\infty$ & $2.302\times 10^{-2}$ & $7.136\times 10^{-3}$ & $2.042\times 10^{-3}$ & $5.547\times 10^{-4}$ & $1.458\times 10^{-4}$ & $3.754\times 10^{-5}$ \\
+    $(1 - r_e\zeta_\infty)(\ell/r_e)^2$ & $0.5755$ & $0.7136$ & $0.8168$ & $0.8875$ & $0.9330$ & $0.9611$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Teorema de cintura \'optima en la garganta y fase de Gouy saturada}
+Una consecuencia geom\'etrica notable de que $\zeta(x)$ est\'e estrictamente acotada ($\abs{\zeta(x)} < \zeta_\infty \simeq r_e^{-1}$) es que el haz MLG \eqref{eq:mlg_beam} no diverge indefinidamente en \'angulo al salir a los universos asint\'oticamente planos, sino que tiende a una apertura angular asint\'otica finita $w(\pm\infty) = \sqrt{w_0^2 + 4\zeta_\infty^2/(\omega^2 w_0^2)}$.
+
+\begin{corolario}[Cintura \'optima y fase de Gouy interuniversal]
+\label{cor:optimal_waist}
+Minimizando $w(\pm\infty)$ respecto a la cintura angular en la garganta $w_0$ mediante la desigualdad aritm\'etico-geom\'etrica se obtiene un \'unico m\'inimo global [Fig.~\ref{fig:fig12}(b)]:
+\begin{align}
+  \zeta_R^* &= \zeta_\infty \iff
+  w_0^* = \sqrt{\frac{2\zeta_\infty}{\omega}} \simeq \sqrt{\frac{2}{\omega r_e}}, \nonumber\\
+  w_{\min}(\pm\infty) &= \sqrt{2}\,w_0^* \simeq \frac{2}{\sqrt{\omega r_e}}, \qquad
+  W_{\mathrm{phys}}^*(0) = R(0)\,w_0^* \simeq \sqrt{\frac{2 r_e}{\omega}}.
+  \label{eq:optimal_waist}
+\end{align}
+Es decir, el radio f\'isico \'optimo en la garganta coincide con la media geom\'etrica entre la longitud de onda y el radio de la garganta (el radio de la zona de Fresnel de una esfera de radio $r_e$). Al cruzar la variedad completa desde $x = -\infty$ hasta $x = +\infty$, el haz \'optimo acumula una fase de Gouy gravitacional total exactamente igual a la mitad del valor eucl\'ideo plano:
+\begin{equation}
+  \Delta\psi_G^{\mathrm{tot}} = \psi_G(+\zeta_\infty) - \psi_G(-\zeta_\infty) = 2(2p + \abs{m} + 1)\arctan\!\left(\frac{\zeta_\infty}{\zeta_R^*}\right) = (2p + \abs{m} + 1)\frac{\pi}{2}.
+  \label{eq:gouy_sat}
+\end{equation}
+\end{corolario}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig12_v4_conformal_zeta_and_mlg.pdf}
+  \caption{Reducci\'on paraxial conforme y propiedades anal\'iticas del Haz de Maldacena--Laguerre--Gauss ($\ell/r_e = 20$). (a)~Perfil sigmoidal de la coordenada \'optica conforme $r_e\zeta(x)$, compactificando $x\in(-\infty,\infty)$ en $(-0.9980, +0.9980)$; el recuadro verifica $1 - r_e\zeta_\infty \propto \ell^{-2}$. (b)~Teorema de cintura \'optima \eqref{eq:optimal_waist}: apertura asint\'otica $w(\pm\infty)$ frente a $w_0$ para $\omega r_e \in \{4,8,12,24\}$ y lugar geom\'etrico de los m\'inimos $w_{\min}(\infty) = \sqrt{2}\,w_0^*$. (c)~Evoluci\'on de la cintura angular $w(x)$ (y radio f\'isico $W_{\mathrm{phys}}(x) = R(x)w(x)$ en el recuadro) a $\omega r_e = 12$: acuerdo directo entre el haz exacto DOP853 y la expresi\'on anal\'itica MLG. (d)~Fase de Gouy gravitacional saturada $\Delta\phi(x)$ a $\omega r_e = 12$: comparaci\'on entre la fase extra\'ida de DOP853 y la predicci\'on MLG en el eje ($m=0$, $\Delta\phi \to -\pi/2$) y en el anillo pico ($m=1$, acuerdo de $0.20\%$).}
+  \label{fig:fig12}
+\end{figure*}
+
+Las Figs.~\ref{fig:fig12}(c) y \ref{fig:fig12}(d) contrastan la cintura $w(\zeta(x))$ y la fase en exceso $\Delta\phi(x) = \arg[\Psi e^{-i\omega x}]$ predichas por \eqref{eq:mlg_beam}--\eqref{eq:gouy_sat} frente a la soluci\'on exacta de onda completa DOP853 a $\omega r_e = 12$: el error relativo m\'aximo en la cintura a lo largo de $[-70\,r_e, +70\,r_e]$ es de $3.59\%$ ($m=0$) y $6.87\%$ ($m=1$), mientras que la fase acumulada total coincide en $-1.5343\,\mathrm{rad}$ vs.\ $-1.5613\,\mathrm{rad}$ ($m=0$, cercano a $-\pi/2 = -1.5708\,\mathrm{rad}$) y $-2.1220\,\mathrm{rad}$ vs.\ $-2.1178\,\mathrm{rad}$ ($m=1$, discrepancia de solo $0.20\%$, incorporando el t\'ermino de curvatura de frente de onda $+0.5(\zeta/\zeta_R)$ sobre el anillo pico $\theta = w(\zeta)/\sqrt{2}$).
+
+% ==============================================================================
+\section{S\'intesis de onda completa, ecuaci\'on integral de Fredholm y auditor\'ia de convergencia}
+\label{sec:fullwave_fredholm}
+
+\subsection{Soluci\'on global exacta y autohaces de Fredholm--Slepian gravitacionales}
+Para frecuencias moderadas o aperturas anchas donde las ondas parciales alcanzan el corte de difracci\'on de la esfera fot\'onica $l_c \simeq 4\omega r_e$ (determinado por $V_{\mathrm{pico}}^{(1)}(l_c) = \omega^2$), la soluci\'on monocrom\'atica \emph{exacta} no paraxial que entra por $\mathcal{M}_-$ y emerge en $\mathcal{M}_+$ viene dada por la s\'intesis multipolar covariante:
+\begin{equation}
+  \Phi_{\mathrm{exact}}(t, x, \theta, \varphi) = \frac{e^{-i\omega t}}{R(x)}\sum_{l=\max(s,\abs{m})}^\infty c_l\,\psi_l^{(s,\mathrm{in})}(x)\,Y_{lm}(\theta, \varphi),
+  \label{eq:exact_synthesis}
+\end{equation}
+donde cada modo radial $\psi_l^{(s,\mathrm{in})}(x)$ resuelve exactamente \eqref{eq:master_ode} con comportamiento asint\'otico $\psi_l^{(s,\mathrm{in})}(x) \sim e^{i\omega x} + r_l^{(s)}(\omega)e^{-i\omega x}$ ($x\to-\infty$) y $\psi_l^{(s,\mathrm{in})}(x) \sim t_l^{(s)}(\omega)e^{i\omega x}$ ($x\to+\infty$). En el sector de Maxwell ($s=1$), la sustituci\'on de $\psi_l^{(1,\mathrm{in})}(x)$ en \eqref{eq:F_TE}--\eqref{eq:F_TM} reconstruye sin aproximaci\'on alguna el campo electromagn\'etico vectorial completo $\mathcal{F}_{\mu\nu}^{(\sigma)}$ de helicidad $\sigma = \pm 1$.
+
+Cuando el haz se exige simult\'aneamente concentrado en un cono de entrada $\Omega_-(\theta_0)$ y maximizando la energ\'ia recolectada en el cono de salida $\Omega_+(\theta_0)$, el operador de transmisi\'on boca-a-boca $\hat{\mathcal{K}}_{\omega,\theta_0}: L^2(\Omega_-) \to L^2(\Omega_+)$,
+\begin{align}
+  \bigl(\hat{\mathcal{K}}_{\omega,\theta_0} f\bigr)(\theta,\varphi) &= \int_{\Omega_-} K_\omega(\theta,\varphi;\,\theta',\varphi')\,f(\theta',\varphi')\,\dd\Omega', \nonumber\\*
+  K_\omega(\theta,\varphi;\,\theta',\varphi') &= \sum_{l=s}^\infty\sum_{m=-l}^l t_l^{(s)}(\omega)\,Y_{lm}(\theta,\varphi)\,Y_{lm}^*(\theta',\varphi'),
+  \label{eq:fredholm_kernel}
+\end{align}
+define de modo can\'onico y libre de par\'ametros los \emph{autohaces de Slepian gravitacionales} $(v_{m,k}, w_{m,k})$ mediante la ecuaci\'on integral homog\'enea de Fredholm de segunda especie para el n\'ucleo herm\'itico $\mathcal{M}_m = \hat{\mathcal{K}}_m^\dagger \hat{\mathcal{K}}_m$:
+\begin{equation}
+  \int_0^{\theta_0} \mathcal{M}_m(\theta, \theta'; \omega)\,v_{m,k}(\theta')\,\sin\theta'\,\dd\theta' = \eta_{m,k}\,v_{m,k}(\theta), \qquad \eta_{m,k} = \sigma_{m,k}^2 \in [0, 1].
+  \label{eq:fredholm_eq}
+\end{equation}
+De este modo, la teor\'ia unifica ambos reg\'imenes: para aperturas que encierran el haz \'optimo ($\theta_0 \gtrsim 1.8\,w_{\min}(\infty)$), el espectro singular $\{\eta_{m,k}\}$ exhibe una meseta escal\'on plana $\eta \approx 1$ [Fig.~\ref{fig:fig14}(d)] an\'aloga a la de un resonador confocal de n\'umero de Fresnel efectivo $N_F \simeq \omega\theta_0^2/(2\pi\cdot 2\zeta_\infty) \simeq \omega r_e\theta_0^2/(4\pi)$ \cite{Slepian1961,Miller2000}, dentro de la cual viven los haces cerrados MLG \eqref{eq:mlg_beam}; por debajo de dicho n\'umero de Fresnel, las autofunciones de \eqref{eq:fredholm_eq} proveen la generalizaci\'on no paraxial exacta que incorpora la difracci\'on de la esfera fot\'onica.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig13_v4_beam_2d_exact_vs_mlg.pdf}
+  \caption{Reconstrucci\'on meridional 2D exacta DOP853 del Haz de Maldacena a $\omega r_e = 12$ ($\ell/r_e = 20$) frente a la f\'ormula anal\'itica cerrada MLG \eqref{eq:mlg_beam}. (a)~Amplitud normalizada $|\Psi_{\mathrm{exact}}(x,\theta)|$ del modo fundamental escalar ($m=0$, fidelidad global 2D $F_{\mathrm{2D}} = 99.96\%$) con las curvas anal\'iticas $\pm w_{\mathrm{MLG}}(\zeta(x))$. (b)~V\'ortice electromagn\'etico exacto de Maxwell ($m=1$, $F_{\mathrm{2D}} = 99.94\%$) mostrando la persistencia del n\'ucleo nulo axial a trav\'es de la garganta y las esferas fot\'onicas, superpuesto con $\pm w_{\mathrm{MLG}}(\zeta)/\sqrt{2}$. (c)~Cortes transversales punto a punto en $x = 0$, $x = 37.2\,r_e$ ($R_{\mathrm{ph}}$) y $x = 70\,r_e$: coincidencia visual completa entre DOP853 (l\'ineas) y MLG cerrado (c\'irculos). (d)~Mapa de fase envolvente $\arg[\Psi_{\mathrm{exact}}^{(m=1)} e^{-i\omega x}]$ mostrando la curvatura convergente ($x<0$), frente plano en la garganta ($x=0$), divergente ($x>0$) y el salto de fase topol\'ogico $\pi$ en $\theta = 0$.}
+  \label{fig:fig13}
+\end{figure*}
+
+\subsection{Comparaci\'on cuantitativa en tres niveles y residuo covariante}
+La Fig.~\ref{fig:fig13} exhibe la reconstrucci\'on meridional 2D exacta \eqref{eq:exact_synthesis} frente a la expresi\'on anal\'itica cerrada MLG \eqref{eq:mlg_beam} en $x\in[-70\,r_e, +70\,r_e]$ a $\omega r_e = 12$: tanto el haz fundamental $m=0$ como el v\'ortice vectorial de Maxwell $m=1$ atraviesan la garganta y las dos esferas fot\'onicas conservando la cintura anal\'itica, el n\'ucleo nulo axial y la estructura de frente de onda con fidelidades globales 2D de $99.961\%$ ($m=0$) y $99.939\%$ ($m=1$).
+
+\begin{table}[t]
+  \centering
+  \caption{Auditor\'ia cuantitativa en los tres niveles de descripci\'on del Haz de Maldacena ($\ell/r_e = 20$, cintura \'optima $w_0^* = \sqrt{2\zeta_\infty/\omega}$): transmisi\'on exacta $T_{\mathrm{MLG}}$, fidelidades $L^2$ en la boca de salida frente a onda completa DOP853 (error de unitariedad $\le 6.7\times 10^{-16}$), y residuo covariante directo $\mathcal{E}_{\mathrm{cov}} = \norm{\Boxg\Phi}/\norm{\omega^2 f^{-1}\Phi}$ para la f\'ormula cerrada MLG \eqref{eq:mlg_beam} y la forma parab\'olica esf\'erica (PE) \eqref{eq:spherical_parabolic}.}
+  \label{tab:3level}
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabularx}{\textwidth}{@{}l c c *{5}{>{\centering\arraybackslash}X}@{}}
+    \toprule
+    Modo & $\omega r_e$ & $w_0^*$ & $T_{\mathrm{MLG}}$ & $F(\mathrm{Ex},\mathrm{MLG})$ & $F(\mathrm{Ex},\mathrm{PE})$ & $\mathcal{E}_{\mathrm{cov}}^{\mathrm{MLG}}$ & $\mathcal{E}_{\mathrm{cov}}^{\mathrm{PE}}$ \\
+    \midrule
+    $m=0$ ($s=0$) & $4$  & $40.47^\circ$ & $1.000000$ & $0.990955$ & $0.999898$ & $6.480\times 10^{-4}$ & $1.286\times 10^{-4}$ \\
+    $m=0$ ($s=0$) & $8$  & $28.62^\circ$ & $1.000000$ & $0.997820$ & $0.999976$ & $1.761\times 10^{-4}$ & $3.392\times 10^{-5}$ \\
+    $m=0$ ($s=0$) & $12$ & $23.37^\circ$ & $1.000000$ & $0.999042$ & $0.999990$ & $7.848\times 10^{-5}$ & $1.562\times 10^{-5}$ \\
+    $m=0$ ($s=0$) & $16$ & $20.24^\circ$ & $1.000000$ & $0.999464$ & $0.999994$ & $4.412\times 10^{-5}$ & $8.923\times 10^{-6}$ \\
+    $m=0$ ($s=0$) & $24$ & $16.52^\circ$ & $1.000000$ & $0.999763$ & $0.999997$ & $1.959\times 10^{-5}$ & $3.992\times 10^{-6}$ \\
+    \midrule
+    $m=1$ ($s=1$) & $4$  & $40.47^\circ$ & $1.000000$ & $0.980401$ & $0.999563$ & $7.723\times 10^{-4}$ & $2.492\times 10^{-4}$ \\
+    $m=1$ ($s=1$) & $8$  & $28.62^\circ$ & $1.000000$ & $0.995235$ & $0.999900$ & $2.263\times 10^{-4}$ & $6.284\times 10^{-5}$ \\
+    $m=1$ ($s=1$) & $12$ & $23.37^\circ$ & $1.000000$ & $0.997904$ & $0.999956$ & $1.020\times 10^{-4}$ & $2.899\times 10^{-5}$ \\
+    $m=1$ ($s=1$) & $16$ & $20.24^\circ$ & $1.000000$ & $0.998827$ & $0.999976$ & $5.736\times 10^{-5}$ & $1.670\times 10^{-5}$ \\
+    $m=1$ ($s=1$) & $24$ & $16.52^\circ$ & $1.000000$ & $0.999481$ & $0.999989$ & $2.546\times 10^{-5}$ & $7.547\times 10^{-6}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+La Tabla~\ref{tab:3level} y la Fig.~\ref{fig:fig14} resumen la verificaci\'on rigurosa de convergencia al aumentar $\omega r_e$ de $4$ a $24$. Se desprenden tres conclusiones matem\'aticas precisas:
+\begin{enumerate}
+  \item \textbf{Convergencia cuadr\'atica exacta del residuo covariante:} tanto $\mathcal{E}_{\mathrm{cov}}^{\mathrm{MLG}}$ como $\mathcal{E}_{\mathrm{cov}}^{\mathrm{PE}}$ decrecen exactamente como $(\omega r_e)^{-2}$ [Fig.~\ref{fig:fig14}(a)]. Al pasar de MLG a la forma parab\'olica esf\'erica \eqref{eq:spherical_parabolic}, se elimina por completo el error de curvatura angular $(\Delta_{S^2} - \nabla_\theta^2)U$, reduciendo el residuo en un factor $\sim 5\times$ hasta $3.99\times 10^{-6}$ ($m=0$) y $7.55\times 10^{-6}$ ($m=1$) en $\omega r_e = 24$, donde sobrevive \'unicamente el t\'ermino longitudinal $\partial_x^2 U$.
+  \item \textbf{Fidelidad asint\'otica en la boca de salida:} la infidelidad $1 - F_{L^2}$ escala tambi\'en como $(\omega r_e)^{-2}$ [Fig.~\ref{fig:fig14}(b)], alcanzando $F(\mathrm{Ex},\mathrm{MLG}) = 0.999763$ ($m=0$) y $0.999481$ ($m=1$), mientras que el propagador parab\'olico esf\'erico reproduce la soluci\'on completa DOP853 con $F(\mathrm{Ex},\mathrm{PE}) = 0.999997$ ($m=0$) y $0.999989$ ($m=1$).
+  \item \textbf{Transparencia completa del haz \'optimo:} como ilustra la Fig.~\ref{fig:fig14}(c), el soporte multipolar del haz MLG de cintura \'optima $w_0^* = \sqrt{2\zeta_\infty/\omega}$ se concentra en $l \lesssim \sqrt{2\omega r_e} \ll l_c \simeq 4\omega r_e$, muy por debajo de la barrera centr\'ifuga de las esferas fot\'onicas, garantizando una transmisi\'on $T_{\mathrm{MLG}} = 1.000000$ libre de reflexi\'on en todo el rango estudiado.
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig14_v4_convergence_and_fredholm.pdf}
+  \caption{Verificaci\'on rigurosa de convergencia y estructura espectral no paraxial ($\ell/r_e = 20$). (a)~Residuo covariante directo $\norm{\nabla_\mu\nabla^\mu\Phi}/\norm{\omega^2 f^{-1}\Phi}$ frente a $\omega r_e \in [4,24]$, demostrando la ley asint\'otica $\mathcal{O}((\omega r_e)^{-2})$ para MLG y para la forma parab\'olica esf\'erica (PE). (b)~Infidelidad $L^2$ en la boca de salida $1 - F_{L^2}$ respecto a DOP853 exacto, alcanzando $2.6\times 10^{-6}$ para PE ($m=0$) y $2.4\times 10^{-4}$ para MLG cerrado a $\omega r_e = 24$. (c)~Comparaci\'on a $\omega r_e = 12$ entre la transmitancia de onda completa $|t_l(\omega)|^2$ (con corte fot\'onico $l_c \simeq 4\omega r_e = 48$) y el soporte espectral $|c_l^{\mathrm{MLG}}|^2$, explicando $T_{\mathrm{MLG}} = 1.000000$. (d)~Espectro de autovalores $\eta_k = \sigma_k^2$ de la ecuaci\'on integral de Fredholm \eqref{eq:fredholm_eq} a $\omega r_e = 12$.}
+  \label{fig:fig14}
+\end{figure*}
+
+% ==============================================================================
+\section{Conclusiones}
+\label{sec:conclusions}
+
+Hemos establecido la descripci\'on matem\'atica completa del \emph{Haz de Maldacena} como soluci\'on de las ecuaciones de onda covariantes escalar ($\Boxg\Phi=0$) y vectorial de Maxwell ($\nabla_\mu F^{\mu\nu}=0$) sobre la m\'etrica del agujero de gusano transitable de Maldacena--Milekhin--Popov, articulada en tres representaciones exactas y mutuamente consistentes:
+\begin{enumerate}
+  \item \textbf{Descripci\'on anal\'itica por cartas (baja frecuencia):} funciones hipergeom\'etricas de Gauss ${}_2F_1$ / polinomios de Gegenbauer $(\cos\sigma)^{l+1}C_n^{(l+1)}(\sin\sigma)$ en la garganta $\AdS\times S^2$, acopladas a la ecuaci\'on autodual de Heun doblemente confluente \eqref{eq:ern_selfdual} con simetr\'ia exacta de Couch--Torrence ($\xi\mapsto-\xi$) en las bocas RN extremales. Ello proporciona la f\'ormula anal\'itica cerrada \eqref{eq:mae_fwhm} para las anchuras de resonancia Fabry--P\'erot ($\propto \ell^{-1}(r_e/\ell)^{4l+2}$) y demuestra la raz\'on universal de esp\'in $\Gamma_{n,l}^{(1)}/\Gamma_{n,l}^{(0)} \to [(l+1)/l]^2$.
+  \item \textbf{Descripci\'on anal\'itica cerrada en espacio de haces (alta frecuencia):} mediante la coordenada \'optica conforme gravitacional $\zeta(x) = \int_0^x (f/R^2)\,\dd x' \in (-\zeta_\infty, +\zeta_\infty)$ con invariante $r_e\zeta_\infty = 1 - \mathcal{O}((r_e/\ell)^2)$, la ecuaci\'on covariante se reduce exactamente a $2i\omega\partial_\zeta\tilde{U} + \Delta_{S^2}\tilde{U} = 0$ (y a $2i\omega\partial_\zeta\tilde{U} + \nabla_\theta^2\tilde{U} = 0$ en \'angulo peque\~no), revelando que la forma anal\'itica cerrada del haz es el \textbf{Haz de Maldacena--Laguerre--Gauss} \eqref{eq:mlg_beam} con cintura \'optima $w_0^* = \sqrt{2\zeta_\infty/\omega}$, fase de Gouy gravitacional saturada $(2p+\abs{m}+1)\pi/2$, transparencia unitaria $T=1.000000$ y residuo covariante $\mathcal{O}((\omega r_e)^{-2})$ hasta $1.96\times 10^{-5}$.
+  \item \textbf{Descripci\'on espectral exacta no paraxial:} s\'intesis de onda completa \eqref{eq:exact_synthesis} (con reconstrucci\'on electromagn\'etica autodual exacta de helicidad $\sigma=\pm 1$) y caracterizaci\'on can\'onica por la ecuaci\'on integral de Fredholm \eqref{eq:fredholm_eq}, verificando fidelidades globales 2D de $99.96\%$ ($m=0$) y $99.94\%$ ($m=1$) frente a la soluci\'on anal\'itica cerrada MLG.
+\end{enumerate}
+
+\section*{Disponibilidad de c\'odigo y datos}
+Todas las demostraciones simb\'olicas (Suites \texttt{S1}--\texttt{S7}), la integraci\'on DOP853 vectorizada y los scripts de generaci\'on de figuras son completamente reproducibles mediante \path{scripts/08_v4_mathematical_maldacena_beam.py} y \path{scripts/09_generate_v4_plots.py}, con resultados exportados en \path{results/v4_mathematical_results.json}.
+
+\bibliography{references}
+
+\end{document}

@@ -1,0 +1,235 @@
+\documentclass{optica-article}
+
+\journal{opticajournal}
+\articletype{Art\'iculo de investigaci\'on}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,mathtools,booktabs,tabularx}
+\usepackage{lineno}
+%\linenumbers
+\emergencystretch=1.8em
+\allowdisplaybreaks[2]
+
+\graphicspath{{../figures/}}
+
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabla}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\AdS}{\mathrm{AdS}_2}
+
+\begin{document}
+
+\title{Distribuci\'on de entrelazamiento cu\'antico, pureza y negatividad a trav\'es del agujero de gusano de Maldacena mediante autohaces de Slepian gravitacionales}
+
+\author{Sebasti\'an Ayala\authormark{*}}
+
+\address{Investigador independiente, Cauquenes, Chile\\
+ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}
+
+\email{\authormark{*}ayala.phys.ds@gmail.com}
+
+\begin{abstract*}
+Estudiamos la transmisi\'on de fotones entrelazados a trav\'es del agujero de gusano transitable cuadridimensional de Maldacena, Milekhin y Popov (MMP, $\ell/r_e = 20$) codificados en la base can\'onica de \emph{autohaces de Slepian gravitacionales}, cuantificando expl\'icitamente la pureza $\mathcal{P}$ y la negatividad ($\mathcal{N}$ y $E_{\mathcal{N}}$) en la boca de salida. Debido a la estaticidad y ausencia de horizontes, la geometr\'ia act\'ua como un canal \'optico lineal y pasivo sin creaci\'on espont\'anea de part\'iculas, lo que hace al r\'egimen de pocos fotones entrelazados ($E \sim \hbar\omega \ll E_{\mathrm{back}}$) f\'isicamente natural para evitar el colapso de la garganta. Demostramos que la descomposici\'on en valores singulares (SVD) del operador pupila-a-pupila en el r\'egimen multimodo ($\omega r_e = 8.0$, $l_c = 32$) diagonaliza exactamente el canal cu\'antico en divisores de haz bos\'onicos independientes de transmisividad $\eta_k = \sigma_k^2$ sin mezcla modal. Evaluamos cuatro protocolos verificados simb\'olicamente (SymPy) y num\'ericamente mediante transpuesta parcial expl\'icita (error $1.11\times 10^{-16}$): (i) para pares de Bell discretos en $\theta_0 = 30^\circ$ ($m=1$), el autohaz de Slepian multiplica por $27.4\times$ la negatividad unilateral ($\mathcal{N}=0.1929$ vs.\ $0.00704$) y por $750\times$ la bilateral frente a un v\'ortice $\mathrm{LG}_{01}$, logrando violar la desigualdad CHSH ($S_{\mathrm{CHSH}} = 2.504 > 2$) con ruido de fondo $p_d = 0.05$ donde $\mathrm{LG}_{01}$ sufre muerte s\'ubita ($\mathcal{N} = 0$); (ii) el filtrado modal desigual en codificaci\'on radial $(v_0, v_1)$ reduce la negatividad post-seleccionada hasta $\mathcal{N}_{\mathrm{post}} = 0.3688$; (iii) para estados gaussianos comprimidos TMSV ($r = 1.0$) bajo ruido t\'ermico $\bar{n}_E$, Slepian multiplica por $44\times$ la tolerancia al ruido t\'ermico ($\bar{n}_E^{\max} = 0.628$ vs.\ $0.0143$ en $30^\circ$), rescatando $E_{\mathcal{N}} = 0.494\,\mathrm{ebits}$ donde tanto $\mathrm{LG}_{01}$ como el haz gaussiano mueren; y (iv) caracterizamos la decoherencia espectral en resonancias Fabry--P\'erot (directamente emulable en chip de $\mathrm{Si}_3\mathrm{N}_4$ a $1550\,\mathrm{nm}$) y separamos el mezclado OAM recuperable ($b < b_{\mathrm{cr}}$) de la erosi\'on intr\'inseca por solapamiento no ortogonal ($b > b_{\mathrm{cr}}$) en dispersi\'on vectorial fuera de eje.
+\end{abstract*}
+
+% ==============================================================================
+\section{Introducci\'on}
+\label{sec:intro}
+
+En el agujero de gusano transitable de Maldacena, Milekhin y Popov (MMP)~\cite{Maldacena2023}, dos agujeros negros magn\'eticamente cargados casi extremales de Reissner--Nordstr\"om se unen mediante una garganta larga $\AdS\times S^2$ sostenida por energ\'ia negativa de Casimir. Una restricci\'on f\'isica central de dicha soluci\'on es que la energ\'ia total de la se\~nal enviada debe permanecer muy por debajo del presupuesto de retroalimentaci\'on gravitacional ($E_{\mathrm{haz}} \ll E_{\mathrm{back}}$) para no cerrar la garganta formando un horizonte de sucesos. Desde este punto de vista, los \textbf{protocolos de \'optica cu\'antica de pocos fotones} —en particular, la distribuci\'on de pares de fotones entrelazados o estados comprimidos d\'ebiles— constituyen el r\'egimen f\'isicamente m\'as consistente para sondear la transitabilidad de la m\'etrica de Maldacena.
+
+En nuestros trabajos previos sobre la m\'etrica global $C^\infty$ sin horizontes ($\ell/r_e = 20$), demostramos que un haz convencional (gaussiano o v\'ortice $\mathrm{LG}_{01}$) sufre severas p\'erdidas por aberraci\'on de fase gravitacional al propagarse entre pupilas c\'onicas finitas $\Omega_\pm = [0, \theta_0]$, mientras que los \textbf{autohaces can\'onicos de Slepian gravitacionales} —obtenidos por descomposici\'on en valores singulares (SVD) del operador de transmisi\'on pupila-a-pupila~\cite{Slepian1961,Miller2000}— precompensan autom\'aticamente dicha aberraci\'on e incrementan hasta $27.4\times$ la eficiencia de potencia en $\theta_0 = 30^\circ$.
+
+Surge as\'i una pregunta directa de informaci\'on cu\'antica relativista: \emph{¿pueden emplearse los autohaces de Slepian gravitacionales para distribuir fotones entrelazados a trav\'es del agujero de gusano de Maldacena, y c\'omo evolucionan la pureza $\mathcal{P} = \Tr(\rho^2)$ y la negatividad ($\mathcal{N}$ y $E_{\mathcal{N}}$)~\cite{Peres1996,Horodecki1996,Vidal2002} al otro lado?} Para responderla con rigor, es esencial notar primero que la m\'etrica est\'atica sin horizontes de MMP posee un vector de Killing temporal global $\partial_t$ que impide la mezcla de frecuencias positivas y negativas: el agujero de gusano es un \textbf{canal \'optico lineal y pasivo} que no genera pares espont\'aneos (ausencia de radiaci\'on de Hawking). Por lo tanto, los fotones se entrelazan antes de ingresar en Boca~$(-)$ —codificados en los modos propios de Slepian $\{v_k\}$— y se audita la supervivencia del entrelazamiento en Boca~$(+)$.
+
+La Secci\'on~\ref{sec:channel} establece la diagonalizaci\'on bos\'onica exacta del canal gravitacional en la base de Slepian. La Secci\'on~\ref{sec:dv_bell} analiza pares de Bell en variable discreta (unilateral, bilateral, filtrado Procrustes en modos radiales asim\'etricos y violaci\'on CHSH bajo ruido de fondo). La Secci\'on~\ref{sec:cv_tmsv} estudia estados gaussianos comprimidos TMSV bajo ruido t\'ermico y construye el diagrama de fase de muerte s\'ubita del entrelazamiento (ESD)~\cite{Yu2009,Weedbrook2012}. La Secci\'on~\ref{sec:fp_oam} eval\'ua la decoherencia espectral en resonancias Fabry--P\'erot (y su mapeo experimental al chip fot\'onico de $\mathrm{Si}_3\mathrm{N}_4$ a $1550\,\mathrm{nm}$) junto con el entrelazamiento OAM vectorial fuera de eje, y la Secci\'on~\ref{sec:conclusions} sintetiza los resultados.
+
+% ==============================================================================
+\section{Diagonalizaci\'on cu\'antica del agujero de gusano en la base de Slepian}
+\label{sec:channel}
+
+En el r\'egimen \'optico multimodo $\omega r_e = 8.0$ (corte eikonal de la esfera de fotones $l_c \approx 4 r_e \omega = 32$, con amplitudes exactas de transmisi\'on $\mathcal{T}_l^{(s)}(\omega)$ calculadas por DOP853~\cite{Hairer1993} con simetr\'ia $\mathbb{Z}_2$ para $l = 0\dots 48$ y error de unitariedad $\le 5.76\times 10^{-10}$), el operador lineal de transmisi\'on cono-a-cono $\mathcal{K}_m = \mathcal{P}_{\Omega_+}\widehat{\mathcal{T}}_m^{(s)}(\omega)\mathcal{P}_{\Omega_-}$ admite la descomposici\'on SVD exacta $K_{\mathrm{cone}} = W\Sigma V^\dagger$, con bases ortonormales de entrada $\{v_k(\theta)\}$ en Boca~$(-)$ y salida $\{w_k(\theta)\}$ en Boca~$(+)$ (ortonormalidad $\le 2.89\times 10^{-15}$) y eficiencias $\eta_k = \sigma_k^2 \in [0, 1]$.
+
+Al cuantizar el campo electromagn\'etico en estas bases can\'onicas, la transformaci\'on de los operadores bos\'onicos de aniquilaci\'on entre ambas bocas queda \textbf{estrictamente diagonalizada sin mezcla entre canales distintos ($k \neq k'$)}:
+\begin{equation}
+  \hat{a}_{w_k,\mathrm{out}} = \sqrt{\eta_k}\,\hat{a}_{v_k,\mathrm{in}} + \sqrt{1 - \eta_k}\,\hat{e}_k, \qquad
+  \bigl[\hat{a}_{w_k,\mathrm{out}}, \hat{a}_{w_{k'},\mathrm{out}}^\dagger\bigr] = \delta_{kk'},
+  \label{eq:bs_slepian}
+\end{equation}
+donde $\hat{e}_k$ representa el modo bos\'onico efectivo de p\'erdida (combinaci\'on unitaria de la reflexi\'on hacia Boca~$(-)$ y la fracci\'on dispersada fuera del cono colector $\Omega_+$). En cualquier otra base espacial (como haces gaussianos o modos de Laguerre--Gauss $\mathrm{LG}_{p,m}$), la matriz $K$ posee elementos fuera de diagonal que inducen diafon\'ia modal y p\'erdidas severas; en la base de Slepian gravitacional, la m\'etrica completa de MMP equivale exactamente a una colecci\'on de divisores de haz independientes de transmisividad $\eta_k$~\cite{Holevo2001}. Todas las expresiones anal\'iticas de pureza, transpuesta parcial y umbrales de separabilidad empleadas a continuaci\'on fueron demostradas simb\'olicamente en SymPy (\texttt{06\_quantum\_entanglement\_mmp.py}) con residuo nulo y confirmadas num\'ericamente mediante diagonalizaci\'on matricial expl\'icita al nivel $1.11\times 10^{-16}$.
+
+% ==============================================================================
+\section{Protocolo 1: Pares de Bell en variable discreta, filtrado Procrustes y violaci\'on CHSH}
+\label{sec:dv_bell}
+
+\subsection{Codificaci\'on sim\'etrica ($\eta_+ = \eta_- = \eta_0$), p\'erdida pura y ruido de fondo}
+
+Consideremos un par de fotones en estado de Bell $\ket{\Phi^+} = (\ket{+,+}+\ket{-,-})/\sqrt{2}$ codificado en dos grados de libertad degenerados soportados sobre el autohaz fundamental de Slepian $v_0$ —por ejemplo polarizaci\'on circular $\sigma = \pm 1$ o cargas OAM opuestas $m = \pm 1$, que comparten id\'entica transmisividad $\eta_+ = \eta_- = \eta_0(\theta_0)$ por simetr\'ia axial y dualidad electromagn\'etica 4D.
+
+\begin{enumerate}
+  \item \textbf{Traves\'ia unilateral (fot\'on $A$ retenido en Boca~$(-)$, fot\'on $B$ cruza a Boca~$(+)$):} En el espacio $\mathbb{C}^2_A \otimes (\mathbb{C}^2_B \oplus \mathbb{C}\ket{0}_B)$ de dimensi\'on $6$, el estado saliente incondicional (incluyendo el vac\'io cuando el fot\'on se pierde) es $\rho_{AB}^{(1)} = \eta_0\ket{\Phi^+}\bra{\Phi^+} + (1-\eta_0)(\mathbb{I}_A/2)\otimes\ket{0}\bra{0}_B$. Su pureza y negatividad~\cite{Vidal2002} cierran en
+  \begin{equation}
+    \mathcal{P}^{(1)}(\eta_0) = \eta_0^2 + \frac{1}{2}(1 - \eta_0)^2, \qquad
+    \mathcal{N}^{(1)}(\eta_0) = \frac{\norm{\rho_{AB}^{(1)\,T_B}}_1 - 1}{2} = \frac{\eta_0}{2}.
+    \label{eq:dv_1sided}
+  \end{equation}
+  \item \textbf{Traves\'ia bilateral (ambos fotones $A$ y $B$ cruzan por dos canales Slepian ortogonales):} En el espacio $9\times 9$ ($\mathbb{C}^3_A\otimes\mathbb{C}^3_B$), la probabilidad de coincidencia y la negatividad escalan cuadr\'aticamente como
+  \begin{equation}
+    \mathcal{P}^{(2)}(\eta_0) = \eta_0^4 + \eta_0^2(1-\eta_0)^2 + (1-\eta_0)^4, \qquad
+    \mathcal{N}^{(2)}(\eta_0) = \frac{\eta_0^2}{2}.
+    \label{eq:dv_2sided}
+  \end{equation}
+  \item \textbf{Post-selecci\'on con ruido de fondo realista (estado de Werner y desigualdad CHSH):} Si el detector en Boca~$(+)$ presenta una tasa realista de cuentas oscuras o ruido de fondo $p_d$ por ventana, el estado post-seleccionado de dos qubits es un estado de Werner de visibilidad $V(\eta_0, p_d) = \eta_0/(\eta_0 + p_d)$:
+  \begin{equation}
+    \mathcal{P}_{\mathrm{W}} = \frac{1 + 3 V^2}{4}, \qquad
+    \mathcal{N}_{\mathrm{W}} = \max\!\left(0, \frac{3 V - 1}{4}\right), \qquad
+    S_{\mathrm{CHSH}} = 2\sqrt{2}\,V.
+    \label{eq:werner}
+  \end{equation}
+  El entrelazamiento sobrevive ($\mathcal{N}_{\mathrm{W}} > 0$) s\'olo si $\eta_0 > p_d/2$, y viola la desigualdad de Bell--CHSH ($S_{\mathrm{CHSH}} > 2$~\cite{Clauser1969}) s\'olo si $\eta_0 > p_d/(\sqrt{2}-1) \approx 2.414\,p_d$.
+\end{enumerate}
+
+\subsection{Codificaci\'on radial asim\'etrica $(v_0, v_1)$: filtro gravitacional de Procrustes}
+
+Si el qubit se codifica en los dos primeros \'ordenes radiales de Slepian ($\ket{0}\equiv\ket{v_0}$, $\ket{1}\equiv\ket{v_1}$, donde $\eta_0 \neq \eta_1$), incluso en ausencia total de ruido ($p_d = 0$) y con post-selecci\'on estricta en Boca~$(+)$, la diferencia de atenuaci\'on gravitacional act\'ua como un filtro local no unitario tipo Procrustes~\cite{Bennett1996} $\ket{\Phi^+} \mapsto (\sqrt{\eta_0}\ket{00}+\sqrt{\eta_1}\ket{11})/\sqrt{\eta_0+\eta_1}$, degradando la negatividad post-seleccionada y la incondicional seg\'un
+\begin{equation}
+  \mathcal{N}_{\mathrm{post}}^{\mathrm{asym}} = \frac{\sqrt{\eta_0\eta_1}}{\eta_0 + \eta_1} < \frac{1}{2}, \qquad
+  \mathcal{N}_{\mathrm{uncond}}^{\mathrm{asym}} = \frac{\sqrt{\eta_0\eta_1}}{2}.
+  \label{eq:procrustes}
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparaci\'on cuantitativa de pureza ($\mathcal{P}$), negatividad ($\mathcal{N}$) y violaci\'on CHSH para pares de Bell ($m=1$ Maxwell, $\omega r_e = 8.0$, $\theta_0 = 30^\circ$: Slepian $\eta_0 = 0.38570$, $\eta_1 = 0.07484$ frente a $\mathrm{LG}_{01}$ $\eta = 0.01408$).}
+  \label{tab:dv_quantum}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
+    \toprule
+    Protocolo / M\'etrica & Slepian ($30^\circ$) & $\mathrm{LG}_{01}$ ($30^\circ$) & Ventaja & Audit. \\
+    \midrule
+    Unilateral $\mathcal{N}^{(1)}$ / $\mathcal{P}^{(1)}$ & $0.1929$ / $0.3374$ & $0.0070$ / $0.4862$ & $27.4\times$ en $\mathcal{N}$ & PT $6\times 6$ \\
+    Bilateral $\mathcal{N}^{(2)}$ / $\mathcal{P}^{(2)}$ & $0.0744$ / $0.2206$ & $9.9\times 10^{-5}$ / $0.945$ & $750\times$ en $\mathcal{N}$ & PT $9\times 9$ \\
+    Radial $(v_0,v_1)$ $\mathcal{N}_{\mathrm{post}}^{\mathrm{asym}}$ & $0.3688$ ($m=0$: $0.476$) & --- & Filtro grav. & Ec.~\eqref{eq:procrustes} \\
+    Werner ($p_d=0.05$): $\mathcal{P}_{\mathrm{W}}, \mathcal{N}_{\mathrm{W}}$ & $0.8377$, $0.4139$ & $0.2862$, $0.0000$ & Rescata ESD & Ec.~\eqref{eq:werner} \\
+    Werner ($p_d=0.05$): $S_{\mathrm{CHSH}}$ & $\mathbf{2.5038 > 2}$ & $0.6215$ (cl\'as.) & Viola CHSH & Ec.~\eqref{eq:werner} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig8_quantum_dv_bell_slepian.pdf}
+  \caption{Entrelazamiento de pares de Bell en variable discreta a trav\'es del agujero de gusano MMP ($\omega r_e = 8.0$). (a) Negatividad incondicional unilateral ($\eta_0/2$) y bilateral ($\eta_0^2/2$) frente al \'angulo de pupila $\theta_0$ para Slepian ($m=1$) vs.\ $\mathrm{LG}_{01}$ (ventajas de $27.4\times$ y $750\times$ en $30^\circ$). (b) Pureza incondicional $\mathcal{P} = \Tr(\rho^2)$ mostrando el m\'inimo de p\'erdida pura $\mathcal{P}_{\min} = 1/3$ en $\eta = 1/3$ antes de recuperarse hacia $\mathcal{P} \to 1$. (c) Degradaci\'on gravitacional de negatividad post-seleccionada $\mathcal{N}_{\mathrm{post}} = \sqrt{\eta_0\eta_1}/(\eta_0+\eta_1)$ en codificaci\'on radial asim\'etrica $(v_0, v_1)$. (d) Estado de Werner post-seleccionado frente a ruido de fondo $p_d$: en $p_d = 0.05$, Slepian viola la desigualdad CHSH ($S = 2.504 > 2$) mientras $\mathrm{LG}_{01}$ sufre muerte s\'ubita ($\mathcal{N}_{\mathrm{W}} = 0$).}
+  \label{fig:dv_bell}
+\end{figure}
+
+La Tabla~\ref{tab:dv_quantum} y la Fig.~\ref{fig:dv_bell} evidencian una sutileza importante en la pureza incondicional (Panel~(b)): cuando $\eta \to 0$, el estado de $\mathrm{LG}_{01}$ aparenta mayor pureza ($\mathcal{P}^{(1)} \to 0.5$, $\mathcal{P}^{(2)} \to 1.0$) simplemente porque colapsa casi por completo al estado de vac\'io separable $\ket{00}$, con negatividad pr\'acticamente nula. En contraste, Slepian cruza r\'apidamente el m\'inimo de mezcla ($\mathcal{P}_{\min} = 1/3$ en $\eta = 1/3$) hacia la zona de alta pureza \emph{y} alto entrelazamiento. Con un ruido de fondo realista $p_d = 0.05$ en $\theta_0 = 30^\circ$ (Panel~(d)), el contraste es dram\'atico: $\mathrm{LG}_{01}$ llega completamente separable ($\mathcal{N}_{\mathrm{W}} = 0$, $S_{\mathrm{CHSH}} = 0.62$), mientras el autohaz de Slepian alcanza pureza $\mathcal{P}_{\mathrm{W}} = 0.838$, negatividad $\mathcal{N}_{\mathrm{W}} = 0.414$ y \textbf{viola n\'itidamente la desigualdad de Bell--CHSH ($S_{\mathrm{CHSH}} = 2.504 > 2$)} a trav\'es del agujero de gusano.
+
+% ==============================================================================
+\section{Protocolo 2: Estados gaussianos comprimidos TMSV y muerte s\'ubita t\'ermica}
+\label{sec:cv_tmsv}
+
+En variable continua, Alicia prepara un estado de vac\'io comprimido bimodo (TMSV) de par\'ametro de compresi\'on $r$ ($\bar{n}_s = \sinh^2 r$ fotones medios por modo; fijamos $r = 1.0$, equivalente a $8.69\,\mathrm{dB}$ de compresi\'on) y env\'ia el modo~$B$ (o ambos modos) por el canal de Slepian $\eta_k$ acoplado a un ba\~no t\'ermico de ocupaci\'on media $\bar{n}_E \ge 0$ (varianza t\'ermica $\nu_E = 2\bar{n}_E + 1$). En unidades de vac\'io ($\boldsymbol{\sigma}_{\mathrm{vac}} = \mathbb{I}_4$), la matriz de covarianza de salida en traves\'ia unilateral es $\boldsymbol{\sigma}_{\mathrm{out}} = \bigl(\begin{smallmatrix} a\mathbb{I}_2 & \gamma Z \\ \gamma Z & b\mathbb{I}_2 \end{smallmatrix}\bigr)$ con $a = \cosh(2r)$, $b = \eta_k\cosh(2r) + (1-\eta_k)\nu_E$ y $\gamma = \sqrt{\eta_k}\sinh(2r)$~\cite{Weedbrook2012}. La pureza gaussiana y la negatividad logar\'itmica cierran exactamente en
+\begin{equation}
+\begin{aligned}
+  \mathcal{P}_{\mathrm{CV}} &= \frac{1}{\eta_k + (1 - \eta_k)(2\bar{n}_E + 1)\cosh(2r)}, \\
+  E_{\mathcal{N}} &= \max\!\bigl(0, -\log_2\tilde{\nu}_-\bigr), \qquad
+  \tilde{\nu}_- = \sqrt{\frac{\tilde{\Delta} - \sqrt{\tilde{\Delta}^2 - 4 D}}{2}},
+\end{aligned}
+  \label{eq:cv_metrics}
+\end{equation}
+con $\tilde{\Delta} = a^2 + b^2 + 2\gamma^2$ y $D = \mathcal{P}_{\mathrm{CV}}^{-2}$. El an\'alisis simb\'olico en SymPy demuestra que el canal t\'ermico se vuelve estrictamente rompedor de entrelazamiento ($E_{\mathcal{N}} = 0$ para \emph{todo} $r > 0$, muerte s\'ubita del entrelazamiento~\cite{Yu2009}) cuando
+\begin{equation}
+  \eta_k \le \eta_{\mathrm{EB}}^{(1)}(\bar{n}_E) = \frac{\bar{n}_E}{1 + \bar{n}_E}
+  \Leftrightarrow \bar{n}_E \ge \bar{n}_E^{\max} = \frac{\eta_k}{1 - \eta_k}
+  \quad \left(\text{bilateral: }\eta_{\mathrm{EB}}^{(2)} = \frac{2\bar{n}_E}{1 + 2\bar{n}_E}\right).
+  \label{eq:eb_thresh}
+\end{equation}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Pureza gaussiana $\mathcal{P}_{\mathrm{CV}}$, negatividad logar\'itmica $E_{\mathcal{N}}$ (en ebits, $r = 1.0$) y ruido t\'ermico m\'aximo tolerable $\bar{n}_E^{\max} = \eta/(1-\eta)$ antes de muerte s\'ubita (ESD).}
+  \label{tab:cv_quantum}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    Modo / Pupila & $\mathcal{P}_{\mathrm{CV}}$ ($\bar{n}_E=0$) & $E_{\mathcal{N}}$ ($\bar{n}_E=0$) & $\mathcal{P}_{\mathrm{CV}}$ ($\bar{n}_E=0.25$) & $E_{\mathcal{N}}$ ($\bar{n}_E=0.25$) & L\'imite ESD $\bar{n}_E^{\max}$ \\
+    \midrule
+    Slepian ($m=1, 30^\circ$) & $0.3708$ & $0.9804$ & $0.2596$ & $\mathbf{0.4938}$ & $\mathbf{0.6279}$ ($44\times$) \\
+    $\mathrm{LG}_{01}$ ($m=1, 30^\circ$) & $0.2686$ & $0.0402$ & $0.1793$ & $0.0000$ (ESD) & $0.0143$ \\
+    Slepian ($m=0, 30^\circ$) & $0.4014$ & $1.1653$ & $0.2852$ & $\mathbf{0.6974}$ & $\mathbf{0.8523}$ \\
+    Gaussiano ($m=0, 30^\circ$) & $0.3074$ & $0.4869$ & $0.2089$ & $0.0000$ (ESD) & $0.2262$ \\
+    Slepian ($m=1, 45^\circ$) & $0.5861$ & $1.9708$ & $0.4533$ & $\mathbf{1.4307}$ & $\mathbf{2.9056}$ ($10.7\times$) \\
+    $\mathrm{LG}_{01}$ ($m=1, 45^\circ$) & $0.3156$ & $0.5588$ & $0.2155$ & $0.0000$ (ESD) & $0.2717$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig9_quantum_cv_tmsv_esd.pdf}
+  \caption{Entrelazamiento gaussiano TMSV ($r = 1.0$, $8.7\,\mathrm{dB}$) bajo p\'erdida gravitacional y ruido t\'ermico $\bar{n}_E$. (a) Negatividad logar\'itmica $E_{\mathcal{N}}(\bar{n}_E)$ mostrando que en $\bar{n}_E = 0.25$ ($\theta_0 = 30^\circ$) tanto el haz gaussiano como $\mathrm{LG}_{01}$ mueren por completo mientras los autohaces de Slepian preservan $0.49\text{--}0.70\,\mathrm{ebits}$. (b) Pureza gaussiana $\mathcal{P}_{\mathrm{CV}}(\bar{n}_E)$ unilateral y bilateral. (c) Diagrama de fase 2D de muerte s\'ubita del entrelazamiento $E_{\mathcal{N}}(\theta_0, \bar{n}_E)$ ($m=1$), destacando la amplia zona de rescate entre la frontera de Slepian (blanca continua) y la de $\mathrm{LG}_{01}$ (roja discontinua). (d) Escalamiento con la compresi\'on $r$ en $\bar{n}_E = 0.20$: ning\'un valor de $r$ revive $\mathrm{LG}_{01}$, mientras Slepian crece mon\'otonamente.}
+  \label{fig:cv_tmsv}
+\end{figure}
+
+La Tabla~\ref{tab:cv_quantum} y la Fig.~\ref{fig:cv_tmsv} muestran que el autohaz de Slepian maximiza simult\'aneamente la pureza $\mathcal{P}_{\mathrm{CV}}$ y la negatividad logar\'itmica $E_{\mathcal{N}}$. En presencia de un ruido t\'ermico modesto $\bar{n}_E = 0.25$ fotones/modo ($\theta_0 = 30^\circ$), tanto $\mathrm{LG}_{01}$ como el haz gaussiano caen por debajo del umbral rompedor de entrelazamiento ($\eta_{\mathrm{EB}} = 0.200$) y mueren por completo ($E_{\mathcal{N}} = 0$), mientras que los autohaces de Slepian ($m=1$ y $m=0$) retienen $0.494$ y $0.697\,\mathrm{ebits}$ respectivamente, aumentando en un factor \textbf{$44\times$} la tolerancia al ruido t\'ermico respecto a $\mathrm{LG}_{01}$ ($\bar{n}_E^{\max} = 0.628$ frente a $0.0143$). El diagrama de fase 2D (Fig.~\ref{fig:cv_tmsv}(c)) cartograf\'ia expl\'icitamente la extensa \emph{zona de rescate de entrelazamiento} donde s\'olo la precompensaci\'on de Slepian permite mantener correlaciones cu\'anticas no separables a trav\'es del agujero de gusano.
+
+% ==============================================================================
+\section{Protocolos 3 y 4: Decoherencia Fabry--P\'erot y entrelazamiento OAM fuera de eje}
+\label{sec:fp_oam}
+
+\subsection{Paquetes de fot\'on \'unico en resonancias Fabry--P\'erot y prueba en chip de $\mathrm{Si}_3\mathrm{N}_4$}
+
+Por debajo de la barrera fot\'onica ($\omega < \omega_{\mathrm{bar}} = 0.3544$), un fot\'on individual de espectro gaussiano $\abs{\phi(\omega)}^2 \propto \exp[-(\omega-\omega_n)^2/(2\sigma_\omega^2)]$ centrado en una resonancia Fabry--P\'erot (por ejemplo $n=5$, $\omega_5 = 0.29252$, $\Gamma_5 = 1.690\times 10^{-3}$, correspondiente a $\lambda_5 = 1552.96\,\mathrm{nm}$ y $\Delta\lambda_5 = 57.9\,\mathrm{pm}$ en el an\'alogo en chip GRIN de $\mathrm{Si}_3\mathrm{N}_4$) experimenta una transmisi\'on efectiva $\bar{\eta}_{\mathrm{FP}}(\sigma_\omega) = \int \abs{\phi(\omega)}^2\abs{\mathcal{T}(\omega)}^2\dd\omega$. Como ilustra la Fig.~\ref{fig:fp_oam}(a):
+\begin{itemize}
+  \item En el l\'imite de banda estrecha ($\sigma_\omega = 0.05\,\Gamma_5$), el fot\'on tunela casi por completo ($\bar{\eta}_{\mathrm{FP}} = 0.9917$), manteniendo $\mathcal{P} = 0.9836$ y $\mathcal{N} = 0.4959$ incluso bajo la barrera.
+  \item Al igualar el ancho espectral con la resonancia ($\sigma_\omega = \Gamma_5$), las alas espectrales rebotan en la esfera fot\'onica ($\bar{\eta}_{\mathrm{FP}} = 0.4482$, $\mathcal{P} = 0.3531$, $\mathcal{N} = 0.2241$), cayendo a $\mathcal{N} = 0.0600$ en $\sigma_\omega = 5\,\Gamma_5$.
+  \item Adem\'as, si las dos polarizaciones ortogonales de un par de Bell sufren un desajuste relativo de resonancia $\delta\omega$ (e.g.\ birrefringencia TE/TM en el chip de $\mathrm{Si}_3\mathrm{N}_4$), trazar sobre la frecuencia continua $\omega$ genera decoherencia puramente dispersiva controlada por el solapamiento $\mathcal{C}(\delta\omega) = \int \abs{\phi}^2 \mathcal{T}(\omega)\mathcal{T}^*(\omega+\delta\omega)\dd\omega / \sqrt{\cdots}$: en $\sigma_\omega = 0.8\,\Gamma_5$ y $\delta\omega = \Gamma_5$, la coherencia cae a $\abs{\mathcal{C}} = 0.7687$, reduciendo la pureza y negatividad \emph{incluso post-seleccionadas} a $\mathcal{P}_{\mathrm{post}} = (1+\abs{\mathcal{C}}^2)/2 = 0.7954$ y $\mathcal{N}_{\mathrm{post}} = \abs{\mathcal{C}}/2 = 0.3843$ (y a $0.7159$, $0.3286$ en $\delta\omega = 2\,\Gamma_5$, Fig.~\ref{fig:fp_oam}(b)). Este protocolo es directamente medible con pares SPDC a $1550\,\mathrm{nm}$ en fot\'onica integrada.
+\end{itemize}
+
+\subsection{Pares de Bell OAM vectoriales fuera de eje ($b \neq 0$): mezclado recuperable vs.\ erosi\'on intr\'inseca}
+
+Finalmente, inyectamos el fot\'on~$B$ de un par de Bell OAM vectorial de Maxwell ($\ket{\Psi_{\mathrm{OAM}}} = (\ket{+m_0,+m_0}+\ket{-m_0,-m_0})/\sqrt{2}$, $m_0 \in \{1,2\}$, $\sigma = +1$, $\omega r_e = 8.0$) desplazado lateralmente por $b \in [0, 1.3\,b_{\mathrm{cr}}]$. Al proyectar exactamente ambas ramas transmitidas $\ket{\psi_\pm^{\mathrm{tr}}(b)}$ en el espacio de Hilbert multipolar completo, obtenemos su solapamiento no ortogonal $S_\pm(b) = \langle\psi_-^{\mathrm{tr}}|\psi_+^{\mathrm{tr}}\rangle / (\norm{\psi_-^{\mathrm{tr}}}\norm{\psi_+^{\mathrm{tr}}})$ y la negatividad intr\'inseca exacta (verificada simb\'olicamente en SymPy):
+\begin{equation}
+  \mathcal{N}_{\mathrm{intr}}(b) = \frac{\sqrt{\eta_+\eta_-\bigl(1 - \abs{S_\pm(b)}^2\bigr)}}{\eta_+ + \eta_-}, \qquad
+  \mathcal{N}_{\mathrm{uncond}}(b) = \frac{1}{2}\sqrt{\eta_+\eta_-\bigl(1 - \abs{S_\pm(b)}^2\bigr)}.
+  \label{eq:oam_intr}
+\end{equation}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig10_quantum_fp_and_offaxis_oam.pdf}
+  \caption{Decoherencia espectral Fabry--P\'erot y entrelazamiento OAM vectorial fuera de eje. (a) Transmisi\'on efectiva $\bar{\eta}_{\mathrm{FP}}$, pureza $\mathcal{P}$ y negatividad $\mathcal{N}$ de paquetes de fot\'on \'unico frente al ancho de banda $\sigma_\omega/\Gamma_n$ en $n=5$ ($57.9\,\mathrm{pm}$) y $n=6$ ($211.7\,\mathrm{pm}$). (b) Coherencia interferom\'etrica $\abs{\mathcal{C}}$, pureza y negatividad post-seleccionadas bajo desajuste dispersivo $\delta\omega/\Gamma_5$. (c) Solapamiento no ortogonal $\abs{S_\pm(b)}$ inducido por cizallamiento gravitacional entre las ramas $+m_0$ y $-m_0$ frente a $b/b_{\mathrm{cr}}$. (d) Contraste entre la negatividad intr\'inseca $\mathcal{N}_{\mathrm{intr}}$ (receptor ideal infinito-dimensional), la incondicional $\mathcal{N}_{\mathrm{uncond}}$ y el colapso de un selector modal OAM 2D convencional $\mathcal{N}_{\mathrm{sorter}}$.}
+  \label{fig:fp_oam}
+\end{figure}
+
+La Fig.~\ref{fig:fp_oam}(c)--(d) revela un hallazgo f\'isico notable: para desplazamientos dentro de la sombra fot\'onica ($b \le 0.9\,b_{\mathrm{cr}}$), un selector modal OAM 2D est\'andar pierde el $97\%$ de la negatividad ($\mathcal{N}_{\mathrm{sorter}}$ cae de $0.500$ a $0.0152$ en $m_0=\pm 1$), pero las ramas transmitidas permanecen casi ortogonales ($\abs{S_\pm} \le 0.0532$) y la negatividad intr\'inseca alcanza $\mathcal{N}_{\mathrm{intr}} = 0.4993$: el entrelazamiento no se ha destruido, sino que se ha \textbf{redistribuido unitariamente en m\'ultiples bandas laterales OAM}, siendo en principio recuperable mediante un receptor multimodo/Slepian. S\'olo al superar el borde de la esfera de fotones ($b = 1.1\,b_{\mathrm{cr}} = 4.4\,r_e$), el cizallamiento gravitacional comprime ambas ramas $\pm m_0$ sobre el mismo arco difractivo, disparando su solapamiento no ortogonal hasta $\abs{S_\pm} = 0.3794$ ($m_0=\pm 1$) y $0.2141$ ($m_0=\pm 2$) y erosionando de manera irreversible incluso la negatividad intr\'inseca ($\mathcal{N}_{\mathrm{intr}} = 0.4626$ y $0.4884$).
+
+% ==============================================================================
+\section{Conclusiones}
+\label{sec:conclusions}
+
+Hemos demostrado que los autohaces de Slepian gravitacionales constituyen la base cu\'antica natural para transportar fotones entrelazados a trav\'es del agujero de gusano de Maldacena--Milekhin--Popov, diagonalizando exactamente la m\'etrica curva en canales bos\'onicos desacoplados sin mezcla modal:
+\begin{enumerate}
+  \item \textbf{Ventaja cu\'antica masiva en variable discreta:} En $\theta_0 = 30^\circ$ ($m=1$), Slepian multiplica la negatividad incondicional por $27.4\times$ (unilateral) y $750\times$ (bilateral) frente a $\mathrm{LG}_{01}$, y con un ruido de fondo $p_d = 0.05$ permite violar la desigualdad de Bell--CHSH ($S_{\mathrm{CHSH}} = 2.504 > 2$, $\mathcal{P}_{\mathrm{W}} = 0.838$, $\mathcal{N}_{\mathrm{W}} = 0.414$) donde $\mathrm{LG}_{01}$ muere por completo ($\mathcal{N}_{\mathrm{W}} = 0$).
+  \item \textbf{Rescate frente a muerte s\'ubita t\'ermica en variable continua:} Para estados comprimidos TMSV, Slepian aumenta $44\times$ el ruido t\'ermico m\'aximo tolerable ($\bar{n}_E^{\max} = 0.628$ vs.\ $0.0143$ en $30^\circ$), conservando $0.49\text{--}0.70\,\mathrm{ebits}$ en reg\'imenes donde tanto el haz gaussiano como $\mathrm{LG}_{01}$ se vuelven estrictamente separables.
+  \item \textbf{Diagn\'ostico experimental y l\'imite intr\'inseco OAM:} El filtrado espectral y la decoherencia dispersiva en resonancias Fabry--P\'erot ($\mathcal{N}_{\mathrm{post}} = 0.384$ en $\delta\omega = \Gamma_5$) ofrecen una firma directamente medible con pares SPDC a $1550\,\mathrm{nm}$ en el chip GRIN de $\mathrm{Si}_3\mathrm{N}_4$, mientras que en incidencia descentrada demostramos la transici\'on desde mezclado OAM recuperable ($b < b_{\mathrm{cr}}$) hacia erosi\'on intr\'inseca irreversible por no ortogonalidad gravitacional ($b > b_{\mathrm{cr}}$).
+\end{enumerate}
+
+\begin{backmatter}
+\bmsection{Disponibilidad de datos y c\'odigo}
+Los c\'alculos simb\'olicos y num\'ericos cu\'anticos (\nolinkurl{06_quantum_entanglement_mmp.py} y \nolinkurl{07_generate_quantum_plots.py}), los arreglos verificados (\nolinkurl{quantum_entanglement_results.json}) y las figuras se encuentran en \texttt{Paper with Marco/Haz de Maldacena/}.
+\end{backmatter}
+
+\bibliography{references}
+
+\end{document}
