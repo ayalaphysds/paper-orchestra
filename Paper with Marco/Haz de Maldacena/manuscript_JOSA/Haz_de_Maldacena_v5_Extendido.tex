@@ -1,0 +1,1692 @@
+\documentclass{optica-article}
+
+\journal{opticajournal}
+\articletype{Monograf\'ia extendida --- Derivaciones paso a paso}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,mathtools,booktabs,tabularx,cancel}
+\usepackage{lineno}
+%\linenumbers
+\emergencystretch=1.8em
+\allowdisplaybreaks[3]
+
+\graphicspath{{../figures/}}
+
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{\'Indice de derivaciones paso a paso}
+
+\newcounter{teorema}
+\newenvironment{teorema}[1][]{%
+  \refstepcounter{teorema}\par\medskip\noindent%
+  \textbf{Teorema~\theteorema\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ \itshape%
+}{\par\medskip}
+
+\newcounter{corolario}
+\newenvironment{corolario}[1][]{%
+  \refstepcounter{corolario}\par\medskip\noindent%
+  \textbf{Corolario~\thecorolario\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ \itshape%
+}{\par\medskip}
+
+\newenvironment{desarrollo}[1][Desarrollo paso a paso]{%
+  \par\medskip\noindent\textbf{\color{black!85}#1.}\ \normalfont%
+}{\hfill$\blacksquare$\par\medskip}
+
+\newenvironment{nota}[1][Nota de auditor\'ia]{%
+  \par\smallskip\noindent\textit{\textbf{#1:}}\ \normalfont\small%
+}{\par\smallskip}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\AdS}{\mathrm{AdS}_2}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\arcsinh}{\operatorname{arcsinh}}
+\newcommand{\ub}{\_\allowbreak}
+\newcommand{\Boxg}{\square_g}
+
+\begin{document}
+
+\title{Ecuaci\'on de onda electromagn\'etica, Haz de Maldacena y condiciones de transitabilidad fot\'onica en la m\'etrica de Maldacena--Milekhin--Popov: versi\'on extendida con derivaciones completas paso a paso}
+
+\author{Sebasti\'an Ayala\authormark{*}}
+
+\address{Investigador independiente, Cauquenes, Chile\\
+ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}
+
+\email{\authormark{*}ayala.phys.ds@gmail.com}
+
+\begin{abstract*}
+Presentamos la versi\'on extendida y autocontenida del estudio sobre la propagaci\'on electromagn\'etica de Maxwell ($\nabla_\mu F^{\mu\nu}=0$, $\partial_{[\alpha}F_{\beta\gamma]}=0$) en el agujero de gusano transitable cuadridimensional de Maldacena, Milekhin y Popov (MMP). A diferencia de la versi\'on compacta para revista (10 p\'aginas), aqu\'i se desarrolla \emph{cada c\'alculo \'integramente paso a paso} ---como en un cuaderno de trabajo con l\'apiz y papel--- sin omitir manipulaciones algebraicas, cambios de variable, derivadas, cancelaciones de signos ni empalmes asint\'oticos. El texto cubre: (1)~la geometr\'ia global $C^\infty$ MMP, sus derivadas de \emph{flare-out}, el empalme subextremal Reissner--Nordstr\"om y el m\'aximo global exacto de la esfera fot\'onica; (2)~el desacoplamiento covariante completo de Maxwell para multipolos arbitrarios $(l,m)$, la prueba del teorema de Birkhoff electromagn\'etico ($l\ge 1$), el contraste con el t\'ermino de curvatura $R''/R$ del campo escalar, el c\'alculo componente a componente de la estrella de Hodge lorentziana 4D, la isoespectralidad TE--TM y la relaci\'on de helicidad local $\vec{B}_{\hat{a}}^{(\sigma)} = i\sigma\vec{E}_{\hat{a}}^{(\sigma)}$; (3)~la teor\'ia exacta de dispersi\'on $\mathbb{Z}_2$ y unitariedad; (4)~la resoluci\'on exacta en la garganta $\AdS\times S^2$ (Gegenbauer y ${}_2F_1$), en las bocas extremales (Couch--Torrence, Heun doblemente confluente y soluciones est\'aticas de Darboux) y el empalme asint\'otico completo (MAE) para la anchura $\Gamma_{n,l}^{\mathrm{EM}}$; (5)~la compactificaci\'on \'optica conforme $\zeta(x)$, la derivaci\'on directa por diferenciaci\'on de los haces vectoriales de Maldacena--Laguerre--Gauss (MLG) y el teorema de cintura \'optima; (6)~la deducci\'on expl\'icita de las cinco condiciones f\'isicas (\textbf{C1}--\textbf{C5}), incluyendo el teorema \emph{no-go} paraxial en $N_f=1$ y los tiempos de tr\'ansito causal; y (7)~un ejemplo aritm\'etico completo contrastado con la auditor\'ia mutua independiente entre \texttt{Lean~4.36.0} (24/24 teoremas sin \texttt{sorry}) y \texttt{Python} (DOP853, 7/7 controles).
+\end{abstract*}
+
+\tableofcontents
+\clearpage
+
+% ==============================================================================
+\section{Introducci\'on, convenciones y mapa de dependencias}
+\label{sec:intro}
+
+El prop\'osito de esta versi\'on extendida es servir como referencia t\'ecnica completamente transparente para verificar, l\'inea por l\'inea y con l\'apiz y papel, todos los teoremas, ecuaciones y condiciones f\'isicas presentados en la versi\'on corta para JOSA (\texttt{Haz\ub de\ub Maldacena\ub v5.pdf}). Cada identidad clave cuenta adem\'as con una doble garant\'ia independiente: demostrada formalmente en el n\'ucleo puro de \texttt{Lean~4.36.0} (proyecto \texttt{lean\ub v5/}, 24 teoremas sin \texttt{sorry} ni axiomas adicionales) y verificada num\'ericamente mediante integraci\'on independiente DOP853~\cite{Hairer1993} en \texttt{Python} (\texttt{scripts/10\ub v5\ub maxwell\ub python\ub solver.py} y \texttt{11\ub v5\ub cross\ub audit\ub and\ub plots.py}).
+
+\subsection{Convenciones matem\'aticas y f\'isicas}
+Para evitar cualquier ambig\"uedad de signos a lo largo de las derivaciones, fijamos expl\'icitamente todas nuestras convenciones desde el inicio:
+\begin{enumerate}
+  \item \textbf{Unidades geom\'etricas:} $c = \hbar = 1$, mientras que la constante de Newton $G_N = l_p^2$ se conserva expl\'icitamente en la Secci\'on~\ref{sec:conditions} al analizar la retroacci\'on gravitacional de Casimir~\cite{Maldacena2023}.
+  \item \textbf{Signatura lorentziana:} $(-, +, +, +)$ con coordenadas ordenadas $(x^0, x^1, x^2, x^3) = (t, x, \theta, \varphi)$ (o $(t, \rho, \theta, \varphi)$ antes de pasar a la coordenada tortuga).
+  \item \textbf{Dependencia temporal arm\'onica:} Todo modo monocrom\'atico lleva factor $e^{-i\omega t}$ ($\omega > 0$), de modo que $\partial_t \mapsto -i\omega$. Una onda que viaja en sentido positivo de la coordenada tortuga ($x$ creciente, es decir, de la boca $\mathcal{M}_-$ hacia la boca $\mathcal{M}_+$) tiene fase $e^{i(\omega x - \omega t)} = e^{i\omega(x-t)}$.
+  \item \textbf{S\'imbolo y tensor de Levi-Civita:} Definimos la densidad antisim\'etrica $\varepsilon_{\mu\nu\alpha\beta}$ con $\varepsilon_{tx\theta\varphi} = +1$. El tensor de volumen covariante es $\epsilon_{\mu\nu\alpha\beta} = \sqrt{-g}\,\varepsilon_{\mu\nu\alpha\beta}$, y el operador estrella de Hodge sobre 2-formas de Faraday $F_{\mu\nu}$ es
+  \begin{equation}
+    (*F)_{\mu\nu} \equiv \frac{1}{2}\,\sqrt{-g}\,\varepsilon_{\mu\nu\alpha\beta}\,F^{\alpha\beta}, \qquad
+    F^{\alpha\beta} = g^{\alpha\rho}g^{\beta\sigma}F_{\rho\sigma}.
+    \label{eq:hodge_def_conv}
+  \end{equation}
+  \item \textbf{Tensor de Faraday y campos en t\'etrada ortonormal:} A partir del cuadrivector potencial $A_\mu$, definimos $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$. En el marco ortonormal local $(e^{\hat{0}}, e^{\hat{1}}, e^{\hat{2}}, e^{\hat{3}})$ de un observador est\'atico con cuadrivelocidad $u^{\hat{a}} = (1,0,0,0)$, adoptamos la convenci\'on est\'andar de Misner--Thorne--Wheeler / Wald:
+  \begin{equation}
+    E_{\hat{i}} = F_{\hat{i}\hat{0}} = -F_{\hat{0}\hat{i}}, \qquad
+    B_{\hat{i}} = \frac{1}{2}\,\varepsilon_{ijk}\,F_{\hat{j}\hat{k}} \qquad (\hat{i},\hat{j},\hat{k} \in \{1,2,3\} \leftrightarrow \{\hat{x},\hat{\theta},\hat{\varphi}\}).
+    \label{eq:EB_tetrad_conv}
+  \end{equation}
+  \item \textbf{Arm\'onicos esf\'ericos:} $Y_{lm}(\theta,\varphi) = N_{lm}\,P_l^m(\cos\theta)\,e^{im\varphi}$ satisfacen la ecuaci\'on de autovalores del laplaciano esf\'erico:
+  \begin{equation}
+    \Delta_{S^2} Y_{lm} \equiv \frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\!\left(\sin\theta\frac{\partial Y_{lm}}{\partial\theta}\right) + \frac{1}{\sin^2\theta}\frac{\partial^2 Y_{lm}}{\partial\varphi^2} = -l(l+1)\,Y_{lm}.
+    \label{eq:Ylm_eigen}
+  \end{equation}
+  Escribiendo $Y(\theta) \equiv P_l^m(\cos\theta)$ y $\lambda \equiv l(l+1)$, la ecuaci\'on diferencial ordinaria polar asociada es
+  \begin{align}
+    \frac{\dd}{\dd\theta}\!\left(\sin\theta\,Y'(\theta)\right) &= \sin\theta\!\left(\frac{m^2}{\sin^2\theta} - \lambda\right)Y(\theta) \nonumber\\
+    &\Longleftrightarrow\;
+    Y''(\theta) + \cot\theta\,Y'(\theta) + \left(\lambda - \frac{m^2}{\sin^2\theta}\right)Y(\theta) = 0.
+    \label{eq:legendre_ode}
+  \end{align}
+\end{enumerate}
+
+% ==============================================================================
+\section{Geometr\'ia global $C^\infty$ de Maldacena--Milekhin--Popov paso a paso}
+\label{sec:geometry}
+
+La construcci\'on de Maldacena, Milekhin y Popov (MMP)~\cite{Maldacena2023} enlaza dos bocas magn\'eticamente cargadas casi extremales de Reissner--Nordstr\"om (RN) de radio $r_e > 0$ mediante una garganta larga $\AdS\times S^2$ de longitud efectiva $\ell \gg r_e$. Definimos el par\'ametro adimensional de acoplamiento geom\'etrico
+\begin{equation}
+  \alpha \equiv \frac{4 r_e}{\pi\ell} \ll 1, \qquad\text{de modo que}\qquad \frac{\alpha}{2} = \frac{2 r_e}{\pi\ell}.
+  \label{eq:alpha_def}
+\end{equation}
+Sobre la variedad global sin bordes $\mathcal{M} = \mathbb{R}_t \times \mathbb{R}_\rho \times S^2$ ($\rho \in (-\infty, +\infty)$), el elemento de l\'inea global $C^\infty$ es
+\begin{equation}
+  \dd s^2 = -f(\rho)\,\dd t^2 + h(\rho)\,\dd\rho^2 + R(\rho)^2\left(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2\right),
+  \label{eq:ext_global_metric}
+\end{equation}
+con las tres funciones m\'etricas expl\'icitas:
+\begin{align}
+  R(\rho) &= r_e\left[1 + \frac{2r_e}{\pi\ell}\bigl(1 + \rho\arctan\rho\bigr)\right], \label{eq:ext_R}\\
+  f(\rho) &= \frac{r_e^2}{\ell^2}\,\frac{\rho^2 + R(\rho)/r_e}{\bigl(R(\rho)/r_e\bigr)^2}, \label{eq:ext_f}\\
+  h(\rho) &= \frac{(r_e^2/\ell)^2}{f(\rho)}. \label{eq:ext_h}
+\end{align}
+
+\subsection{Simetr\'ia $\mathbb{Z}_2$, ausencia de horizontes y condici\'on de \emph{flare-out}}
+
+\begin{teorema}[Propiedades globales de la m\'etrica MMP --- Lean~4: \texttt{global\ub metric\ub z2\ub symmetry} y \texttt{global\ub metric\ub horizonless\ub and\ub flareout}]
+\label{thm:ext_geom}
+Para cualesquiera $r_e > 0$ y $\ell > 0$, la m\'etrica \eqref{eq:ext_global_metric}--\eqref{eq:ext_h} satisface en todo $\rho \in \mathbb{R}$:
+\begin{enumerate}
+  \item Simetr\'ia de reflexi\'on exacta $\mathbb{Z}_2$: $R(-\rho) = R(\rho)$, $f(-\rho) = f(\rho)$ y $h(-\rho) = h(\rho)$.
+  \item Ausencia estricta de horizontes y radio m\'inimo estricto: $R(\rho) \ge R(0) = r_e\bigl(1 + \frac{2r_e}{\pi\ell}\bigr) > r_e$ y $f(\rho) > 0$.
+  \item Condici\'on de apertura (\emph{flare-out}) en toda la variedad: $R'(0) = 0$ y
+  \begin{equation}
+    R''(\rho) = \frac{4 r_e^2}{\pi\ell}\,\frac{1}{(1+\rho^2)^2} > 0 \quad \forall\,\rho\in\mathbb{R}, \qquad
+    R''(0) = \frac{4 r_e^2}{\pi\ell} > 0.
+    \label{eq:ext_flareout}
+  \end{equation}
+\end{enumerate}
+\end{teorema}
+
+\begin{desarrollo}[C\'alculo paso a paso del Teorema~\ref{thm:ext_geom}]
+\textbf{Paso 1 (Simetr\'ia $\mathbb{Z}_2$).} Como $\arctan(-\rho) = -\arctan\rho$, tenemos
+\begin{equation*}
+  (-\rho)\arctan(-\rho) = (-\rho)(-\arctan\rho) = +\rho\arctan\rho.
+\end{equation*}
+Sustituyendo en \eqref{eq:ext_R} resulta inmediatamente $R(-\rho) = R(\rho)$. Adem\'as $(-\rho)^2 = \rho^2$, de modo que tanto el numerador $\rho^2 + R(\rho)/r_e$ como el denominador $(R(\rho)/r_e)^2$ en \eqref{eq:ext_f} son pares, implicando $f(-\rho) = f(\rho)$ y por \eqref{eq:ext_h} tambi\'en $h(-\rho) = h(\rho)$.
+
+\textbf{Paso 2 (Positividad estricta y ausencia de horizontes).} Para todo $\rho \in \mathbb{R}$, $\rho$ y $\arctan\rho$ comparten el mismo signo (y ambos se anulan solo en $\rho = 0$), por lo que $\rho\arctan\rho \ge 0$. Entonces:
+\begin{equation*}
+  1 + \rho\arctan\rho \ge 1
+  \;\Longrightarrow\;
+  \frac{R(\rho)}{r_e} = 1 + \frac{2r_e}{\pi\ell}(1 + \rho\arctan\rho) \ge 1 + \frac{2r_e}{\pi\ell} > 1.
+\end{equation*}
+As\'i, $R(\rho) > r_e > 0$ en todo $\mathbb{R}$. Sea $u(\rho) \equiv R(\rho)/r_e > 1$. Como $\rho^2 \ge 0$, el numerador de $f(\rho)$ cumple $\rho^2 + u(\rho) \ge u(\rho) > 1 > 0$, y el denominador cumple $u(\rho)^2 > 1 > 0$. Por tanto:
+\begin{equation*}
+  f(\rho) = \frac{r_e^2}{\ell^2}\,\frac{\rho^2 + u(\rho)}{u(\rho)^2} > 0 \qquad \forall\,\rho \in \mathbb{R}.
+\end{equation*}
+En particular, $f(\rho)$ jam\'as se anula: no existe horizonte de eventos ni superficie de Killing nula en ninguna parte de $\mathcal{M}$. En el centro de la garganta $\rho = 0$:
+\begin{equation*}
+  u(0) = 1 + \frac{2r_e}{\pi\ell}, \qquad
+  f(0) = \frac{r_e^2}{\ell^2}\,\frac{0 + u(0)}{u(0)^2} = \frac{r_e^2}{\ell^2\,u(0)} = \frac{r_e^2/\ell^2}{1 + 2r_e/(\pi\ell)} > 0.
+\end{equation*}
+
+\textbf{Paso 3 (Primera y segunda derivada de $R(\rho)$).} Derivamos \eqref{eq:ext_R} respecto a $\rho$ aplicando la regla del producto a $\rho\arctan\rho$ y usando $\frac{\dd}{\dd\rho}(\arctan\rho) = \frac{1}{1+\rho^2}$:
+\begin{align*}
+  R'(\rho) &= \frac{2r_e^2}{\pi\ell}\,\frac{\dd}{\dd\rho}\bigl(1 + \rho\arctan\rho\bigr)
+  = \frac{2r_e^2}{\pi\ell}\left(\arctan\rho + \frac{\rho}{1+\rho^2}\right).
+\end{align*}
+Evaluando en $\rho = 0$ obtenemos $R'(0) = \frac{2r_e^2}{\pi\ell}(0 + 0) = 0$, confirmando que $\rho = 0$ es punto estacionario. Ahora derivamos $R'(\rho)$ aplicando la regla del cociente a $\frac{\rho}{1+\rho^2}$:
+\begin{align*}
+  R''(\rho) &= \frac{2r_e^2}{\pi\ell}\left[\frac{1}{1+\rho^2} + \frac{1\cdot(1+\rho^2) - \rho\cdot(2\rho)}{(1+\rho^2)^2}\right] \\
+  &= \frac{2r_e^2}{\pi\ell}\left[\frac{1+\rho^2}{(1+\rho^2)^2} + \frac{1 - \rho^2}{(1+\rho^2)^2}\right] \\
+  &= \frac{2r_e^2}{\pi\ell}\,\frac{(1+\rho^2) + (1-\rho^2)}{(1+\rho^2)^2}
+  = \frac{4r_e^2}{\pi\ell}\,\frac{1}{(1+\rho^2)^2}.
+\end{align*}
+Como $(1+\rho^2)^2 \ge 1 > 0$, se sigue $R''(\rho) > 0$ globalmente y $R''(0) = \frac{4r_e^2}{\pi\ell} > 0$. Por consiguiente, $\rho = 0$ es el \'unico m\'inimo global estricto del radio areal (\emph{garganta del agujero de gusano}).
+\end{desarrollo}
+
+\subsection{Empalme algebraico exacto con la boca Reissner--Nordstr\"om subextremal}
+
+Veamos c\'omo \eqref{eq:ext_R}--\eqref{eq:ext_h} reproducen las dos geometr\'ias l\'imite de MMP~\cite{Maldacena2023}:
+
+\begin{desarrollo}[L\'imite interior $\AdS\times S^2$ y empalme exterior RN --- Lean~4: \texttt{mouth\ub subextremal\ub rn\ub matching}]
+\textbf{Caso A: Garganta interior ($\abs{\rho} \ll \ell/r_e$).}
+Como $\frac{2r_e}{\pi\ell}\abs{\rho\arctan\rho} \le \frac{r_e}{\ell}\abs{\rho} \ll 1$, tenemos $R(\rho)/r_e = 1 + \mathcal{O}(r_e/\ell)$. Sustituyendo $R(\rho) \simeq r_e$ en \eqref{eq:ext_f} y \eqref{eq:ext_h}:
+\begin{equation*}
+  f(\rho) \simeq \frac{r_e^2}{\ell^2}(1 + \rho^2), \qquad
+  h(\rho) = \frac{r_e^4/\ell^2}{f(\rho)} \simeq \frac{r_e^2}{1 + \rho^2}.
+\end{equation*}
+Definiendo el tiempo adimensional de $\AdS$, $\tau \equiv t/\ell$ (de modo que $\dd t^2 = \ell^2\,\dd\tau^2$), el elemento de l\'inea \eqref{eq:ext_global_metric} se convierte exactamente en la m\'etrica de $\AdS\times S^2$ global con radio de curvatura $r_e$:
+\begin{equation}
+  \dd s^2_{\AdS\times S^2} = r_e^2\left[-(1+\rho^2)\,\dd\tau^2 + \frac{\dd\rho^2}{1+\rho^2} + \dd\theta^2 + \sin^2\theta\,\dd\varphi^2\right].
+  \label{eq:ads2_metric_step}
+\end{equation}
+
+\textbf{Caso B: Bocas exteriores ($\abs{\rho} \gg 1$).}
+Cuando $\rho \to +\infty$, usamos la identidad trigonom\'etrica exacta para $\rho > 0$:
+\begin{equation}
+  \arctan\rho = \frac{\pi}{2} - \arctan\!\left(\frac{1}{\rho}\right) = \frac{\pi}{2} - \frac{1}{\rho} + \frac{1}{3\rho^3} - \cdots.
+  \label{eq:atan_large}
+\end{equation}
+Multiplicando \eqref{eq:atan_large} por $\rho$ y sustituyendo en \eqref{eq:ext_R}:
+\begin{align*}
+  1 + \rho\arctan\rho &= 1 + \rho\left(\frac{\pi}{2} - \frac{1}{\rho} + \frac{1}{3\rho^3} - \cdots\right)
+  = \cancel{1} + \frac{\pi}{2}\rho - \cancel{1} + \frac{1}{3\rho^2} - \cdots
+  = \frac{\pi}{2}\rho + \mathcal{O}(\rho^{-2}).
+\end{align*}
+Obs\'ervese la cancelaci\'on exacta del t\'ermino constante $+1$ contra $-1$! Al introducir esto en \eqref{eq:ext_R} (y de modo id\'entico con $\abs{\rho}$ para $\rho \to -\infty$):
+\begin{equation}
+  R(\rho) = r_e\left[1 + \frac{2r_e}{\pi\ell}\left(\frac{\pi}{2}\abs{\rho} + \mathcal{O}(\rho^{-2})\right)\right]
+  = r_e + \frac{r_e^2}{\ell}\abs{\rho} + \mathcal{O}\!\left(\frac{r_e^2}{\ell\rho^2}\right).
+  \label{eq:R_asympt}
+\end{equation}
+Despejando $\abs{\rho}$ en funci\'on de la coordenada areal $r \equiv R(\rho) > r_e$ en la regi\'on exterior obtenemos la relaci\'on lineal exacta:
+\begin{equation}
+  \abs{\rho} = \frac{\ell}{r_e^2}(r - r_e) \quad\Longrightarrow\quad
+  \rho^2 = \frac{\ell^2}{r_e^4}(r - r_e)^2, \qquad
+  \frac{\dd\rho}{\dd r} = \pm\frac{\ell}{r_e^2}.
+  \label{eq:rho_of_r}
+\end{equation}
+Sustituimos ahora $\rho^2 = \frac{\ell^2}{r_e^4}(r-r_e)^2$ y $R/r_e = r/r_e$ directamente en \eqref{eq:ext_f}, operando fracci\'on por fracci\'on:
+\begin{align*}
+  f(r) &= \frac{r_e^2}{\ell^2}\,\frac{\dfrac{\ell^2}{r_e^4}(r-r_e)^2 + \dfrac{r}{r_e}}{\dfrac{r^2}{r_e^2}}
+  = \frac{r_e^2}{\ell^2}\cdot\frac{r_e^2}{r^2}\left[\frac{\ell^2}{r_e^4}(r-r_e)^2 + \frac{r}{r_e}\right] \\
+  &= \frac{\cancel{r_e^4}}{\cancel{\ell^2}\,r^2}\cdot\frac{\cancel{\ell^2}}{\cancel{r_e^4}}(r-r_e)^2 + \frac{r_e^4}{\ell^2 r^2}\cdot\frac{r}{r_e} \\
+  &= \frac{(r-r_e)^2}{r^2} + \frac{r_e^3}{\ell^2 r}
+  = \left(1 - \frac{r_e}{r}\right)^2 + \frac{r_e^3}{\ell^2 r}.
+\end{align*}
+Esta es exactamente la funci\'on de lapso de un agujero negro de Reissner--Nordstr\"om subextremal con carga $Q = r_e$ y peque\~no defecto de masa $\Delta M = -\frac{r_e^3}{2\ell^2}$ (que evita el horizonte y refleja la energ\'ia negativa de ligadura). Comprobemos tambi\'en el t\'ermino radial $h(\rho)\,\dd\rho^2$ usando \eqref{eq:ext_h} y $\dd\rho = \pm\frac{\ell}{r_e^2}\,\dd r$:
+\begin{equation*}
+  h(\rho)\,\dd\rho^2 = \frac{(r_e^2/\ell)^2}{f(r)}\left(\frac{\ell}{r_e^2}\,\dd r\right)^2 = \frac{\dd r^2}{f(r)}.
+\end{equation*}
+Por tanto, en ambas bocas asint\'oticas ($\rho \to \pm\infty$), la m\'etrica global \eqref{eq:ext_global_metric} reproduce \emph{exactamente} la m\'etrica de Reissner--Nordstr\"om subextremal y tiende al espacio-tiempo plano de Minkowski cuando $r \to \infty$ ($f(r) \to 1$):
+\begin{equation}
+  \dd s^2_{\mathrm{RN}} = -f(r)\,\dd t^2 + \frac{\dd r^2}{f(r)} + r^2\left(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2\right), \qquad
+  f(r) = \left(1 - \frac{r_e}{r}\right)^2 + \frac{r_e^3}{\ell^2 r}.
+  \label{eq:rn_subextremal_step}
+\end{equation}
+\end{desarrollo}
+
+\subsection{Coordenada tortuga global $x(\rho)$}
+
+Buscamos una coordenada radial $x = x(\rho)$ tal que el bloque 2D $(t, \rho)$ sea conformemente plano, es decir, $-f(\rho)\,\dd t^2 + h(\rho)\,\dd\rho^2 = f(x)(-\dd t^2 + \dd x^2)$. Igualando los coeficientes de $\dd\rho^2$:
+\begin{equation*}
+  f(\rho)\,\dd x^2 = h(\rho)\,\dd\rho^2
+  \;\Longrightarrow\;
+  \left(\frac{\dd x}{\dd\rho}\right)^2 = \frac{h(\rho)}{f(\rho)}.
+\end{equation*}
+Sustituyendo \eqref{eq:ext_h}, $h(\rho) = (r_e^2/\ell)^2 / f(\rho)$, y eligiendo la rama creciente ($\dd x/\dd\rho > 0$) con origen en la garganta $x(0) = 0$:
+\begin{equation}
+  \frac{\dd x}{\dd\rho} \equiv J(\rho) = \sqrt{\frac{(r_e^2/\ell)^2}{f(\rho)^2}} = \frac{r_e^2/\ell}{f(\rho)} > 0, \qquad
+  x(\rho) = \int_0^\rho \frac{r_e^2/\ell}{f(\rho')}\,\dd\rho'.
+  \label{eq:ext_tortoise_def}
+\end{equation}
+Como $f(\rho') > 0$ es par y $f(\rho') \to 1$ cuando $\abs{\rho'} \to \infty$, la integral \eqref{eq:ext_tortoise_def} define una biyecci\'on $C^\infty$, impar ($x(-\rho) = -x(\rho)$) y estrictamente creciente desde $(-\infty,+\infty)$ sobre $(-\infty,+\infty)$. En las coordenadas $(t, x, \theta, \varphi)$, la m\'etrica global es
+\begin{equation}
+  \dd s^2 = f(x)\bigl(-\dd t^2 + \dd x^2\bigr) + R(x)^2\bigl(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2\bigr).
+  \label{eq:ext_tortoise_metric}
+\end{equation}
+
+\subsection{M\'aximo global exacto de la esfera fot\'onica (dos demostraciones independientes)}
+
+En el l\'imite de garganta larga ($\ell \gg r_e$), el t\'ermino subextremal $r_e^3/(\ell^2 r)$ en \eqref{eq:rn_subextremal_step} es $\mathcal{O}((r_e/\ell)^2)$ en la boca, por lo que la barrera geom\'etrica exterior est\'a gobernada por el factor extremal $f_{\mathrm{ext}}(r) = (1 - r_e/r)^2$ dividido por $r^2$:
+\begin{equation}
+  W(r) \equiv \frac{f_{\mathrm{ext}}(r)}{r^2} = \frac{(1 - r_e/r)^2}{r^2} = \frac{(r - r_e)^2}{r^4}, \qquad r > r_e > 0.
+  \label{eq:W_def}
+\end{equation}
+
+\begin{teorema}[M\'aximo global de la esfera fot\'onica --- Lean~4: \texttt{photon\ub sphere\ub barrier\ub exact\ub maximum}]
+\label{thm:ext_photon_sphere}
+Para todo $r > r_e > 0$, la funci\'on $W(r) = (r - r_e)^2 / r^4$ satisface la cota global estricta
+\begin{equation}
+  W(r) \le \frac{1}{16 r_e^2},
+  \label{eq:W_bound}
+\end{equation}
+alcanz\'andose la igualdad \emph{si y solo si} $r = r_{\mathrm{ph}} = 2 r_e$. En consecuencia, el pico de la barrera electromagn\'etica multipolar es $V_{\mathrm{ph}}^{\mathrm{EM}}(l) = \frac{l(l+1)}{16 r_e^2}$ y el par\'ametro de impacto cr\'itico es $b_{\mathrm{crit}} = 4 r_e$.
+\end{teorema}
+
+\begin{desarrollo}[Demostraci\'on por dos m\'etodos independientes]
+\textbf{M\'etodo 1 (C\'alculo diferencial cl\'asico).} Derivamos $W(r) = (r-r_e)^2 r^{-4}$ respecto a $r$:
+\begin{align*}
+  W'(r) &= 2(r - r_e)\,r^{-4} + (r - r_e)^2(-4 r^{-5}) \\
+  &= \frac{2(r - r_e)}{r^5}\bigl[r - 2(r - r_e)\bigr]
+  = \frac{2(r - r_e)(2r_e - r)}{r^5}.
+\end{align*}
+Para $r > r_e > 0$, el factor $2(r-r_e)/r^5$ es estrictamente positivo, luego $W'(r) > 0$ si $r \in (r_e, 2r_e)$, $W'(r) = 0$ \'unicamente en $r = 2r_e$, y $W'(r) < 0$ si $r > 2r_e$. Esto prueba que $r_{\mathrm{ph}} = 2r_e$ es el \'unico m\'aximo global en $(r_e, \infty)$. Comprobamos la segunda derivada en $r = 2r_e$:
+\begin{equation*}
+  W''(2r_e) = \left.\frac{2(r-r_e)}{r^5}\cdot(-1)\right|_{r=2r_e} = -\frac{2 r_e}{32 r_e^5} = -\frac{1}{16 r_e^4} < 0,
+\end{equation*}
+y el valor m\'aximo es
+\begin{equation*}
+  W(2r_e) = \frac{(2r_e - r_e)^2}{(2r_e)^4} = \frac{r_e^2}{16 r_e^4} = \frac{1}{16 r_e^2}.
+\end{equation*}
+
+\textbf{M\'etodo 2 (Factorizaci\'on polin\'omica global exacta, id\'entica a Lean~4).} Calculamos directamente la diferencia $\frac{1}{16r_e^2} - W(r)$ reduciendo a denominador com\'un $16 r_e^2 r^4$:
+\begin{align*}
+  \frac{1}{16 r_e^2} - \frac{(r - r_e)^2}{r^4} &= \frac{r^4 - 16 r_e^2 (r - r_e)^2}{16 r_e^2 r^4}.
+\end{align*}
+El numerador es una \emph{diferencia de cuadrados} $A^2 - B^2 = (A - B)(A + B)$ con $A = r^2$ y $B = 4 r_e(r - r_e)$! Factorizando directamente:
+\begin{align*}
+  r^4 - \bigl[4r_e(r - r_e)\bigr]^2 &= \bigl[r^2 - 4r_e(r - r_e)\bigr]\bigl[r^2 + 4r_e(r - r_e)\bigr] \\
+  &= \bigl(r^2 - 4r_e r + 4r_e^2\bigr)\bigl(r^2 + 4r_e r - 4r_e^2\bigr) \\
+  &= (r - 2r_e)^2\bigl(r^2 + 4r_e r - 4r_e^2\bigr).
+\end{align*}
+En el primer factor, $(r - 2r_e)^2 \ge 0$ con igualdad si y solo si $r = 2r_e$. En el segundo factor, como $r > r_e > 0$ implica $r^2 > r_e^2$ y $4r_e r > 4r_e^2$:
+\begin{equation*}
+  r^2 + 4r_e r - 4r_e^2 = r^2 + 4r_e(r - r_e) > r_e^2 + 0 = r_e^2 > 0.
+\end{equation*}
+Por consiguiente,
+\begin{equation}
+  \frac{1}{16 r_e^2} - W(r) = \frac{(r - 2r_e)^2\bigl(r^2 + 4r_e r - 4r_e^2\bigr)}{16 r_e^2 r^4} \ge 0,
+  \label{eq:ext_ph_fact}
+\end{equation}
+y la fracci\'on se anula \emph{si y solo si} $r = 2r_e$. Finalmente, un fot\'on con momento angular $L = \sqrt{l(l+1)}$ y energ\'ia $\omega$ sobrepasa la barrera $V_{\mathrm{ph}}^{\mathrm{EM}}(l) = l(l+1)W(2r_e) = \frac{l(l+1)}{16r_e^2}$ cuando $\omega^2 > \frac{l(l+1)}{16r_e^2}$, es decir,
+\begin{equation*}
+  b \equiv \frac{L}{\omega} = \frac{\sqrt{l(l+1)}}{\omega} < 4 r_e \equiv b_{\mathrm{crit}}.
+\end{equation*}
+\end{desarrollo}
+
+% ==============================================================================
+\section{Derivaci\'on completa de las ecuaciones covariantes de Maxwell sobre la m\'etrica MMP}
+\label{sec:maxwell}
+
+\subsection{M\'etrica inversa, determinante y reducci\'on de la divergencia covariante}
+
+Para la m\'etrica diagonal \eqref{eq:ext_tortoise_metric} en coordenadas $(t, x, \theta, \varphi)$, las componentes covariantes, contravariantes y el determinante son:
+\begin{align}
+  g_{\mu\nu} &= \operatorname{diag}\!\bigl(-f(x),\; f(x),\; R(x)^2,\; R(x)^2\sin^2\theta\bigr), \label{eq:g_dn}\\
+  g^{\mu\nu} &= \operatorname{diag}\!\left(-\frac{1}{f(x)},\; \frac{1}{f(x)},\; \frac{1}{R(x)^2},\; \frac{1}{R(x)^2\sin^2\theta}\right), \label{eq:g_up}\\
+  g &= \det(g_{\mu\nu}) = (-f)(f)(R^2)(R^2\sin^2\theta) = -f^2 R^4\sin^2\theta \;\Rightarrow\;
+  \sqrt{-g} = f R^2\sin\theta. \label{eq:sqrt_mg}
+\end{align}
+
+Comprobemos primero por qu\'e la ecuaci\'on covariante de Maxwell $\nabla_\mu F^{\mu\nu} = 0$ se reduce a una derivada ordinaria ponderada por $\sqrt{-g}$ sin s\'imbolos de Christoffel expl\'icitos:
+\begin{desarrollo}[Reducci\'on de $\nabla_\mu F^{\mu\nu} = 0$ a $\partial_\mu(\sqrt{-g}\,F^{\mu\nu}) = 0$]
+Por definici\'on de derivada covariante de un tensor contravariante de rango 2:
+\begin{equation*}
+  \nabla_\mu F^{\mu\nu} = \partial_\mu F^{\mu\nu} + \Gamma^\mu_{\mu\lambda}\,F^{\lambda\nu} + \Gamma^\nu_{\mu\lambda}\,F^{\mu\lambda}.
+\end{equation*}
+El tercer t\'ermino es id\'enticamente cero porque la conexi\'on de Levi-Civita es sim\'etrica en los \'indices inferiores ($\Gamma^\nu_{\mu\lambda} = \Gamma^\nu_{\lambda\mu}$) mientras que $F^{\mu\lambda} = -F^{\lambda\mu}$ es antisim\'etrico:
+\begin{equation*}
+  \Gamma^\nu_{\mu\lambda}F^{\mu\lambda} = \Gamma^\nu_{\lambda\mu}F^{\lambda\mu} = -\Gamma^\nu_{\mu\lambda}F^{\mu\lambda} \;\Longrightarrow\; \Gamma^\nu_{\mu\lambda}F^{\mu\lambda} = 0.
+\end{equation*}
+Para el segundo t\'ermino, aplicamos la identidad de Jacobi de la derivada del determinante $\Gamma^\mu_{\mu\lambda} = \frac{1}{\sqrt{-g}}\partial_\lambda\sqrt{-g}$:
+\begin{equation}
+  \nabla_\mu F^{\mu\nu} = \partial_\mu F^{\mu\nu} + \frac{1}{\sqrt{-g}}\bigl(\partial_\mu\sqrt{-g}\bigr)F^{\mu\nu}
+  = \frac{1}{\sqrt{-g}}\,\partial_\mu\!\left(\sqrt{-g}\,F^{\mu\nu}\right) = 0.
+  \label{eq:maxwell_div_reduced}
+\end{equation}
+Las otras cuatro ecuaciones de Maxwell (identidades de Bianchi) son independientes de la m\'etrica:
+\begin{equation}
+  \partial_\alpha F_{\beta\gamma} + \partial_\beta F_{\gamma\alpha} + \partial_\gamma F_{\alpha\beta} = 0,
+  \label{eq:bianchi_explicit}
+\end{equation}
+y quedan satisfechas autom\'aticamente siempre que $F_{\mu\nu} = \partial_\mu A_\nu - \partial_\nu A_\mu$ provenga de un cuadrivector potencial $A_\mu$.
+\end{desarrollo}
+
+\subsection{Teorema de Birkhoff electromagn\'etico: inexistencia de radiaci\'on monopolar ($l=0$)}
+
+Antes de descomponer los modos radiativos, demostremos expl\'icitamente por qu\'e no existen fotones con $l = 0$ (clave para la Condici\'on \textbf{C2}):
+\begin{desarrollo}[Ausencia de ondas electromagn\'eticas monopolares ($l=0$)]
+Un campo electromagn\'etico esf\'ericamente sim\'etrico ($l=0$, invariante bajo todas las rotaciones $\mathrm{SO}(3)$) solo puede tener dos componentes covariantes no nulas: la componente radial el\'ectrica $F_{tx}(t,x)$ y la componente radial magn\'etica $F_{\theta\varphi}(t,x,\theta) = B_0(t,x)\sin\theta$ (ya que cualquier vector tangente a $S^2$, como $F_{t\theta}, F_{t\varphi}, F_{x\theta}, F_{x\varphi}$, romper\'ia la invariancia rotacional sobre $S^2$ por el teorema de la bola peluda).
+
+Subimos \'indices con \eqref{eq:g_up}:
+\begin{equation*}
+  F^{tx} = g^{tt}g^{xx}F_{tx} = -\frac{1}{f^2}F_{tx}, \qquad
+  F^{\theta\varphi} = g^{\theta\theta}g^{\varphi\varphi}F_{\theta\varphi} = \frac{B_0(t,x)}{R^4\sin\theta}.
+\end{equation*}
+Multiplicamos por $\sqrt{-g} = f R^2\sin\theta$:
+\begin{equation*}
+  \sqrt{-g}\,F^{tx} = -\frac{R^2}{f}F_{tx}\sin\theta, \qquad
+  \sqrt{-g}\,F^{\theta\varphi} = \frac{f}{R^2}B_0(t,x).
+\end{equation*}
+Sustituimos ahora en las ecuaciones de Maxwell \eqref{eq:maxwell_div_reduced} para $\nu = t$ y $\nu = x$:
+\begin{align*}
+  \nu = t:\quad & \partial_x\!\left(\sqrt{-g}\,F^{xt}\right) = 0 \;\Longrightarrow\; \partial_x\!\left(\frac{R^2}{f}F_{tx}\right) = 0 \;\Longrightarrow\; F_{tx}(t,x) = \frac{f(x)}{R(x)^2}\,Q_E(t), \\
+  \nu = x:\quad & \partial_t\!\left(\sqrt{-g}\,F^{tx}\right) = 0 \;\Longrightarrow\; \partial_t\!\left(\frac{R^2}{f}F_{tx}\right) = 0 \;\Longrightarrow\; \dot{Q}_E(t) = 0 \;\Longrightarrow\; Q_E = \text{const.}
+\end{align*}
+An\'alogamente, las dos identidades de Bianchi \eqref{eq:bianchi_explicit} para $(t,\theta,\varphi)$ y $(x,\theta,\varphi)$ dan:
+\begin{equation*}
+  \partial_t F_{\theta\varphi} = 0 \;\Longrightarrow\; \dot{B}_0 = 0, \qquad
+  \partial_x F_{\theta\varphi} = 0 \;\Longrightarrow\; B_0' = 0 \;\Longrightarrow\; B_0 = Q_M = \text{const.}
+\end{equation*}
+En consecuencia, el sector $l = 0$ es estrictamente \emph{est\'atico} (correspondiente \'unicamente a la carga el\'ectrica $Q_E$ y al flujo magn\'etico monopolar de fondo $Q_M = q/g$ que sostiene el agujero de gusano MMP). Toda onda electromagn\'etica propagante ($\omega > 0$) satisface obligatoriamente $l \ge 1$.
+\end{desarrollo}
+
+\subsection{Desacoplamiento expl\'icito del sector axial (TE) para multipolos generales $(l,m)$}
+
+Para construir ondas electromagn\'eticas generales ---incluyendo los haces v\'ortice con momento angular orbital $m \neq 0$ de la Secci\'on~\ref{sec:paraxial}--- introducimos el cuadrivector potencial axial (transverso-el\'ectrico, TE) de Regge--Wheeler~\cite{Regge1957,Zerilli1974,Chandrasekhar1983} parametrizado por una \'unica funci\'on radial escalar $\psi_l^{\mathrm{TE}}(x)$:
+\begin{align}
+  A_t^{\mathrm{TE}} &= 0, &
+  A_x^{\mathrm{TE}} &= 0, \nonumber\\
+  A_\theta^{\mathrm{TE}} &= -i m\,\frac{\psi_l^{\mathrm{TE}}(x)}{\sin\theta}\,Y(\theta)\,e^{im\varphi - i\omega t}, &
+  A_\varphi^{\mathrm{TE}} &= \psi_l^{\mathrm{TE}}(x)\,\sin\theta\,Y'(\theta)\,e^{im\varphi - i\omega t},
+  \label{eq:A_TE_general}
+\end{align}
+donde abreviamos $Y(\theta) \equiv P_l^m(\cos\theta)$, $\Phi_{\mathrm{arm}} \equiv e^{im\varphi - i\omega t}$, $\psi \equiv \psi_l^{\mathrm{TE}}(x)$ y $\lambda \equiv l(l+1)$.
+
+\begin{desarrollo}[C\'alculo de $F_{\mu\nu}^{\mathrm{TE}}$, $F^{\mu\nu}_{\mathrm{TE}}$ y las cuatro ecuaciones de Maxwell]
+\textbf{Paso 1 (Las seis componentes covariantes $F_{\mu\nu}^{\mathrm{TE}} = \partial_\mu A_\nu - \partial_\nu A_\mu$).}
+Como $A_t = A_x = 0$, tenemos inmediatamente $F_{tx}^{\mathrm{TE}} = 0$. Calculamos las cinco componentes restantes aplicando $\partial_t \Phi_{\mathrm{arm}} = -i\omega\Phi_{\mathrm{arm}}$ y $\partial_\varphi \Phi_{\mathrm{arm}} = im\Phi_{\mathrm{arm}}$:
+\begin{align}
+  F_{t\theta}^{\mathrm{TE}} &= \partial_t A_\theta = (-i\omega)\left(-im\frac{\psi}{\sin\theta}Y\right)\Phi_{\mathrm{arm}} = -\frac{m\omega}{\sin\theta}\,\psi\,Y\,\Phi_{\mathrm{arm}}, \label{eq:FTE_tth}\\
+  F_{t\varphi}^{\mathrm{TE}} &= \partial_t A_\varphi = -i\omega\,\psi\sin\theta\,Y'\,\Phi_{\mathrm{arm}}, \label{eq:FTE_tph}\\
+  F_{x\theta}^{\mathrm{TE}} &= \partial_x A_\theta = -\frac{im}{\sin\theta}\,\psi'\,Y\,\Phi_{\mathrm{arm}}, \label{eq:FTE_xth}\\
+  F_{x\varphi}^{\mathrm{TE}} &= \partial_x A_\varphi = \psi'\sin\theta\,Y'\,\Phi_{\mathrm{arm}}, \label{eq:FTE_xph}\\
+  F_{\theta\varphi}^{\mathrm{TE}} &= \partial_\theta A_\varphi - \partial_\varphi A_\theta
+  = \left[\psi\,\frac{\dd}{\dd\theta}\bigl(\sin\theta\,Y'\bigr) - (im)\left(-im\frac{\psi}{\sin\theta}Y\right)\right]\Phi_{\mathrm{arm}} \nonumber\\
+  &= \psi\left[\sin\theta\left(\frac{m^2}{\sin^2\theta} - \lambda\right)Y - \frac{m^2}{\sin\theta}Y\right]\Phi_{\mathrm{arm}}
+  = -\lambda\,\psi\sin\theta\,Y\,\Phi_{\mathrm{arm}}, \label{eq:FTE_thph}
+\end{align}
+donde en la \'ultima l\'inea usamos la ecuaci\'on de Legendre asociada \eqref{eq:legendre_ode}, logrando la cancelaci\'on exacta $\frac{m^2}{\sin\theta}Y - \frac{m^2}{\sin\theta}Y = 0$! N\'otese que al tomar $m = 0$ se anulan $F_{t\theta}^{\mathrm{TE}}$ y $F_{x\theta}^{\mathrm{TE}}$, recuper\'andose id\'enticamente la Ec.~(7) de la versi\'on corta. Como $F^{\mathrm{TE}} = \dd A^{\mathrm{TE}}$, las cuatro identidades de Bianchi \eqref{eq:bianchi_explicit} se satisfacen id\'enticamente.
+
+\textbf{Paso 2 (Subida de \'indices $F^{\mu\nu} = g^{\mu\alpha}g^{\nu\beta}F_{\alpha\beta}$ y multiplicaci\'on por $\sqrt{-g} = f R^2\sin\theta$).}
+Usando la m\'etrica inversa diagonal \eqref{eq:g_up}:
+\begin{align*}
+  \sqrt{-g}\,F^{t\theta}_{\mathrm{TE}} &= (f R^2\sin\theta)\left(-\frac{1}{f}\right)\left(\frac{1}{R^2}\right)F_{t\theta}^{\mathrm{TE}} = -\sin\theta\,F_{t\theta}^{\mathrm{TE}} = +m\omega\,\psi\,Y\,\Phi_{\mathrm{arm}}, \\
+  \sqrt{-g}\,F^{t\varphi}_{\mathrm{TE}} &= (f R^2\sin\theta)\left(-\frac{1}{f}\right)\left(\frac{1}{R^2\sin^2\theta}\right)F_{t\varphi}^{\mathrm{TE}} = -\frac{1}{\sin\theta}F_{t\varphi}^{\mathrm{TE}} = +i\omega\,\psi\,Y'\,\Phi_{\mathrm{arm}}, \\
+  \sqrt{-g}\,F^{x\theta}_{\mathrm{TE}} &= (f R^2\sin\theta)\left(\frac{1}{f}\right)\left(\frac{1}{R^2}\right)F_{x\theta}^{\mathrm{TE}} = +\sin\theta\,F_{x\theta}^{\mathrm{TE}} = -im\,\psi'\,Y\,\Phi_{\mathrm{arm}}, \\
+  \sqrt{-g}\,F^{x\varphi}_{\mathrm{TE}} &= (f R^2\sin\theta)\left(\frac{1}{f}\right)\left(\frac{1}{R^2\sin^2\theta}\right)F_{x\varphi}^{\mathrm{TE}} = +\frac{1}{\sin\theta}F_{x\varphi}^{\mathrm{TE}} = +\psi'\,Y'\,\Phi_{\mathrm{arm}}, \\
+  \sqrt{-g}\,F^{\theta\varphi}_{\mathrm{TE}} &= (f R^2\sin\theta)\left(\frac{1}{R^2}\right)\left(\frac{1}{R^2\sin^2\theta}\right)F_{\theta\varphi}^{\mathrm{TE}} = \frac{f}{R^2\sin\theta}F_{\theta\varphi}^{\mathrm{TE}} = -\frac{f}{R^2}\lambda\,\psi\,Y\,\Phi_{\mathrm{arm}}.
+\end{align*}
+\emph{Deteng\'amonos a observar el milagro de la invariancia conforme en 4D:} en los cuatro primeros t\'erminos ($\sqrt{-g}F^{t\theta}, \sqrt{-g}F^{t\varphi}, \sqrt{-g}F^{x\theta}, \sqrt{-g}F^{x\varphi}$), tanto el factor de lapso $f(x)$ como el factor de \'area $R(x)^2$ se cancelaron \textbf{exactamente}. Ninguna derivada radial podr\'a producir $f'$ ni $R'$ ni $R''/R$.
+
+\textbf{Paso 3 (Sustituci\'on expl\'icita en las cuatro ecuaciones $\partial_\mu(\sqrt{-g}\,F^{\mu\nu}) = 0$).}
+Recordando la antisimetr\'ia $F^{\mu\nu} = -F^{\nu\mu}$:
+\begin{itemize}
+  \item \emph{Componente $\nu = t$:}
+  \begin{align*}
+    \partial_\theta\bigl(\sqrt{-g}\,F^{\theta t}\bigr) + \partial_\varphi\bigl(\sqrt{-g}\,F^{\varphi t}\bigr)
+    &= -\partial_\theta\bigl(m\omega\,\psi\,Y\,\Phi_{\mathrm{arm}}\bigr) - \partial_\varphi\bigl(i\omega\,\psi\,Y'\,\Phi_{\mathrm{arm}}\bigr) \\
+    &= \bigl(-m\omega - (im)(i\omega)\bigr)\psi\,Y'\,\Phi_{\mathrm{arm}} \\
+    &= (-m\omega + m\omega)\,\psi\,Y'\,\Phi_{\mathrm{arm}} \equiv 0.
+  \end{align*}
+  \item \emph{Componente $\nu = x$:}
+  \begin{align*}
+    \partial_\theta\bigl(\sqrt{-g}\,F^{\theta x}\bigr) + \partial_\varphi\bigl(\sqrt{-g}\,F^{\varphi x}\bigr)
+    &= -\partial_\theta\bigl(-im\,\psi'\,Y\,\Phi_{\mathrm{arm}}\bigr) - \partial_\varphi\bigl(\psi'\,Y'\,\Phi_{\mathrm{arm}}\bigr) \\
+    &= \bigl(+im\,\psi'\,Y' - im\,\psi'\,Y'\bigr)\Phi_{\mathrm{arm}} \equiv 0.
+  \end{align*}
+  \item \emph{Componente $\nu = \theta$:}
+  \begin{align*}
+    &\partial_t\bigl(\sqrt{-g}\,F^{t\theta}\bigr) + \partial_x\bigl(\sqrt{-g}\,F^{x\theta}\bigr) + \partial_\varphi\bigl(\sqrt{-g}\,F^{\varphi\theta}\bigr) \\
+    &\quad = (-i\omega)(m\omega\psi Y)\Phi_{\mathrm{arm}} + (-im\psi'' Y)\Phi_{\mathrm{arm}} + (im)\left(+\frac{f}{R^2}\lambda\psi Y\right)\Phi_{\mathrm{arm}} \\
+    &\quad = im\,Y\,\Phi_{\mathrm{arm}}\left[-\psi'' + \frac{f(x)}{R(x)^2}\lambda\,\psi - \omega^2\psi\right] = 0.
+  \end{align*}
+  \item \emph{Componente $\nu = \varphi$:}
+  \begin{align*}
+    &\partial_t\bigl(\sqrt{-g}\,F^{t\varphi}\bigr) + \partial_x\bigl(\sqrt{-g}\,F^{x\varphi}\bigr) + \partial_\theta\bigl(\sqrt{-g}\,F^{\theta\varphi}\bigr) \\
+    &\quad = (-i\omega)(i\omega\psi Y')\Phi_{\mathrm{arm}} + (\psi'' Y')\Phi_{\mathrm{arm}} + \partial_\theta\!\left(-\frac{f}{R^2}\lambda\psi Y\right)\Phi_{\mathrm{arm}} \\
+    &\quad = -Y'\,\Phi_{\mathrm{arm}}\left[-\psi'' + \frac{f(x)}{R(x)^2}\lambda\,\psi - \omega^2\psi\right] = 0.
+  \end{align*}
+\end{itemize}
+Las cuatro ecuaciones de Maxwell colapsan id\'enticamente a una \'unica ecuaci\'on diferencial ordinaria maestra de Regge--Wheeler para $\psi_l^{\mathrm{TE}}(x)$:
+\begin{equation}
+  -\frac{\dd^2\psi_l^{\mathrm{TE}}}{\dd x^2} + V_l^{\mathrm{EM}}(x)\,\psi_l^{\mathrm{TE}}(x) = \omega^2\,\psi_l^{\mathrm{TE}}(x), \qquad
+  V_l^{\mathrm{EM}}(x) = f(x)\,\frac{l(l+1)}{R(x)^2} \qquad (l \ge 1).
+  \label{eq:ext_rw_master}
+\end{equation}
+\end{desarrollo}
+
+\subsection{Contraste con el campo escalar: por qu\'e $R''/R$ desaparece en Maxwell}
+
+Conviene realizar el c\'alculo an\'alogo para un campo escalar sin masa,
+\begin{equation*}
+  \Boxg\Phi = \frac{1}{\sqrt{-g}}\,\partial_\mu\!\left(\sqrt{-g}\,g^{\mu\nu}\partial_\nu\Phi\right) = 0,
+\end{equation*}
+para ver exactamente de d\'onde nace la diferencia entre $s = 0$ y $s = 1$:
+\begin{desarrollo}[Aparici\'on de $R''/R$ en $s=0$ frente a su anulaci\'on en $s=1$]
+Usando \eqref{eq:g_up} y \eqref{eq:sqrt_mg} sobre $\Phi(t,x,\theta,\varphi) = \frac{\psi_l^{(0)}(x)}{R(x)}\,Y_{lm}(\theta,\varphi)\,e^{-i\omega t}$:
+\begin{align*}
+  f R^2\sin\theta\,\Boxg\Phi &= \partial_t\!\left(f R^2\sin\theta\left(-\frac{1}{f}\right)\partial_t\Phi\right)
+  + \partial_x\!\left(f R^2\sin\theta\left(\frac{1}{f}\right)\partial_x\Phi\right) \\
+  &\quad + \partial_\theta\!\left(f R^2\sin\theta\,\frac{1}{R^2}\partial_\theta\Phi\right)
+  + \partial_\varphi\!\left(f R^2\sin\theta\,\frac{1}{R^2\sin^2\theta}\partial_\varphi\Phi\right) \\
+  &= \sin\theta\left[-R^2\partial_t^2\Phi + \partial_x\!\bigl(R^2\partial_x\Phi\bigr) + f\,\Delta_{S^2}\Phi\right] = 0.
+\end{align*}
+Notamos que aqu\'i $R^2$ \emph{no} se cancela en la parte $(t,x)$! Sustituyendo $\Phi = (\psi/R)\,Y_{lm}\,e^{-i\omega t}$ calculamos la derivada radial con la regla del cociente:
+\begin{align*}
+  \partial_x\!\left(\frac{\psi}{R}\right) &= \frac{\psi' R - \psi R'}{R^2}
+  \;\Longrightarrow\;
+  R^2\partial_x\!\left(\frac{\psi}{R}\right) = \psi' R - \psi R', \\
+  \partial_x\!\left[R^2\partial_x\!\left(\frac{\psi}{R}\right)\right] &= (\psi'' R + \cancel{\psi' R'}) - (\cancel{\psi' R'} + \psi R'') = R\,\psi'' - R''\,\psi.
+\end{align*}
+Dividiendo por $R\,Y_{lm}\,e^{-i\omega t}$ y usando $\partial_t^2 \to -\omega^2$, $\Delta_{S^2}Y_{lm} = -l(l+1)Y_{lm}$, resulta:
+\begin{equation}
+  -\frac{\dd^2\psi_l^{(0)}}{\dd x^2} + \left[f(x)\,\frac{l(l+1)}{R(x)^2} + \frac{R''(x)}{R(x)}\right]\psi_l^{(0)}(x) = \omega^2\psi_l^{(0)}(x).
+  \label{eq:scalar_vs_em_contrast}
+\end{equation}
+As\'i, el t\'ermino de curvatura $+R''/R$ aparece en $s=0$ por el factor geom\'etrico $R^2$ que acompa\~na a $g^{tt}$ y $g^{xx}$, mientras que en las ecuaciones de Maxwell ($s=1$) el tensor $F^{\mu\nu}$ tiene \emph{dos} \'indices contravariantes: al subirlos en las componentes mixtas $(t,\theta)$, $(t,\varphi)$, $(x,\theta)$, $(x,\varphi)$, el producto $g^{tt}g^{\theta\theta} = -(f R^2)^{-1}$ cancela exactamente a $\sqrt{-g} = f R^2\sin\theta$, eliminando por completo $R''/R$.
+\end{desarrollo}
+
+\subsection{Dualidad de Hodge lorentziana 4D componente a componente e isoespectralidad TE--TM}
+
+Evaluemos ahora expl\'icitamente las \textbf{seis componentes} del dual de Hodge \eqref{eq:hodge_def_conv} para una 2-forma antisim\'etrica arbitraria $F_{\mu\nu}$ sobre \eqref{eq:ext_tortoise_metric}. Como la suma sobre $(\alpha,\beta)$ contiene dos permutaciones iguales por cada par no ordenado ($\varepsilon_{\mu\nu\alpha\beta}F^{\alpha\beta} = \varepsilon_{\mu\nu\beta\alpha}F^{\beta\alpha}$), el factor $\frac{1}{2}$ se cancela al restringir a $\alpha < \beta$:
+\begin{equation*}
+  (*F)_{\mu\nu} = \sqrt{-g}\,\varepsilon_{\mu\nu\alpha\beta}\,F^{\alpha\beta} \qquad (\alpha < \beta,\ \text{sin suma redundante}).
+\end{equation*}
+
+\begin{desarrollo}[C\'alculo de las 6 componentes de $*F$, prueba de $*(*F)=-F$ y obtenci\'on de $F^{\mathrm{TM}} = *F^{\mathrm{TE}}$]
+Abreviamos $s \equiv \sin\theta$, $\sqrt{-g} = f R^2 s$, y determinamos el signo de cada permutaci\'on de $(t,x,\theta,\varphi)$ contando transposiciones respecto a $\varepsilon_{tx\theta\varphi} = +1$:
+\begin{enumerate}
+  \item \emph{Componente $(t,x)$:} $\varepsilon_{tx\theta\varphi} = +1$, $F^{\theta\varphi} = g^{\theta\theta}g^{\varphi\varphi}F_{\theta\varphi} = \frac{1}{R^4 s^2}F_{\theta\varphi}$:
+  \begin{equation}
+    (*F)_{tx} = (f R^2 s)(+1)\,\frac{1}{R^4 s^2}\,F_{\theta\varphi} = +\frac{f}{R^2 s}\,F_{\theta\varphi}.
+    \label{eq:star_tx}
+  \end{equation}
+  \item \emph{Componente $(t,\theta)$:} $(t,\theta,x,\varphi)$ requiere 1 transposici\'on ($x\leftrightarrow\theta$), luego $\varepsilon_{t\theta x\varphi} = -1$, y $F^{x\varphi} = g^{xx}g^{\varphi\varphi}F_{x\varphi} = \frac{1}{f R^2 s^2}F_{x\varphi}$:
+  \begin{equation}
+    (*F)_{t\theta} = (f R^2 s)(-1)\,\frac{1}{f R^2 s^2}\,F_{x\varphi} = -\frac{1}{s}\,F_{x\varphi}.
+    \label{eq:star_tth}
+  \end{equation}
+  \item \emph{Componente $(t,\varphi)$:} $(t,\varphi,x,\theta)$ requiere 2 transposiciones ($\varphi\leftrightarrow\theta$, luego $\varphi\leftrightarrow x$), luego $\varepsilon_{t\varphi x\theta} = +1$, y $F^{x\theta} = g^{xx}g^{\theta\theta}F_{x\theta} = \frac{1}{f R^2}F_{x\theta}$:
+  \begin{equation}
+    (*F)_{t\varphi} = (f R^2 s)(+1)\,\frac{1}{f R^2}\,F_{x\theta} = +s\,F_{x\theta}.
+    \label{eq:star_tph}
+  \end{equation}
+  \item \emph{Componente $(x,\theta)$:} $(x,\theta,t,\varphi)$ requiere 2 transposiciones ($t$ pasa tras $x$ y $\theta$), luego $\varepsilon_{x\theta t\varphi} = +1$. \textbf{Atenci\'on al signo lorentziano:} $g^{tt} = -\frac{1}{f}$, por lo que $F^{t\varphi} = g^{tt}g^{\varphi\varphi}F_{t\varphi} = -\frac{1}{f R^2 s^2}F_{t\varphi}$:
+  \begin{equation}
+    (*F)_{x\theta} = (f R^2 s)(+1)\left(-\frac{1}{f R^2 s^2}\right)F_{t\varphi} = -\frac{1}{s}\,F_{t\varphi}.
+    \label{eq:star_xth}
+  \end{equation}
+  \item \emph{Componente $(x,\varphi)$:} $(x,\varphi,t,\theta)$ requiere 3 transposiciones, luego $\varepsilon_{x\varphi t\theta} = -1$. Con $g^{tt} = -\frac{1}{f}$, $F^{t\theta} = -\frac{1}{f R^2}F_{t\theta}$, y los dos signos menos se cancelan:
+  \begin{equation}
+    (*F)_{x\varphi} = (f R^2 s)(-1)\left(-\frac{1}{f R^2}\right)F_{t\theta} = +s\,F_{t\theta}.
+    \label{eq:star_xph}
+  \end{equation}
+  \item \emph{Componente $(\theta,\varphi)$:} $(\theta,\varphi,t,x)$ requiere 4 transposiciones, luego $\varepsilon_{\theta\varphi t x} = +1$, y $F^{tx} = g^{tt}g^{xx}F_{tx} = -\frac{1}{f^2}F_{tx}$:
+  \begin{equation}
+    (*F)_{\theta\varphi} = (f R^2 s)(+1)\left(-\frac{1}{f^2}\right)F_{tx} = -\frac{R^2 s}{f}\,F_{tx}.
+    \label{eq:star_thph}
+  \end{equation}
+\end{enumerate}
+
+\textbf{Verificaci\'on de la involuci\'on lorentziana $*(*F) = -F$ (Lean~4: \texttt{hodge\ub duality\ub involution\ub 4d}).}
+Aplicando \eqref{eq:star_tx}--\eqref{eq:star_thph} dos veces consecutivas sobre cada par de componentes conjugadas:
+\begin{align*}
+  (*(*F))_{tx} &= \frac{f}{R^2 s}(*F)_{\theta\varphi} = \frac{f}{R^2 s}\left(-\frac{R^2 s}{f}F_{tx}\right) = -F_{tx}, \\
+  (*(*F))_{\theta\varphi} &= -\frac{R^2 s}{f}(*F)_{tx} = -\frac{R^2 s}{f}\left(+\frac{f}{R^2 s}F_{\theta\varphi}\right) = -F_{\theta\varphi}, \\
+  (*(*F))_{t\theta} &= -\frac{1}{s}(*F)_{x\varphi} = -\frac{1}{s}(+s\,F_{t\theta}) = -F_{t\theta}, \\
+  (*(*F))_{x\varphi} &= +s(*F)_{t\theta} = +s\left(-\frac{1}{s}F_{x\varphi}\right) = -F_{x\varphi}, \\
+  (*(*F))_{t\varphi} &= +s(*F)_{x\theta} = +s\left(-\frac{1}{s}F_{t\varphi}\right) = -F_{t\varphi}, \\
+  (*(*F))_{x\theta} &= -\frac{1}{s}(*F)_{t\varphi} = -\frac{1}{s}(+s\,F_{x\theta}) = -F_{x\theta}.
+\end{align*}
+Las seis componentes verifican $*(*F) = -F$ id\'enticamente.
+
+\textbf{Obtenci\'on exacta del sector polar (TM) como $F^{\mathrm{TM}} \equiv *F^{\mathrm{TE}}$ (Lean~4: \texttt{maxwell\ub hodge\ub te\ub to\ub tm}).}
+Sustituyendo directamente \eqref{eq:FTE_tth}--\eqref{eq:FTE_thph} en \eqref{eq:star_tx}--\eqref{eq:star_thph}, obtenemos las seis componentes covariantes del tensor de Faraday TM general $(l, m)$ con potencial maestro $\psi_l^{\mathrm{TM}}(x) = \psi_l^{\mathrm{TE}}(x) \equiv \psi(x)$:
+\begin{align}
+  F_{tx}^{\mathrm{TM}} &= \frac{f}{R^2 s}\bigl(-\lambda\psi s Y\bigr)\Phi_{\mathrm{arm}} = -\frac{f}{R^2}\lambda\,\psi\,Y\,\Phi_{\mathrm{arm}}, \label{eq:FTM_tx}\\
+  F_{t\theta}^{\mathrm{TM}} &= -\frac{1}{s}\bigl(\psi' s Y'\bigr)\Phi_{\mathrm{arm}} = -\psi'\,Y'\,\Phi_{\mathrm{arm}}, \label{eq:FTM_tth}\\
+  F_{t\varphi}^{\mathrm{TM}} &= +s\left(-\frac{im}{s}\psi' Y\right)\Phi_{\mathrm{arm}} = -im\,\psi'\,Y\,\Phi_{\mathrm{arm}}, \label{eq:FTM_tph}\\
+  F_{x\theta}^{\mathrm{TM}} &= -\frac{1}{s}\bigl(-i\omega\psi s Y'\bigr)\Phi_{\mathrm{arm}} = +i\omega\,\psi\,Y'\,\Phi_{\mathrm{arm}}, \label{eq:FTM_xth}\\
+  F_{x\varphi}^{\mathrm{TM}} &= +s\left(-\frac{m\omega}{s}\psi Y\right)\Phi_{\mathrm{arm}} = -m\omega\,\psi\,Y\,\Phi_{\mathrm{arm}}, \label{eq:FTM_xph}\\
+  F_{\theta\varphi}^{\mathrm{TM}} &= -\frac{R^2 s}{f}(0) = 0. \label{eq:FTM_thph}
+\end{align}
+Por la dualidad de las ecuaciones de Maxwell en el vac\'io ($\dd F = 0 \Leftrightarrow \nabla_\mu (*F)^{\mu\nu} = 0$ y $\nabla_\mu F^{\mu\nu} = 0 \Leftrightarrow \dd(*F) = 0$), el hecho de que $F^{\mathrm{TE}}$ satisfaga ambas ecuaciones de Maxwell con \eqref{eq:ext_rw_master} garantiza \emph{autom\'atica y exactamente} que $F^{\mathrm{TM}} = *F^{\mathrm{TE}}$ tambi\'en satisface las cuatro identidades de Bianchi y las cuatro ecuaciones de divergencia con \textbf{exactamente el mismo potencial maestro} $V_l^{\mathrm{EM}}(x) = f(x)\,l(l+1)/R(x)^2$. Esto demuestra la isoespectralidad exacta TE--TM (y hemos comprobado adem\'as en SymPy la sustituci\'on directa de \eqref{eq:FTM_tx}--\eqref{eq:FTM_thph} en las 8 ecuaciones para $(l,m)$ arbitrario, obteniendo residuo id\'enticamente cero).
+\end{desarrollo}
+
+\begin{nota}[Signo lorentziano detectado por Lean~4]
+Durante la formalizaci\'on inicial en \texttt{MMPV5/\allowbreak MaxwellDecoupling.lean}, una primera escritura manual de \eqref{eq:star_xth}--\eqref{eq:star_xph} olvid\'o el signo negativo de $g^{tt} = -f^{-1}$, escribiendo err\'oneamente $(*F)_{x\theta} = +\frac{1}{s}F_{t\varphi}$ y $(*F)_{x\varphi} = -s F_{t\theta}$. El n\'ucleo de Lean~4 rechaz\'o de inmediato la demostraci\'on de \texttt{hodge\ub duality\ub involution\ub 4d} (dando $+F$ en lugar de $-F$ en esas componentes), corrigi\'endose el signo antes de derivar ning\'un resultado posterior.
+\end{nota}
+
+\subsection{Conservaci\'on exacta de helicidad circular y campos locales $(\vec{E}_{\hat{a}}, \vec{B}_{\hat{a}})$}
+
+Para $\sigma \in \{+1, -1\}$ ($\sigma^2 = 1$), definimos la combinaci\'on compleja autodual:
+\begin{equation}
+  \mathcal{F}_{\mu\nu}^{(\sigma)} \equiv F_{\mu\nu}^{\mathrm{TE}} + i\sigma\,F_{\mu\nu}^{\mathrm{TM}}.
+  \label{eq:selfdual_def}
+\end{equation}
+
+\begin{desarrollo}[Autovalor de Hodge y campos ortonormales $\vec{B}_{\hat{a}}^{(\sigma)} = i\sigma\vec{E}_{\hat{a}}^{(\sigma)}$ --- Lean~4: \texttt{maxwell\ub selfdual\ub helicity\ub eigenstate}]
+\textbf{Paso 1 (Acci\'on de la estrella de Hodge).} Usando linealidad de $*$, $F^{\mathrm{TM}} = *F^{\mathrm{TE}}$ y $*F^{\mathrm{TM}} = *(*F^{\mathrm{TE}}) = -F^{\mathrm{TE}}$:
+\begin{align*}
+  *\mathcal{F}^{(\sigma)} &= *(F^{\mathrm{TE}}) + i\sigma\,*(F^{\mathrm{TM}})
+  = F^{\mathrm{TM}} - i\sigma\,F^{\mathrm{TE}} \\
+  &= (-i\sigma)\left[F^{\mathrm{TE}} + \frac{1}{-i\sigma}F^{\mathrm{TM}}\right]
+  = (-i\sigma)\bigl[F^{\mathrm{TE}} + i\sigma\,F^{\mathrm{TM}}\bigr]
+  = -i\sigma\,\mathcal{F}^{(\sigma)},
+\end{align*}
+donde usamos $\frac{1}{-i\sigma} = \frac{i}{\sigma} = i\sigma$ (puesto que $\sigma^2 = 1$). Como $V_l^{\mathrm{TE}}(x) = V_l^{\mathrm{TM}}(x)$ en todo $x\in(-\infty,+\infty)$, si $\psi^{\mathrm{TE}}$ y $\psi^{\mathrm{TM}}$ comparten las mismas condiciones iniciales en la boca incidente $\mathcal{M}_-$, permanecen id\'enticas en toda la variedad y $\mathcal{F}^{(\sigma)}$ conserva exactamente su helicidad circular $\sigma$ al cruzar la garganta.
+
+\textbf{Paso 2 (Proyecci\'on a la t\'etrada ortonormal local del observador est\'atico).}
+Introducimos la cobase ortonormal $e^{\hat{0}} = \sqrt{f}\,\dd t$, $e^{\hat{1}} = \sqrt{f}\,\dd x$, $e^{\hat{2}} = R\,\dd\theta$, $e^{\hat{3}} = R\sin\theta\,\dd\varphi$, en la cual $\dd s^2 = -(e^{\hat{0}})^2 + (e^{\hat{1}})^2 + (e^{\hat{2}})^2 + (e^{\hat{3}})^2$. Las componentes f\'isicas medidas por un observador est\'atico se obtienen dividiendo cada componente coordenada por los factores de escala correspondientes:
+\begin{align*}
+  \mathcal{F}_{\hat{0}\hat{1}} &= \frac{\mathcal{F}_{tx}}{f}, &
+  \mathcal{F}_{\hat{0}\hat{2}} &= \frac{\mathcal{F}_{t\theta}}{\sqrt{f}\,R}, &
+  \mathcal{F}_{\hat{0}\hat{3}} &= \frac{\mathcal{F}_{t\varphi}}{\sqrt{f}\,R\sin\theta}, \\
+  \mathcal{F}_{\hat{1}\hat{2}} &= \frac{\mathcal{F}_{x\theta}}{\sqrt{f}\,R}, &
+  \mathcal{F}_{\hat{1}\hat{3}} &= \frac{\mathcal{F}_{x\varphi}}{\sqrt{f}\,R\sin\theta}, &
+  \mathcal{F}_{\hat{2}\hat{3}} &= \frac{\mathcal{F}_{\theta\varphi}}{R^2\sin\theta}.
+\end{align*}
+Para ilustrarlo en el sector axisim\'etrico ($m=0$, omitiendo $e^{-i\omega t}$), sustituimos \eqref{eq:FTE_tph}--\eqref{eq:FTE_thph} y \eqref{eq:FTM_tx}--\eqref{eq:FTM_xth} en \eqref{eq:selfdual_def} y aplicamos \eqref{eq:EB_tetrad_conv} ($E_{\hat{i}} = -\mathcal{F}_{\hat{0}\hat{i}}$, $B_{\hat{1}}=\mathcal{F}_{\hat{2}\hat{3}}$, $B_{\hat{2}}=-\mathcal{F}_{\hat{1}\hat{3}}$, $B_{\hat{3}}=\mathcal{F}_{\hat{1}\hat{2}}$):
+\begin{align}
+  E_{\hat{x}}^{(\sigma)} &= -\frac{i\sigma(-f\lambda\psi Y / R^2)}{f} = +i\sigma\,\frac{\lambda\psi Y}{R^2}, &
+  B_{\hat{x}}^{(\sigma)} &= \frac{-\lambda\psi\sin\theta\,Y}{R^2\sin\theta} = -\frac{\lambda\psi Y}{R^2} = i\sigma\,E_{\hat{x}}^{(\sigma)}, \label{eq:EB_x}\\
+  E_{\hat{\theta}}^{(\sigma)} &= -\frac{i\sigma(-\psi' Y')}{\sqrt{f}\,R} = +i\sigma\,\frac{\psi' Y'}{\sqrt{f}\,R}, &
+  B_{\hat{\theta}}^{(\sigma)} &= -\frac{\psi'\sin\theta\,Y'}{\sqrt{f}\,R\sin\theta} = -\frac{\psi' Y'}{\sqrt{f}\,R} = i\sigma\,E_{\hat{\theta}}^{(\sigma)}, \label{eq:EB_th}\\
+  E_{\hat{\varphi}}^{(\sigma)} &= -\frac{-i\omega\psi\sin\theta\,Y'}{\sqrt{f}\,R\sin\theta} = +i\,\frac{\omega\psi Y'}{\sqrt{f}\,R}, &
+  B_{\hat{\varphi}}^{(\sigma)} &= \frac{i\sigma(i\omega\psi Y')}{\sqrt{f}\,R} = -\sigma\,\frac{\omega\psi Y'}{\sqrt{f}\,R} = i\sigma\,E_{\hat{\varphi}}^{(\sigma)}. \label{eq:EB_ph}
+\end{align}
+En las tres componentes se cumple la relaci\'on autodual exacta de Riemann--Silberstein:
+\begin{equation}
+  \vec{B}_{\hat{a}}^{(\sigma)}(t,x,\theta,\varphi) = i\sigma\,\vec{E}_{\hat{a}}^{(\sigma)}(t,x,\theta,\varphi) \qquad \forall\,(t,x,\theta,\varphi) \in \mathcal{M}.
+  \label{eq:riemann_silberstein}
+\end{equation}
+Para una onda progresiva $\psi(x) \sim e^{+i\omega x}$ ($\psi' \simeq i\omega\psi$), las componentes transversales \eqref{eq:EB_th}--\eqref{eq:EB_ph} resultan
+\begin{equation*}
+  E_{\hat{\theta}}^{(\sigma)} \simeq -\sigma\,\frac{\omega\psi Y'}{\sqrt{f}\,R}, \qquad
+  E_{\hat{\varphi}}^{(\sigma)} = i\,\frac{\omega\psi Y'}{\sqrt{f}\,R} = -i\sigma\,E_{\hat{\theta}}^{(\sigma)}
+  \;\Longrightarrow\;
+  \vec{E}_\perp^{(\sigma)} \propto \bigl(\hat{e}_{\theta} - i\sigma\,\hat{e}_{\varphi}\bigr),
+\end{equation*}
+es decir, \textbf{polarizaci\'on circular pura} con vector de Poynting puramente radial $S^{\hat{x}} = \frac{1}{2}\operatorname{Re}(\vec{E}\times\vec{B}^*)_{\hat{x}} > 0$ y ausencia total de rotaci\'on de Faraday gravitacional en toda la geometr\'ia est\'atica MMP.
+\end{desarrollo}
+
+% ==============================================================================
+\section{Teor\'ia exacta de dispersi\'on $\mathbb{Z}_2$, unitariedad y resonancia Fabry--P\'erot}
+\label{sec:z2_scattering}
+
+La ecuaci\'on maestra electromagn\'etica \eqref{eq:ext_rw_master},
+\begin{equation}
+  \psi_l''(x) + \bigl[\omega^2 - V_l^{\mathrm{EM}}(x)\bigr]\psi_l(x) = 0, \qquad
+  V_l^{\mathrm{EM}}(-x) = V_l^{\mathrm{EM}}(x), \qquad
+  \lim_{\abs{x}\to\infty} V_l^{\mathrm{EM}}(x) = 0,
+  \label{eq:z2_ode}
+\end{equation}
+tiene la forma de una ecuaci\'on de Schr\"odinger unidimensional estacionaria con potencial real y par.
+
+\subsection{Conservaci\'on del Wronskiano y del flujo electromagn\'etico}
+
+\begin{desarrollo}[Identidad del Wronskiano y flujo]
+Sean $\psi_1(x)$ y $\psi_2(x)$ dos soluciones cualesquiera de \eqref{eq:z2_ode} a la misma frecuencia real $\omega$. Su Wronskiano es $W[\psi_1, \psi_2] \equiv \psi_1\psi_2' - \psi_1'\psi_2$. Derivando respecto a $x$:
+\begin{align*}
+  \frac{\dd}{\dd x}W[\psi_1,\psi_2] &= (\psi_1'\psi_2' + \psi_1\psi_2'') - (\psi_1''\psi_2 + \psi_1'\psi_2')
+  = \psi_1\psi_2'' - \psi_1''\psi_2 \\
+  &= \psi_1\bigl[(V_l^{\mathrm{EM}} - \omega^2)\psi_2\bigr] - \bigl[(V_l^{\mathrm{EM}} - \omega^2)\psi_1\bigr]\psi_2 \equiv 0.
+\end{align*}
+Como $V_l^{\mathrm{EM}}$ y $\omega^2$ son reales, $\psi^*(x)$ tambi\'en es soluci\'on, por lo que $W[\psi^*, \psi] = 2i\,\operatorname{Im}(\psi^*\psi')$ es independiente de $x$. Para una soluci\'on de dispersi\'on con onda incidente unitaria desde $x \to -\infty$:
+\begin{equation}
+  \psi_{\mathrm{scat}}(x) \sim
+  \begin{cases}
+    e^{i\omega x} + r_l^{\mathrm{EM}}(\omega)\,e^{-i\omega x}, & x \to -\infty\ (\text{boca }\mathcal{M}_-), \\
+    t_l^{\mathrm{EM}}(\omega)\,e^{i\omega x}, & x \to +\infty\ (\text{boca }\mathcal{M}_+),
+  \end{cases}
+  \label{eq:scat_bc}
+\end{equation}
+evaluamos $J_x \equiv \operatorname{Im}(\psi^*\psi')$ en ambos infinitos:
+\begin{align*}
+  x \to -\infty:\quad \psi^*\psi' &= \bigl(e^{-i\omega x} + r^* e^{i\omega x}\bigr)\bigl(i\omega e^{i\omega x} - i\omega r e^{-i\omega x}\bigr) \\
+  &= i\omega\bigl(1 - \abs{r}^2\bigr) + i\omega\bigl(r^* e^{2i\omega x} - r e^{-2i\omega x}\bigr)
+  \;\Longrightarrow\; J_x(-\infty) = \omega\bigl(1 - \abs{r_l^{\mathrm{EM}}}^2\bigr), \\
+  x \to +\infty:\quad \psi^*\psi' &= \bigl(t^* e^{-i\omega x}\bigr)\bigl(i\omega t e^{i\omega x}\bigr) = i\omega\abs{t}^2
+  \;\Longrightarrow\; J_x(+\infty) = \omega\abs{t_l^{\mathrm{EM}}}^2.
+\end{align*}
+Igualando $J_x(-\infty) = J_x(+\infty)$ se obtiene directamente la conservaci\'on del flujo $\abs{t_l^{\mathrm{EM}}}^2 + \abs{r_l^{\mathrm{EM}}}^2 = 1$.
+\end{desarrollo}
+
+\subsection{Construcci\'on en base de paridad $\mathbb{Z}_2$ y condici\'on exacta de transparencia}
+
+Gracias a $V_l^{\mathrm{EM}}(-x) = V_l^{\mathrm{EM}}(x)$, podemos elegir dos soluciones reales fundamentales definidas por sus condiciones iniciales en la garganta $x = 0$:
+\begin{align}
+  \psi_l^{(+)}(0) &= 1,\quad \psi_l^{(+)\prime}(0) = 0 \qquad \bigl(\text{par: }\psi_l^{(+)}(-x) = +\psi_l^{(+)}(x)\bigr), \nonumber\\
+  \psi_l^{(-)}(0) &= 0,\quad \psi_l^{(-)\prime}(0) = 1 \qquad \bigl(\text{impar: }\psi_l^{(-)}(-x) = -\psi_l^{(-)}(x)\bigr).
+  \label{eq:parity_basis}
+\end{align}
+Para $x \to +\infty$, donde $V_l^{\mathrm{EM}}(x) \to 0$, cada soluci\'on real oscila asint\'oticamente como una onda estacionaria con amplitud $C_\pm > 0$ y fase real $\delta_l^{(\pm)}(\omega)$:
+\begin{equation}
+  \psi_l^{(+)}(x) \underset{x\to+\infty}{\sim} C_+\cos\bigl(\omega x + \delta_l^{(+)}\bigr), \qquad
+  \psi_l^{(-)}(x) \underset{x\to+\infty}{\sim} C_-\cos\bigl(\omega x + \delta_l^{(-)}\bigr).
+  \label{eq:parity_asymp_pos}
+\end{equation}
+
+\begin{teorema}[Dispersi\'on $\mathbb{Z}_2$, unitariedad y resonancia Fabry--P\'erot --- Lean~4: \texttt{z2\ub scattering\ub unitarity\ub and\ub resonance}]
+\label{thm:ext_z2}
+Las amplitudes exactas de transmisi\'on y reflexi\'on boca-a-boca \eqref{eq:scat_bc} est\'an dadas por
+\begin{equation}
+  t_l^{\mathrm{EM}}(\omega) = \frac{1}{2}\!\left(e^{2i\delta_l^{(+)}} - e^{2i\delta_l^{(-)}}\right), \qquad
+  r_l^{\mathrm{EM}}(\omega) = \frac{1}{2}\!\left(e^{2i\delta_l^{(+)}} + e^{2i\delta_l^{(-)}}\right),
+  \label{eq:ext_z2_tr}
+\end{equation}
+y satisfacen algebraicamente:
+\begin{enumerate}
+  \item $\abs{t_l^{\mathrm{EM}}}^2 + \abs{r_l^{\mathrm{EM}}}^2 = 1$ (unitariedad exacta),
+  \item $\operatorname{Re}\bigl(t_l^{\mathrm{EM}}\,r_l^{\mathrm{EM}*}\bigr) = 0$ (ortogonalidad en cuadratura de fase),
+  \item $\abs{t_l^{\mathrm{EM}}(\omega)}^2 = \sin^2\!\bigl(\delta_l^{(+)}(\omega) - \delta_l^{(-)}(\omega)\bigr)$,
+  \item Transparencia total Fabry--P\'erot: $\abs{t_l^{\mathrm{EM}}(\omega)}^2 = 1 \iff e^{2i\delta_l^{(+)}} = -e^{2i\delta_l^{(-)}} \iff \delta_l^{(+)} - \delta_l^{(-)} = \bigl(k + \tfrac{1}{2}\bigr)\pi$ ($k \in \mathbb{Z}$).
+\end{enumerate}
+\end{teorema}
+
+\begin{desarrollo}[Derivaci\'on paso a paso del Teorema~\ref{thm:ext_z2}]
+\textbf{Paso 1 (Comportamiento asint\'otico en ambos infinitos).}
+Normalizamos $\tilde{\psi}^{(\pm)}(x) \equiv \psi_l^{(\pm)}(x)/C_\pm$ para absorber $C_\pm$. En $x \to +\infty$, usando $\cos\theta = \frac{1}{2}(e^{i\theta} + e^{-i\theta})$:
+\begin{equation*}
+  \tilde{\psi}^{(\pm)}(x) \underset{x\to+\infty}{\sim} \frac{1}{2}\!\left(e^{i\delta_\pm}\,e^{i\omega x} + e^{-i\delta_\pm}\,e^{-i\omega x}\right).
+\end{equation*}
+Para $x \to -\infty$, tenemos $-x = \abs{x} \to +\infty$. Aplicando la paridad $\tilde{\psi}^{(+)}(x) = +\tilde{\psi}^{(+)}(-x)$ y $\tilde{\psi}^{(-)}(x) = -\tilde{\psi}^{(-)}(-x)$:
+\begin{align*}
+  \tilde{\psi}^{(+)}(x) &\underset{x\to-\infty}{\sim} +\frac{1}{2}\!\left(e^{i\delta_+}\,e^{-i\omega x} + e^{-i\delta_+}\,e^{i\omega x}\right), \\
+  \tilde{\psi}^{(-)}(x) &\underset{x\to-\infty}{\sim} -\frac{1}{2}\!\left(e^{i\delta_-}\,e^{-i\omega x} + e^{-i\delta_-}\,e^{i\omega x}\right).
+\end{align*}
+
+\textbf{Paso 2 (Combinaci\'on lineal que anula la onda incidente desde la derecha).}
+Buscamos $\psi_{\mathrm{scat}}(x) = A_+\tilde{\psi}^{(+)}(x) + A_-\tilde{\psi}^{(-)}(x)$ tal que:
+\begin{itemize}
+  \item en $x \to +\infty$, el coeficiente de $e^{-i\omega x}$ (onda entrante desde $\mathcal{M}_+$) sea $0$:
+  \begin{equation*}
+    \frac{1}{2}A_+ e^{-i\delta_+} + \frac{1}{2}A_- e^{-i\delta_-} = 0 \;\Longrightarrow\; A_- e^{-i\delta_-} = -A_+ e^{-i\delta_+},
+  \end{equation*}
+  \item en $x \to -\infty$, el coeficiente de $e^{+i\omega x}$ (onda entrante desde $\mathcal{M}_-$) sea $1$:
+  \begin{equation*}
+    \frac{1}{2}A_+ e^{-i\delta_+} - \frac{1}{2}A_- e^{-i\delta_-} = 1.
+  \end{equation*}
+\end{itemize}
+Sustituyendo $A_- e^{-i\delta_-} = -A_+ e^{-i\delta_+}$ en la segunda ecuaci\'on:
+\begin{equation*}
+  \frac{1}{2}A_+ e^{-i\delta_+} - \frac{1}{2}\bigl(-A_+ e^{-i\delta_+}\bigr) = A_+ e^{-i\delta_+} = 1
+  \;\Longrightarrow\;
+  A_+ = e^{i\delta_+}, \qquad A_- = -e^{i\delta_-}.
+\end{equation*}
+Ahora leemos directamente los coeficientes de la onda transmitida ($e^{i\omega x}$ en $x \to +\infty$) y reflejada ($e^{-i\omega x}$ en $x \to -\infty$):
+\begin{align*}
+  t_l^{\mathrm{EM}} &= \frac{1}{2}A_+ e^{i\delta_+} + \frac{1}{2}A_- e^{i\delta_-}
+  = \frac{1}{2}\bigl(e^{2i\delta_+} - e^{2i\delta_-}\bigr), \\
+  r_l^{\mathrm{EM}} &= \frac{1}{2}A_+ e^{i\delta_+} - \frac{1}{2}A_- e^{i\delta_-}
+  = \frac{1}{2}\bigl(e^{2i\delta_+} + e^{2i\delta_-}\bigr).
+\end{align*}
+
+\textbf{Paso 3 (Unitariedad, ortogonalidad y condici\'on Fabry--P\'erot).}
+Sean $e_+ \equiv e^{2i\delta_+} = c_+ + i s_+$ y $e_- \equiv e^{2i\delta_-} = c_- + i s_-$ con $c_\pm^2 + s_\pm^2 = 1$ (exactamente la representaci\'on racional utilizada en Lean~4). Expandiendo $\abs{t}^2 = \frac{1}{4}\abs{e_+ - e_-}^2$ y $\abs{r}^2 = \frac{1}{4}\abs{e_+ + e_-}^2$:
+\begin{align*}
+  \abs{t}^2 &= \frac{1}{4}\bigl[(c_+ - c_-)^2 + (s_+ - s_-)^2\bigr]
+  = \frac{1}{4}\bigl[(c_+^2+s_+^2) + (c_-^2+s_-^2) - 2(c_+c_- + s_+s_-)\bigr] \\
+  &= \frac{1 - (c_+c_- + s_+s_-)}{2}
+  = \frac{1 - \cos\bigl(2(\delta_+ - \delta_-)\bigr)}{2}
+  = \sin^2(\delta_+ - \delta_-), \\
+  \abs{r}^2 &= \frac{1}{4}\bigl[(c_+ + c_-)^2 + (s_+ + s_-)^2\bigr]
+  = \frac{1 + (c_+c_- + s_+s_-)}{2}
+  = \cos^2(\delta_+ - \delta_-).
+\end{align*}
+Sumando ambas expresiones: $\abs{t}^2 + \abs{r}^2 = \frac{1}{2} + \frac{1}{2} = 1$. Calculando el producto cruzado $t r^*$:
+\begin{align*}
+  t\,r^* &= \frac{1}{4}(e_+ - e_-)(e_+^* + e_-^*)
+  = \frac{1}{4}\bigl(\underbrace{\abs{e_+}^2}_{1} - \underbrace{\abs{e_-}^2}_{1} + e_+ e_-^* - e_- e_+^*\bigr)
+  = \frac{i}{2}\operatorname{Im}(e_+ e_-^*),
+\end{align*}
+que es puramente imaginario, luego $\operatorname{Re}(t r^*) = 0$. Finalmente, $\abs{t}^2 = 1$ equivale a $1 - (c_+c_- + s_+s_-) = 2$, es decir, $c_+c_- + s_+s_- = -1$. Reescribiendo como suma de cuadrados:
+\begin{equation*}
+  (c_+ + c_-)^2 + (s_+ + s_-)^2 = \underbrace{(c_+^2 + s_+^2)}_{1} + \underbrace{(c_-^2 + s_-^2)}_{1} + 2(c_+c_- + s_+s_-) = 2 + 2(-1) = 0,
+\end{equation*}
+lo cual sobre $\mathbb{R}$ ocurre \emph{si y solo si} $c_+ = -c_-$ y $s_+ = -s_-$, esto es, $e^{2i\delta_+} = -e^{2i\delta_-}$.
+\end{desarrollo}
+
+% ==============================================================================
+\section{Resoluci\'on anal\'itica paso a paso en el r\'egimen de baja frecuencia ($\omega r_e \ll 1$)}
+\label{sec:low_freq}
+
+La ecuaci\'on maestra electromagn\'etica \eqref{eq:ext_rw_master} presenta un potencial sim\'etrico de doble barrera [Fig.~\ref{fig:fig1}(a)]. En el l\'imite de garganta larga ($\ell \gg r_e$) y bajas frecuencias ($\omega r_e \ll 1$, con $\tilde{\omega} \equiv \omega\ell = \mathcal{O}(1)$), el problema se descompone en \textbf{tres zonas anal\'iticas} que se solapan suavemente dos a dos:
+\begin{enumerate}
+  \item \textbf{Zona I (Garganta $\AdS\times S^2$):} $\abs{\rho} \ll \ell/r_e$, donde $R(\rho) \simeq r_e$.
+  \item \textbf{Zona II (Barrera RN extremal est\'atica):} $1 \ll \abs{\rho} \ll (\omega r_e^2/\ell)^{-1}$, equivalente a $r_e/\ell \ll z \ll (\omega r_e)^{-1}$ con $z \equiv (r - r_e)/r_e$.
+  \item \textbf{Zona III (Regi\'on plana asint\'otica):} $r \gg r_e$ ($z \gg 1$), donde el potencial cae como $l(l+1)/r^2$ y las soluciones son funciones esf\'ericas de Riccati--Bessel.
+\end{enumerate}
+
+\subsection{Zona I: Garganta $\AdS\times S^2$, ecuaci\'on de Gegenbauer y serie de Frobenius}
+
+\begin{desarrollo}[Reducci\'on a P\"oschl--Teller, cambio a Gegenbauer y cuantizaci\'on --- Lean~4: \texttt{ads2\ub gegenbauer\ub exact\ub modes}]
+\textbf{Paso 1 (Coordenada angular $\sigma = \arctan\rho$ y ecuaci\'on de P\"oschl--Teller).}
+Dentro de la garganta ($\abs{\rho} \ll \ell/r_e$), vimos en \eqref{eq:ads2_metric_step} que $R(\rho) \simeq r_e$ y $f(\rho) \simeq \frac{r_e^2}{\ell^2}(1+\rho^2)$. Sustituyendo en el jacobiano tortuga \eqref{eq:ext_tortoise_def}:
+\begin{equation*}
+  \frac{\dd x}{\dd\rho} = \frac{r_e^2/\ell}{f(\rho)} \simeq \frac{r_e^2/\ell}{(r_e^2/\ell^2)(1+\rho^2)} = \frac{\ell}{1+\rho^2}
+  \;\Longrightarrow\;
+  x(\rho) \simeq \ell\arctan\rho.
+\end{equation*}
+Definimos la coordenada angular compacta $\sigma \equiv \arctan\rho \in (-\tfrac{\pi}{2}, +\tfrac{\pi}{2})$, de modo que $\rho = \tan\sigma$, $1 + \rho^2 = 1 + \tan^2\sigma = \sec^2\sigma = \frac{1}{\cos^2\sigma}$ y $x = \ell\sigma$ ($\frac{\dd}{\dd x} = \frac{1}{\ell}\frac{\dd}{\dd\sigma}$). El potencial electromagn\'etico en la garganta resulta:
+\begin{equation*}
+  V_l^{\mathrm{EM}} = f(\rho)\,\frac{l(l+1)}{R(\rho)^2}
+  \simeq \frac{r_e^2}{\ell^2}(1+\rho^2)\,\frac{l(l+1)}{r_e^2}
+  = \frac{l(l+1)}{\ell^2\cos^2\sigma}.
+\end{equation*}
+Multiplicando la ecuaci\'on maestra $-\frac{1}{\ell^2}\frac{\dd^2\psi_l}{\dd\sigma^2} + \frac{l(l+1)}{\ell^2\cos^2\sigma}\psi_l = \omega^2\psi_l$ por $-\ell^2$ y definiendo $\tilde{\omega} \equiv \omega\ell$, obtenemos la ecuaci\'on trigonom\'etrica de P\"oschl--Teller~\cite{Poschl1933}:
+\begin{equation}
+  \frac{\dd^2\psi_l}{\dd\sigma^2} + \left[\tilde{\omega}^2 - \frac{l(l+1)}{\cos^2\sigma}\right]\psi_l(\sigma) = 0.
+  \label{eq:ext_pt}
+\end{equation}
+
+\textbf{Paso 2 (Cambio de variable $u = \sin\sigma$ y extracci\'on de la singularidad de borde).}
+Sea $u = \sin\sigma \in (-1, +1)$, de modo que $\cos^2\sigma = 1 - u^2$ y $\frac{\dd u}{\dd\sigma} = \cos\sigma$. Por la regla de la cadena:
+\begin{align*}
+  \frac{\dd\psi_l}{\dd\sigma} &= \cos\sigma\,\frac{\dd\psi_l}{\dd u}, \\
+  \frac{\dd^2\psi_l}{\dd\sigma^2} &= \frac{\dd}{\dd\sigma}\!\left(\cos\sigma\,\frac{\dd\psi_l}{\dd u}\right)
+  = -\sin\sigma\,\frac{\dd\psi_l}{\dd u} + \cos^2\sigma\,\frac{\dd^2\psi_l}{\dd u^2}
+  = (1 - u^2)\,\psi_l''(u) - u\,\psi_l'(u).
+\end{align*}
+As\'i, \eqref{eq:ext_pt} toma la forma algebraica:
+\begin{equation}
+  (1 - u^2)\,\psi_l''(u) - u\,\psi_l'(u) + \left[\tilde{\omega}^2 - \frac{l(l+1)}{1 - u^2}\right]\psi_l(u) = 0.
+  \label{eq:pt_in_u}
+\end{equation}
+Para eliminar el polo $\frac{l(l+1)}{1-u^2}$ en los bordes $u = \pm 1$, proponemos el ansatz $\psi_l(u) = (1 - u^2)^\beta\,g(u)$ con exponente $\beta$ a determinar. Derivamos cuidadosamente con la regla del producto:
+\begin{align*}
+  \psi_l'(u) &= (1-u^2)^\beta g' - 2\beta u(1-u^2)^{\beta-1} g, \\
+  \psi_l''(u) &= (1-u^2)^\beta g'' - 4\beta u(1-u^2)^{\beta-1} g' - 2\beta(1-u^2)^{\beta-1} g + 4\beta(\beta-1)u^2(1-u^2)^{\beta-2} g.
+\end{align*}
+Multiplicamos $\psi_l''$ por $(1-u^2)$, restamos $u\psi_l'$ y dividimos toda la expresi\'on por $(1-u^2)^\beta$:
+\begin{align*}
+  \frac{(1-u^2)\psi_l'' - u\psi_l'}{(1-u^2)^\beta}
+  &= (1-u^2)g'' - (4\beta + 1)u g' + \left[-2\beta + \frac{4\beta(\beta-1)u^2 + 2\beta u^2}{1-u^2}\right]g.
+\end{align*}
+Simplificamos el numerador del t\'ermino fraccionario usando $u^2 = 1 - (1-u^2)$:
+\begin{align*}
+  \frac{(4\beta^2 - 2\beta)u^2}{1-u^2} - 2\beta
+  &= \frac{(4\beta^2 - 2\beta)\bigl[1 - (1-u^2)\bigr]}{1-u^2} - 2\beta
+  = \frac{4\beta^2 - 2\beta}{1-u^2} - 4\beta^2.
+\end{align*}
+Sustituyendo en \eqref{eq:pt_in_u} dividido por $(1-u^2)^\beta$:
+\begin{equation*}
+  (1-u^2)g'' - (4\beta+1)u g' + \left[\tilde{\omega}^2 - 4\beta^2 + \frac{4\beta^2 - 2\beta - l(l+1)}{1-u^2}\right]g = 0.
+\end{equation*}
+El polo en $u = \pm 1$ se cancela \emph{id\'enticamente} cuando $4\beta^2 - 2\beta - l(l+1) = 0$. Factorizando:
+\begin{equation*}
+  (2\beta + l)(2\beta - l - 1) = 0
+  \;\Longrightarrow\;
+  \beta_1 = \frac{l+1}{2}\ (\text{modo regular}), \qquad
+  \beta_2 = -\frac{l}{2}\ (\text{modo divergente}).
+\end{equation*}
+Eligiendo el exponente regular $\beta = \frac{l+1}{2}$ (de modo que $4\beta + 1 = 2l + 3$ y $4\beta^2 = (l+1)^2$), llegamos exactamente a la \textbf{ecuaci\'on diferencial de Gegenbauer} de \'indice $\nu = l+1$:
+\begin{equation}
+  (1 - u^2)\,g''(u) - (2l + 3)\,u\,g'(u) + \bigl[\tilde{\omega}^2 - (l+1)^2\bigr]g(u) = 0.
+  \label{eq:ext_gegenbauer_ode}
+\end{equation}
+
+\textbf{Paso 3 (Serie de potencias, recurrencia exacta y cuantizaci\'on $\tilde{\omega}_{n,l} = l+1+n$).}
+Insertamos la serie $g(u) = \sum_{k=0}^\infty a_k u^k$ en \eqref{eq:ext_gegenbauer_ode}:
+\begin{equation*}
+  \sum_{k=0}^\infty (k+2)(k+1)\,a_{k+2}\,u^k - \sum_{k=0}^\infty \Bigl[k(k-1) + (2l+3)k - \bigl(\tilde{\omega}^2 - (l+1)^2\bigr)\Bigr]a_k\,u^k = 0.
+\end{equation*}
+Agrupamos los t\'erminos del corchete completando el cuadrado en $k$:
+\begin{equation*}
+  k(k-1) + (2l+3)k + (l+1)^2 = k^2 + 2(l+1)k + (l+1)^2 = (k + l + 1)^2.
+\end{equation*}
+Igualando a cero el coeficiente de cada potencia $u^k$ resulta la relaci\'on de recurrencia exacta de dos pasos:
+\begin{equation}
+  a_{k+2} = \frac{(k + l + 1)^2 - \tilde{\omega}^2}{(k+1)(k+2)}\,a_k \qquad (k = 0, 1, 2, \dots).
+  \label{eq:gegen_recurrence}
+\end{equation}
+N\'otese que $a_0$ genera la soluci\'on \emph{par} ($k$ par) y $a_1$ genera la soluci\'on \emph{impar} ($k$ impar). Si la serie no termina, $a_{k+2}/a_k \to 1$ y $g(u)$ diverge en $u = \pm 1$ como $(1-u^2)^{-(l+1/2)}$, haciendo que $\psi_l(u) \sim (\cos\sigma)^{-l}$ explote en el borde de $\AdS$. La soluci\'on se mantiene acotada (termina en un polinomio de grado $n$) \emph{si y solo si} el numerador de \eqref{eq:gegen_recurrence} se anula para alg\'un entero $k = n \in \mathbb{N}_0$:
+\begin{equation}
+  (n + l + 1)^2 - \tilde{\omega}^2 = 0
+  \;\Rightarrow\;
+  \tilde{\omega}_{n,l}^{\AdS} = l + 1 + n \;\Leftrightarrow\;
+  \omega_{n,l}^{\AdS} = \frac{l + 1 + n}{\ell} \quad (l \ge 1,\; n \in \mathbb{N}_0).
+  \label{eq:ext_ads2_spectrum}
+\end{equation}
+Comprobamos expl\'icitamente con \eqref{eq:gegen_recurrence} los tres primeros modos polinomiales (verificados tambi\'en para todo $l$ en Lean~4 en \texttt{ads2\ub gegenbauer\ub exact\ub modes}):
+\begin{itemize}
+  \item $n = 0$ ($\tilde{\omega} = l+1$, par): $a_2 = 0 \implies g_0(u) = 1 \propto C_0^{(l+1)}(u)$, luego $\psi_{0,l}(\sigma) = (\cos\sigma)^{l+1}$.
+  \item $n = 1$ ($\tilde{\omega} = l+2$, impar): $a_3 = 0 \implies g_1(u) = u \propto C_1^{(l+1)}(u)$, luego $\psi_{1,l}(\sigma) = (\cos\sigma)^{l+1}\sin\sigma$.
+  \item $n = 2$ ($\tilde{\omega} = l+3$, par): con $a_0 = -1$ y $k=0$,
+  \begin{equation*}
+    a_2 = \frac{(l+1)^2 - (l+3)^2}{1\cdot 2}\,(-1) = \frac{(2l+4)(-2)}{2}\,(-1) = 2(l+2), \qquad a_4 = 0,
+  \end{equation*}
+  dando $g_2(u) = 2(l+2)u^2 - 1 \propto C_2^{(l+1)}(u)$.
+\end{itemize}
+
+\textbf{Paso 4 (Forma hipergeom\'etrica cerrada para $\tilde{\omega}$ arbitrario).}
+Para frecuencias $\tilde{\omega}$ fuera de la cuantizaci\'on exacta (necesario para el empalme asint\'otico MAE), reescribimos \eqref{eq:gegen_recurrence} con $k = 2j$ (par, $y \equiv u^2 = \sin^2\sigma$):
+\begin{align*}
+  \frac{a_{2j+2}}{a_{2j}} &= \frac{(2j+l+1-\tilde{\omega})(2j+l+1+\tilde{\omega})}{(2j+1)(2j+2)}
+  = \frac{\left(j + \frac{l+1-\tilde{\omega}}{2}\right)\left(j + \frac{l+1+\tilde{\omega}}{2}\right)}{\left(j + \frac{1}{2}\right)(j+1)},
+\end{align*}
+que es \emph{exactamente} la raz\'on de coeficientes de la serie hipergeom\'etrica de Gauss ${}_2F_1(a, b; c; y)$ con $a = \frac{l+1-\tilde{\omega}}{2}$, $b = \frac{l+1+\tilde{\omega}}{2}$ y $c = \frac{1}{2}$! An\'alogamente, con $k = 2j+1$ (impar, $g_{\mathrm{imp}}(u) = u\sum b_j y^j$),
+\begin{align*}
+  \frac{b_{j+1}}{b_j} &= \frac{(2j+l+2-\tilde{\omega})(2j+l+2+\tilde{\omega})}{(2j+2)(2j+3)}
+  = \frac{\left(j + \frac{l+2-\tilde{\omega}}{2}\right)\left(j + \frac{l+2+\tilde{\omega}}{2}\right)}{\left(j + \frac{3}{2}\right)(j+1)}.
+\end{align*}
+De este modo, las dos soluciones exactas de paridad definida en la garganta $\AdS\times S^2$ para \emph{cualquier} $\tilde{\omega}$ son:
+\begin{align}
+  \psi_l^{(+)}(\sigma) &= (\cos\sigma)^{l+1}\,{}_2F_1\!\left(\frac{l+1-\tilde{\omega}}{2},\,\frac{l+1+\tilde{\omega}}{2};\,\frac{1}{2};\,\sin^2\sigma\right), \label{eq:ext_ads2_even}\\
+  \psi_l^{(-)}(\sigma) &= (\cos\sigma)^{l+1}\sin\sigma\,{}_2F_1\!\left(\frac{l+2-\tilde{\omega}}{2},\,\frac{l+2+\tilde{\omega}}{2};\,\frac{3}{2};\,\sin^2\sigma\right). \label{eq:ext_ads2_odd}
+\end{align}
+\end{desarrollo}
+
+\subsection{Zona II: Boca RN extremal, simetr\'ia de Couch--Torrence y soluciones est\'aticas de Darboux}
+
+En las bocas exteriores RN extremales ($r > r_e$, $f(r) = (1-r_e/r)^2$), definimos la variable radial desplazada adimensional $z \equiv (r - r_e)/r_e \in (0, \infty)$ (de modo que $r = r_e(1+z)$, $\dd r = r_e\,\dd z$ y $f(z) = \frac{z^2}{(1+z)^2}$) y la frecuencia adimensional $\hat{\omega} \equiv \omega r_e$.
+
+\begin{desarrollo}[Coordenada tortuga exterior, simetr\'ia de Couch--Torrence y EDO autodual --- Lean~4: \texttt{couch\ub torrence\ub inversion\ub symmetry}]
+\textbf{Paso 1 (Integraci\'on exacta de la coordenada tortuga $r_*(z)$ por fracciones parciales).}
+Calculamos $r_*(r) = \int \frac{\dd r}{f(r)}$ sustituyendo $r = r_e(1+z)$ y expandiendo el cuadrado del numerador:
+\begin{align}
+  \frac{\dd r_*}{\dd z} &= \frac{r_e}{f(z)} = r_e\,\frac{(1+z)^2}{z^2} = r_e\left(1 + \frac{2}{z} + \frac{1}{z^2}\right), \nonumber\\
+  \Longrightarrow\quad
+  r_*(z) &= r_e\int\left(1 + \frac{2}{z} + \frac{1}{z^2}\right)\dd z = r_e\left(z + 2\ln z - \frac{1}{z}\right),
+  \label{eq:ext_rstar_ern}
+\end{align}
+fijando la constante de integraci\'on de modo que la esfera fot\'onica $r = 2r_e$ ($z = 1$) est\'e en $r_*(1) = 0$.
+
+\textbf{Paso 2 (Inversi\'on conforme de Couch--Torrence $z \mapsto 1/z$).}
+Comprobamos directamente el comportamiento de $r_*(z)$ y del potencial electromagn\'etico $r_e^2 V_l^{\mathrm{EM}}(z) = r_e^2 f(z)\frac{l(l+1)}{r^2} = l(l+1)\frac{z^2}{(1+z)^4}$ bajo $z \mapsto 1/z$~\cite{Couch1984}:
+\begin{align*}
+  r_*(1/z) &= r_e\left(\frac{1}{z} + 2\ln\!\left(\frac{1}{z}\right) - z\right) = -r_e\left(z + 2\ln z - \frac{1}{z}\right) = -r_*(z), \\
+  r_e^2 V_l^{\mathrm{EM}}(1/z) &= l(l+1)\frac{(1/z)^2}{(1 + 1/z)^4} = l(l+1)\frac{1/z^2}{\bigl((z+1)/z\bigr)^4} = l(l+1)\frac{z^2}{(1+z)^4} = r_e^2 V_l^{\mathrm{EM}}(z).
+\end{align*}
+La inversi\'on $z \mapsto 1/z$ refleja antisim\'etricamente la coordenada tortuga respecto a la esfera fot\'onica $z=1$ y deja \emph{estrictamente invariante} al potencial electromagn\'etico.
+
+\textbf{Paso 3 (Paso a la variable logar\'itmica $\xi = \ln z$ y forma autodual de Heun).}
+Sea $\xi \equiv \ln z \in (-\infty, +\infty)$, de manera que $z = e^\xi$, $z \mapsto 1/z$ corresponde simplemente a $\xi \mapsto -\xi$, y
+\begin{align*}
+  1 + z &= 1 + e^\xi = e^{\xi/2}\bigl(e^{-\xi/2} + e^{\xi/2}\bigr) = 2 e^{\xi/2}\cosh\!\left(\frac{\xi}{2}\right), \\
+  \frac{\dd r_*}{\dd\xi} &= z\frac{\dd r_*}{\dd z} = r_e\,\frac{(1+z)^2}{z} = r_e\,\frac{4 e^\xi\cosh^2(\xi/2)}{e^\xi} = 4 r_e \cosh^2\!\left(\frac{\xi}{2}\right) \equiv r_e J_\xi.
+\end{align*}
+En esta variable, el potencial electromagn\'etico y el t\'ermino de curvatura escalar $r_e^2\frac{R''}{R} = r_e^2\frac{f}{r}\frac{\dd f}{\dd r} = \frac{2z^3}{(1+z)^6}$ se expresan puramente con $\cosh(\xi/2)$:
+\begin{align*}
+  r_e^2 V_l^{\mathrm{EM}}(\xi) &= \frac{l(l+1)\,e^{2\xi}}{16 e^{2\xi}\cosh^4(\xi/2)} = \frac{l(l+1)}{16\cosh^4(\xi/2)}, \\
+  r_e^2\frac{R''}{R} &= \frac{2 e^{3\xi}}{64 e^{3\xi}\cosh^6(\xi/2)} = \frac{1}{32\cosh^6(\xi/2)}.
+\end{align*}
+Para pasar la segunda derivada $\frac{\dd^2\psi}{\dd(r_*/r_e)^2} = \frac{1}{J_\xi}\frac{\dd}{\dd\xi}\!\left(\frac{1}{J_\xi}\frac{\dd\psi}{\dd\xi}\right)$ a forma normal sin primera derivada, introducimos la sustituci\'on de Liouville $\psi(\xi) = J_\xi^{1/2}\,y(\xi) = 2\cosh(\xi/2)\,y(\xi)$. Calculamos con detalle:
+\begin{align*}
+  \psi' &= 2\cosh\!\left(\frac{\xi}{2}\right)y' + \sinh\!\left(\frac{\xi}{2}\right)y, \\
+  \frac{\psi'}{J_\xi} &= \frac{y'}{2\cosh(\xi/2)} + \frac{\sinh(\xi/2)}{4\cosh^2(\xi/2)}\,y, \\
+  \frac{\dd}{\dd\xi}\!\left(\frac{\psi'}{J_\xi}\right)
+  &= \frac{y''}{2\cosh(\xi/2)} - \cancel{\frac{\sinh(\xi/2)}{4\cosh^2(\xi/2)}\,y'} + \cancel{\frac{\sinh(\xi/2)}{4\cosh^2(\xi/2)}\,y'} \\
+  &\quad + \frac{\frac{1}{2}\cosh^3(\xi/2) - \sinh^2(\xi/2)\cosh(\xi/2)}{4\cosh^4(\xi/2)}\,y.
+\end{align*}
+Usando $\sinh^2 = \cosh^2 - 1$, el numerador del coeficiente de $y$ es $\cosh(\xi/2)\bigl[\frac{1}{2}\cosh^2(\xi/2) - (\cosh^2(\xi/2) - 1)\bigr] = \cosh(\xi/2)\bigl(1 - \frac{1}{2}\cosh^2(\xi/2)\bigr)$. Multiplicando la ecuaci\'on radial $\frac{1}{J_\xi}\frac{\dd}{\dd\xi}\!\left(\frac{\psi'}{J_\xi}\right) + \bigl[\hat{\omega}^2 - r_e^2 V_l^{(s)}\bigr]\psi = 0$ por $J_\xi^2/[2\cosh(\xi/2)] = 8\cosh^3(\xi/2)$, obtenemos:
+\begin{align*}
+  y'' + \left[\frac{1}{2\cosh^2(\xi/2)} - \frac{1}{4}\right]y + 16\hat{\omega}^2\cosh^4\!\left(\frac{\xi}{2}\right)y - l(l+1)y - \frac{1-s}{2\cosh^2(\xi/2)}\,y = 0.
+\end{align*}
+Notando que $-l(l+1) - \frac{1}{4} = -\bigl(l + \tfrac{1}{2}\bigr)^2$ y que $\frac{1}{2\cosh^2} - \frac{1-s}{2\cosh^2} = +\frac{s}{2}\sech^2(\xi/2)$, llegamos exactamente a la ecuaci\'on autodual unificada de Heun doblemente confluente:
+\begin{equation}
+  \frac{\dd^2 y_l^{(s)}}{\dd\xi^2} + \left[16\,\hat{\omega}^2\cosh^4\!\left(\frac{\xi}{2}\right) - \left(l + \frac{1}{2}\right)^2 + \frac{s}{2}\sech^2\!\left(\frac{\xi}{2}\right)\right]y_l^{(s)}(\xi) = 0 \qquad (s\in\{0,1\}),
+  \label{eq:ext_dche}
+\end{equation}
+donde se aprecia de un vistazo que la \'unica diferencia entre Maxwell ($s=1$) y el campo escalar ($s=0$) en la boca RN extremal es el pozo de P\"oschl--Teller sin reflexi\'on $+\frac{1}{2}\sech^2(\xi/2)$.
+\end{desarrollo}
+
+\begin{desarrollo}[Soluciones est\'aticas exactas de Darboux ($\hat{\omega}\to 0$) --- Lean~4: \texttt{static\ub darboux\ub maxwell\ub exact\ub solutions}]
+En el l\'imite est\'atico $\hat{\omega} = 0$, la ecuaci\'on de Maxwell $\frac{\dd^2\psi}{\dd r_*^2} = V_l^{\mathrm{EM}}\psi$ en la variable $z = (r-r_e)/r_e$ (usando $\frac{\dd}{\dd(r_*/r_e)} = f(z)\frac{\dd}{\dd z} = \left(\frac{z}{1+z}\right)^2\frac{\dd}{\dd z}$) se escribe:
+\begin{equation}
+  \frac{\dd}{\dd z}\!\left[\left(\frac{z}{1+z}\right)^2\frac{\dd\psi}{\dd z}\right] = \frac{l(l+1)}{(1+z)^2}\,\psi(z).
+  \label{eq:static_maxwell_z}
+\end{equation}
+\textbf{Paso 1 (Modo creciente $\psi_l^{\mathrm{EM},+}$).} Como para $z\to 0^+$ la ecuaci\'on se comporta como $(z^2\psi')' \simeq l(l+1)\psi \Rightarrow \psi \sim z^l$, y para $z\to\infty$ se comporta como $\psi'' \simeq \frac{l(l+1)}{z^2}\psi \Rightarrow \psi \sim z^{l+1}$, proponemos el ansatz binomial exacto $\psi_+(z) = z^l(A z + B) = A z^{l+1} + B z^l$. Derivamos:
+\begin{equation*}
+  \psi_+'(z) = A(l+1)z^l + B l z^{l-1} = z^{l-1}\bigl[A(l+1)z + B l\bigr].
+\end{equation*}
+Para que el factor $(1+z)$ del denominador de $\left(\frac{z}{1+z}\right)^2\psi_+'$ se cancele, imponemos que el corchete sea proporcional a $(1+z)$, es decir, $A(l+1) = B l$! Eligiendo la normalizaci\'on entera $A = l$, $B = l+1$:
+\begin{equation}
+  \psi_l^{\mathrm{EM},+}(z) = z^l\bigl(l z + l + 1\bigr).
+  \label{eq:ext_darboux_p}
+\end{equation}
+Comprobamos directamente que \eqref{eq:ext_darboux_p} resuelve \eqref{eq:static_maxwell_z} con residuo cero:
+\begin{align*}
+  \psi_+'(z) &= l(l+1)z^{l-1}(1+z), \\
+  \left(\frac{z}{1+z}\right)^2\psi_+'(z) &= \frac{z^2}{(1+z)^2}\,l(l+1)z^{l-1}(1+z) = l(l+1)\,\frac{z^{l+1}}{1+z}, \\
+  \frac{\dd}{\dd z}\!\left[l(l+1)\,\frac{z^{l+1}}{1+z}\right] &= l(l+1)\,\frac{(l+1)z^l(1+z) - z^{l+1}}{(1+z)^2} \\
+  &= \frac{l(l+1)}{(1+z)^2}\,z^l\bigl(l z + l + 1\bigr) = \frac{l(l+1)}{(1+z)^2}\,\psi_+(z).
+\end{align*}
+\textbf{Paso 2 (Modo decreciente $\psi_l^{\mathrm{EM},-}$).} Aplicando la simetr\'ia de Couch--Torrence $z \mapsto 1/z$ (o el ansatz $\psi_- = z^{-l-1}(Cz + D)$):
+\begin{equation}
+  \psi_l^{\mathrm{EM},-}(z) = z^{-l-1}\bigl((l+1)z + l\bigr).
+  \label{eq:ext_darboux_m}
+\end{equation}
+Comprobamos de nuevo paso a paso:
+\begin{align*}
+  \psi_-'(z) &= \frac{\dd}{\dd z}\bigl[(l+1)z^{-l} + l z^{-l-1}\bigr] = -l(l+1)z^{-l-2}(1+z), \\
+  \left(\frac{z}{1+z}\right)^2\psi_-'(z) &= -l(l+1)\,\frac{z^{-l}}{1+z}, \\
+  \frac{\dd}{\dd z}\!\left[-l(l+1)\,\frac{z^{-l}}{1+z}\right] &= -l(l+1)\,\frac{-l z^{-l-1}(1+z) - z^{-l}}{(1+z)^2} \\
+  &= \frac{l(l+1)}{(1+z)^2}\,z^{-l-1}\bigl((l+1)z + l\bigr) = \frac{l(l+1)}{(1+z)^2}\,\psi_-(z).
+\end{align*}
+\textbf{Paso 3 (Factor de esp\'in de Darboux $\kappa_1(l) = l/(l+1)$ frente al escalar $\kappa_0(l)=1$).}
+Leemos los comportamientos asint\'oticos de \eqref{eq:ext_darboux_p}--\eqref{eq:ext_darboux_m} en los dos extremos de la barrera:
+\begin{align}
+  z \to 0^+:&\qquad \psi_l^{\mathrm{EM},+}(z) \simeq (l+1)\,z^l, & \psi_l^{\mathrm{EM},-}(z) &\simeq l\,z^{-l-1}, \label{eq:darboux_z0}\\
+  z \to +\infty:&\qquad \psi_l^{\mathrm{EM},+}(z) \simeq l\,z^{l+1}, & \psi_l^{\mathrm{EM},-}(z) &\simeq (l+1)\,z^{-l}. \label{eq:darboux_zinf}
+\end{align}
+Para el campo escalar ($s=0$), las soluciones est\'aticas an\'alogas son $\psi_l^{(0,+)}(z) = (1+z)z^l$ y $\psi_l^{(0,-)}(z) = (1+z)z^{-l-1}$, que conectan $1\cdot z^l \mapsto 1\cdot z^{l+1}$ y $1\cdot z^{-l-1} \mapsto 1\cdot z^{-l}$. En Maxwell, el cociente entre los coeficientes de los dos extremos introduce el factor de esp\'in exacto:
+\begin{equation}
+  \kappa_1(l) \equiv \frac{l}{l+1} \qquad (\text{frente a }\kappa_0(l) = 1), \qquad
+  \frac{1}{\kappa_1(l)^2} = \left(\frac{l+1}{l}\right)^2 \;\xrightarrow{l=1}\; 4.
+  \label{eq:ext_kappa1}
+\end{equation}
+\end{desarrollo}
+
+\subsection{Empalme asint\'otico completo (MAE) y derivaci\'on de la anchura $\Gamma_{n,l}^{\mathrm{EM}}$}
+
+Empalmamos ahora paso a paso Zona~I $\to$ Zona~II $\to$ Zona~III para derivar cada factor num\'erico de la Ec.~(14) de la versi\'on corta:
+
+\begin{desarrollo}[Empalme MAE completo: residuo de Gauss, Riccati--Bessel y perfil de Breit--Wigner]
+\textbf{Paso 1 (Expansi\'on de borde en $\sigma \to \tfrac{\pi}{2}^-$ mediante la f\'ormula de conexi\'on de Gauss).}
+Sea $\epsilon \equiv \cos\sigma > 0$, de modo que $\sin^2\sigma = 1 - \epsilon^2$ y $\epsilon \to 0^+$ al aproximarnos a la entrada de la boca ($\rho = \tan\sigma \simeq \epsilon^{-1} \gg 1$). Recordamos la f\'ormula de conexi\'on lineal de Gauss para la funci\'on hipergeom\'etrica:
+\begin{align*}
+  {}_2F_1(a,b;c;1-\epsilon^2) &= \frac{\Gamma(c)\Gamma(c-a-b)}{\Gamma(c-a)\Gamma(c-b)}\,{}_2F_1(a,b;a+b-c+1;\epsilon^2) \\
+  &\quad + \frac{\Gamma(c)\Gamma(a+b-c)}{\Gamma(a)\Gamma(b)}\,(\epsilon^2)^{c-a-b}\,{}_2F_1(c-a,c-b;c-a-b+1;\epsilon^2).
+\end{align*}
+Aplic\'andola al modo par \eqref{eq:ext_ads2_even} ($a = \frac{l+1-\tilde{\omega}}{2}$, $b = \frac{l+1+\tilde{\omega}}{2}$, $c = \frac{1}{2}$, luego $c - a - b = -(l + \tfrac{1}{2})$ y $(\epsilon^2)^{c-a-b}\epsilon^{l+1} = \epsilon^{-2l-1}\epsilon^{l+1} = \epsilon^{-l}$):
+\begin{equation}
+  \psi_l^{(+)}(\sigma) \underset{\epsilon\to 0^+}{\simeq} \mathcal{A}_l^{(+)}(\tilde{\omega})\,\epsilon^{-l} + \mathcal{B}_l^{(+)}(\tilde{\omega})\,\epsilon^{l+1},
+  \label{eq:mae_zone1_exp}
+\end{equation}
+con los coeficientes exactos:
+\begin{equation*}
+  \mathcal{A}_l^{(+)}(\tilde{\omega}) = \frac{\Gamma(\tfrac{1}{2})\,\Gamma(l+\tfrac{1}{2})}{\Gamma\!\left(\frac{l+1-\tilde{\omega}}{2}\right)\Gamma\!\left(\frac{l+1+\tilde{\omega}}{2}\right)}, \qquad
+  \mathcal{B}_l^{(+)}(\tilde{\omega}) = \frac{\Gamma(\tfrac{1}{2})\,\Gamma(-l-\tfrac{1}{2})}{\Gamma\!\left(\frac{\tilde{\omega}-l}{2}\right)\Gamma\!\left(\frac{-\tilde{\omega}-l}{2}\right)}.
+\end{equation*}
+(Para el modo impar \eqref{eq:ext_ads2_odd}, $\sin\sigma \to 1$, $c=\tfrac{3}{2}$, $a=\frac{l+2-\tilde{\omega}}{2}$, $b=\frac{l+2+\tilde{\omega}}{2}$, nuevamente $c-a-b = -(l+\tfrac{1}{2})$, y se obtiene la misma estructura $\mathcal{A}_l^{(-)}\epsilon^{-l} + \mathcal{B}_l^{(-)}\epsilon^{l+1}$.)
+
+\textbf{Paso 2 (C\'alculo del residuo $\abs{\mathcal{B}_l^{(p)}(\tilde{\omega}_{n,l})/\mathcal{A}_l^{(p)\prime}(\tilde{\omega}_{n,l})}$ en la resonancia).}
+En una resonancia par $n = 2k$ ($k\in\mathbb{N}_0$), $\tilde{\omega}_{n,l} = l + 1 + 2k$, el argumento $a(\tilde{\omega}) = \frac{l+1-\tilde{\omega}}{2}$ vale $-k$ (polo simple de $\Gamma(a)$), de modo que $\mathcal{A}_l^{(+)}(\tilde{\omega}_{n,l}) = 0$. Usando la derivada exacta del rec\'iproco de la funci\'on Gamma en enteros negativos, $\left.\frac{\dd}{\dd z}\!\left(\frac{1}{\Gamma(z)}\right)\right|_{z=-k} = (-1)^k k!$, junto con $\frac{\dd a}{\dd\tilde{\omega}} = -\frac{1}{2}$:
+\begin{equation*}
+  \mathcal{A}_l^{(+)\prime}(\tilde{\omega}_{n,l}) = \frac{\Gamma(\tfrac{1}{2})\,\Gamma(l+\tfrac{1}{2})}{\Gamma(l+1+k)}\left(-\frac{1}{2}\right)(-1)^k k!.
+\end{equation*}
+Por otro lado, evaluando $\mathcal{B}_l^{(+)}$ en $\tilde{\omega}_{n,l} = l+1+2k$:
+\begin{equation*}
+  \mathcal{B}_l^{(+)}(\tilde{\omega}_{n,l}) = \frac{\Gamma(\tfrac{1}{2})\,\Gamma(-l-\tfrac{1}{2})}{\Gamma(k+\tfrac{1}{2})\,\Gamma(-l-k-\tfrac{1}{2})}.
+\end{equation*}
+Tomando el cociente (se cancela $\Gamma(\tfrac{1}{2})$) y aplicando dos veces la f\'ormula de reflexi\'on de Euler $\Gamma(z)\Gamma(1-z) = \frac{\pi}{\sin(\pi z)}$ a los dos argumentos semienteros negativos:
+\begin{equation*}
+  \frac{\Gamma(-l-\tfrac{1}{2})}{\Gamma(-l-k-\tfrac{1}{2})}
+  = \frac{\pi/\bigl[\sin(-\pi l - \tfrac{\pi}{2})\,\Gamma(l+\tfrac{3}{2})\bigr]}{\pi/\bigl[\sin(-\pi l - \pi k - \tfrac{\pi}{2})\,\Gamma(l+k+\tfrac{3}{2})\bigr]}
+  = (-1)^k\,\frac{\Gamma(l+k+\tfrac{3}{2})}{\Gamma(l+\tfrac{3}{2})}.
+\end{equation*}
+Sustituyendo esto en $\abs{\mathcal{B}/\mathcal{A}'}$:
+\begin{equation*}
+  \left|\frac{\mathcal{B}_l^{(+)}(\tilde{\omega}_{n,l})}{\mathcal{A}_l^{(+)\prime}(\tilde{\omega}_{n,l})}\right|
+  = \frac{2}{\Gamma(l+\tfrac{1}{2})\,\Gamma(l+\tfrac{3}{2})}\cdot\frac{\Gamma(l+1+k)\,\Gamma(l+k+\tfrac{3}{2})}{k!\,\Gamma(k+\tfrac{1}{2})}.
+\end{equation*}
+Ahora aplicamos la f\'ormula de duplicaci\'on de Legendre $\Gamma(z)\,\Gamma(z+\tfrac{1}{2}) = 2^{1-2z}\sqrt{\pi}\,\Gamma(2z)$ tanto en el numerador ($z = l+k+1$) como en el denominador ($z = k+\tfrac{1}{2}$), recordando adem\'as que $\Gamma(l+\tfrac{1}{2}) = \frac{(2l-1)!!}{2^l}\sqrt{\pi}$ y $\Gamma(l+\tfrac{3}{2}) = \frac{(2l+1)!!}{2^{l+1}}\sqrt{\pi}$:
+\begin{align*}
+  \Gamma(l+\tfrac{1}{2})\,\Gamma(l+\tfrac{3}{2}) &= \frac{(2l-1)!!(2l+1)!!}{2^{2l+1}}\,\pi, \\
+  \frac{\Gamma(l+1+k)\,\Gamma(l+k+\tfrac{3}{2})}{\Gamma(k+1)\,\Gamma(k+\tfrac{1}{2})}
+  &= \frac{2^{1-2(l+k+1)}\sqrt{\pi}\,\Gamma(2l+2k+2)}{2^{1-2(k+1/2)}\sqrt{\pi}\,\Gamma(2k+1)}
+  = \frac{1}{2^{2l+1}}\,\frac{(2l+n+1)!}{n!}.
+\end{align*}
+El factor $2^{2l+1}$ se cancela \emph{exactamente} entre ambos resultados, dejando la identidad universal (id\'entica tambi\'en para $n=2k+1$ impar):
+\begin{equation}
+  \left|\frac{\mathcal{B}_l^{(p)}(\tilde{\omega}_{n,l})}{\mathcal{A}_l^{(p)\prime}(\tilde{\omega}_{n,l})}\right|
+  = \frac{2}{\pi\,(2l+1)!!(2l-1)!!}\,\frac{(n+2l+1)!}{n!}.
+  \label{eq:ext_mae_res}
+\end{equation}
+
+\textbf{Paso 3 (Solapamiento I: Zona~I $\leftrightarrow$ Zona~II).}
+En la regi\'on $1 \ll \rho \ll \ell/r_e$, tenemos por \eqref{eq:rho_of_r} que $\rho = \frac{\ell}{r_e} z$ y por tanto $\epsilon = \cos\sigma \simeq \frac{1}{\rho} = \frac{r_e}{\ell z}$. Sustituimos $\epsilon = \frac{r_e}{\ell z}$ en \eqref{eq:mae_zone1_exp}:
+\begin{equation*}
+  \psi_l^{(p)} \simeq \mathcal{A}_l^{(p)}(\tilde{\omega})\left(\frac{\ell}{r_e}\right)^l z^l + \mathcal{B}_l^{(p)}(\tilde{\omega})\left(\frac{r_e}{\ell}\right)^{l+1} z^{-l-1}.
+\end{equation*}
+Por otro lado, la soluci\'on general de Maxwell en la Zona~II es $\psi_{\mathrm{II}}(z) = C_+\,\psi_l^{\mathrm{EM},+}(z) + C_-\,\psi_l^{\mathrm{EM},-}(z)$, cuyo l\'imite $z \to 0^+$ viene dado por \eqref{eq:darboux_z0}: $\psi_{\mathrm{II}} \simeq C_+(l+1)z^l + C_- l\,z^{-l-1}$. Igualando los coeficientes de $z^l$ y $z^{-l-1}$:
+\begin{equation*}
+  C_+ = \frac{\mathcal{A}_l^{(p)}(\tilde{\omega})}{l+1}\left(\frac{\ell}{r_e}\right)^l, \qquad
+  C_- = \frac{\mathcal{B}_l^{(p)}(\tilde{\omega})}{l}\left(\frac{r_e}{\ell}\right)^{l+1}.
+\end{equation*}
+
+\textbf{Paso 4 (Solapamiento II: Zona~II $\leftrightarrow$ Zona~III plana).}
+Transportamos $\psi_{\mathrm{II}}(z)$ al extremo exterior de la barrera ($1 \ll z \ll \hat{\omega}^{-1}$, donde $r \simeq r_e z$) usando \eqref{eq:darboux_zinf}:
+\begin{align}
+  \psi_{\mathrm{II}}(r) &\simeq C_+ l\,z^{l+1} + C_- (l+1)\,z^{-l} \nonumber\\
+  &= \kappa_1(l)\,\mathcal{A}_l^{(p)}(\tilde{\omega})\left(\frac{\ell}{r_e}\right)^l\left(\frac{r}{r_e}\right)^{l+1}
+  + \frac{1}{\kappa_1(l)}\,\mathcal{B}_l^{(p)}(\tilde{\omega})\left(\frac{r_e}{\ell}\right)^{l+1}\left(\frac{r}{r_e}\right)^{-l},
+  \label{eq:mae_zone2_out}
+\end{align}
+donde $\kappa_1(l) = \frac{l}{l+1}$. En la Zona~III asint\'oticamente plana ($r_* \simeq r$), la ecuaci\'on radial $\psi'' + [\omega^2 - l(l+1)/r^2]\psi = 0$ tiene como base exacta las funciones de Riccati--Bessel $F_l(\omega r) = \omega r\,j_l(\omega r)$ y $G_l(\omega r) = -\omega r\,y_l(\omega r)$, cuyos comportamientos en ambos l\'imites son:
+\begin{align*}
+  \omega r \ll 1:&\quad F_l(\omega r) \simeq \frac{(\omega r)^{l+1}}{(2l+1)!!}, & G_l(\omega r) &\simeq (2l-1)!!\,(\omega r)^{-l}, \\
+  \omega r \gg 1:&\quad F_l(\omega r) \simeq \sin\!\left(\omega r - \frac{l\pi}{2}\right), & G_l(\omega r) &\simeq \cos\!\left(\omega r - \frac{l\pi}{2}\right).
+\end{align*}
+Escribiendo $\psi_{\mathrm{III}}(r) = N\bigl[\cos\eta_l^{(p)}\,F_l(\omega r) + \sin\eta_l^{(p)}\,G_l(\omega r)\bigr]$, su forma asint\'otica para $r \to \infty$ es $N\sin(\omega r - \frac{l\pi}{2} + \eta_l^{(p)}) = N\cos(\omega r - \frac{(l+1)\pi}{2} + \eta_l^{(p)})$, de modo que el corrimiento de fase de \eqref{eq:parity_asymp_pos} es simplemente $\delta_l^{(p)} = \eta_l^{(p)} - \frac{(l+1)\pi}{2}$ (y $\delta_l^{(+)} - \delta_l^{(-)} = \eta_l^{(+)} - \eta_l^{(-)}$). Igualando las potencias $r^{l+1}$ y $r^{-l}$ de $\psi_{\mathrm{III}}$ en $\omega r \ll 1$ con \eqref{eq:mae_zone2_out}:
+\begin{align*}
+  N\cos\eta_l^{(p)}\,\frac{\omega^{l+1}}{(2l+1)!!} &= \kappa_1(l)\,\mathcal{A}_l^{(p)}(\tilde{\omega})\,\frac{\ell^l}{r_e^{2l+1}}, \\
+  N\sin\eta_l^{(p)}\,\frac{(2l-1)!!}{\omega^l} &= \frac{1}{\kappa_1(l)}\,\mathcal{B}_l^{(p)}(\tilde{\omega})\,\frac{r_e^{2l+1}}{\ell^{l+1}}.
+\end{align*}
+Dividiendo la segunda ecuaci\'on por la primera (eliminando $N$) y reagrupando $\omega^{2l+1}r_e^{2l+1} = \hat{\omega}^{2l+1} = \tilde{\omega}^{2l+1}(r_e/\ell)^{2l+1}$:
+\begin{equation}
+  \tan\eta_l^{(p)}(\tilde{\omega}) = \frac{1}{\kappa_1(l)^2\,(2l+1)!!(2l-1)!!}\,\frac{\mathcal{B}_l^{(p)}(\tilde{\omega})}{\mathcal{A}_l^{(p)}(\tilde{\omega})}\,\tilde{\omega}^{2l+1}\left(\frac{r_e}{\ell}\right)^{4l+2}.
+  \label{eq:mae_tan_eta}
+\end{equation}
+
+\textbf{Paso 5 (Perfil lorentziano y anchura exacta a media altura $\Gamma_{n,l}^{\mathrm{EM}}$).}
+Cerca de una resonancia $\tilde{\omega} = \tilde{\omega}_{n,l} + \delta\tilde{\omega}$ de paridad $p$, el denominador de la paridad resonante se anula linealmente ($\mathcal{A}_l^{(p)}(\tilde{\omega}) \simeq \mathcal{A}_l^{(p)\prime}(\tilde{\omega}_{n,l})\,\delta\tilde{\omega}$), mientras que la paridad opuesta $\bar{p}$ tiene $\mathcal{A}_l^{(\bar{p})} = \mathcal{O}(1)$ y por tanto $\eta_l^{(\bar{p})} = \mathcal{O}((r_e/\ell)^{4l+2}) \approx 0$. Por el Teorema~\ref{thm:ext_z2}:
+\begin{equation*}
+  \abs{t_l^{\mathrm{EM}}(\omega)}^2 = \sin^2\bigl(\eta_l^{(+)} - \eta_l^{(-)}\bigr)
+  \simeq \sin^2\eta_l^{(p)}
+  = \frac{1}{1 + \cot^2\eta_l^{(p)}}
+  = \frac{(\Gamma_{n,l}^{\mathrm{EM}}/2)^2}{(\omega - \omega_{n,l})^2 + (\Gamma_{n,l}^{\mathrm{EM}}/2)^2}.
+\end{equation*}
+Invirtiendo \eqref{eq:mae_tan_eta} leemos directamente la semianchura $\frac{1}{2}\ell\Gamma_{n,l}^{\mathrm{EM}} = \abs{\delta\tilde{\omega}}_{1/2}$ donde $\abs{\cot\eta_l^{(p)}} = 1$:
+\begin{equation*}
+  \frac{\ell\,\Gamma_{n,l}^{\mathrm{EM}}}{2} = \frac{1}{\kappa_1(l)^2\,(2l+1)!!(2l-1)!!}\left|\frac{\mathcal{B}_l^{(p)}(\tilde{\omega}_{n,l})}{\mathcal{A}_l^{(p)\prime}(\tilde{\omega}_{n,l})}\right|\tilde{\omega}_{n,l}^{2l+1}\left(\frac{r_e}{\ell}\right)^{4l+2}.
+\end{equation*}
+Multiplicando por $2/\ell$ y sustituyendo \eqref{eq:ext_mae_res} y $\kappa_1(l)^{-2} = [(l+1)/l]^2$, resulta la f\'ormula anal\'itica cerrada exacta (Ec.~(14) de la versi\'on corta):
+\begin{equation}
+  \Gamma_{n,l}^{\mathrm{EM}} = \frac{4}{\pi\,\ell}\left(\frac{l+1}{l}\right)^2\frac{(n+2l+1)!}{n!\,\bigl[(2l+1)!!(2l-1)!!\bigr]^2}\,\tilde{\omega}_{n,l}^{2l+1}\left(\frac{r_e}{\ell}\right)^{4l+2}\left[1 + \mathcal{O}\!\left(\frac{r_e}{\ell}\right)\right].
+  \label{eq:ext_mae_fwhm}
+\end{equation}
+Para el modo dipolar electromagn\'etico fundamental ($n = 0, l = 1, \tilde{\omega}_{0,1} = 2$):
+\begin{equation}
+  \left(\frac{l+1}{l}\right)^2 = 4,\;
+  \frac{3!}{(3!!\,1!!)^2} = \frac{2}{3},\;
+  \tilde{\omega}_{0,1}^3 = 8
+  \;\Rightarrow\;
+  r_e\Gamma_{0,1}^{\mathrm{EM}} = \frac{256}{3\pi}\left(\frac{r_e}{\ell}\right)^7 \simeq 27.162\left(\frac{r_e}{\ell}\right)^7,
+  \label{eq:dipole_fwhm_explicit}
+\end{equation}
+que es exactamente \textbf{cuatro veces mayor} que la anchura escalar $r_e\Gamma_{0,1}^{(0)} = \frac{64}{3\pi}(r_e/\ell)^7$.
+\end{desarrollo}
+
+% ==============================================================================
+\section{Reducci\'on paraxial conforme y derivaci\'on paso a paso del Haz Electromagn\'etico de Maldacena}
+\label{sec:paraxial}
+
+Pasamos ahora al r\'egimen de altas frecuencias ($\omega r_e \gg 1$), donde superposiciones coherentes de multipolos forman un \textbf{haz electromagn\'etico direccional} que cruza ambas esferas fot\'onicas sin reflexi\'on.
+
+\subsection{Ecuaci\'on exacta de la envolvente de Maxwell ($\chi_1 \equiv 0$)}
+
+A diferencia de cada onda parcial radial $\psi_l(x)$, el potencial escalar maestro tridimensional completo $\Psi(t,x,\theta,\varphi) = \sum_{l,m} c_{lm}\psi_l(x)Y_{lm}(\theta,\varphi)e^{-i\omega t}$ satisface la ecuaci\'on en derivadas parciales obtenida sustituyendo $-l(l+1) \leftrightarrow \Delta_{S^2}$ en \eqref{eq:ext_rw_master}:
+\begin{equation}
+  -\frac{\partial^2\Psi}{\partial t^2} + \frac{\partial^2\Psi}{\partial x^2} + \frac{f(x)}{R(x)^2}\,\Delta_{S^2}\Psi = 0.
+  \label{eq:master_3d_pde}
+\end{equation}
+(N\'otese que en el sector escalar $\Boxg\Phi = 0$, la sustituci\'on $\Phi = \Psi/R$ a\~nadir\'ia $-\frac{R''(x)}{R(x)}\Psi$ al miembro izquierdo; en Maxwell ese t\'ermino es id\'enticamente cero.)
+
+\begin{desarrollo}[Factorizaci\'on de onda portadora y cancelaci\'on de la fase de curvatura]
+Factorizamos una onda monocrom\'atica que se propaga desde $\mathcal{M}_-$ ($x\to-\infty$) hacia $\mathcal{M}_+$ ($x\to+\infty$) mediante la envolvente $U(x,\theta,\varphi)$:
+\begin{equation*}
+  \Psi(t,x,\theta,\varphi) = e^{i\omega(x-t)}\,U(x,\theta,\varphi).
+\end{equation*}
+Calculamos cada derivada que entra en \eqref{eq:master_3d_pde}:
+\begin{align*}
+  \frac{\partial^2\Psi}{\partial t^2} &= (-i\omega)^2 e^{i\omega(x-t)}U = -\omega^2 e^{i\omega(x-t)}U, \\
+  \frac{\partial\Psi}{\partial x} &= e^{i\omega(x-t)}\left(i\omega U + \frac{\partial U}{\partial x}\right), \\
+  \frac{\partial^2\Psi}{\partial x^2} &= e^{i\omega(x-t)}\left(-\omega^2 U + 2i\omega\frac{\partial U}{\partial x} + \frac{\partial^2 U}{\partial x^2}\right).
+\end{align*}
+Al sumar $-\partial_t^2\Psi + \partial_x^2\Psi$, los t\'erminos $+\omega^2 U$ y $-\omega^2 U$ se cancelan exactamente, dejando la \textbf{identidad exacta} (sin ninguna aproximaci\'on todav\'ia):
+\begin{equation}
+  2i\omega\frac{\partial U}{\partial x} + \frac{\partial^2 U}{\partial x^2} + \frac{f(x)}{R(x)^2}\,\Delta_{S^2} U = 0.
+  \label{eq:ext_exact_envelope}
+\end{equation}
+(En el caso escalar aparecer\'ia adem\'as $-\frac{R''}{R}U$, obligando a introducir una fase de curvatura $\chi_0(x) = \frac{1}{2\omega}\int_0^x (R''/R)\,\dd x'$; para el campo electromagn\'etico de Maxwell, $\chi_1(x) \equiv 0$ id\'enticamente.)
+\end{desarrollo}
+
+\subsection{Coordenada \'optica conforme $\zeta(x)$ y demostraci\'on de $r_e\zeta_\infty = 1 - \mathcal{O}((r_e/\ell)^2)$}
+
+En \eqref{eq:ext_exact_envelope}, el coeficiente $\frac{f(x)}{R(x)^2}$ que multiplica al laplaciano angular $\Delta_{S^2}$ var\'ia dr\'asticamente a lo largo de la geometr\'ia; podemos \textbf{absorberlo exactamente} mediante un cambio de coordenada longitudinal.
+
+\begin{desarrollo}[Cancelaci\'on del lapso y c\'alculo asint\'otico de $\zeta_\infty$ --- Lean~4: \texttt{conformal\ub coord\ub lapse\ub cancellation}]
+\textbf{Paso 1 (Definici\'on de $\zeta(x)$ y cancelaci\'on algebraica de $f(\rho)$).}
+Definimos $\zeta(x)$ exigiendo $\frac{\dd\zeta}{\dd x} = \frac{f(x)}{R(x)^2}$ con $\zeta(0) = 0$:
+\begin{equation}
+  \zeta(x) \equiv \int_0^x \frac{f(x')}{R(x')^2}\,\dd x'.
+  \label{eq:ext_zeta_def}
+\end{equation}
+Para expresarla en la coordenada global $\rho$, sustituimos $\dd x' = J(\rho')\,\dd\rho' = \frac{r_e^2/\ell}{f(\rho')}\,\dd\rho'$ de \eqref{eq:ext_tortoise_def}:
+\begin{equation}
+  \frac{\dd\zeta}{\dd\rho} = \frac{f(\rho)}{R(\rho)^2}\cdot\frac{r_e^2/\ell}{f(\rho)} = \frac{r_e^2/\ell}{R(\rho)^2}
+  \;\Longrightarrow\;
+  \zeta(\rho) = \int_0^\rho \frac{r_e^2/\ell}{R(\rho')^2}\,\dd\rho'.
+  \label{eq:ext_zeta_rho}
+\end{equation}
+La funci\'on de lapso $f(\rho)$ se cancela id\'enticamente. Como $R(\rho) > r_e$ es par y crece linealmente como $R(\rho) \sim \frac{r_e^2}{\ell}\abs{\rho}$ cuando $\abs{\rho}\to\infty$, el integrando decae como $\rho^{-2}$, garantizando que la integral converge a un l\'imite finito $\zeta_\infty \equiv \lim_{\rho\to+\infty}\zeta(\rho) < \infty$: la variedad infinita $x\in(-\infty,+\infty)$ queda compactificada en el intervalo finito $(-\zeta_\infty, +\zeta_\infty)$.
+
+\textbf{Paso 2 (Demostraci\'on paso a paso de $r_e\zeta_\infty = 1 - \mathcal{O}((r_e/\ell)^2)$).}
+Introducimos el par\'ametro peque\~no $\varepsilon \equiv \frac{r_e}{\ell} \ll 1$ y efectuamos el cambio de variable reescalado $u \equiv \varepsilon\,\rho = \frac{r_e}{\ell}\rho$ ($\dd\rho = \frac{\ell}{r_e}\,\dd u$) en $r_e\zeta_\infty$:
+\begin{equation*}
+  r_e\,\zeta_\infty = r_e\int_0^\infty \frac{r_e^2/\ell}{R(\rho)^2}\,\dd\rho
+  = \int_0^\infty \frac{1}{\bigl(R(\rho)/r_e\bigr)^2}\,\frac{r_e}{\ell}\,\dd\rho
+  = \int_0^\infty \frac{\dd u}{\left[1 + \frac{2}{\pi}\varepsilon + \frac{2}{\pi}u\arctan\!\left(\frac{u}{\varepsilon}\right)\right]^2}.
+\end{equation*}
+Evaluemos el denominador para todo $u > 0$ cuando $\varepsilon \to 0^+$ utilizando la expansi\'on \eqref{eq:atan_large}, $\arctan(u/\varepsilon) = \frac{\pi}{2} - \frac{\varepsilon}{u} + \frac{\varepsilon^3}{3u^3} - \cdots$:
+\begin{align*}
+  1 + \frac{2}{\pi}\varepsilon + \frac{2}{\pi}u\arctan\!\left(\frac{u}{\varepsilon}\right)
+  &= 1 + \cancel{\frac{2}{\pi}\varepsilon} + \frac{2}{\pi}u\left(\frac{\pi}{2} - \frac{\varepsilon}{u} + \frac{\varepsilon^3}{3u^3} - \cdots\right) \\
+  &= 1 + \cancel{\frac{2}{\pi}\varepsilon} + u - \cancel{\frac{2}{\pi}\varepsilon} + \frac{2\varepsilon^3}{3\pi u^2} - \cdots
+  = (1 + u) + \mathcal{O}(\varepsilon^3/u^2).
+\end{align*}
+La correcci\'on de primer orden $\mathcal{O}(\varepsilon) = \mathcal{O}(r_e/\ell)$ se cancela \textbf{exactamente} en todo $u \gg \varepsilon$! El t\'ermino dominante es la integral elemental:
+\begin{equation*}
+  \int_0^\infty \frac{\dd u}{(1+u)^2} = \left[-\frac{1}{1+u}\right]_0^\infty = 0 - (-1) = 1.
+\end{equation*}
+La diferencia $1 - r_e\zeta_\infty$ proviene exclusivamente de la regi\'on interior $u = \mathcal{O}(\varepsilon)$ ($\rho = \mathcal{O}(1)$). Rescalando de vuelta a $\rho = u/\varepsilon$, donde $R(\rho)/r_e = 1 + \frac{2\varepsilon}{\pi}(1+\rho\arctan\rho)$ frente a $(1+\varepsilon\rho)$, el error en el integrando es $\mathcal{O}(\varepsilon)$ en un intervalo de ancho $\Delta u = \mathcal{O}(\varepsilon)$, lo que produce una correcci\'on integrada de orden $\mathcal{O}(\varepsilon)\cdot\mathcal{O}(\varepsilon) = \mathcal{O}(\varepsilon^2) = \mathcal{O}((r_e/\ell)^2)$:
+\begin{equation}
+  r_e\,\zeta_\infty = 1 - \mathcal{O}\!\left(\frac{r_e^2}{\ell^2}\right) \qquad (\ell/r_e \to \infty).
+  \label{eq:ext_zeta_inf_asymp}
+\end{equation}
+(El c\'alculo num\'erico independiente por cuadratura adaptativa en Python confirma exactamente esta ley cuadr\'atica: al duplicar $\ell/r_e$ de $10 \to 20 \to 40 \to 80$, la desviaci\'on $1 - r_e\zeta_\infty$ cae casi en factor $4$ cada vez: $7.14\times 10^{-3} \to 2.04\times 10^{-3} \to 5.55\times 10^{-4} \to 1.46\times 10^{-4}$.)
+\end{desarrollo}
+
+\subsection{Aproximaci\'on parab\'olica esf\'erica y reducci\'on paraxial libre}
+
+En el r\'egimen de envolvente lentamente variable ($\abs{\partial_x^2 U} \ll 2\omega\abs{\partial_x U}$, v\'alido cuando $\omega r_e \gg 1$), despreciamos $\partial_x^2 U$ en \eqref{eq:ext_exact_envelope}. Usando la regla de la cadena $\frac{\partial U}{\partial x} = \frac{\dd\zeta}{\dd x}\frac{\partial U}{\partial\zeta} = \frac{f(x)}{R(x)^2}\frac{\partial U}{\partial\zeta}$ y dividiendo por el factor positivo $\frac{f(x)}{R(x)^2}$:
+\begin{equation}
+  2i\omega\frac{\partial U}{\partial\zeta} + \Delta_{S^2} U = 0.
+  \label{eq:ext_spherical_pe}
+\end{equation}
+Esta es la \textbf{ecuaci\'on parab\'olica esf\'erica} (exacta para todo $\theta \in [0,\pi]$). Su soluci\'on general se escribe de inmediato por separaci\'on de variables en arm\'onicos esf\'ericos usando $\Delta_{S^2} Y_{lm} = -l(l+1)Y_{lm}$:
+\begin{align}
+  2i\omega\frac{\dd c_l}{\dd\zeta} - l(l+1)c_l &= 0 \nonumber\\
+  \Longrightarrow\quad
+  U_{\mathrm{PE}}(\zeta,\theta,\varphi) &= \sum_{l=\max(1,\abs{m})}^\infty c_l(0)\,\exp\!\left(-i\frac{l(l+1)}{2\omega}\,\zeta(x)\right) Y_{lm}(\theta,\varphi).
+  \label{eq:ext_U_PE}
+\end{align}
+Cuando el haz est\'a confinado cerca del eje de simetr\'ia ($\theta \ll 1$), expandimos $\sin\theta = \theta - \frac{\theta^3}{6} + \cdots$ y $\cot\theta = \frac{1}{\theta} - \frac{\theta}{3} - \cdots$, con lo cual el laplaciano esf\'erico se reduce al laplaciano polar plano $\nabla_\theta^2$:
+\begin{equation}
+  \Delta_{S^2} = \frac{\partial^2}{\partial\theta^2} + \cot\theta\,\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\,\frac{\partial^2}{\partial\varphi^2}
+  \;\xrightarrow{\theta\ll 1}\;
+  \nabla_\theta^2 \equiv \frac{\partial^2}{\partial\theta^2} + \frac{1}{\theta}\frac{\partial}{\partial\theta} + \frac{1}{\theta^2}\frac{\partial^2}{\partial\varphi^2},
+\end{equation}
+y \eqref{eq:ext_spherical_pe} se convierte \emph{exactamente} en la \textbf{ecuaci\'on paraxial libre} de la \'optica ondulatoria eucl\'idea con $\zeta$ desempe\~nando el papel de distancia de propagaci\'on y $\theta$ el de coordenada radial transversal:
+\begin{equation}
+  2i\omega\frac{\partial U}{\partial\zeta} + \frac{\partial^2 U}{\partial\theta^2} + \frac{1}{\theta}\frac{\partial U}{\partial\theta} + \frac{1}{\theta^2}\frac{\partial^2 U}{\partial\varphi^2} = 0.
+  \label{eq:ext_paraxial_free}
+\end{equation}
+
+\subsection{Derivaci\'on directa paso a paso de los haces de Maldacena--Laguerre--Gauss (MLG)}
+
+Resolvamos \eqref{eq:ext_paraxial_free} a mano desde cero, primero para el modo gaussiano fundamental ($p=0, m=0$) y luego para toda la familia de modos estructurados $(p, m)$, comprobando la normalizaci\'on $L^2$.
+
+\begin{desarrollo}[Soluci\'on directa por par\'ametro complejo de haz $q(\zeta)$ y modos MLG]
+\textbf{Paso 1 (Modo gaussiano fundamental $p=0, m=0$).}
+Proponemos el ansatz gaussiano de par\'ametro complejo $q(\zeta)$ y amplitud $P(\zeta)$:
+\begin{equation*}
+  U_{0,0}(\zeta,\theta) = \exp\!\left[i\left(P(\zeta) + \frac{\omega\,\theta^2}{2\,q(\zeta)}\right)\right].
+\end{equation*}
+Calculamos cada derivada parcial de \eqref{eq:ext_paraxial_free} paso a paso:
+\begin{align*}
+  \frac{\partial U_{0,0}}{\partial\zeta} &= i\left(P' - \frac{\omega\,\theta^2\,q'}{2 q^2}\right)U_{0,0}
+  \;\Longrightarrow\;
+  2i\omega\frac{\partial U_{0,0}}{\partial\zeta} = \left(-2\omega P' + \frac{\omega^2\theta^2 q'}{q^2}\right)U_{0,0}, \\
+  \frac{\partial U_{0,0}}{\partial\theta} &= i\frac{\omega\,\theta}{q}\,U_{0,0}
+  \;\Longrightarrow\;
+  \frac{1}{\theta}\frac{\partial U_{0,0}}{\partial\theta} = \frac{i\omega}{q}\,U_{0,0}, \\
+  \frac{\partial^2 U_{0,0}}{\partial\theta^2} &= \left(\frac{i\omega}{q} - \frac{\omega^2\theta^2}{q^2}\right)U_{0,0}.
+\end{align*}
+Sumando los tres t\'erminos y dividiendo por $U_{0,0}$:
+\begin{equation*}
+  \left(\frac{q' - 1}{q^2}\right)\omega^2\theta^2 + \left(\frac{2i\omega}{q} - 2\omega P'\right) = 0.
+\end{equation*}
+Como esta identidad debe valer para todo $\theta$, igualamos a cero las potencias $\theta^2$ y $\theta^0$ por separado:
+\begin{align*}
+  \theta^2:\quad & q'(\zeta) = 1 \;\Longrightarrow\; q(\zeta) = \zeta - i\zeta_R \qquad (\text{cintura sim\'etrica en }\zeta = 0), \\
+  \theta^0:\quad & P'(\zeta) = \frac{i}{q(\zeta)} = \frac{i}{\zeta - i\zeta_R}
+  \;\Longrightarrow\;
+  i P(\zeta) = -\int \frac{\dd\zeta}{\zeta - i\zeta_R} = -\ln\!\left(\frac{\zeta - i\zeta_R}{-i\zeta_R}\right) + \text{const.}
+\end{align*}
+Evaluamos ahora la parte real e imaginaria de $\frac{1}{q(\zeta)}$ y de $\frac{-i\zeta_R}{\zeta - i\zeta_R}$ multiplicando por el conjugado $\zeta + i\zeta_R$:
+\begin{align*}
+  \frac{1}{q(\zeta)} &= \frac{\zeta + i\zeta_R}{\zeta^2 + \zeta_R^2}
+  = \underbrace{\frac{\zeta}{\zeta^2 + \zeta_R^2}}_{\equiv\,1/\mathcal{R}(\zeta)} + i\,\underbrace{\frac{\zeta_R}{\zeta^2 + \zeta_R^2}}_{\equiv\,2/(\omega w(\zeta)^2)}, \\
+  \frac{-i\zeta_R}{\zeta - i\zeta_R} &= \frac{1}{1 + i\zeta/\zeta_R}
+  = \frac{1}{\sqrt{1 + (\zeta/\zeta_R)^2}}\,\exp\!\left(-i\arctan\frac{\zeta}{\zeta_R}\right)
+  = \frac{w_0}{w(\zeta)}\,e^{-i\psi_G^{(0,0)}(\zeta)}.
+\end{align*}
+Definiendo la cintura angular en la garganta $w_0$ a trav\'es de la longitud de Rayleigh conforme $\zeta_R \equiv \frac{1}{2}\omega w_0^2$, leemos directamente:
+\begin{equation}
+  w(\zeta) = w_0\sqrt{1 + \left(\frac{\zeta}{\zeta_R}\right)^2}, \qquad
+  \mathcal{R}(\zeta) = \zeta + \frac{\zeta_R^2}{\zeta}, \qquad
+  \psi_G^{(0,0)}(\zeta) = \arctan\!\left(\frac{\zeta}{\zeta_R}\right),
+  \label{eq:ext_beam_params}
+\end{equation}
+y obtenemos la soluci\'on gaussiana cerrada
+\begin{equation*}
+  U_{0,0}(\zeta,\theta) = \mathcal{C}_{0,0}\,\frac{w_0}{w(\zeta)}\exp\!\left[-\frac{\theta^2}{w(\zeta)^2} + i\frac{\omega\theta^2}{2\mathcal{R}(\zeta)} - i\psi_G^{(0,0)}(\zeta)\right].
+\end{equation*}
+
+\textbf{Paso 2 (Generalizaci\'on a modos de v\'ortice y radiales $(p, m)$).}
+Para momento angular orbital $m \in \mathbb{Z}$ y orden radial $p \in \mathbb{N}_0$, proponemos $U_{p,m}(\zeta,\theta,\varphi) = U_{0,0}(\zeta,\theta)\,f_{p,m}(\zeta,\theta)\,e^{im\varphi}$, con $f_{p,m} = \left(\frac{\sqrt{2}\theta}{w(\zeta)}\right)^{\abs{m}} L_p^{\abs{m}}\!\left(\frac{2\theta^2}{w(\zeta)^2}\right) e^{-i(2p+\abs{m})\arctan(\zeta/\zeta_R)}$. Introduciendo la variable adimensional $X \equiv \frac{2\theta^2}{w(\zeta)^2}$, la sustituci\'on en \eqref{eq:ext_paraxial_free} reduce el perfil radial $L(X) \equiv L_p^{\abs{m}}(X)$ exactamente a la ecuaci\'on diferencial de Laguerre asociada:
+\begin{equation}
+  X\,L''(X) + (\abs{m} + 1 - X)\,L'(X) + p\,L(X) = 0,
+  \label{eq:laguerre_ode}
+\end{equation}
+cuyas soluciones polinomiales regulares son los polinomios asociados de Laguerre ($L_0^{\abs{m}}(X) = 1$, $L_1^{\abs{m}}(X) = \abs{m}+1-X$, etc.), acumulando una fase de Gouy total $\psi_G^{(p,m)}(\zeta) = (2p+\abs{m}+1)\arctan(\zeta/\zeta_R)$. (Hemos comprobado adem\'as en SymPy por diferenciaci\'on directa que los modos $(0,0)$, $(0,1)$ y $(1,1)$ anulan \eqref{eq:ext_paraxial_free} con residuo id\'enticamente cero.) Multiplicando de vuelta por la portadora $e^{i\omega(x-t)}$ obtenemos la familia completa de \textbf{haces electromagn\'eticos de Maldacena--Laguerre--Gauss (MLG)}:
+\begin{align}
+  \Psi_{p,m}^{\mathrm{MLG}}(t,x,\theta,\varphi) &= \mathcal{C}_{p,m}\,\frac{w_0}{w(\zeta)}\left(\frac{\sqrt{2}\,\theta}{w(\zeta)}\right)^{\abs{m}} L_p^{\abs{m}}\!\left(\frac{2\theta^2}{w(\zeta)^2}\right) \nonumber\\
+  &\quad\times\exp\!\left[-\frac{\theta^2}{w(\zeta)^2} + i\frac{\omega\,\theta^2}{2\mathcal{R}(\zeta)} - i\psi_G^{(p,m)}(\zeta) + im\varphi + i\omega(x-t)\right],
+  \label{eq:ext_mlg_full}
+\end{align}
+con $\psi_G^{(p,m)}(\zeta) = (2p+\abs{m}+1)\arctan(\zeta/\zeta_R)$.
+
+\textbf{Paso 3 (C\'alculo expl\'icito de la constante de normalizaci\'on $\mathcal{C}_{p,m}$).}
+Exigimos $\int_0^{2\pi}\dd\varphi\int_0^\infty \abs{\Psi_{p,m}^{\mathrm{MLG}}}^2\,\theta\,\dd\theta = 1$ en cualquier corte $\zeta$. Efectuando el cambio $X = \frac{2\theta^2}{w(\zeta)^2}$ ($\dd X = \frac{4\theta\,\dd\theta}{w(\zeta)^2} \implies \theta\,\dd\theta = \frac{w(\zeta)^2}{4}\,\dd X$) y usando la ortogonalidad est\'andar $\int_0^\infty X^{\abs{m}} e^{-X}\bigl[L_p^{\abs{m}}(X)\bigr]^2\dd X = \frac{(p+\abs{m})!}{p!}$:
+\begin{align*}
+  1 &= 2\pi\,\mathcal{C}_{p,m}^2\,\frac{w_0^2}{\cancel{w(\zeta)^2}}\,\frac{\cancel{w(\zeta)^2}}{4}\int_0^\infty X^{\abs{m}} e^{-X}\bigl[L_p^{\abs{m}}(X)\bigr]^2\dd X
+  = \frac{\pi w_0^2}{2}\,\mathcal{C}_{p,m}^2\,\frac{(p+\abs{m})!}{p!} \\
+  &\Longrightarrow\quad
+  \mathcal{C}_{p,m} = \sqrt{\frac{2\,p!}{\pi\,(p+\abs{m})!}}\;\frac{1}{w_0}.
+\end{align*}
+N\'otese que $w(\zeta)^2$ se cancela id\'enticamente, confirmando la conservaci\'on unitaria de la potencia transversal a lo largo de todo el agujero de gusano.
+\end{desarrollo}
+
+\subsection{Teorema de la Cintura \'Optima en la Garganta y Fase de Gouy Saturada}
+
+\begin{teorema}[Cintura \'optima y fase de Gouy saturada --- Lean~4: \texttt{optimal\ub throat\ub waist\ub theorem}]
+\label{thm:ext_opt_waist}
+Para todo $\omega > 0$, $\zeta_\infty > 0$ y cintura angular $w_0 > 0$, la apertura angular asint\'otica del haz MLG en ambas bocas ($x \to \pm\infty \iff \zeta \to \pm\zeta_\infty$),
+\begin{equation}
+  w(\pm\infty)^2 = w_0^2\left[1 + \left(\frac{\zeta_\infty}{\zeta_R}\right)^2\right]
+  = w_0^2 + \frac{4\zeta_\infty^2}{\omega^2 w_0^2},
+  \label{eq:ext_winf_sq}
+\end{equation}
+satisface $w(\pm\infty)^2 \ge \frac{4\zeta_\infty}{\omega}$ con un \'unico m\'inimo global en
+\begin{align}
+  \zeta_R^* &= \zeta_\infty \;\Longleftrightarrow\;
+  w_0^* = \sqrt{\frac{2\zeta_\infty}{\omega}} \simeq \sqrt{\frac{2}{\omega r_e}}, \nonumber\\
+  w_{\min}(\pm\infty) &= \sqrt{2}\,w_0^* \simeq \frac{2}{\sqrt{\omega r_e}}, \qquad
+  W_{\mathrm{phys}}^*(0) = R(0)\,w_0^* \simeq \sqrt{\frac{2 r_e}{\omega}}.
+  \label{eq:ext_opt_waist_thm}
+\end{align}
+Adem\'as, la fase de Gouy gravitacional total acumulada entre $x = -\infty$ y $x = +\infty$ satura en exactamente la mitad del valor eucl\'ideo:
+\begin{equation}
+  \Delta\psi_G^{\mathrm{tot}} = (2p+\abs{m}+1)\frac{\pi}{2}.
+  \label{eq:ext_gouy_sat}
+\end{equation}
+\end{teorema}
+
+\begin{desarrollo}[Demostraci\'on por dos m\'etodos independientes (cuadrado perfecto y c\'alculo)]
+\textbf{M\'etodo 1 (Completaci\'on exacta de cuadrado, id\'entica a Lean~4).}
+Restamos $\frac{4\zeta_\infty}{\omega}$ a \eqref{eq:ext_winf_sq} reduciendo a denominador com\'un $\omega^2 w_0^2$:
+\begin{align*}
+  w(\pm\infty)^2 - \frac{4\zeta_\infty}{\omega}
+  &= w_0^2 + \frac{4\zeta_\infty^2}{\omega^2 w_0^2} - \frac{4\zeta_\infty}{\omega}
+  = \frac{\omega^2 w_0^4 - 4\omega\zeta_\infty w_0^2 + 4\zeta_\infty^2}{\omega^2 w_0^2}
+  = \frac{\bigl(\omega w_0^2 - 2\zeta_\infty\bigr)^2}{\omega^2 w_0^2} \ge 0.
+\end{align*}
+El numerador es un cuadrado perfecto y el denominador es estrictamente positivo, luego $w(\pm\infty)^2 \ge \frac{4\zeta_\infty}{\omega}$ globalmente, con igualdad \emph{si y solo si} $\omega w_0^2 = 2\zeta_\infty$, esto es:
+\begin{equation*}
+  (w_0^*)^2 = \frac{2\zeta_\infty}{\omega} \;\Longleftrightarrow\; \zeta_R^* \equiv \frac{1}{2}\omega(w_0^*)^2 = \zeta_\infty.
+\end{equation*}
+En ese m\'inimo, $w_{\min}(\pm\infty)^2 = \frac{4\zeta_\infty}{\omega} = 2(w_0^*)^2 \implies w_{\min}(\pm\infty) = \sqrt{2}\,w_0^*$. Sustituyendo $r_e\zeta_\infty \simeq 1$ ($\zeta_\infty \simeq 1/r_e$) obtenemos $w_0^* \simeq \sqrt{2/(\omega r_e)}$ y radio f\'isico en la garganta $W_{\mathrm{phys}}^*(0) = R(0)\,w_0^* \simeq r_e\sqrt{2/(\omega r_e)} = \sqrt{2r_e/\omega} = \sqrt{\lambda_{\mathrm{opt}} r_e/\pi}$, exactamente el radio de la primera zona de Fresnel de una abertura circular de radio $r_e$!
+
+\textbf{M\'etodo 2 (C\'alculo diferencial).}
+Sea $F(s) \equiv s + \frac{4\zeta_\infty^2}{\omega^2 s}$ con $s \equiv w_0^2 > 0$. Derivando respecto a $s$:
+\begin{equation*}
+  F'(s) = 1 - \frac{4\zeta_\infty^2}{\omega^2 s^2} = 0 \;\Longleftrightarrow\; s^2 = \frac{4\zeta_\infty^2}{\omega^2} \;\Longleftrightarrow\; s^* = \frac{2\zeta_\infty}{\omega},
+  \qquad F''(s^*) = \frac{8\zeta_\infty^2}{\omega^2 (s^*)^3} = \frac{\omega}{\zeta_\infty} > 0.
+\end{equation*}
+
+\textbf{Fase de Gouy saturada.} Evaluando $\psi_G^{(p,m)}(\zeta)$ entre $\zeta = -\zeta_\infty$ y $\zeta = +\zeta_\infty$ con $\zeta_R^* = \zeta_\infty$:
+\begin{align*}
+  \Delta\psi_G^{\mathrm{tot}} &= \psi_G^{(p,m)}(+\zeta_\infty) - \psi_G^{(p,m)}(-\zeta_\infty)
+  = (2p+\abs{m}+1)\bigl[\arctan(+1) - \arctan(-1)\bigr] \\
+  &= (2p+\abs{m}+1)\left(\frac{\pi}{4} - \left(-\frac{\pi}{4}\right)\right)
+  = (2p+\abs{m}+1)\frac{\pi}{2}.
+\end{align*}
+En espacio plano $\zeta \in (-\infty, +\infty)$, $\arctan(\pm\infty) = \pm\frac{\pi}{2}$ da $(2p+\abs{m}+1)\pi$; la compactificaci\'on conforme del agujero de gusano satura la fase de Gouy exactamente a la mitad.
+\end{desarrollo}
+
+\subsection{Reconstrucci\'on vectorial de onda completa y ancho multipolar $l_{\mathrm{haz}}$}
+
+Para reconstruir el tensor de Faraday vectorial autodual $\mathcal{F}_{\mu\nu}^{(\sigma)}$ del Haz Electromagn\'etico de Maldacena sin ninguna aproximaci\'on paraxial, proyectamos el perfil MLG en la garganta ($x=0$, $\zeta=0$) sobre los arm\'onicos esf\'ericos $Y_{lm}$ ($l \ge \max(1,\abs{m})$):
+\begin{equation}
+  c_l = \int_0^{2\pi}\dd\varphi\int_0^\pi Y_{lm}^*(\theta,\varphi)\,\Psi_{p,m}^{\mathrm{MLG}}(0,0,\theta,\varphi)\,\sin\theta\,\dd\theta.
+  \label{eq:cl_proj}
+\end{equation}
+Cada coeficiente $c_l$ pondera la onda de dispersi\'on exacta $\psi_{l,\mathrm{scat}}^{\mathrm{EM}}(x)$ (integrada por DOP853 en Python), sintetizando el potencial maestro de onda completa $\Psi_{\mathrm{EM}}(t,x,\theta,\varphi) = \sum_{l\ge\max(1,\abs{m})} c_l\,\psi_{l,\mathrm{scat}}^{\mathrm{EM}}(x)\,Y_{lm}(\theta,\varphi)\,e^{-i\omega t}$ y, mediante \eqref{eq:FTE_tth}--\eqref{eq:FTE_thph} y \eqref{eq:FTM_tx}--\eqref{eq:FTM_thph}, el tensor de Faraday $\mathcal{F}_{\mu\nu}^{(\sigma)} = \sum_l c_l\,\bigl(F_{l,\mu\nu}^{\mathrm{TE}} + i\sigma F_{l,\mu\nu}^{\mathrm{TM}}\bigr)$.
+
+Estimemos a mano el \textbf{ancho espectral multipolar} $l_{\mathrm{haz}}$ de la distribuci\'on $\abs{c_l}^2$ para el haz \'optimo \eqref{eq:ext_opt_waist_thm}: en la aproximaci\'on de \'angulos peque\~nos, $Y_{lm}(\theta,\varphi) \sim \sqrt{\frac{l}{2\pi}} J_{\abs{m}}(l\theta)e^{im\varphi}$, de modo que \eqref{eq:cl_proj} es una transformada de Hankel de la gaussiana $\theta^{\abs{m}} e^{-\theta^2/(w_0^*)^2}$! Recordando la identidad exacta de Weber:
+\begin{equation*}
+  \int_0^\infty \theta^{\abs{m}+1}\,e^{-\theta^2/w_0^2}\,J_{\abs{m}}(l\theta)\,\dd\theta
+  = \frac{l^{\abs{m}}\,w_0^{2\abs{m}+2}}{2^{\abs{m}+1}}\,\exp\!\left(-\frac{l^2 w_0^2}{4}\right),
+\end{equation*}
+la densidad multipolar resulta $\abs{c_l}^2 \propto l^{2\abs{m}+1}\exp\!\left(-\frac{1}{2}l^2 (w_0^*)^2\right)$. Su pico y su desviaci\'on t\'ipica satisfacen $l_{\mathrm{haz}}\,w_0^* \sim \sqrt{2(2\abs{m}+1)} \sim 2$, y usando $(w_0^*)^2 \simeq \frac{2}{\omega r_e}$:
+\begin{equation}
+  l_{\mathrm{haz}} \sim \frac{2}{w_0^*} \simeq \sqrt{2\,\omega r_e}
+  \qquad\Longleftrightarrow\qquad
+  l_{\mathrm{haz}}^2 \simeq 2\,\omega r_e.
+  \label{eq:ext_lbeam}
+\end{equation}
+Este resultado ser\'a decisivo en la Condici\'on \textbf{C1} de la Secci\'on~\ref{sec:conditions}.
+
+% ==============================================================================
+\section{Derivaci\'on paso a paso de las cinco condiciones f\'isicas (C1--C5) para enviar fotones}
+\label{sec:conditions}
+
+Que $\Psi_{p,m}^{\mathrm{MLG}}$ \eqref{eq:ext_mlg_full} o los modos de Gegenbauer \eqref{eq:ext_ads2_spectrum} resuelvan las ecuaciones lineales de Maxwell sobre el fondo fijo MMP no basta por s\'i solo para enviar fotones reales de una boca a otra: el pulso electromagn\'etico transporta energ\'ia positiva que es fuertemente amplificada al caer en el pozo gravitacional de la garganta y puede destruir el equilibrio mantenido por la energ\'ia de Casimir negativa, cerrando el agujero de gusano tras un horizonte de eventos~\cite{Maldacena2023}. Deducimos ahora con total detalle las cinco condiciones necesarias y suficientes (\textbf{C1}--\textbf{C5}).
+
+\subsection{Condici\'on C1: Ventana centr\'ifuga de la esfera fot\'onica y confinamiento del haz MLG}
+
+\begin{desarrollo}[Desigualdad exacta de par\'ametro de impacto y margen MLG --- Lean~4: \texttt{condition\ub C1\ub photon\ub sphere\ub and\ub mlg\ub window}]
+\textbf{Paso 1 (Transmisi\'on sobre barrera).} Por el Teorema~\ref{thm:ext_photon_sphere}, la altura m\'axima del potencial electromagn\'etico en ambas esferas fot\'onicas ($r_{\mathrm{ph}} = 2r_e$) es $V_{\mathrm{ph}}^{\mathrm{EM}}(l) = \frac{l(l+1)}{16 r_e^2}$. Un modo multipolar $l$ sobrepasa la barrera sin t\'unel exponencialmente suprimido si y solo si $\omega^2 > V_{\mathrm{ph}}^{\mathrm{EM}}(l)$. Multiplicando ambos miembros por $16 r_e^2 > 0$:
+\begin{equation}
+  \omega^2 > \frac{l(l+1)}{16 r_e^2}
+  \;\Longleftrightarrow\;
+  l(l+1) < 16\,(\omega r_e)^2
+  \;\Longleftrightarrow\;
+  b \equiv \frac{\sqrt{l(l+1)}}{\omega} < 4 r_e = b_{\mathrm{crit}}.
+  \label{eq:ext_C1}
+\end{equation}
+
+\textbf{Paso 2 (Confinamiento autom\'atico del haz MLG \'optimo).}
+Por \eqref{eq:ext_lbeam}, el haz MLG con cintura \'optima \eqref{eq:ext_opt_waist_thm} concentra su energ\'ia multipolar en $l_{\mathrm{haz}}^2 \simeq 2\,\omega r_e$. Comparemos este ancho con el techo centr\'ifugo $16(\omega r_e)^2$ para cualquier frecuencia en el r\'egimen de haz ($\omega r_e \ge 1$):
+\begin{equation*}
+  \frac{16(\omega r_e)^2}{l_{\mathrm{haz}}^2} = \frac{16(\omega r_e)^2}{2\,\omega r_e} = 8\,\omega r_e \ge 8 > 1
+  \;\Longrightarrow\;
+  l_{\mathrm{haz}}^2 = 2\,\omega r_e < 16\,(\omega r_e)^2.
+\end{equation*}
+El soporte espectral del haz MLG cae profundamente dentro de la ventana de transmisi\'on plana ($T = 1$) con un margen cuadr\'atico de $8\omega r_e$ [Fig.~\ref{fig:fig1}(b)]. Para $\omega r_e = 12$, esto da $l_{\mathrm{haz}} \approx \sqrt{24} \approx 4.9 \ll 4\omega r_e = 48$, de modo que la cola multipolar en el borde $l = 48$ est\'a suprimida por $\exp(-48^2/(2\cdot 12)) = e^{-96} \approx 2\times 10^{-42}$, produciendo una transmitancia de haz $T_{\mathrm{MLG}} = 1.000000$.
+\end{desarrollo}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig15_v5_maxwell_potential_transmission.pdf}
+  \caption{Barrera electromagn\'etica y ventana de transmisi\'on en la m\'etrica MMP ($\ell/r_e = 20$). (a)~Potencial maestro de Maxwell $r_e^2 V_l^{\mathrm{EM}}(x)$ ($l=1$ y $l=2$ reescalado por $1/3$), destacando el pozo $\AdS\times S^2$, las dos esferas fot\'onicas en $r_{\mathrm{ph}}\approx 2r_e$ de altura $l(l+1)/(16r_e^2)$, la resonancia dipolar $\omega_{0,1}\simeq 2/\ell$ ($T=1$) y el r\'egimen sobre barrera. (b)~Transmitancia exacta DOP853 $\abs{t_l^{\mathrm{EM}}(\omega)}^2$ a $\omega r_e = 12$ frente al par\'ametro de impacto $b/r_e = \sqrt{l(l+1)}/(\omega r_e)$, confirmando el corte en $b_{\mathrm{crit}} = 4r_e$ (\textbf{C1}) y el confinamiento total del soporte $\abs{c_l}^2$ del haz MLG \'optimo ($T_{\mathrm{MLG}}=1.000000$).}
+  \label{fig:fig1}
+\end{figure*}
+
+\subsection{Condici\'on C2: Brecha espectral dipolar electromagn\'etica m\'inima}
+
+\begin{desarrollo}[Brecha m\'inima $\omega \ge 2/\ell$ --- Lean~4: \texttt{condition\ub C2\ub minimum\ub dipole\ub gap}]
+Combinando el Teorema de Birkhoff electromagn\'etico (Secci\'on~\ref{sec:maxwell}, que exige $l \ge 1$ para toda onda radiativa) con el espectro discreto exacto de la garganta $\AdS\times S^2$ \eqref{eq:ext_ads2_spectrum} ($\tilde{\omega}_{n,l}^{\AdS} = l + 1 + n$ con $n \in \mathbb{N}_0$), toda frecuencia resonante electromagn\'etica cumple:
+\begin{equation}
+  l \ge 1,\;\; n \ge 0 \;\Longrightarrow\; \tilde{\omega}_{n,l}^{\mathrm{EM}} = l + 1 + n \ge 1 + 1 + 0 = 2 > 1 = \tilde{\omega}_{0,0}^{\mathrm{esc}}
+  \;\Longrightarrow\;
+  \omega \ge \omega_{\min}^{\mathrm{EM}} \simeq \frac{2}{\ell}.
+  \label{eq:ext_C2}
+\end{equation}
+Por debajo de $2/\ell$, no existe ning\'un modo propagante en el pozo central: la ecuaci\'on \eqref{eq:ext_pt} tiene $\tilde{\omega}^2 < \frac{l(l+1)}{\cos^2\sigma}$ en toda la garganta y todo fot\'on es reflejado casi completamente.
+\end{desarrollo}
+
+\subsection{Condici\'on C3: Retroacci\'on gravitacional de Casimir y Teorema \emph{No-Go} en $N_f = 1$}
+
+En el modelo autoconsistente de Maldacena, Milekhin y Popov~\cite{Maldacena2023} [Ecs.~(2.3) y (7.58)], el agujero de gusano se sostiene mediante $N_f \ge 1$ sabores de fermiones quirales sin masa acoplados con constante gauge $g$ a un flujo magn\'etico entero $q \gg 1$ ($q \in \mathbb{Z}_+$). Las tres escalas fundamentales ---el radio extremal de las bocas $r_e$, la longitud efectiva de la garganta $\ell$ y el m\'odulo de la energ\'ia de ligadura negativa de Casimir $\abs{E_{\min}}$--- vienen dadas por:
+\begin{equation}
+  r_e^2 = \frac{\pi q^2 G_N}{g^2}, \qquad
+  \ell = \frac{16\,r_e^3}{G_N q N_f}, \qquad
+  \abs{E_{\min}} = \frac{G_N q^2 N_f^2}{256\,r_e^3},
+  \label{eq:ext_mmp_scales}
+\end{equation}
+sujetas a la condici\'on de validez semicl\'asica $\ell \ll q^3 l_p$ ($l_p = \sqrt{G_N}$) y de garganta larga $\ell \gg r_e$. Para que un pulso de $N_\gamma$ fotones de frecuencia asint\'otica $\omega$ (energ\'ia total $E_{\mathrm{tot}} = N_\gamma\omega$) atraviese sin cerrar la garganta, es imprescindible que $E_{\mathrm{tot}} \ll \abs{E_{\min}}$.
+
+\begin{teorema}[Identidades exactas de retroacci\'on y Teorema \emph{No-Go} paraxial en $N_f=1$ --- Lean~4: \texttt{condition\ub C3\ub mmp\ub backreaction\ub and\ub nogo}]
+\label{thm:ext_C3}
+De las tres ecuaciones de escala \eqref{eq:ext_mmp_scales} se deducen las tres identidades adimensionales exactas:
+\begin{equation}
+  \ell\,\abs{E_{\min}} = \frac{q N_f}{16}, \qquad
+  \frac{\ell}{r_e} = \frac{16\pi q}{g^2 N_f}, \qquad
+  r_e\,\abs{E_{\min}} = \frac{g^2 N_f^2}{256\pi}.
+  \label{eq:ext_C3_id}
+\end{equation}
+En particular, en el modelo m\'inimo de un solo sabor ($N_f = 1$) con acoplamiento perturbativo ($g \le 1$), se verifica estrictamente $r_e\abs{E_{\min}} < \frac{1}{700} < 1$, lo cual \textbf{proh\'ibe} el env\'io de cualquier haz direccional paraxial ($\omega r_e \gg 1$) sin colapsar la garganta.
+\end{teorema}
+
+\begin{desarrollo}[C\'alculo algebraico paso a paso del Teorema~\ref{thm:ext_C3} y evaluaci\'on por reg\'imenes]
+\textbf{Paso 1 (Identidad 1: $\ell\abs{E_{\min}} = qN_f/16$).}
+Multiplicamos directamente las expresiones de $\ell$ y $\abs{E_{\min}}$ en \eqref{eq:ext_mmp_scales}:
+\begin{equation*}
+  \ell\,\abs{E_{\min}} = \left(\frac{16\,r_e^3}{G_N q N_f}\right)\left(\frac{G_N q^2 N_f^2}{256\,r_e^3}\right)
+  = \frac{16}{256}\cdot\frac{\cancel{r_e^3}}{\cancel{r_e^3}}\cdot\frac{\cancel{G_N}}{\cancel{G_N}}\cdot\frac{q^2 N_f^2}{q N_f}
+  = \frac{q N_f}{16}.
+\end{equation*}
+Notemos que $G_N$ y $r_e$ se cancelan completamente. Multiplicando la condici\'on $N_\gamma\omega \ll \abs{E_{\min}}$ por $\ell$ resulta la ley del r\'egimen de baja frecuencia:
+\begin{equation}
+  N_\gamma\,(\omega\ell) \ll \frac{q N_f}{16}.
+  \label{eq:C3_tunnel_bound}
+\end{equation}
+Para el modo dipolar fundamental ($\omega\ell \simeq 2$), esto da $2 N_\gamma \ll \frac{q N_f}{16}$, es decir:
+\begin{equation*}
+  N_\gamma \ll \frac{q N_f}{32}.
+\end{equation*}
+Incluso con $N_f = 1$, basta un flujo magn\'etico $q \gg 32$ para enviar fotones resonantes dipolares sin destruir la garganta.
+
+\textbf{Paso 2 (Identidad 2: raz\'on de aspecto $\ell/r_e = 16\pi q/(g^2 N_f)$).}
+Dividimos $\ell$ por $r_e$ y sustituimos $r_e^2 = \frac{\pi q^2 G_N}{g^2}$ de \eqref{eq:ext_mmp_scales}:
+\begin{equation*}
+  \frac{\ell}{r_e} = \frac{16\,r_e^2}{G_N q N_f}
+  = \frac{16}{G_N q N_f}\left(\frac{\pi q^2 G_N}{g^2}\right)
+  = \frac{16\pi\,q\,\cancel{G_N}\,\cancel{q}}{\cancel{G_N}\,\cancel{q}\,g^2 N_f}
+  = \frac{16\pi q}{g^2 N_f}.
+\end{equation*}
+As\'i, la condici\'on geom\'etrica de garganta larga ($\ell \gg r_e$) exige $q \gg \frac{g^2 N_f}{16\pi}$.
+
+\textbf{Paso 3 (Identidad 3: techo de alta frecuencia $r_e\abs{E_{\min}} = g^2 N_f^2/(256\pi)$).}
+Multiplicamos $\abs{E_{\min}}$ por $r_e$ y sustituimos de nuevo $r_e^2 = \frac{\pi q^2 G_N}{g^2}$ (o equivalentemente dividimos la Identidad~1 por la Identidad~2):
+\begin{equation*}
+  r_e\,\abs{E_{\min}} = \frac{G_N q^2 N_f^2}{256\,r_e^2}
+  = \frac{G_N q^2 N_f^2}{256\left(\dfrac{\pi q^2 G_N}{g^2}\right)}
+  = \frac{\cancel{G_N q^2}\,g^2 N_f^2}{256\pi\,\cancel{q^2 G_N}}
+  = \frac{g^2 N_f^2}{256\pi}.
+\end{equation*}
+\emph{Resultado extraordinario:} el producto $r_e\abs{E_{\min}}$ es \textbf{totalmente independiente} de $q$ y de $G_N$! Por grande que hagamos el flujo magn\'etico $q$ o el tama\~no del agujero de gusano $r_e$, la energ\'ia adimensional disponible para fotones de longitud de onda comparable o menor que la boca ($\omega r_e \gtrsim 1$) depende \'unicamente de $(g N_f)^2$!
+
+\textbf{Paso 4 (Demostraci\'on del Teorema \emph{No-Go} en $N_f = 1$).}
+Multiplicando $N_\gamma\omega \ll \abs{E_{\min}}$ por $r_e$:
+\begin{equation}
+  N_\gamma\,(\omega r_e) \ll r_e\,\abs{E_{\min}} = \frac{g^2 N_f^2}{256\pi}.
+  \label{eq:C3_paraxial_bound}
+\end{equation}
+Si $N_f = 1$ y $g \le 1$, usando $\pi > 3$ (de modo que $256\pi > 768 > 700$):
+\begin{equation*}
+  r_e\,\abs{E_{\min}} = \frac{g^2}{256\pi} \le \frac{1}{256\pi} < \frac{1}{768} < \frac{1}{700} \approx 1.429\times 10^{-3} \ll 1.
+\end{equation*}
+(Con $\pi = 3.14159\dots$, el valor exacto en $g=1, N_f=1$ es $1/(256\pi) = 1.2434\times 10^{-3}$.) Dado que incluso un \emph{solo} fot\'on ($N_\gamma = 1$) en el r\'egimen de haz paraxial direccional exige $\omega r_e \gg 1 > 1/700$, es matem\'aticamente imposible satisfacer \eqref{eq:C3_paraxial_bound} para $N_f = 1$: un fot\'on con $\omega r_e \ge 1$ colapsa irremisiblemente la garganta.
+
+\textbf{Paso 5 (Ventana abierta de gran $N_f$ y comparaci\'on con el Modelo Est\'andar).}
+Despejando $g N_f$ de \eqref{eq:C3_paraxial_bound} obtenemos la cota expl\'icita para emitir haces MLG coherentes:
+\begin{equation}
+  (g N_f)^2 \gg 256\pi\,N_\gamma\,(\omega r_e)
+  \;\Longleftrightarrow\;
+  g N_f \gg 16\sqrt{\pi\,N_\gamma\,\omega r_e} \simeq 28.36\sqrt{N_\gamma\,\omega r_e}.
+  \label{eq:ext_gNf_threshold}
+\end{equation}
+Evaluemos esta frontera en tres casos concretos:
+\begin{itemize}
+  \item \emph{Modelo m\'inimo ($N_f = 1, g \approx 0.36$):} $g N_f \approx 0.36 \Rightarrow r_e\abs{E_{\min}} \approx 1.6\times 10^{-4}$. Solo t\'unel dipolar ($\omega\simeq 2/\ell$).
+  \item \emph{Modelo Est\'andar ($N_f = 54$ grados quirales cargados efectivos, $g \approx 0.36$):} $g N_f \approx 19.44 \Rightarrow r_e\abs{E_{\min}} = \frac{19.44^2}{256\pi} \approx 0.470$. Sigue por debajo del umbral paraxial $\omega r_e = 1$, aunque alcanza justo la barrera dipolar $l=1$ ($\omega r_e = \sqrt{2}/4 \approx 0.354$).
+  \item \emph{Sector de gran $N_f$ (e.g. $g N_f = 200$):} $r_e\abs{E_{\min}} = \frac{40000}{256\pi} \approx 49.74$, abriendo completamente la ventana para enviar fotones en un haz MLG direccional ($\omega r_e = 4$--$12$) con $N_\gamma \sim 1$--$10$ [Fig.~\ref{fig:fig2}(b)].
+\end{itemize}
+\end{desarrollo}
+
+\subsection{Condici\'on C4: Acoplamiento de cintura \'optima y preservaci\'on de helicidad}
+
+Del Teorema~\ref{thm:ext_opt_waist} y de la identidad autodual \eqref{eq:riemann_silberstein} se deduce inmediatamente que el haz incidente debe prepararse con cintura enfocada en la garganta $w_0^* = \sqrt{2\zeta_\infty/\omega}$ (minimizando la apertura angular de salida en $w_{\min}(\infty) = 2/\sqrt{\omega r_e}$ y fijando la fase de Gouy en $(2p+\abs{m}+1)\pi/2$) y polarizaci\'on circular pura $\sigma = \pm 1$, la cual se preserva sin mezcla TE--TM siempre que la rotaci\'on orbital $\Omega \ll 1/\ell$ que estabiliza las bocas~\cite{Maldacena2023} sea despreciable.
+
+\subsection{Condici\'on C5: Corrimiento al azul gravitacional en la garganta y protecci\'on cronol\'ogica}
+
+\begin{desarrollo}[Corrimiento al azul, tiempos de tr\'ansito coordenado y propio, y causalidad --- Lean~4: \texttt{condition\ub C5\ub throat\ub blueshift}]
+\textbf{Paso 1 (Corrimiento al azul exacto en el centro de la garganta $\rho = 0$).}
+Como la m\'etrica \eqref{eq:ext_global_metric} es est\'atica, $\xi^\mu = (\partial_t)^\mu = (1,0,0,0)$ es un vector de Killing temporal. Para cualquier fot\'on de cuadrivector de onda $k^\mu$, su energ\'ia asint\'otica conservada es $\omega = -g_{\mu\nu}\xi^\mu k^\nu = -k_t = \text{const.}$ Un observador est\'atico en la garganta ($\rho = 0$) tiene cuadrivelocidad normalizada ($g_{\mu\nu}u^\mu u^\nu = -1$):
+\begin{equation*}
+  -f(0)\,(u^t)^2 = -1 \;\Longrightarrow\; u^\mu = \left(\frac{1}{\sqrt{f(0)}},\, 0,\, 0,\, 0\right).
+\end{equation*}
+La frecuencia local medida por dicho observador es $\omega_{\mathrm{loc}}(0) = -k_\mu u^\mu = -k_t u^t = \frac{\omega}{\sqrt{f(0)}}$. Sustituyendo $f(0) = \frac{r_e^2}{\ell^2}\,\frac{1}{u(0)}$ con $u(0) = 1 + \frac{2r_e}{\pi\ell}$ (obtenido en la Secci\'on~\ref{sec:geometry}):
+\begin{equation}
+  \frac{1}{f(0)} = \frac{\ell^2}{r_e^2}\left(1 + \frac{2 r_e}{\pi\ell}\right) > \frac{\ell^2}{r_e^2}
+  \;\Longrightarrow\;
+  \omega_{\mathrm{loc}}(0) = \frac{\ell}{r_e}\sqrt{1 + \frac{2 r_e}{\pi\ell}}\;\omega > \frac{\ell}{r_e}\,\omega.
+  \label{eq:ext_blueshift}
+\end{equation}
+Este gigantesco factor de corrimiento al azul $\sim \ell/r_e$ explica f\'isicamente por qu\'e un fot\'on de energ\'ia asint\'otica modesta $\omega$ induce una enorme densidad de energ\'ia local en $\rho = 0$, generando la restricci\'on \textbf{C3}.
+
+\textbf{Paso 2 (Tiempo asint\'otico de tr\'ansito $\Delta t_{\mathrm{WH}} \simeq \pi\ell$, longitud propia y tiempo propio local).}
+Para una geod\'esica nula radial ($\dd s^2 = 0$, $\dd\theta = \dd\varphi = 0$) que cruza de una boca a la otra:
+\begin{equation*}
+  -f(\rho)\,\dd t^2 + h(\rho)\,\dd\rho^2 = 0
+  \;\Longrightarrow\;
+  \frac{\dd t}{\dd\rho} = \sqrt{\frac{h(\rho)}{f(\rho)}} = J(\rho) = \frac{r_e^2/\ell}{f(\rho)}
+  = \frac{\ell\,(R(\rho)/r_e)^2}{\rho^2 + R(\rho)/r_e}.
+\end{equation*}
+En la regi\'on de la garganta ($\abs{\rho} \ll \ell/r_e$, $R(\rho) \simeq r_e$), integramos entre ambas entradas de boca ($\rho \in [-\rho_m, +\rho_m]$ con $1 \ll \rho_m \ll \ell/r_e$):
+\begin{equation}
+  \Delta t_{\mathrm{WH}} \simeq \int_{-\rho_m}^{+\rho_m} \frac{\ell\,\dd\rho}{1 + \rho^2}
+  = \ell\bigl[\arctan\rho\bigr]_{-\rho_m}^{+\rho_m}
+  \simeq \ell\left(\frac{\pi}{2} - \left(-\frac{\pi}{2}\right)\right) = \pi\ell.
+  \label{eq:ext_dt_wh}
+\end{equation}
+Mientras tanto, el tiempo propio medido por un reloj est\'atico en el centro de la garganta durante ese tr\'ansito es
+\begin{equation}
+  \Delta\tau_{\mathrm{est}} = \sqrt{f(0)}\,\Delta t_{\mathrm{WH}}
+  = \frac{r_e/\ell}{\sqrt{1 + 2r_e/(\pi\ell)}}\cdot\pi\ell \simeq \pi r_e,
+  \label{eq:ext_dtau}
+\end{equation}
+y la longitud espacial propia a lo largo de un corte a tiempo constante ($\dd t = 0$, $\dd\Omega = 0$) entre $-\rho_m$ y $+\rho_m$ ($\rho_m \sim \ell/r_e$) es
+\begin{equation*}
+  L_{\mathrm{prop}} = \int_{-\rho_m}^{+\rho_m}\sqrt{h(\rho)}\,\dd\rho
+  \simeq \int_{-\ell/r_e}^{+\ell/r_e}\frac{r_e\,\dd\rho}{\sqrt{1+\rho^2}}
+  = 2 r_e\,\arcsinh\!\left(\frac{\ell}{r_e}\right) \simeq 2 r_e\ln\!\left(\frac{2\ell}{r_e}\right).
+\end{equation*}
+
+\textbf{Paso 3 (Protecci\'on cronol\'ogica).}
+Para que las dos bocas puedan unirse en el mismo espacio ambiente asint\'oticamente plano sin formar curvas cerradas de tipo tiempo (atajos superlum\'inicos), la se\~nal que viaja a trav\'es del agujero de gusano debe tardar \emph{m\'as} tiempo asint\'otico que un rayo de luz por el espacio exterior plano entre las dos bocas separadas por una distancia $d$~\cite{Maldacena2023}:
+\begin{equation}
+  d < \Delta t_{\mathrm{WH}} \simeq \pi\ell.
+  \label{eq:ext_causality}
+\end{equation}
+As\'i, el agujero de gusano MMP act\'ua como un canal electromagn\'etico causal (l\'inea de retardo gravitacional con retardo $\Delta t_{\mathrm{WH}} \simeq \pi\ell > d$) que respeta estrictamente la causalidad relativista.
+\end{desarrollo}
+
+La Tabla~\ref{tab:conditions} y la Fig.~\ref{fig:fig2} sintetizan las cinco condiciones (\textbf{C1}--\textbf{C5}) junto con el perfil 2D exacto del Haz Electromagn\'etico de Maldacena.
+
+\begin{table}[t]
+  \centering
+  \caption{S\'intesis de las cinco condiciones f\'isicas exactas (\textbf{C1}--\textbf{C5}) para transmitir fotones a trav\'es del agujero de gusano de Maldacena--Milekhin--Popov.}
+  \label{tab:conditions}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.28\textwidth} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{ID} & \textbf{Condici\'on f\'isica} & \textbf{Criterio anal\'itico exacto} & \textbf{Consecuencia operativa} \\
+    \midrule
+    \textbf{C1} & Ventana fot\'onica & $b = \sqrt{l(l+1)}/\omega < 4 r_e$ & Transmisi\'on sin reflexi\'on ($T\approx 1$); el haz MLG cumple $l_{\mathrm{haz}}\sim\sqrt{2\omega r_e}\ll 4\omega r_e$. \\
+    \textbf{C2} & Brecha dipolar EM & $\omega \ge \omega_{\min}^{\mathrm{EM}} \simeq 2/\ell$ ($l\ge 1$) & Ausencia de modo $l=0$ (Birkhoff EM); doble de la brecha escalar; reflexi\'on si $\omega\ll 2/\ell$. \\
+    \textbf{C3} & Retroacci\'on Casimir & $N_\gamma\omega\ell \ll qN_f/16$; $N_\gamma\omega r_e \ll g^2 N_f^2/(256\pi)$ & T\'unel dipolar viable en $N_f=1$ ($q\gg 32$); haces MLG ($\omega r_e\gg 1$) exigen $gN_f \gg 16\sqrt{\pi N_\gamma\omega r_e}$. \\
+    \textbf{C4} & Cintura y helicidad & $w_0^* = \sqrt{2\zeta_\infty/\omega}$, $\sigma = \pm 1$ & Divergencia m\'inima $w_{\min}(\infty)=2/\sqrt{\omega r_e}$, Gouy $(2p+\abs{m}+1)\pi/2$, $\vec{B}=i\sigma\vec{E}$ conservada. \\
+    \textbf{C5} & Causalidad y tr\'ansito & $\Delta t_{\mathrm{WH}} \simeq \pi\ell > d$, $\ell\ll q^3 l_p$ & Sin curvas temporales cerradas; corrimiento al azul local $\omega_{\mathrm{loc}} \simeq (\ell/r_e)\omega$ en $\rho=0$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig16_v5_em_beam_and_conditions.pdf}
+  \caption{Haz Electromagn\'etico de Maldacena y mapa operativo de transitabilidad fot\'onica. (a)~Amplitud meridional normalizada $\abs{\Psi_{\mathrm{EM}}(x,\theta)}$ del v\'ortice exacto de Maxwell ($m=1$, $\sigma=+1$, $\omega r_e=12$, $\ell/r_e=20$) obtenido por s\'intesis DOP853 frente a la trayectoria anal\'itica del anillo pico MLG $\pm w(\zeta(x))/\sqrt{2}$: fidelidad global 2D $F_{\mathrm{2D}} = 99.974\%$ y transmisi\'on $T = 1.000000$. (b)~Diagrama de fases en el plano $(gN_f,\; \omega r_e)$ mostrando el techo de colapso de Casimir (\textbf{C3}), el teorema \emph{no-go} en $N_f=1$, la frontera del Modelo Est\'andar ($N_f=54$, $g\approx 0.36$) y la ventana abierta para haces MLG en gran $N_f$.}
+  \label{fig:fig2}
+\end{figure*}
+
+% ==============================================================================
+\section{Ejemplo aritm\'etico resuelto a mano y auditor\'ia mutua Lean~4 $\leftrightarrow$ Python}
+\label{sec:worked_example}
+
+Para ilustrar c\'omo se eval\'uan todas las f\'ormulas anteriores sin caja negra alguna, resolvemos a mano el caso de referencia representado en las Figs.~\ref{fig:fig1} y \ref{fig:fig2}: una geometr\'ia MMP con $\ell/r_e = 20$ atravesada por un haz v\'ortice electromagn\'etico MLG con $p = 0$, $m = 1$, helicidad circular $\sigma = +1$ y frecuencia $\omega r_e = 12$.
+
+\begin{desarrollo}[Evaluaci\'on aritm\'etica completa ($\ell/r_e = 20$, $\omega r_e = 12$, $p=0$, $m=1$, $\sigma=+1$)]
+\begin{enumerate}
+  \item \textbf{Garganta y lapso central ($\rho = 0$):}
+  \begin{align*}
+    \frac{2 r_e}{\pi\ell} &= \frac{2}{20\pi} = \frac{1}{10\pi} \approx 0.0318310, \\
+    \frac{R(0)}{r_e} &= 1 + \frac{1}{10\pi} \approx 1.0318310, \qquad
+    R''(0)\,r_e = \frac{4}{20\pi} = \frac{1}{5\pi} \approx 0.0636620 > 0, \\
+    f(0) &= \frac{1}{20^2\,(1.0318310)} = \frac{1}{412.7324} \approx 2.42288\times 10^{-3} > 0.
+  \end{align*}
+  \item \textbf{Corrimiento al azul y tiempos de tr\'ansito (\textbf{C5}):}
+  \begin{align*}
+    \frac{\omega_{\mathrm{loc}}(0)}{\omega} &= \frac{1}{\sqrt{f(0)}} = 20\sqrt{1.0318310} \approx 20.3158, \\
+    \Delta t_{\mathrm{WH}} &\simeq \pi\ell = 20\pi\,r_e \approx 62.832\,r_e, \qquad
+    \Delta\tau_{\mathrm{est}} \simeq \pi r_e \approx 3.142\,r_e, \\
+    L_{\mathrm{prop}} &\simeq 2 r_e\arcsinh(20) \approx 7.379\,r_e.
+  \end{align*}
+  \item \textbf{Barrera fot\'onica y ventana dipolar (\textbf{C1}, \textbf{C2}):}
+  \begin{align*}
+    r_e^2 V_{\mathrm{ph}}^{\mathrm{EM}}(l=1) &= \frac{1\cdot 2}{16} = 0.125000 \qquad (\text{DOP853 en }\ell/r_e=20:\; 0.125622), \\
+    \omega_{\min}^{\mathrm{EM}} r_e &\simeq \frac{2 r_e}{\ell} = 0.1000 \qquad (\text{DOP853: }\tilde{\omega}_{0,1} = 1.85470 \Rightarrow \omega_{0,1}r_e = 0.092735), \\
+    r_e\Gamma_{0,1}^{\mathrm{MAE}} &= \frac{256}{3\pi}\left(\frac{1}{20}\right)^7 = 2.122\times 10^{-8} \qquad (\text{DOP853: }4.525\times 10^{-8}).
+  \end{align*}
+  (Cuando $\ell/r_e$ crece a $40$ y $80$, el cociente $\Gamma_{\mathrm{DOP853}}/\Gamma_{\mathrm{MAE}}$ converge r\'apidamente hacia $1$: $2.13\to 1.62\to 1.26$, y la raz\'on de esp\'in $\Gamma^{\mathrm{EM}}/\Gamma^{\mathrm{sc}}$ converge hacia $4$: $3.578\to 3.793\to 3.895$.)
+  \item \textbf{Par\'ametros del haz MLG \'optimo (\textbf{C4}):} usando $r_e\zeta_\infty = 0.99795811$ (cuadratura adaptativa a $\ell/r_e = 20$) y $\omega r_e = 12$:
+  \begin{align*}
+    w_0^* &= \sqrt{\frac{2\,r_e\zeta_\infty}{\omega r_e}} = \sqrt{\frac{2\times 0.99795811}{12}} = 0.407831\;\mathrm{rad}\;(23.37^\circ), \\
+    w_{\min}(\pm\infty) &= \sqrt{2}\,w_0^* = 0.576760\;\mathrm{rad}\;(33.05^\circ), \\
+    W_{\mathrm{phys}}^*(0) &= R(0)\,w_0^* = 1.031831\times 0.407831\,r_e = 0.42081\,r_e, \\
+    \theta_{\mathrm{pico}}(0) &= \frac{w_0^*}{\sqrt{2}} = 0.28838\;\mathrm{rad}, \qquad
+    \theta_{\mathrm{pico}}(\pm\infty) = \frac{w_{\min}}{\sqrt{2}} = w_0^* = 0.40783\;\mathrm{rad}, \\
+    \Delta\psi_G^{\mathrm{tot}} &= (2\cdot 0 + \abs{1} + 1)\frac{\pi}{2} = \pi\;\mathrm{rad}\quad (\text{frente a }2\pi\text{ en espacio plano}).
+  \end{align*}
+  (Comp\'arese $\theta_{\mathrm{pico}}(0) \approx \pm 0.288\;\mathrm{rad}$ y $\theta_{\mathrm{pico}}(\pm\infty) \approx \pm 0.408\;\mathrm{rad}$ directamente con las l\'ineas discontinuas de la Fig.~\ref{fig:fig2}(a).)
+  \item \textbf{Verificaci\'on de la ventana fot\'onica (\textbf{C1}) y presupuesto de sabores (\textbf{C3}):}
+  \begin{align*}
+    l_{\mathrm{haz}} &\simeq \sqrt{2\,\omega r_e} = \sqrt{24} \approx 4.90 \;\ll\; l_{\max} = 4\,\omega r_e = 48 \qquad (\text{margen en }l^2:\; 8\omega r_e = 96), \\
+    g N_f &\gg 16\sqrt{\pi\,N_\gamma\,(12)} \approx 98.24\sqrt{N_\gamma} \\
+    &\Longrightarrow\;
+    g N_f \gtrsim 300\;\; (N_\gamma = 1\text{ fot\'on}), \qquad
+    g N_f \gtrsim 3000\;\; (N_\gamma = 100\text{ fotones}).
+  \end{align*}
+\end{enumerate}
+\end{desarrollo}
+
+\subsection{Resumen de la auditor\'ia mutua independiente: Lean~4.36.0 $\leftrightarrow$ Python}
+
+La Tabla~\ref{tab:cross_audit} recoge los siete controles bidireccionales que vinculan los \textbf{24 teoremas verificados en el n\'ucleo puro de Lean~4.36.0} (17 teoremas anal\'iticos + 7 certificados por \texttt{decide} en \texttt{MMPV5/CrossAudit.lean}, cero \texttt{sorry}, cero \texttt{native\ub decide}, solo axiomas est\'andar) con las mediciones independientes de \texttt{Python} (DOP853 y cuadratura adaptativa).
+
+\begin{table}[t]
+  \centering
+  \caption{Matriz de auditor\'ia mutua bidireccional entre el n\'ucleo formal de \texttt{Lean~4.36.0} (24/24 teoremas, 0 \texttt{sorry}) y el solucionador num\'erico independiente \texttt{Python} (DOP853 / cuadratura adaptativa).}
+  \label{tab:cross_audit}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}X c@{}}
+    \toprule
+    \textbf{ID} & \textbf{Teorema en Lean~4} & \textbf{Predicci\'on anal\'itica exacta} & \textbf{Medici\'on num\'erica Python (DOP853/quad)} & \textbf{N\'ucleo} \\
+    \midrule
+    A1 & \texttt{photon\ub sphere\ub barrier\ub exact\ub maximum} & $r_{\mathrm{ph}}/r_e=2$, $W_{\mathrm{ph}}r_e^2 = 1/16$ & $r_{\mathrm{ph}}/r_e = 1.9999999987$, $W_{\mathrm{ph}}r_e^2 = 0.0625000000$ & \textbf{PASS} \\
+    A2 & \texttt{z2\ub scattering\ub unitarity\ub and\ub resonance} & $\abs{t_l}^2+\abs{r_l}^2=1$, $\operatorname{Re}(t_l r_l^*)=0$ & $\max\abs{\abs{t_l}^2+\abs{r_l}^2-1} = 5.55\times 10^{-16}$ & \textbf{PASS} \\
+    A3 & \texttt{static\ub darboux\ub maxwell\ub exact\ub solutions} & $\tilde{\omega}_{0,1}\to 2$, $\Gamma^{\mathrm{EM}}/\Gamma^{\mathrm{sc}}\to 4$ & $\ell/r_e=20,40,80$: $\tilde{\omega}=1.855\to 1.926\to 1.963$; raz\'on $3.578\to 3.793\to 3.895$ & \textbf{PASS} \\
+    A4 & \texttt{optimal\ub throat\ub waist\ub theorem} & $w_0^*=\sqrt{2\zeta_\infty/\omega}$, $w_{\min}/w_0^*=\sqrt{2}$ & Error rel.\ $w_0^*$: $1.41\times 10^{-8}$; $w_{\min}/w_0^* = 1.41421358$ & \textbf{PASS} \\
+    A5 & \texttt{conformal\ub coord\ub lapse\ub cancellation} & $1 - r_e\zeta_\infty = \mathcal{O}((r_e/\ell)^2)$ & $\ell/r_e=10,20,40,80$: $r_e\zeta_\infty = 0.9929\to 0.9980\to 0.9994\to 0.9999$ & \textbf{PASS} \\
+    A6 & \texttt{condition\ub C1\ub photon\ub sphere\ub and\ub mlg\ub window} & $b_{\mathrm{crit}}=4r_e$, $T_{\mathrm{MLG}}\to 1$, $\mathcal{E}\propto(\omega r_e)^{-2}$ & $b_{1/2}=3.958\,r_e$; $T=1.000000$; $F_{\mathrm{2D}}=99.974\%$ ($\omega r_e=12$), $99.994\%$ ($\omega r_e=24$); $\mathcal{E}(12)/\mathcal{E}(24)=4.01$ & \textbf{PASS} \\
+    A7 & \texttt{condition\ub C3\ub mmp\ub backreaction\ub and\ub nogo} & $r_e\abs{E_{\min}} = g^2 N_f^2/(256\pi) < 1/700$ ($N_f=1, g\le 1$) & Valor exacto ($N_f=1,g=1$): $1.243\times 10^{-3} < 1.429\times 10^{-3}$ & \textbf{PASS} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Conclusiones}
+\label{sec:conclusions}
+
+Esta versi\'on extendida documenta de principio a fin, con todos los pasos intermedios expl\'icitos, la derivaci\'on completa de la propagaci\'on electromagn\'etica de Maxwell sobre la geometr\'ia de Maldacena--Milekhin--Popov:
+\begin{enumerate}
+  \item Desde la m\'etrica global $C^\infty$ \eqref{eq:ext_global_metric} hasta el desacoplamiento covariante general $(l, m)$, la invariancia conforme 4D cancela exactamente los factores $f$ y $R^2$ en $\sqrt{-g}F^{\mu\nu}$, eliminando el t\'ermino de curvatura $R''/R$, garantizando isoespectralidad exacta TE--TM ($*F^{\mathrm{TE}} = F^{\mathrm{TM}}$) y conservando la helicidad circular $\vec{B}_{\hat{a}}^{(\sigma)} = i\sigma\vec{E}_{\hat{a}}^{(\sigma)}$ en toda la variedad.
+  \item A baja frecuencia ($\omega r_e \ll 1$), el empalme asint\'otico completo entre los modos de Gegenbauer en $\AdS\times S^2$, las soluciones est\'aticas de Darboux en las bocas RN extremales y las ondas esf\'ericas exteriores fija la brecha dipolar m\'inima $\omega_{\min}^{\mathrm{EM}} = 2/\ell$ y demuestra que la resonancia dipolar electromagn\'etica es exactamente cuatro veces m\'as ancha que la escalar.
+  \item A alta frecuencia ($\omega r_e \gg 1$), la coordenada \'optica conforme $\zeta(x) \in (-\zeta_\infty, \zeta_\infty)$ ($r_e\zeta_\infty = 1 - \mathcal{O}((r_e/\ell)^2)$) transforma la ecuaci\'on paraxial de Maxwell exactamente en la ecuaci\'on paraxial libre sin fase de curvatura, produciendo el Haz Electromagn\'etico de Maldacena--Laguerre--Gauss \eqref{eq:ext_mlg_full} con cintura \'optima $w_0^* = \sqrt{2\zeta_\infty/\omega}$, fase de Gouy saturada $(2p+\abs{m}+1)\pi/2$, transmisi\'on unitaria $T = 1.000000$ y fidelidad 2D de $99.974\%$--$99.994\%$.
+  \item Las cinco condiciones conjuntas (\textbf{C1}--\textbf{C5}) prueban formalmente que, mientras los fotones dipolares de t\'unel cruzan incluso en el modelo m\'inimo $N_f = 1$ ($q \gg 32$), la transmisi\'on de haces direccionales MLG ($\omega r_e \gg 1$) est\'a prohibida por colapso de retroacci\'on en $N_f = 1$ ($r_e\abs{E_{\min}} < 1/700$) y requiere necesariamente el r\'egimen de gran n\'umero de sabores $gN_f \gg 16\sqrt{\pi N_\gamma\omega r_e}$ junto con protecci\'on cronol\'ogica $d < \pi\ell$.
+\end{enumerate}
+
+\begin{backmatter}
+\bmsection{Disponibilidad de c\'odigo y certificados formales}
+Las demostraciones formales en \texttt{Lean~4.36.0} (\texttt{lean\ub v5/MMPV5/*.lean}, \texttt{Main.lean}, 24/24 teoremas sin \texttt{sorry}), el solucionador num\'erico independiente DOP853 (\texttt{scripts/10\ub v5\ub maxwell\ub python\ub solver.py}), la auditor\'ia cruzada (\texttt{scripts/11\ub v5\ub cross\ub audit\ub and\ub plots.py}) y los certificados exportados (\texttt{results/v5\ub lean\ub certificates.json}, \texttt{results/v5\ub python\ub numerical.json}, \texttt{results/v5\ub mutual\ub audit\ub report.json}) se encuentran en la misma carpeta del proyecto junto con la versi\'on compacta para JOSA (\texttt{Haz\ub de\ub Maldacena\ub v5.pdf}).
+\end{backmatter}
+
+\bibliography{references}
+
+\end{document}

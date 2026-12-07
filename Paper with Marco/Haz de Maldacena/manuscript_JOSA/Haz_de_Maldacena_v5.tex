@@ -1,0 +1,364 @@
+\documentclass{optica-article}
+
+\journal{opticajournal}
+\articletype{Art\'iculo de investigaci\'on}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,mathtools,booktabs,tabularx}
+\usepackage{lineno}
+%\linenumbers % Activar para envio con numeracion de lineas a JOSA A.
+\emergencystretch=1.8em
+\allowdisplaybreaks[2]
+
+\graphicspath{{../figures/}}
+
+\renewcommand{\refname}{Referencias}
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{Tabla}
+
+\newcounter{teorema}
+\newenvironment{teorema}[1][]{%
+  \refstepcounter{teorema}\par\medskip\noindent%
+  \textbf{Teorema~\theteorema\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ \itshape%
+}{\par\medskip}
+
+\newcounter{corolario}
+\newenvironment{corolario}[1][]{%
+  \refstepcounter{corolario}\par\medskip\noindent%
+  \textbf{Corolario~\thecorolario\if\relax\detokenize{#1}\relax\else\ (#1)\fi.}\ \itshape%
+}{\par\medskip}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\AdS}{\mathrm{AdS}_2}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ub}{\_\allowbreak}
+
+\begin{document}
+
+\title{Ecuaci\'on de onda electromagn\'etica, Haz de Maldacena y condiciones de transitabilidad fot\'onica en la m\'etrica de Maldacena--Milekhin--Popov: demostraci\'on formal en Lean~4 y auditor\'ia num\'erica cruzada}
+
+\author{Sebasti\'an Ayala\authormark{*}}
+
+\address{Investigador independiente, Cauquenes, Chile\\
+ORCID: \href{https://orcid.org/0009-0003-7348-3883}{0009-0003-7348-3883}}
+
+\email{\authormark{*}ayala.phys.ds@gmail.com}
+
+\begin{abstract*}
+Resolvemos las ecuaciones covariantes de Maxwell ($\nabla_\mu F^{\mu\nu}=0$, $\partial_{[\alpha}F_{\beta\gamma]}=0$) sobre el agujero de gusano transitable cuadridimensional de Maldacena, Milekhin y Popov (MMP) para derivar el haz electromagn\'etico que atraviesa la geometr\'ia ---el \emph{Haz de Maldacena}--- y establecer las condiciones f\'isicas exactas que permiten enviar fotones de una boca a otra sin colapsar la garganta. La metodolog\'ia separa estrictamente la demostraci\'on anal\'itica mecanizada en el n\'ucleo de \texttt{Lean~4.36.0} (24 teoremas sin \texttt{sorry} ni axiomas externos) de la simulaci\'on num\'erica independiente en \texttt{Python} (integraci\'on DOP853 y cuadratura adaptativa), ejecutando una auditor\'ia cruzada bidireccional entre ambos entornos. Demostramos que: (i)~la dualidad de Hodge lorentziana 4D ($*(*F)=-F$) garantiza isoespectralidad exacta entre los sectores TE y TM con potencial maestro puramente centr\'ifugo $V_l^{\mathrm{EM}}(x) = f\,l(l+1)/R^2$ (anulando el t\'ermino de curvatura $R''/R$) y conservaci\'on global de la helicidad circular $\sigma=\pm 1$; (ii)~la coordenada \'optica conforme $\zeta(x)=\int_0^x(f/R^2)\,\dd x' \in (-\zeta_\infty,\zeta_\infty)$ ($r_e\zeta_\infty \to 1$) reduce exactamente la ecuaci\'on paraxial de Maxwell, sin fase de curvatura, a la ecuaci\'on libre $2i\omega\partial_\zeta U + \nabla_\theta^2 U = 0$, generando la familia vectorial de \emph{haces de Maldacena--Laguerre--Gauss} (MLG) con cintura \'optima $w_0^*=\sqrt{2\zeta_\infty/\omega}$, fase de Gouy saturada $(2p+\abs{m}+1)\pi/2$, transmisi\'on unitaria ($T=1.000000$) y fidelidad global 2D de $99.974\%$ a $\omega r_e=12$ ($99.994\%$ a $\omega r_e=24$); y (iii)~el env\'io f\'isico de fotones queda regido por cinco condiciones conjuntas (\textbf{C1}--\textbf{C5}), revelando un teorema de imposibilidad (\emph{no-go}) para haces paraxiales en el modelo m\'inimo de un sabor ($N_f=1$, donde $r_e\abs{E_{\min}} = g^2/(256\pi) < 1/700$, admitiendo \'unicamente t\'unel resonante dipolar a $\omega\simeq 2/\ell$) frente a la apertura de la ventana de haces direccionales MLG en el r\'egimen de gran n\'umero de sabores ($gN_f \gg 16\sqrt{\pi N_\gamma\omega r_e}$).
+\end{abstract*}
+
+% ==============================================================================
+\section{Introducci\'on}
+\label{sec:intro}
+
+La propagaci\'on de campos electromagn\'eticos en espacios-tiempo curvos sin horizontes conecta la relatividad general con la \'optica ondulatoria y el transporte de luz estructurada~\cite{Plebanski1960,Leonhardt2006,Tamburini2011}. El agujero de gusano transitable cuadridimensional de Maldacena, Milekhin y Popov (MMP)~\cite{Maldacena2023} ofrece una soluci\'on autoconsistente en teor\'ia de Einstein--Maxwell acoplada a fermiones quirales sin masa: dos bocas magn\'eticamente cargadas casi extremales de Reissner--Nordstr\"om (RN) se enlazan mediante una garganta larga $\AdS\times S^2$ sostenida por energ\'ia de Casimir negativa, generalizando los modelos de Morris--Thorne~\cite{Morris1988} y Gao--Jafferis--Wall~\cite{Gao2017} sin violar la causalidad asint\'otica.
+
+Mientras que el an\'alisis multipolar unidimensional y los ecos cuasinormales sobre este fondo han sido explorados recientemente~\cite{Cardoso2016,Bueno2018,Mondal2025}, dos cuestiones centrales permanecen entrelazadas desde la \'optica electromagn\'etica: \emph{(1) cu\'al es la soluci\'on electromagn\'etica vectorial exacta que forma un haz coherente capaz de atravesar la m\'etrica MMP}, y \emph{(2) qu\'e condiciones f\'isicas exactas ---geom\'etricas, espectrales, de retroacci\'on gravitacional y de causalidad--- determinan cu\'ando un fot\'on o un pulso coherente logra cruzar de una boca a otra sin destruir la garganta}.
+
+Para responder ambas preguntas con m\'aximo rigor y m\'inima saturaci\'on num\'erica, centramos el art\'iculo estrictamente en el campo electromagn\'etico de Maxwell ($s=1$) y adoptamos una arquitectura de \textbf{auditor\'ia mutua independiente} entre dos sistemas que no comparten c\'odigo:
+\begin{itemize}
+  \item \textbf{Rama anal\'itica en \texttt{Lean~4.36.0}:} demuestra en el n\'ucleo puro (sin librer\'ias externas, cero \texttt{sorry}, cero axiomas adicionales) 17 teoremas estructurales ---geometr\'ia global, m\'aximo exacto de la esfera fot\'onica, dualidad de Hodge 4D, isoespectralidad TE--TM, helicidad conservada, unitariedad $\mathbb{Z}_2$, simetr\'ia de Couch--Torrence, soluciones est\'aticas de Darboux, modos de Gegenbauer en $\AdS\times S^2$, teorema de cintura \'optima MLG y leyes de retroacci\'on de Casimir--- y exporta sus predicciones exactas.
+  \item \textbf{Rama num\'erica en \texttt{Python}:} resuelve independientemente la ecuaci\'on radial de Maxwell sobre la variedad global MMP mediante Runge--Kutta de octavo orden (DOP853~\cite{Hairer1993}) y cuadratura adaptativa, reconstruye el haz vectorial 2D de onda completa y audita cada predicci\'on de Lean~4, mientras que Lean~4 verifica a su vez en su n\'ucleo (7 teoremas adicionales por \texttt{decide}) que las salidas num\'ericas de Python satisfacen las cotas anal\'iticas exactas.
+\end{itemize}
+
+% ==============================================================================
+\section{Geometr\'ia MMP y ecuaciones covariantes de Maxwell}
+\label{sec:maxwell_mmp}
+
+\subsection{M\'etrica global $C^\infty$, coordenada tortuga y esfera fot\'onica}
+En unidades geom\'etricas ($c=\hbar=1$), la geometr\'ia MMP est\'a controlada por el radio de garganta $r_e > 0$ y la longitud efectiva de la garganta $\ell \gg r_e$, con par\'ametro de empalme $\alpha = 4r_e/(\pi\ell)$~\cite{Maldacena2023}. Sobre la variedad global $\mathcal{M} = \mathbb{R}_t \times \mathbb{R}_\rho \times S^2$ ($\rho\in(-\infty,+\infty)$), la m\'etrica est\'atica $C^\infty$ y $\mathbb{Z}_2$-sim\'etrica que interpola suavemente entre la garganta $\AdS\times S^2$ retroalimentada y las dos bocas RN subextremales es
+\begin{equation}
+  \dd s^2 = -f(\rho)\,\dd t^2 + h(\rho)\,\dd\rho^2 + R(\rho)^2\left(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2\right),
+  \label{eq:global_metric}
+\end{equation}
+donde
+\begin{equation}
+  R(\rho) = r_e\!\left[1 + \frac{2r_e}{\pi\ell}\bigl(1 + \rho\arctan\rho\bigr)\right], \quad
+  f(\rho) = \frac{r_e^2}{\ell^2}\,\frac{\rho^2 + R(\rho)/r_e}{\bigl(R(\rho)/r_e\bigr)^2}, \quad
+  h(\rho) = \frac{(r_e^2/\ell)^2}{f(\rho)}.
+  \label{eq:Rfh_defs}
+\end{equation}
+El Teorema formal \texttt{global\ub metric\ub horizonless\ub and\ub flareout} en Lean~4 prueba que $R(-\rho)=R(\rho)>r_e$, $f(-\rho)=f(\rho)>0$ (ausencia estricta de horizontes) y $R''(0)=4r_e^2/(\pi\ell)>0$ (\emph{flare-out}) en todo $\mathbb{R}$, mientras que \texttt{mouth\ub subextremal\ub rn\ub matching} demuestra algebraicamente que en la regi\'on exterior $\rho^2 = (\ell/r_e^2)^2(R-r_e)^2$ el lapso reproduce id\'enticamente la boca RN subextremal $f(R) = (1 - r_e/R)^2 + r_e^3/(\ell^2 R)$.
+
+Introduciendo la coordenada tortuga global $x\in(-\infty,+\infty)$ definida por el jacobiano positivo
+\begin{equation}
+  \frac{\dd x}{\dd\rho} \equiv J(\rho) = \sqrt{\frac{h(\rho)}{f(\rho)}} = \frac{r_e^2/\ell}{f(\rho)}, \qquad x(0) = 0,
+  \label{eq:tortoise}
+\end{equation}
+el elemento de l\'inea adopta la forma conforme en el sector $(t,x)$:
+\begin{equation}
+  \dd s^2 = f(x)\left(-\dd t^2 + \dd x^2\right) + R(x)^2\left(\dd\theta^2 + \sin^2\theta\,\dd\varphi^2\right).
+  \label{eq:tortoise_metric}
+\end{equation}
+En el l\'imite de boca RN extremal ($f_{\mathrm{ext}}(r) = (1 - r_e/r)^2$, $r>r_e$), la barrera geom\'etrica electromagn\'etica obedece una identidad global elemental sin necesidad de c\'alculo diferencial:
+
+\begin{teorema}[M\'aximo global de la esfera fot\'onica --- Lean~4: \texttt{photon\ub sphere\ub barrier\ub exact\ub maximum}]
+\label{thm:photon_sphere}
+Para todo $r > r_e > 0$, la funci\'on de barrera $W(r) \equiv (1 - r_e/r)^2 / r^2$ satisface la factorizaci\'on global exacta
+\begin{equation}
+  \frac{1}{16 r_e^2} - W(r) = \frac{(r - 2 r_e)^2\bigl(r^2 + 4 r_e r - 4 r_e^2\bigr)}{16\,r_e^2\,r^4} \ge 0,
+  \label{eq:ph_factorization}
+\end{equation}
+donde $r^2 + 4r_e r - 4r_e^2 > r_e^2 > 0$. En consecuencia, $W(r) \le (16 r_e^2)^{-1}$ con igualdad \emph{si y solo si} $r = r_{\mathrm{ph}} = 2 r_e$, lo que fija la altura de barrera electromagn\'etica $V_{\mathrm{ph}}^{\mathrm{EM}}(l) = l(l+1)/(16 r_e^2)$ y el par\'ametro de impacto cr\'itico $b_{\mathrm{crit}} = 4 r_e$.
+\end{teorema}
+
+\subsection{Desacoplamiento covariante de Maxwell, dualidad de Hodge y conservaci\'on de helicidad}
+Consideremos ahora las ecuaciones covariantes de Maxwell en el vac\'io sobre \eqref{eq:tortoise_metric},
+\begin{equation}
+  \nabla_\mu F^{\mu\nu} = \frac{1}{\sqrt{-g}}\partial_\mu\!\left(\sqrt{-g}\,F^{\mu\nu}\right) = 0, \qquad
+  \partial_{[\alpha}F_{\beta\gamma]} = 0,
+  \label{eq:maxwell_cov}
+\end{equation}
+con $\sqrt{-g} = f R^2\sin\theta$. Por simetr\'ia esf\'erica $\mathrm{SO}(3)$, todo campo electromagn\'etico monocrom\'atico (factor arm\'onico com\'un $e^{-i\omega t}$ omitido por claridad) con momento angular total $l \ge 1$ (no existen modos radiativos monopolares $l=0$) se descompone en dos polarizaciones ortogonales ---axial o transverso-el\'ectrica (TE) y polar o transverso-magn\'etica (TM)~\cite{Regge1957,Zerilli1974,Chandrasekhar1983}--- expresadas en el sector axisim\'etrico ($Y_l(\theta)$, generalizable directamente a $Y_{lm}(\theta,\varphi)$) mediante sendos potenciales escalares maestros $\psi_l^{\mathrm{TE}}(x)$ y $\psi_l^{\mathrm{TM}}(x)$:
+\begin{align}
+  F_{t\varphi}^{\mathrm{TE}} &= -i\omega\,\psi_l^{\mathrm{TE}}\sin\theta\,Y_l', &
+  F_{x\varphi}^{\mathrm{TE}} &= (\psi_l^{\mathrm{TE}})'\sin\theta\,Y_l', &
+  F_{\theta\varphi}^{\mathrm{TE}} &= -l(l+1)\,\psi_l^{\mathrm{TE}}\sin\theta\,Y_l, \label{eq:F_TE}\\
+  F_{tx}^{\mathrm{TM}} &= -\frac{f}{R^2}l(l+1)\,\psi_l^{\mathrm{TM}}\,Y_l, &
+  F_{t\theta}^{\mathrm{TM}} &= -(\psi_l^{\mathrm{TM}})'\,Y_l', &
+  F_{x\theta}^{\mathrm{TM}} &= i\omega\,\psi_l^{\mathrm{TM}}\,Y_l'. \label{eq:F_TM}
+\end{align}
+
+\begin{teorema}[Dualidad de Hodge 4D, isoespectralidad TE--TM y helicidad --- Lean~4: \texttt{MMPV5.MaxwellDecoupling}]
+\label{thm:maxwell_hodge}
+Sobre toda m\'etrica de la forma \eqref{eq:tortoise_metric} ($f\neq 0$, $R\neq 0$, $\sin\theta\neq 0$), el operador estrella de Hodge lorentziano $(*F)_{\mu\nu} = \frac{1}{2}\sqrt{-g}\,\varepsilon_{\mu\nu\alpha\beta}F^{\alpha\beta}$ ($\varepsilon_{tx\theta\varphi}=+1$) verifica:
+\begin{enumerate}
+  \item \textbf{Involuci\'on lorentziana:} $*(*F) = -F$ para toda 2-forma de Faraday $F$ (\texttt{hodge\ub duality\ub involution\ub 4d}).
+  \item \textbf{Isoespectralidad exacta TE--TM:} $*F^{\mathrm{TE}} = F^{\mathrm{TM}}$ id\'enticamente (\texttt{maxwell\ub hodge\ub te\ub to\ub tm}), por lo que ambas polarizaciones obedecen exactamente la misma ecuaci\'on maestra de Regge--Wheeler sin t\'ermino de curvatura $R''/R$:
+  \begin{equation}
+    -\frac{\dd^2\psi_l}{\dd x^2} + V_l^{\mathrm{EM}}(x)\,\psi_l(x) = \omega^2\psi_l(x), \qquad
+    V_l^{\mathrm{EM}}(x) = f(x)\,\frac{l(l+1)}{R(x)^2} \qquad (l \ge 1).
+    \label{eq:maxwell_master}
+  \end{equation}
+  \item \textbf{Conservaci\'on exacta de helicidad circular:} para $\sigma = \pm 1$, la combinaci\'on compleja autodual $\mathcal{F}_{\mu\nu}^{(\sigma)} = F_{\mu\nu}^{\mathrm{TE}} + i\sigma F_{\mu\nu}^{\mathrm{TM}}$ cumple $*\mathcal{F}^{(\sigma)} = -i\sigma\mathcal{F}^{(\sigma)}$ en toda la variedad (\texttt{maxwell\ub selfdual\ub helicity\ub eigenstate}), garantizando que un fot\'on de helicidad circular pura $\sigma$ cruza el agujero de gusano sin mezcla entre polarizaciones TE y TM.
+\end{enumerate}
+\end{teorema}
+
+La ausencia del t\'ermino $R''/R$ en \eqref{eq:maxwell_master} es una firma directa de la invariancia conforme de las ecuaciones de Maxwell en cuatro dimensiones y, como veremos en la Secci\'on~\ref{sec:beam}, elimina por completo cualquier fase de curvatura longitudinal en la propagaci\'on de haces fot\'onicos.
+
+Dado que $V_l^{\mathrm{EM}}(-x) = V_l^{\mathrm{EM}}(x)$ y $V_l^{\mathrm{EM}}(x)\to 0$ cuando $\abs{x}\to\infty$, la descomposici\'on en base de paridad par $\psi_l^{(+)}(0)=1,\psi_l^{(+)\prime}(0)=0$ e impar $\psi_l^{(-)}(0)=0,\psi_l^{(-)\prime}(0)=1$ con corrimientos de fase asint\'oticos $\delta_l^{(\pm)}(\omega)$ determina las amplitudes exactas de transmisi\'on y reflexi\'on boca-a-boca:
+\begin{equation}
+  t_l^{\mathrm{EM}}(\omega) = \frac{1}{2}\!\left(e^{2i\delta_l^{(+)}} - e^{2i\delta_l^{(-)}}\right), \qquad
+  r_l^{\mathrm{EM}}(\omega) = \frac{1}{2}\!\left(e^{2i\delta_l^{(+)}} + e^{2i\delta_l^{(-)}}\right).
+  \label{eq:z2_scat}
+\end{equation}
+El teorema formal \texttt{z2\ub scattering\ub unitarity\ub and\ub resonance} demuestra exactamente la unitariedad $\abs{t_l^{\mathrm{EM}}}^2 + \abs{r_l^{\mathrm{EM}}}^2 = 1$, la ortogonalidad $\operatorname{Re}(t_l^{\mathrm{EM}} r_l^{\mathrm{EM}*}) = 0$, la transmitancia $\abs{t_l^{\mathrm{EM}}}^2 = \sin^2(\delta_l^{(+)} - \delta_l^{(-)})$ y la condici\'on exacta de transparencia Fabry--P\'erot $\abs{t_l^{\mathrm{EM}}}^2 = 1 \iff e^{2i\delta_l^{(+)}} = -e^{2i\delta_l^{(-)}}$.
+
+% ==============================================================================
+\section{Soluciones electromagn\'eticas y el Haz de Maldacena}
+\label{sec:beam}
+
+La ecuaci\'on maestra \eqref{eq:maxwell_master} describe un potencial sim\'etrico de doble barrera [Fig.~\ref{fig:fig1}(a)] que separa de manera natural dos reg\'imenes anal\'iticos de transmisi\'on fot\'onica: el r\'egimen de \emph{t\'unel resonante} bajo la barrera ($\omega r_e \ll 1$) y el r\'egimen de \emph{haz direccional} sobre la barrera ($\omega r_e \gg 1$).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig15_v5_maxwell_potential_transmission.pdf}
+  \caption{Barrera electromagn\'etica y ventana de transmisi\'on en la m\'etrica MMP ($\ell/r_e = 20$). (a)~Potencial maestro de Maxwell $r_e^2 V_l^{\mathrm{EM}}(x)$ ($l=1$ y $l=2$ reescalado por $1/3$), mostrando el pozo central $\AdS\times S^2$, las dos esferas fot\'onicas en $r_{\mathrm{ph}}\approx 2r_e$ con altura $l(l+1)/(16r_e^2)$, la resonancia dipolar de t\'unel $\omega_{0,1}\simeq 2/\ell$ ($T=1$) y el r\'egimen transparente sobre barrera. (b)~Transmitancia de onda completa DOP853 $\abs{t_l^{\mathrm{EM}}(\omega)}^2$ a $\omega r_e=12$ frente al par\'ametro de impacto $b/r_e = \sqrt{l(l+1)}/(\omega r_e)$, verificando el corte abrupto en $b_{\mathrm{crit}} = 4r_e$ (Teorema~\ref{thm:photon_sphere}) y el confinamiento completo del soporte multipolar $\abs{c_l}^2$ del haz MLG \'optimo ($T_{\mathrm{MLG}}=1.000000$).}
+  \label{fig:fig1}
+\end{figure*}
+
+\subsection{R\'egimen de baja frecuencia: modos de Gegenbauer y factor de Darboux electromagn\'etico}
+Dentro de la garganta $\AdS\times S^2$ ($\abs{\rho}\ll \ell/r_e$, $R\simeq r_e$), la coordenada angular $\sigma = \arctan\rho \in (-\tfrac{\pi}{2}, \tfrac{\pi}{2})$ ($x\simeq\ell\sigma$) y la frecuencia $\tilde{\omega}=\omega\ell$ reducen \eqref{eq:maxwell_master} a la ecuaci\'on trigonom\'etrica de P\"oschl--Teller~\cite{Poschl1933},
+\begin{equation}
+  \frac{\dd^2\psi_l}{\dd\sigma^2} + \left[\tilde{\omega}^2 - \frac{l(l+1)}{\cos^2\sigma}\right]\psi_l(\sigma) = 0.
+  \label{eq:ads2_pt}
+\end{equation}
+Con el cambio $u=\sin\sigma$ y $\psi_l(u)=(1-u^2)^{(l+1)/2}g(u)$, la ecuaci\'on \eqref{eq:ads2_pt} se transforma exactamente en la ecuaci\'on diferencial de Gegenbauer $(1-u^2)g'' - (2l+3)ug' + [\tilde{\omega}^2-(l+1)^2]g = 0$, cuyas autofunciones polinomiales exactas (verificadas en Lean~4 para $n=0,1,2$ y todo $l\in\mathbb{N}$ en \texttt{ads2\ub gegenbauer\ub exact\ub modes}) son
+\begin{equation}
+  \psi_{n,l}^{\AdS}(\sigma) = (\cos\sigma)^{l+1}\,C_n^{(l+1)}(\sin\sigma), \qquad
+  \omega_{n,l}^{\AdS} = \frac{l + 1 + n}{\ell} \qquad (l \ge 1,\; n \in \mathbb{N}_0).
+  \label{eq:gegenbauer}
+\end{equation}
+Como los fotones carecen de modo monopolar ($l\ge 1$), el estado fundamental transmisible es el \textbf{modo dipolar} ($n=0, l=1$), que impone una brecha espectral electromagn\'etica m\'inima $\omega_{\min}^{\mathrm{EM}} = 2/\ell$, estrictamente el doble de la brecha escalar $1/\ell$ (\texttt{condition\ub C2\ub minimum\ub dipole\ub gap}).
+
+En las bocas exteriores RN extremales ($z=(r-r_e)/r_e > 0$), el potencial adimensional $r_e^2 V_l^{\mathrm{EM}}(z) = l(l+1)z^2/(1+z)^4$ es estrictamente invariante bajo la inversi\'on conforme de Couch--Torrence $z \mapsto 1/z$~\cite{Couch1984} (\texttt{couch\ub torrence\ub inversion\ub symmetry}), que intercambia la entrada de la garganta con el infinito espacial alrededor de la esfera fot\'onica $z=1$. En el r\'egimen est\'atico ($\omega r_e \ll 1$), Lean~4 demuestra en \texttt{static\ub darboux\ub maxwell\ub exact\ub solutions} que la ecuaci\'on exterior de Maxwell $\frac{\dd}{\dd z}[(\frac{z}{1+z})^2\psi'] = \frac{l(l+1)}{(1+z)^2}\psi$ posee soluciones elementales cerradas para todo $l\ge 1$:
+\begin{equation}
+  \psi_l^{\mathrm{EM},+}(z) = z^l\bigl(lz + l + 1\bigr), \qquad
+  \psi_l^{\mathrm{EM},-}(z) = z^{-l-1}\bigl((l+1)z + l\bigr).
+  \label{eq:darboux_em}
+\end{equation}
+Al empalmar \eqref{eq:gegenbauer} y \eqref{eq:darboux_em} con las ondas esf\'ericas exteriores, el cociente entre los l\'imites $z\to\infty$ y $z\to 0^+$ de $\psi_l^{\mathrm{EM},+}$ introduce el factor de esp\'in de Darboux $\kappa_1(l) = l/(l+1)$, generando resonancias Fabry--P\'erot de transmisi\'on unitaria ($T(\omega_{n,l})=1$) cuya anchura a media altura es
+\begin{equation}
+  \Gamma_{n,l}^{\mathrm{EM}} = \frac{4}{\pi\,\ell}\left(\frac{l+1}{l}\right)^2\frac{(n+2l+1)!}{n!\,\bigl[(2l+1)!!(2l-1)!!\bigr]^2}\,\tilde{\omega}_{n,l}^{2l+1}\left(\frac{r_e}{\ell}\right)^{4l+2}\left[1+\mathcal{O}\!\left(\frac{r_e}{\ell}\right)\right].
+  \label{eq:fwhm_em}
+\end{equation}
+En particular, el factor $[(l+1)/l]^2$ hace que la ventana de transmisi\'on dipolar electromagn\'etica ($l=1$) sea asint\'oticamente \textbf{cuatro veces m\'as ancha} que su contraparte escalar ($s=0$, $\kappa_0=1$) debido a la ausencia de barrera de curvatura $R''/R$ en Maxwell.
+
+\subsection{R\'egimen de haz direccional: el Haz Electromagn\'etico de Maldacena--Laguerre--Gauss}
+Para formar un haz electromagn\'etico colimado (o con momento angular orbital $m$) que cruce la geometr\'ia sin eco ni reflexi\'on ($\omega r_e \gg 1$), factorizamos el potencial maestro de Maxwell propag\'andose desde $\mathcal{M}_-$ hacia $\mathcal{M}_+$ como $\Psi(t,x,\theta,\varphi) = e^{i\omega(x-t)}U(x,\theta,\varphi)$. Debido a que $V_l^{\mathrm{EM}}$ carece del t\'ermino $R''/R$, la ecuaci\'on de onda angular-radial exacta para la envolvente $U$ no contiene potencial de curvatura alguno:
+\begin{equation}
+  2i\omega\frac{\partial U}{\partial x} + \frac{\partial^2 U}{\partial x^2} + \frac{f(x)}{R(x)^2}\,\Delta_{S^2} U = 0.
+  \label{eq:em_envelope_pde}
+\end{equation}
+Al introducir la \textbf{coordenada \'optica conforme gravitacional}
+\begin{equation}
+  \zeta(x) \equiv \int_0^x \frac{f(x')}{R(x')^2}\,\dd x' = \int_0^\rho \frac{r_e^2/\ell}{R(\rho')^2}\,\dd\rho' \;\in\; (-\zeta_\infty, +\zeta_\infty),
+  \label{eq:zeta_coord}
+\end{equation}
+el lapso $f(\rho)$ se cancela id\'enticamente frente al jacobiano $J(\rho)$ (\texttt{conformal\ub coord\ub lapse\ub cancellation}), compactificando la coordenada tortuga infinita $x\in(-\infty,+\infty)$ en el intervalo finito $(-\zeta_\infty, +\zeta_\infty)$ con invariante geom\'etrico $r_e\zeta_\infty = 1 - \mathcal{O}((r_e/\ell)^2)$. Despreciando $\abs{\partial_x^2 U}\ll 2\omega\abs{\partial_x U}$ en el r\'egimen paraxial ($\theta \ll 1$, $\Delta_{S^2}\to\nabla_\theta^2$), la Ec.~\eqref{eq:em_envelope_pde} se reduce exactamente ---con fase de curvatura $\chi_1(x)\equiv 0$--- a la ecuaci\'on paraxial eucl\'idea libre:
+\begin{equation}
+  2i\omega\frac{\partial U}{\partial\zeta} + \nabla_\theta^2 U = 0.
+  \label{eq:paraxial_free}
+\end{equation}
+Su base ortonormal cerrada define los \textbf{haces electromagn\'eticos de Maldacena--Laguerre--Gauss (MLG)} ($p\in\mathbb{N}_0$, $m\in\mathbb{Z}$, helicidad circular pura $\sigma=\pm 1$):
+\begin{align}
+  \Psi_{p,m}^{\mathrm{MLG}}(t,x,\theta,\varphi) &= \mathcal{C}_{p,m}\,\frac{w_0}{w(\zeta)}\left(\frac{\sqrt{2}\,\theta}{w(\zeta)}\right)^{\abs{m}} L_p^{\abs{m}}\!\left(\frac{2\theta^2}{w(\zeta)^2}\right) \nonumber\\
+  &\times \exp\!\left[-\frac{\theta^2}{w(\zeta)^2} + i\frac{\omega\,\theta^2}{2\mathcal{R}(\zeta)} - i\psi_G^{(p,m)}(\zeta) + im\varphi + i\omega(x-t)\right],
+  \label{eq:mlg_em}
+\end{align}
+donde $\mathcal{C}_{p,m}=\sqrt{2p!/[\pi(p+\abs{m})!]}\,w_0^{-1}$, $\zeta_R = \frac{1}{2}\omega w_0^2$, $w(\zeta)=w_0\sqrt{1+(\zeta/\zeta_R)^2}$, $\mathcal{R}(\zeta)=\zeta+\zeta_R^2/\zeta$ y $\psi_G^{(p,m)}(\zeta)=(2p+\abs{m}+1)\arctan(\zeta/\zeta_R)$. El radio f\'isico transversal del haz en cualquier corte $x$ es $W_{\mathrm{phys}}(x) = R(x)\,w(\zeta(x))$, y el tensor de Faraday vectorial autodual $\mathcal{F}_{\mu\nu}^{(\sigma)}$ se reconstruye directamente proyectando \eqref{eq:mlg_em} en arm\'onicos esf\'ericos $Y_{lm}$ ($l\ge\max(1,\abs{m})$) y sustituyendo en \eqref{eq:F_TE}--\eqref{eq:F_TM}.
+
+\begin{teorema}[Cintura \'optima en la garganta y fase de Gouy saturada --- Lean~4: \texttt{optimal\ub throat\ub waist\ub theorem}]
+\label{thm:optimal_waist}
+Dado que $\abs{\zeta(x)}<\zeta_\infty$, la apertura angular asint\'otica del haz MLG en ambas bocas, $w(\pm\infty) = \sqrt{w_0^2 + 4\zeta_\infty^2/(\omega^2 w_0^2)}$, satisface $w(\pm\infty)^2 \ge 4\zeta_\infty/\omega$ con un \'unico m\'inimo global en
+\begin{equation}
+  \zeta_R^* = \zeta_\infty \Leftrightarrow w_0^* = \sqrt{\frac{2\zeta_\infty}{\omega}} \simeq \sqrt{\frac{2}{\omega r_e}},\;
+  w_{\min}(\pm\infty) = \sqrt{2}w_0^* \simeq \frac{2}{\sqrt{\omega r_e}},\;
+  W_{\mathrm{phys}}^*(0) \simeq \sqrt{\frac{2 r_e}{\omega}}.
+  \label{eq:opt_waist}
+\end{equation}
+El radio f\'isico \'optimo en la garganta coincide exactamente con el radio de la zona de Fresnel de una abertura de radio $r_e$, y la fase de Gouy gravitacional total acumulada entre $x=-\infty$ y $x=+\infty$ satura en exactamente la mitad del valor en espacio plano:
+\begin{equation}
+  \Delta\psi_G^{\mathrm{tot}} = 2(2p+\abs{m}+1)\arctan\!\left(\frac{\zeta_\infty}{\zeta_R^*}\right) = (2p+\abs{m}+1)\frac{\pi}{2}.
+  \label{eq:gouy_sat}
+\end{equation}
+\end{teorema}
+
+% ==============================================================================
+\section{Condiciones f\'isicas para enviar fotones a trav\'es del agujero de gusano de Maldacena}
+\label{sec:conditions}
+
+Que \eqref{eq:mlg_em} y \eqref{eq:gegenbauer} resuelvan la ecuaci\'on de Maxwell en campo de prueba no basta para garantizar el paso real de fotones: un pulso electromagn\'etico porta energ\'ia positiva que sufre un enorme corrimiento al azul gravitacional en la garganta y puede colapsar el agujero de gusano formando horizontes de eventos~\cite{Maldacena2023}. Unificando las demostraciones formales en Lean~4 con la teor\'ia de retroacci\'on de MMP (Ecs.~(2.3), (5.40)--(5.46) y (7.58) de la Ref.~\cite{Maldacena2023}), establecemos las \textbf{cinco condiciones necesarias y suficientes} (\textbf{C1}--\textbf{C5}) para transmitir fotones entre las dos bocas.
+
+\begin{enumerate}
+  \item \textbf{(C1) Ventana centr\'ifuga de la esfera fot\'onica (\texttt{condition\ub C1\ub photon\ub sphere\ub and\ub mlg\ub window}):} Para atravesar ambas esferas fot\'onicas sin reflexi\'on ($\omega^2 > V_{\mathrm{ph}}^{\mathrm{EM}}(l)$), cada componente multipolar del fot\'on debe cumplir
+  \begin{equation}
+    l(l+1) < 16\,(\omega r_e)^2 \quad\Longleftrightarrow\quad b \equiv \frac{\sqrt{l(l+1)}}{\omega} < b_{\mathrm{crit}} = 4 r_e.
+    \label{eq:C1}
+  \end{equation}
+  El haz MLG de cintura \'optima \eqref{eq:opt_waist} concentra su espectro en $l_{\mathrm{haz}} \sim \sqrt{2\omega r_e}$, verificando estrictamente $l_{\mathrm{haz}}^2 < 16(\omega r_e)^2$ con un margen $8\omega r_e \gg 1$ para todo $\omega r_e \ge 1$ [Fig.~\ref{fig:fig1}(b)]. Por debajo de la barrera, los fotones solo cruzan mediante t\'unel resonante sintonizado a $\abs{\omega - \omega_{n,l}} \lesssim \Gamma_{n,l}^{\mathrm{EM}}/2$.
+
+  \item \textbf{(C2) Brecha espectral dipolar m\'inima (\texttt{condition\ub C2\ub minimum\ub dipole\ub gap}):} Al no existir radiaci\'on electromagn\'etica monopolar ($l=0$), ning\'un fot\'on con frecuencia asint\'otica inferior al modo dipolar fundamental $(n=0, l=1)$ puede propagarse en la garganta:
+  \begin{equation}
+    \omega \ge \omega_{\min}^{\mathrm{EM}} \simeq \frac{2}{\ell}.
+    \label{eq:C2}
+  \end{equation}
+
+  \item \textbf{(C3) Estabilidad frente a retroacci\'on de Casimir y teorema \emph{no-go} en $N_f=1$:} En la construcci\'on de MMP con $N_f$ sabores de fermiones cargados sin masa, acoplamiento gauge $g$ y flujo magn\'etico entero $q\gg 1$, el radio extremal, la longitud de la garganta y la energ\'ia de ligadura negativa de Casimir satisfacen~\cite{Maldacena2023}
+  \begin{equation}
+    r_e^2 = \frac{\pi q^2 G_N}{g^2}, \qquad
+    \ell = \frac{16 r_e^3}{G_N q N_f}, \qquad
+    \abs{E_{\min}} = \frac{G_N q^2 N_f^2}{256 r_e^3},
+    \label{eq:mmp_scales}
+  \end{equation}
+  con validez semicl\'asica $\ell \ll q^3 l_p$ ($l_p=\sqrt{G_N}$). Para que un pulso de $N_\gamma$ fotones de energ\'ia asint\'otica total $E_{\mathrm{tot}} = N_\gamma\omega$ no cierre la garganta ($E_{\mathrm{tot}} \ll \abs{E_{\min}}$), se demuestra el siguiente resultado exacto:
+
+  \begin{teorema}[Leyes de retroacci\'on fot\'onica y \emph{no-go} paraxial en $N_f=1$ --- Lean~4: \texttt{condition\ub C3\ub mmp\ub backreaction\ub and\ub nogo}]
+  \label{thm:backreaction}
+  De las relaciones \eqref{eq:mmp_scales} se deducen tres identidades adimensionales exactas:
+  \begin{equation}
+    \ell\,\abs{E_{\min}} = \frac{q N_f}{16}, \qquad
+    \frac{\ell}{r_e} = \frac{16\pi q}{g^2 N_f}, \qquad
+    r_e\,\abs{E_{\min}} = \frac{g^2 N_f^2}{256\pi}.
+    \label{eq:C3_identities}
+  \end{equation}
+  En consecuencia, el presupuesto energ\'etico $N_\gamma\omega \ll \abs{E_{\min}}$ escinde la transitabilidad fot\'onica en dos reg\'imenes f\'isicos distintos:
+  \begin{itemize}
+    \item \emph{Fotones resonantes de t\'unel ($\omega\simeq 2/\ell$):} requieren $N_\gamma(\omega\ell) \ll qN_f/16$, es decir $N_\gamma \ll qN_f/32$, realizable \textbf{incluso en el modelo m\'inimo $N_f = 1$} siempre que $q \gg 32$.
+    \item \emph{Haces direccionales MLG sobre barrera ($\omega r_e \gg 1$):} requieren $N_\gamma(\omega r_e) \ll g^2 N_f^2/(256\pi)$ junto con garganta larga $q \gg g^2 N_f/(16\pi)$. En el caso m\'inimo $N_f = 1$ con $g \le 1$, se cumple estrictamente $r_e\abs{E_{\min}} < 1/700 < 1$, probando que \textbf{ning\'un haz paraxial direccional puede cruzar un agujero de gusano de un solo sabor sin colapsar la garganta}; su existencia f\'isica exige el r\'egimen de gran n\'umero de sabores $gN_f \gg 16\sqrt{\pi N_\gamma\omega r_e}$.
+  \end{itemize}
+  \end{teorema}
+
+  \item \textbf{(C4) Acoplamiento de cintura \'optima y preservaci\'on de helicidad:} Para maximizar la transferencia de energ\'ia boca-a-boca y minimizar la difracci\'on de salida ($w_{\min}(\infty)=2/\sqrt{\omega r_e}$), el haz incidente debe enfocarse hacia la garganta con cintura angular $w_0^* = \sqrt{2\zeta_\infty/\omega}$ y polarizaci\'on circular $\sigma=\pm 1$, que se conserva exactamente por el Teorema~\ref{thm:maxwell_hodge} (despreciando la peque\~na rotaci\'on orbital $\Omega \ll 1/\ell$ que estabiliza las bocas~\cite{Maldacena2023}).
+
+  \item \textbf{(C5) Corrimiento al azul en la garganta y protecci\'on cronol\'ogica (\texttt{condition\ub C5\ub throat\ub blueshift}):} Al alcanzar el centro $\rho=0$, la frecuencia local del fot\'on sufre un corrimiento al azul $\omega_{\mathrm{loc}} = f(0)^{-1/2}\omega = (\ell/r_e)\sqrt{1+2r_e/(\pi\ell)}\,\omega > (\ell/r_e)\omega$, mientras que el tiempo asint\'otico de tr\'ansito a trav\'es del agujero de gusano es $\Delta t_{\mathrm{WH}} \simeq \pi\ell$ (frente a un tiempo propio local $\Delta\tau\sim\pi r_e$). Para preservar la causalidad y evitar curvas cerradas de tipo tiempo en el espacio ambiente plano, la separaci\'on exterior $d$ entre las bocas satisface $d < \pi\ell$~\cite{Maldacena2023}.
+\end{enumerate}
+
+La Tabla~\ref{tab:conditions} sintetiza estas cinco condiciones y la Fig.~\ref{fig:fig2} ilustra tanto el perfil 2D exacto del Haz Electromagn\'etico de Maldacena como el diagrama de fases completo de transitabilidad fot\'onica.
+
+\begin{table}[t]
+  \centering
+  \caption{S\'intesis de las cinco condiciones exactas (\textbf{C1}--\textbf{C5}) para transmitir fotones a trav\'es del agujero de gusano de Maldacena--Milekhin--Popov.}
+  \label{tab:conditions}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    \textbf{ID} & \textbf{Condici\'on f\'isica} & \textbf{Criterio anal\'itico exacto} & \textbf{Consecuencia operativa} \\
+    \midrule
+    \textbf{C1} & Ventana fot\'onica & $b = \sqrt{l(l+1)}/\omega < 4 r_e$ & Transmisi\'on sin reflexi\'on ($T\approx 1$); el haz MLG cumple $l_{\mathrm{haz}}\sim\sqrt{2\omega r_e}\ll 4\omega r_e$. \\
+    \textbf{C2} & Brecha dipolar EM & $\omega \ge \omega_{\min}^{\mathrm{EM}} \simeq 2/\ell$ ($l\ge 1$) & Ausencia de modo $l=0$; doble de la brecha escalar; reflexi\'on exponencial si $\omega\ll 2/\ell$. \\
+    \textbf{C3} & Retroacci\'on Casimir & $N_\gamma\omega\ell \ll qN_f/16$; $N_\gamma\omega r_e \ll g^2 N_f^2/(256\pi)$ & T\'unel dipolar viable en $N_f=1$ ($q\gg 32$); haces MLG ($\omega r_e\gg 1$) exigen $gN_f \gg 16\sqrt{\pi N_\gamma\omega r_e}$. \\
+    \textbf{C4} & Cintura y helicidad & $w_0^* = \sqrt{2\zeta_\infty/\omega}$, $\sigma = \pm 1$ & Divergencia m\'inima $w_{\min}(\infty)=2/\sqrt{\omega r_e}$, Gouy $(2p+\abs{m}+1)\pi/2$, helicidad conservada. \\
+    \textbf{C5} & Causalidad y tr\'ansito & $\Delta t_{\mathrm{WH}} \simeq \pi\ell > d$, $\ell\ll q^3 l_p$ & Sin curvas temporales cerradas; corrimiento al azul local $\omega_{\mathrm{loc}} \simeq (\ell/r_e)\omega$ en $\rho=0$. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig16_v5_em_beam_and_conditions.pdf}
+  \caption{Haz Electromagn\'etico de Maldacena y mapa operativo de transitabilidad fot\'onica. (a)~Amplitud meridional normalizada $\abs{\Psi_{\mathrm{EM}}(x,\theta)}$ de un v\'ortice electromagn\'etico exacto de Maxwell ($m=1$, helicidad circular $\sigma=+1$, $\omega r_e=12$, $\ell/r_e=20$) obtenido por s\'intesis DOP853 frente a la trayectoria anal\'itica del anillo pico MLG $\pm w(\zeta(x))/\sqrt{2}$ (l\'ineas discontinuas): fidelidad global 2D $F_{\mathrm{2D}} = 99.974\%$ y transmisi\'on $T = 1.000000$ preservando el n\'ucleo oscuro axial y la helicidad. (b)~Diagrama de fases en el plano $(gN_f,\; \omega r_e)$ mostrando el techo de colapso de Casimir (\textbf{C3}), el teorema \emph{no-go} para haces paraxiales en $N_f=1$ (donde solo sobrevive el t\'unel dipolar \textbf{C2}), la frontera del Modelo Est\'andar ($N_f=54$, $g\approx 0.36$) y la ventana abierta para haces MLG coherentes en gran $N_f$.}
+  \label{fig:fig2}
+\end{figure*}
+
+% ==============================================================================
+\section{Auditor\'ia mutua independiente: Lean~4 $\leftrightarrow$ Python}
+\label{sec:cross_audit}
+
+Para eliminar toda circularidad entre derivaciones simb\'olicas y c\'alculos num\'ericos, implementamos dos sistemas aut\'onomos que se auditan rec\'iprocamente:
+\begin{enumerate}
+  \item \textbf{Lean~4.36.0 (proyecto \texttt{lean\_v5/}):} compila 6 m\'odulos en n\'ucleo puro (\texttt{Init}, sin \texttt{Mathlib} ni \texttt{native\_decide}), demostrando \textbf{17 teoremas anal\'iticos} y \textbf{7 teoremas de auditor\'ia cruzada} (\textbf{24/24 teoremas verificados}, cero \texttt{sorry}, cero axiomas fuera de \texttt{[propext, Classical.choice, Quot.sound]}, y exclusivamente \texttt{[propext, Quot.sound]} para los 7 certificados racionales exactos por \texttt{decide}). Al ejecutarse \texttt{lake exe mmp\_v5\_audit}, exporta sus predicciones exactas en \texttt{results/v5\_lean\_certificates.json}.
+  \item \textbf{Python independiente (\texttt{scripts/10\ub v5\ub maxwell\ub python\ub solver.py} y \texttt{11\ub v5\ub cross\ub audit\ub and\ub plots.py}):} integra directamente la ecuaci\'on radial de Maxwell \eqref{eq:maxwell_master} sobre la m\'etrica global \eqref{eq:Rfh_defs} mediante DOP853 (tolerancias $10^{-12}/10^{-14}$), optimiza num\'ericamente la barrera fot\'onica y la cintura de salida, eval\'ua $\zeta_\infty$ por cuadratura adaptativa y sintetiza el haz vectorial 2D en $\omega r_e \in \{4,8,12,24\}$, contrastando luego cada observable contra \texttt{v5\ub lean\ub certificates.json} (\textbf{7/7 controles aprobados}). A la inversa, los resultados num\'ericos de Python se codifican como racionales exactos en \texttt{MMPV5/CrossAudit.lean} y son validados directamente en el n\'ucleo de Lean~4.
+\end{enumerate}
+
+Durante el desarrollo de la rama formal, el n\'ucleo de Lean~4 demostr\'o su valor pr\'actico de auditor\'ia detectando de inmediato un signo invertido en las componentes $(x\theta)$ y $(x\varphi)$ de una versi\'on preliminar del operador de Hodge lorentziano (originado por $g^{tt}=-f^{-1}$), asegurando que \texttt{hodge\ub duality\ub involution\ub 4d} y \texttt{maxwell\ub selfdual\ub helicity\ub eigenstate} sean algebraicamente infalibles. La Tabla~\ref{tab:cross_audit} resume los resultados cuantitativos de la auditor\'ia mutua.
+
+\begin{table}[t]
+  \centering
+  \caption{Matriz de auditor\'ia mutua bidireccional entre el n\'ucleo formal de \texttt{Lean~4.36.0} (24/24 teoremas, 0 \texttt{sorry}) y el solucionador num\'erico independiente \texttt{Python} (DOP853 / cuadratura adaptativa).}
+  \label{tab:cross_audit}
+  \scriptsize
+  \setlength{\tabcolsep}{3.2pt}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{0.23\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}X c@{}}
+    \toprule
+    \textbf{ID} & \textbf{Teorema en Lean~4} & \textbf{Predicci\'on anal\'itica exacta} & \textbf{Medici\'on num\'erica Python (DOP853/quad)} & \textbf{N\'ucleo} \\
+    \midrule
+    A1 & \texttt{photon\ub sphere\ub barrier\ub exact\ub maximum} & $r_{\mathrm{ph}}/r_e=2$, $W_{\mathrm{ph}}r_e^2 = 1/16$ & $r_{\mathrm{ph}}/r_e = 1.9999999987$, $W_{\mathrm{ph}}r_e^2 = 0.0625000000$ & \textbf{PASS} \\
+    A2 & \texttt{z2\ub scattering\ub unitarity\ub and\ub resonance} & $\abs{t_l}^2+\abs{r_l}^2=1$, $\operatorname{Re}(t_l r_l^*)=0$ & $\max\abs{\abs{t_l}^2+\abs{r_l}^2-1} = 5.55\times 10^{-16}$ & \textbf{PASS} \\
+    A3 & \texttt{static\ub darboux\ub maxwell\ub exact\ub solutions} & $\tilde{\omega}_{0,1}\to 2$, $\Gamma^{\mathrm{EM}}/\Gamma^{\mathrm{sc}}\to 4$ & $\ell/r_e=20,40,80$: $\tilde{\omega}=1.855\to 1.926\to 1.963$; raz\'on $3.578\to 3.793\to 3.895$ & \textbf{PASS} \\
+    A4 & \texttt{optimal\ub throat\ub waist\ub theorem} & $w_0^*=\sqrt{2\zeta_\infty/\omega}$, $w_{\min}/w_0^*=\sqrt{2}$ & Error rel.\ $w_0^*$: $1.41\times 10^{-8}$; $w_{\min}/w_0^* = 1.41421358$ & \textbf{PASS} \\
+    A5 & \texttt{conformal\ub coord\ub lapse\ub cancellation} & $1 - r_e\zeta_\infty = \mathcal{O}((r_e/\ell)^2)$ & $\ell/r_e=10,20,40,80$: $r_e\zeta_\infty = 0.9929\to 0.9980\to 0.9994\to 0.9999$ & \textbf{PASS} \\
+    A6 & \texttt{condition\ub C1\ub photon\ub sphere\ub and\ub mlg\ub window} & $b_{\mathrm{crit}}=4r_e$, $T_{\mathrm{MLG}}\to 1$, $\mathcal{E}\propto(\omega r_e)^{-2}$ & $b_{1/2}=3.958\,r_e$; $T=1.000000$; $F_{\mathrm{2D}}=99.974\%$ ($\omega r_e=12$), $99.994\%$ ($\omega r_e=24$); $\mathcal{E}(12)/\mathcal{E}(24)=4.01$ & \textbf{PASS} \\
+    A7 & \texttt{condition\ub C3\ub mmp\ub backreaction\ub and\ub nogo} & $r_e\abs{E_{\min}} = g^2 N_f^2/(256\pi) < 1/700$ ($N_f=1, g\le 1$) & Valor exacto ($N_f=1,g=1$): $1.243\times 10^{-3} < 1.429\times 10^{-3}$ & \textbf{PASS} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Cabe notar adem\'as la convergencia cuadr\'atica exacta del residuo covariante de Maxwell del haz MLG cerrado ($m=1, \sigma=+1$): al duplicar $\omega r_e$ de $12$ a $24$, el residuo desciende de $1.18\times 10^{-4}$ a $2.95\times 10^{-5}$ (raz\'on $4.01$), mientras que su versi\'on parab\'olica esf\'erica exacta cae de $3.58\times 10^{-5}$ a $8.85\times 10^{-6}$ (raz\'on $4.04$), confirmando la precisi\'on asint\'otica $\mathcal{O}((\omega r_e)^{-2})$ con fidelidades 2D superiores al $99.97\%$.
+
+% ==============================================================================
+\section{Conclusiones}
+\label{sec:conclusions}
+
+Hemos resuelto las ecuaciones covariantes de Maxwell sobre la m\'etrica del agujero de gusano transitable de Maldacena, Milekhin y Popov y caracterizado con rigor tanto el haz electromagn\'etico transitable como las condiciones f\'isicas que gobiernan el paso de fotones, respaldando cada paso mediante una auditor\'ia cruzada independiente entre \texttt{Lean~4.36.0} y \texttt{Python}:
+
+\begin{enumerate}
+  \item \textbf{Estructura electromagn\'etica exacta:} Por dualidad de Hodge lorentziana 4D, los sectores TE y TM son estrictamente isoespectrales bajo $V_l^{\mathrm{EM}}=f\,l(l+1)/R^2$ (sin t\'ermino de curvatura $R''/R$) y la helicidad circular $\sigma=\pm 1$ es una constante de movimiento global exacta.
+  \item \textbf{El Haz Electromagn\'etico de Maldacena:} Mediante la coordenada \'optica conforme $\zeta(x)\in(-\zeta_\infty,\zeta_\infty)$, la ecuaci\'on paraxial de Maxwell se mapea sin fase de curvatura a la ecuaci\'on paraxial libre, cuya soluci\'on cerrada es el haz vectorial MLG \eqref{eq:mlg_em} de cintura \'optima $w_0^*=\sqrt{2\zeta_\infty/\omega}$, fase de Gouy saturada $(2p+\abs{m}+1)\pi/2$, transmisi\'on $T=1.000000$ y fidelidad global 2D de $99.974\%$--$99.994\%$ frente a la integraci\'on exacta de onda completa DOP853.
+  \item \textbf{Condiciones f\'isicas de transitabilidad fot\'onica (\textbf{C1}--\textbf{C5}):} Mientras que los fotones dipolares de t\'unel resonante ($\omega\simeq 2/\ell$, $l=1$, anchura $4\times$ mayor que la escalar) pueden atravesar incluso el agujero de gusano m\'inimo de un sabor ($N_f=1$, $q\gg 32$), el env\'io de haces direccionales MLG sobre la esfera fot\'onica ($b<4r_e$, $\omega r_e\gg 1$) queda formalmente prohibido por colapso de retroacci\'on en $N_f=1$ ($r_e\abs{E_{\min}}<1/700$) y requiere necesariamente el r\'egimen de gran n\'umero de sabores $gN_f \gg 16\sqrt{\pi N_\gamma\omega r_e}$ (junto con $q\gg g^2 N_f/(16\pi)$ y separaci\'on causal $d<\pi\ell$).
+\end{enumerate}
+
+\begin{backmatter}
+\bmsection{Disponibilidad de c\'odigo y certificados formales}
+Las demostraciones formales en Lean~4.36.0 (\texttt{lean\ub v5/MMPV5/*.lean}, \texttt{Main.lean}, 24/24 teoremas sin \texttt{sorry}), el solucionador independiente DOP853 (\texttt{scripts/10\ub v5\ub maxwell\ub python\ub solver.py}) y la auditor\'ia cruzada (\texttt{scripts/11\ub v5\ub cross\ub audit\ub and\ub plots.py}) junto con los certificados exportados (\texttt{results/v5\ub lean\ub certificates.json}, \texttt{results/v5\ub python\ub numerical.json}, \texttt{results/v5\ub mutual\ub audit\ub report.json}) est\'an almacenados de forma reproducible en la carpeta del proyecto.
+\end{backmatter}
+
+\bibliography{references}
+
+\end{document}

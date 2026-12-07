@@ -1,0 +1,78 @@
+\begin{thebibliography}{10}
+\newcommand{\enquote}[1]{``#1''}
+
+\bibitem{Plebanski1960}
+J.~Plebanski, \enquote{Electromagnetic waves in gravitational fields,}
+  {\protect\JournalTitle{Physical Review}} \textbf{118}, 1396--1408 (1960).
+
+\bibitem{Leonhardt2006}
+U.~Leonhardt and T.~G. Philbin, \enquote{General relativity in electrical
+  engineering,} {\protect\JournalTitle{New Journal of Physics}} \textbf{8}, 247
+  (2006).
+
+\bibitem{Tamburini2011}
+F.~Tamburini, B.~Thid\'e, G.~Molina-Terriza, and G.~Anzolin, \enquote{Twisting
+  of light around rotating black holes,} {\protect\JournalTitle{Nature
+  Physics}} \textbf{7}, 195--197 (2011).
+
+\bibitem{Maldacena2023}
+J.~Maldacena, A.~Milekhin, and F.~Popov, \enquote{Traversable wormholes in four
+  dimensions,} {\protect\JournalTitle{Classical and Quantum Gravity}}
+  \textbf{40}, 155016 (2023).
+
+\bibitem{Morris1988}
+M.~S. Morris and K.~S. Thorne, \enquote{Wormholes in spacetime and their use
+  for interstellar travel: A tool for teaching general relativity,}
+  {\protect\JournalTitle{American Journal of Physics}} \textbf{56}, 395--412
+  (1988).
+
+\bibitem{Gao2017}
+P.~Gao, D.~L. Jafferis, and A.~C. Wall, \enquote{Traversable wormholes via a
+  double trace deformation,} {\protect\JournalTitle{Journal of High Energy
+  Physics}} \textbf{2017}, 151 (2017).
+
+\bibitem{Cardoso2016}
+V.~Cardoso, E.~Franzin, and P.~Pani, \enquote{Is the gravitational-wave
+  ringdown a probe of the event horizon?} {\protect\JournalTitle{Physical
+  Review Letters}} \textbf{116}, 171101 (2016).
+
+\bibitem{Bueno2018}
+P.~Bueno, P.~A. Cano, F.~Goelen, \emph{et~al.}, \enquote{Echoes of {K}err-like
+  wormholes,} {\protect\JournalTitle{Physical Review D}} \textbf{97}, 024040
+  (2018).
+
+\bibitem{Mondal2025}
+R.~Mondal and A.~Sadhukhan, \enquote{Echoes of the
+  {M}aldacena--{M}ilekhin--{P}opov traversable wormhole,} arXiv:2511.22671
+  (2025).
+
+\bibitem{Hairer1993}
+E.~Hairer, S.~P. N{\o}rsett, and G.~Wanner, \emph{Solving Ordinary Differential
+  Equations I: Nonstiff Problems} (Springer, Berlin, 1993), 2nd ed.
+
+\bibitem{Regge1957}
+T.~Regge and J.~A. Wheeler, \enquote{Stability of a {S}chwarzschild
+  singularity,} {\protect\JournalTitle{Physical Review}} \textbf{108},
+  1063--1069 (1957).
+
+\bibitem{Zerilli1974}
+F.~J. Zerilli, \enquote{Perturbation analysis for gravitational and
+  electromagnetic radiation in a {R}eissner--{N}ordstr\"om geometry,}
+  {\protect\JournalTitle{Physical Review D}} \textbf{9}, 860--868 (1974).
+
+\bibitem{Chandrasekhar1983}
+S.~Chandrasekhar, \emph{The Mathematical Theory of Black Holes} (Oxford
+  University Press, Oxford, 1983).
+
+\bibitem{Poschl1933}
+G.~P\"oschl and E.~Teller, \enquote{Bemerkungen zur {Q}uantenmechanik des
+  anharmonischen {O}szillators,} {\protect\JournalTitle{Zeitschrift f\"ur
+  Physik}} \textbf{83}, 143--151 (1933).
+
+\bibitem{Couch1984}
+W.~E. Couch and R.~J. Torrence, \enquote{Conformal invariance under spatial
+  inversion of extreme {R}eissner--{N}ordstr\"om black holes,}
+  {\protect\JournalTitle{General Relativity and Gravitation}} \textbf{16},
+  789--792 (1984).
+
+\end{thebibliography}

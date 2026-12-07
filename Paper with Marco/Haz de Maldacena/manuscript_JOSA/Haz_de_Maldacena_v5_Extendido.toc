@@ -1,0 +1,37 @@
+\contentsline {section}{\numberline {1}Introducci\'on, convenciones y mapa de dependencias}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Convenciones matem\'aticas y f\'isicas}{3}{subsection.1.1}%
+\contentsline {section}{\numberline {2}Geometr\'ia global $C^\infty $ de Maldacena--Milekhin--Popov paso a paso}{4}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Simetr\'ia $\mathbb {Z}_2$, ausencia de horizontes y condici\'on de \emph {flare-out}}{4}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Empalme algebraico exacto con la boca Reissner--Nordstr\"om subextremal}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Coordenada tortuga global $x(\rho )$}{6}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}M\'aximo global exacto de la esfera fot\'onica (dos demostraciones independientes)}{7}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Derivaci\'on completa de las ecuaciones covariantes de Maxwell sobre la m\'etrica MMP}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}M\'etrica inversa, determinante y reducci\'on de la divergencia covariante}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Teorema de Birkhoff electromagn\'etico: inexistencia de radiaci\'on monopolar ($l=0$)}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Desacoplamiento expl\'icito del sector axial (TE) para multipolos generales $(l,m)$}{9}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Contraste con el campo escalar: por qu\'e $R''/R$ desaparece en Maxwell}{11}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Dualidad de Hodge lorentziana 4D componente a componente e isoespectralidad TE--TM}{12}{subsection.3.5}%
+\contentsline {subsection}{\numberline {3.6}Conservaci\'on exacta de helicidad circular y campos locales $(\vec {E}_{\hat {a}}, \vec {B}_{\hat {a}})$}{14}{subsection.3.6}%
+\contentsline {section}{\numberline {4}Teor\'ia exacta de dispersi\'on $\mathbb {Z}_2$, unitariedad y resonancia Fabry--P\'erot}{15}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Conservaci\'on del Wronskiano y del flujo electromagn\'etico}{15}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Construcci\'on en base de paridad $\mathbb {Z}_2$ y condici\'on exacta de transparencia}{15}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Resoluci\'on anal\'itica paso a paso en el r\'egimen de baja frecuencia ($\omega r_e \ll 1$)}{17}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Zona I: Garganta $\mathrm {AdS}_2\times S^2$, ecuaci\'on de Gegenbauer y serie de Frobenius}{17}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Zona II: Boca RN extremal, simetr\'ia de Couch--Torrence y soluciones est\'aticas de Darboux}{20}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Empalme asint\'otico completo (MAE) y derivaci\'on de la anchura $\Gamma _{n,l}^{\mathrm {EM}}$}{22}{subsection.5.3}%
+\contentsline {section}{\numberline {6}Reducci\'on paraxial conforme y derivaci\'on paso a paso del Haz Electromagn\'etico de Maldacena}{25}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Ecuaci\'on exacta de la envolvente de Maxwell ($\chi _1 \equiv 0$)}{25}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Coordenada \'optica conforme $\zeta (x)$ y demostraci\'on de $r_e\zeta _\infty = 1 - \mathcal {O}((r_e/\ell )^2)$}{26}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Aproximaci\'on parab\'olica esf\'erica y reducci\'on paraxial libre}{27}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Derivaci\'on directa paso a paso de los haces de Maldacena--Laguerre--Gauss (MLG)}{27}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Teorema de la Cintura \'Optima en la Garganta y Fase de Gouy Saturada}{29}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Reconstrucci\'on vectorial de onda completa y ancho multipolar $l_{\mathrm {haz}}$}{30}{subsection.6.6}%
+\contentsline {section}{\numberline {7}Derivaci\'on paso a paso de las cinco condiciones f\'isicas (C1--C5) para enviar fotones}{31}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Condici\'on C1: Ventana centr\'ifuga de la esfera fot\'onica y confinamiento del haz MLG}{31}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Condici\'on C2: Brecha espectral dipolar electromagn\'etica m\'inima}{32}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Condici\'on C3: Retroacci\'on gravitacional de Casimir y Teorema \emph {No-Go} en $N_f = 1$}{32}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Condici\'on C4: Acoplamiento de cintura \'optima y preservaci\'on de helicidad}{34}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Condici\'on C5: Corrimiento al azul gravitacional en la garganta y protecci\'on cronol\'ogica}{34}{subsection.7.5}%
+\contentsline {section}{\numberline {8}Ejemplo aritm\'etico resuelto a mano y auditor\'ia mutua Lean~4 $\leftrightarrow $ Python}{35}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Resumen de la auditor\'ia mutua independiente: Lean~4.36.0 $\leftrightarrow $ Python}{37}{subsection.8.1}%
+\contentsline {section}{\numberline {9}Conclusiones}{37}{section.9}%

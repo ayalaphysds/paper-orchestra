@@ -1,0 +1,10 @@
+name = "mmp_v5"
+version = "0.1.0"
+defaultTargets = ["MMPV5", "mmp_v5_audit"]
+
+[[lean_lib]]
+name = "MMPV5"
+
+[[lean_exe]]
+name = "mmp_v5_audit"
+root = "Main"

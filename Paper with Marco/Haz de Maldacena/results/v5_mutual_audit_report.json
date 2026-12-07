@@ -1,0 +1,63 @@
+{
+  "lean_certificates_verified": 24,
+  "lean_to_python_status": "ALL_7_KERNEL_CHECKS_PASSED",
+  "python_to_lean_checks_passed": "7/7",
+  "checks": [
+    {
+      "id": "A1",
+      "theorem": "photon_sphere_barrier_exact_maximum",
+      "lean_pred": "r_ph/r_e = 2.0, W_ph r_e^2 = 0.0625",
+      "py_num": "r_ph/r_e = 1.9999999987, W_ph r_e^2 = 0.0625000000",
+      "abs_err": 1.2891123724045883e-09,
+      "passed": true
+    },
+    {
+      "id": "A2",
+      "theorem": "z2_scattering_unitarity_and_resonance",
+      "lean_pred": "|t_l|^2 + |r_l|^2 = 1",
+      "py_num": "max |err| = 5.55e-16",
+      "abs_err": 5.551115123125783e-16,
+      "passed": true
+    },
+    {
+      "id": "A3",
+      "theorem": "static_darboux_maxwell_exact_solutions & C2",
+      "lean_pred": "omega_tilde_{0,1} -> 2, Gamma_EM/Gamma_sc -> 4",
+      "py_num": "ell/r_e=80: wt=1.962588, ratio=3.8953",
+      "abs_err": 0.10467202537979459,
+      "passed": true
+    },
+    {
+      "id": "A4",
+      "theorem": "optimal_throat_waist_theorem",
+      "lean_pred": "w_0^* = sqrt(2 zeta_inf / omega), w_min/w_0^* = sqrt(2)",
+      "py_num": "rel_err(w_0^*) = 1.41e-08, w_min/w_0 = 1.41421358",
+      "abs_err": 1.4095579880736199e-08,
+      "passed": true
+    },
+    {
+      "id": "A5",
+      "theorem": "conformal_coord_lapse_cancellation (r_e zeta_inf -> 1)",
+      "lean_pred": "r_e zeta_inf = 1 - O((r_e/ell)^2)",
+      "py_num": "ell/r_e=80: r_e zeta_inf = 0.99985422",
+      "abs_err": 0.00014578172136037182,
+      "passed": true
+    },
+    {
+      "id": "A6",
+      "theorem": "condition_C1_photon_sphere_and_mlg_window",
+      "lean_pred": "b_crit/r_e = 4, T_MLG -> 1, Res ~ O((omega r_e)^-2)",
+      "py_num": "b_half/r_e=3.9581, T=1.000000, F_2D(24)=0.999935",
+      "abs_err": 0.04188597098736091,
+      "passed": true
+    },
+    {
+      "id": "A7",
+      "theorem": "condition_C3_mmp_backreaction_and_nogo",
+      "lean_pred": "r_e |E_min| = g^2 N_f^2 / (256 pi) < 1/700 for N_f=1, g<=1",
+      "py_num": "exact float (N_f=1,g=1): 1.243398e-03 < 1.428571e-03",
+      "abs_err": 0.0,
+      "passed": true
+    }
+  ]
+}

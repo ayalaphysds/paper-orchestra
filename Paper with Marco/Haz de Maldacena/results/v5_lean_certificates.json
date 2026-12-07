@@ -1,0 +1,24 @@
+{
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "analytical_theorems_proved": 17,
+  "cross_audit_theorems_proved": 7,
+  "total_kernel_theorems": 24,
+  "sorry_count": 0,
+  "custom_axioms": 0,
+  "analytical_predictions": {
+    "photon_sphere_r_over_re": 2.0,
+    "photon_sphere_W_re2": 0.0625,
+    "critical_impact_b_over_re": 4.0,
+    "hodge_involution_sign": -1,
+    "te_tm_curvature_term_coeff": 0,
+    "z2_unitarity_sum": 1.0,
+    "dipole_gap_omega_ell": 2.0,
+    "darboux_kappa1_l1": 0.5,
+    "universal_spin_ratio_l1": 4.0,
+    "optimal_waist_ratio_sq": 2.0,
+    "conformal_zeta_inf_limit": 1.0,
+    "backreaction_ell_Emin_coeff": 0.0625,
+    "backreaction_nogo_Nf1_upper_bound": 0.0014285714285714286
+  },
+  "lean_audits_python_status": "ALL_7_KERNEL_CHECKS_PASSED"
+}
