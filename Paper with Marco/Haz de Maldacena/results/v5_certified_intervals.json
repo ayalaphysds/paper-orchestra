@@ -1,0 +1,162 @@
+{
+  "engines": {
+    "flint_version": "0.9.0",
+    "flint_arb_prec_bits": 256,
+    "mpmath_version": "1.3.0",
+    "mpmath_iv_dps": 60
+  },
+  "all_certified_intervals_passed": true,
+  "I1_photon_sphere_global": {
+    "W_at_2_arb": "0.06250000000000000000000000000000000000000000000000000000000000000000000000000",
+    "W_at_2_exact_1_over_16": true,
+    "bisection_boxes_certified": 110,
+    "Wpp_near_2_arb": "[-0.06250 +/- 9.38e-7]",
+    "strict_concavity_certified": true
+  },
+  "I2_conformal_zeta_inf": [
+    {
+      "ell_over_re": 10,
+      "arb_method": "acb.integral (holomorphy-checked) + exact analytic tail M=1e9",
+      "arb_lower_str": "0.992864248889335540880334232366",
+      "arb_upper_str": "0.992864248889335540880334232366",
+      "arb_lower": 0.9928642488893356,
+      "arb_upper": 0.9928642488893356,
+      "arb_width": 2.1220658654506544e-36,
+      "strictly_less_than_one_certified": true,
+      "mpmath_iv_lower": 0.9854460008135204,
+      "mpmath_iv_upper": 2.0002800692370917,
+      "engines_agree": true,
+      "rat_lo": [
+        4964321244446677704401171,
+        5000000000000000000000000
+      ],
+      "rat_hi": [
+        4964321244446677704402171,
+        5000000000000000000000000
+      ],
+      "scipy_quad_val": 0.9928642488893354,
+      "abs_diff_vs_certified_arb": 1.1102230246251565e-16,
+      "quad_agrees_with_certified_arb": true
+    },
+    {
+      "ell_over_re": 20,
+      "arb_method": "acb.integral (holomorphy-checked) + exact analytic tail M=1e9",
+      "arb_lower_str": "0.997958108655228481110264494104",
+      "arb_upper_str": "0.997958108655228481110264494104",
+      "arb_lower": 0.9979581086552285,
+      "arb_upper": 0.9979581086552285,
+      "arb_width": 4.2441316460186775e-36,
+      "strictly_less_than_one_certified": true,
+      "mpmath_iv_lower": 0.9905066184467498,
+      "mpmath_iv_upper": 2.005407220485404,
+      "engines_agree": true,
+      "rat_lo": [
+        1995916217310456962220329,
+        2000000000000000000000000
+      ],
+      "rat_hi": [
+        1995916217310456962220729,
+        2000000000000000000000000
+      ],
+      "scipy_quad_val": 0.9979581086552285,
+      "abs_diff_vs_certified_arb": 0.0,
+      "quad_agrees_with_certified_arb": true
+    },
+    {
+      "ell_over_re": 40,
+      "arb_method": "acb.integral (holomorphy-checked) + exact analytic tail M=1e9",
+      "arb_lower_str": "0.999445340168109788900884628362",
+      "arb_upper_str": "0.999445340168109788900884628362",
+      "arb_lower": 0.9994453401681098,
+      "arb_upper": 0.9994453401681098,
+      "arb_width": 8.488262952506803e-36,
+      "strictly_less_than_one_certified": true,
+      "mpmath_iv_lower": 0.991977457378086,
+      "mpmath_iv_upper": 2.006910867715939,
+      "engines_agree": true,
+      "rat_lo": [
+        4997226700840548944503923,
+        5000000000000000000000000
+      ],
+      "rat_hi": [
+        4997226700840548944504923,
+        5000000000000000000000000
+      ],
+      "scipy_quad_val": 0.9994453401681098,
+      "abs_diff_vs_certified_arb": 0.0,
+      "quad_agrees_with_certified_arb": true
+    },
+    {
+      "ell_over_re": 80,
+      "arb_method": "acb.integral (holomorphy-checked) + exact analytic tail M=1e9",
+      "arb_lower_str": "0.999854218278639646074572443117",
+      "arb_upper_str": "0.999854218278639646074572443117",
+      "arb_lower": 0.9998542182786396,
+      "arb_upper": 0.9998542182786396,
+      "arb_width": 1.6976524546893392e-35,
+      "strictly_less_than_one_certified": true,
+      "mpmath_iv_lower": 0.9923782379693473,
+      "mpmath_iv_upper": 2.0073278544632056,
+      "engines_agree": true,
+      "rat_lo": [
+        2499635545696599115186181,
+        2500000000000000000000000
+      ],
+      "rat_hi": [
+        2499635545696599115186681,
+        2500000000000000000000000
+      ],
+      "scipy_quad_val": 0.9998542182786396,
+      "abs_diff_vs_certified_arb": 0.0,
+      "quad_agrees_with_certified_arb": true
+    }
+  ],
+  "I3_optimal_waist_omega12": {
+    "w0_arb_lower": 0.40783127815622244,
+    "w0_arb_upper": 0.40783127815622244,
+    "w0_python_opt": 0.4078312724076041,
+    "w0_rat_lo": [
+      4078312781562224417723021,
+      10000000000000000000000000
+    ],
+    "w0_rat_hi": [
+      4078312781562224417725021,
+      10000000000000000000000000
+    ],
+    "wmin_arb_lower": 0.5767605247284839,
+    "wmin_arb_upper": 0.5767605247284839
+  },
+  "I4_backreaction_nogo_and_thresholds": {
+    "nogo_1_over_256pi_lower": 0.0012433979929054324,
+    "nogo_1_over_256pi_upper": 0.0012433979929054324,
+    "nogo_strictly_below_1_over_700": true,
+    "nogo_rat_lo": [
+      310849498226358077648601,
+      250000000000000000000000000
+    ],
+    "nogo_rat_hi": [
+      310849498226358077698601,
+      250000000000000000000000000
+    ],
+    "sm_ceiling_lower": 0.46989701173166637,
+    "sm_ceiling_upper": 0.46989701173166637,
+    "gnf_threshold_omega12_lower": 98.2393639628629,
+    "gnf_threshold_omega12_upper": 98.2393639628629
+  },
+  "I5_throat_blueshift_and_transit": {
+    "blueshift_ell20_lower": 20.315816386435266,
+    "blueshift_ell20_upper": 20.315816386435266,
+    "blueshift_rat_lo": [
+      253947704830440811954493,
+      12500000000000000000000
+    ],
+    "blueshift_rat_hi": [
+      507895409660881623908991,
+      25000000000000000000000
+    ],
+    "dt_wh_over_re_lower": 62.83185307179586,
+    "dt_wh_over_re_upper": 62.83185307179586,
+    "L_prop_over_re_lower": 7.379007737977811,
+    "L_prop_over_re_upper": 7.379007737977811
+  }
+}

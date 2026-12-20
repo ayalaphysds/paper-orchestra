@@ -1,0 +1,111 @@
+# Especificación piloto real conectada al proyecto `Haz de Maldacena v5`
+# Permite probar las 2 capas MAGI (Tier 1 determinista + Tier 2 Consejo Goldfish)
+# sobre artefactos reales y verificados del repositorio.
+
+schema_version: "1.0"
+
+project:
+  id: "haz-de-maldacena-v5"
+  title: "Haz de Maldacena v5: Ecuación de Onda Electromagnética y Condiciones de Transmisión en la Métrica MPP"
+  authors:
+    - "Equipo Paper con Marco"
+  project_dir: "Paper with Marco/Haz de Maldacena"
+  reports_dir: "magi_reports"
+
+idea:
+  central_thesis: >
+    Resolver la ecuación de onda electromagnética en la métrica del agujero de gusano
+    atravesable de Maldacena-Milekhin-Popov (MPP), derivar la ecuación maestra de
+    Regge-Wheeler/tortuga y el haz paraxial conforme resultante, y establecer las
+    condiciones matemáticas, espectrales, geométricas y de retroacción que permiten
+    enviar fotones a través de la garganta.
+  governing_equations:
+    - "Ecuación de Maxwell covariante en el fondo esféricamente simétrico MPP: nabla_mu F^{mu nu} = 0"
+    - "Ecuación maestra radial en coordenada tortuga r_* con potencial efectivo V_ell(r_*)"
+    - "Desplazamiento al azul en la garganta y cota de retroacción (no-go de haz intenso)"
+  hypotheses:
+    - id: "H1"
+      statement: "La esfera de fotones se localiza globalmente en x = r/r_e = 2 con máximo exacto W(2) = 1/16."
+    - id: "H2"
+      statement: "La coordenada conforme r_e*zeta_inf es estrictamente menor que 1 para toda longitud finita l/r_e."
+    - id: "H3"
+      statement: "Existe una cintura óptica óptima w_0 que minimiza el radio del haz en la garganta bajo las condiciones de transmisión."
+    - id: "H4"
+      statement: "La retroacción electromagnética impone una cota no-go estricta (< 1/700) sobre la fracción de energía transmisible."
+  out_of_scope:
+    - "Protocolos completos de QKD o criptografía cuántica experimental"
+    - "Simulaciones numéricas masivas no esenciales al argumento central"
+
+target:
+  venue: "JOSA A"
+  language: "es"
+  latex_class: "optica-article.cls"
+  latex_template_dir: "templates"
+
+constraints:
+  max_pages: 10
+  max_figures: 4
+  figure_policy: "strict_minimal"
+  numeric_density: "minimal_only_essential"
+  max_latex_overfull_warnings: 0
+  require_zero_sorry: true
+  allowed_lean_axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+drafting:
+  engine: "direct_latex"
+  manuscript_tex: "manuscript_JOSA/Haz_de_Maldacena_v5.tex"
+  manuscript_pdf: "Haz_de_Maldacena_v5.pdf"
+  manuscript_log: "manuscript_JOSA/Haz_de_Maldacena_v5.log"
+  raw_materials_dir: "raw_materials"
+
+gates:
+  python_audits:
+    - name: "v5_certified_interval_audit"
+      enabled: true
+      script: "scripts/12_v5_certified_interval_audit.py"
+      expected_json: "results/v5_certified_intervals.json"
+      timeout_seconds: 180
+
+  lean_projects:
+    - name: "lean_v5_pure_kernel"
+      enabled: true
+      dir: "lean_v5"
+      run_lake_build: true
+      executable: "mmp_v5_audit"
+      forbid_sorry: true
+      forbid_custom_axioms: true
+
+  physlib_files:
+    - name: "maldacena_physlib_bridge"
+      enabled: true
+      file: "physics_verifier/PhysicsAudit/MaldacenaPhyslibBridge.lean"
+      forbid_sorry: true
+
+  latex_gate:
+    enabled: true
+    enforce_page_limit: true
+    enforce_figure_limit: true
+    enforce_zero_errors: true
+    enforce_zero_undefined_refs: true
+    enforce_max_overfulls: true
+
+magi:
+  max_review_rounds: 2
+  standard_file: "magi/standards/scientific_paper_standard.md"
+  chambers:
+    - id: "MELCHIOR-1"
+      persona_file: "magi/personas/melchior_physics_drift.md"
+      focus: "Física teórica, aproximaciones y drift .tex <-> Lean/Physlib/Arb"
+    - id: "BALTHASAR-2"
+      persona_file: "magi/personas/balthasar_editorial_josa.md"
+      focus: "Cumplimiento de paper_spec.yaml, formato JOSA, límite de 10 páginas y parsimonia"
+    - id: "CASPER-3"
+      persona_file: "magi/personas/casper_devil_advocate.md"
+      focus: "Abogado del diablo, novedad, casos límite y objeciones de referee JOSA"
+  extra_context_files:
+    - "results/v5_mutual_audit_report.json"
+    - "results/v5_lean_certificates.json"
+    - "results/v5_python_numerical.json"

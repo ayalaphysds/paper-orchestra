@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-12-09T16:13:31.110666+00:00",
+  "spec_path": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\magi\\examples\\haz_de_maldacena_v5.spec.yaml",
+  "project_id": "haz-de-maldacena-v5",
+  "project_title": "Haz de Maldacena v5: Ecuación de Onda Electromagnética y Condiciones de Transmisión en la Métrica MPP",
+  "project_dir": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\Paper with Marco\\Haz de Maldacena",
+  "skip_latex": false,
+  "overall_status": "PASS",
+  "passed": true,
+  "summary": {
+    "total_gates": 4,
+    "passed_gates": 4,
+    "failed_gates": 0
+  },
+  "gates": [
+    {
+      "category": "python_audit",
+      "name": "v5_certified_interval_audit",
+      "passed": true,
+      "duration_sec": 5.26,
+      "metrics": {
+        "script": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\Paper with Marco\\Haz de Maldacena\\scripts\\12_v5_certified_interval_audit.py",
+        "exit_code": 0,
+        "expected_json": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\Paper with Marco\\Haz de Maldacena\\results\\v5_certified_intervals.json",
+        "all_certified_intervals_passed": true
+      },
+      "errors": [],
+      "stdout_tail": "==========================================================================\n  CERTIFIED INTERVAL ARITHMETIC AUDIT (python-flint Arb + mpmath.iv)\n==========================================================================\n  [PASS] I1 | Photon sphere W(2) = 1/16 exact; global bisection certified in 110 interval boxes; W''<0 near r=2.\n  [PASS] I2 | ell/r_e=10: r_e*zeta_inf = 0.99286424888933554088... (certified width=2.12e-36, |quad-Arb|=1.11e-16)\n  [PASS] I2 | ell/r_e=20: r_e*zeta_inf = 0.99795810865522848111... (certified width=4.24e-36, |quad-Arb|=0.00e+00)\n  [PASS] I2 | ell/r_e=40: r_e*zeta_inf = 0.99944534016810978890... (certified width=8.49e-36, |quad-Arb|=0.00e+00)\n  [PASS] I2 | ell/r_e=80: r_e*zeta_inf = 0.99985421827863964607... (certified width=1.70e-35, |quad-Arb|=0.00e+00)\n  [PASS] I3 | w_0^*(omega*r_e=12) in [0.40783127815622244177, 0.40783127815622244177] (|Python-Arb|/Arb=1.41e-08)\n  [PASS] I4 | No-Go N_f=1: 1/(256 pi) in [0.001243397993, 0.001243397993] < 1/700; SM ceiling=0.4699 < 1; g*N_f(12)=98.2394\n  [PASS] I5 | Throat blueshift (ell=20r_e) in [20.3158163864, 20.3158163864] > 20; dt_WH/r_e=62.831853, L_prop/r_e=7.379008\n==========================================================================\n  ALL 5 CERTIFIED INTERVAL CHECKS PASSED! Saved -> C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\Paper with Marco\\Haz de Maldacena\\results\\v5_certified_intervals.json\n=========================================================================="
+    },
+    {
+      "category": "lean_project",
+      "name": "lean_v5_pure_kernel",
+      "passed": true,
+      "duration_sec": 1.07,
+      "metrics": {
+        "dir": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\Paper with Marco\\Haz de Maldacena\\lean_v5",
+        "files_scanned": 10,
+        "sorry_count": 0,
+        "custom_axiom_declarations": 0,
+        "lake_build_exit": 0,
+        "lake_exe_exit": 0,
+        "printed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "errors": [],
+      "stdout_tail": "info: Main.lean:22:0: 'MMPV5.Charts.static_darboux_maxwell_exact_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Main.lean:23:0: 'MMPV5.Charts.ads2_gegenbauer_exact_modes' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Main.lean:24:0: 'MMPV5.Charts.condition_C2_minimum_dipole_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Main.lean:25:0: 'MMPV5.Conditions.optimal_throat_waist_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Main.lean:26:0: 'MMPV5.Conditions.condition_C1_photon_sphere_and_mlg_window' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Main.lean:27:0: 'MMPV5.Conditions.condition_C3_mmp_backreaction_and_nogo' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Main.lean:28:0: 'MMPV5.Conditions.condition_C5_throat_blueshift' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: Main.lean:31:0: 'MMPV5.CrossAudit.audit_py_photon_sphere' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:32:0: 'MMPV5.CrossAudit.audit_py_conformal_zeta_convergence' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:33:0: 'MMPV5.CrossAudit.audit_py_optimal_waist' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:34:0: 'MMPV5.CrossAudit.audit_py_dipole_gap_and_spin_ratio' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:35:0: 'MMPV5.CrossAudit.audit_py_unitarity_machine_precision' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:36:0: 'MMPV5.CrossAudit.audit_py_maxwell_mlg_convergence' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:37:0: 'MMPV5.CrossAudit.audit_py_impact_cutoff' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:40:0: 'MMPV5.SI.si_metric_line_element_dim' does not depend on any axioms\ninfo: Main.lean:41:0: 'MMPV5.SI.si_conformal_zeta_dim' does not depend on any axioms\ninfo: Main.lean:42:0: 'MMPV5.SI.si_maxwell_master_ode_dim' does not depend on any axioms\ninfo: Main.lean:43:0: 'MMPV5.SI.si_faraday_hodge_dual_dim' does not depend on any axioms\ninfo: Main.lean:44:0: 'MMPV5.SI.si_mlg_waist_and_fresnel_dim' does not depend on any axioms\ninfo: Main.lean:45:0: 'MMPV5.SI.si_mmp_planck_and_casimir_scales_dim' does not depend on any axioms\ninfo: Main.lean:46:0: 'MMPV5.SI.si_throat_blueshift_and_transit_dim' does not depend on any axioms\ninfo: Main.lean:49:0: 'MMPV5.IntervalAudit.cert_interval_conformal_zeta_monotone_and_bounded' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:50:0: 'MMPV5.IntervalAudit.cert_interval_optimal_waist_consistency' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:51:0: 'MMPV5.IntervalAudit.cert_interval_nogo_strict_bound' depends on axioms: [propext, Quot.sound]\ninfo: Main.lean:52:0: 'MMPV5.IntervalAudit.cert_interval_throat_blueshift_ell20' depends on axioms: [propext, Quot.sound]"
+    },
+    {
+      "category": "physlib",
+      "name": "maldacena_physlib_bridge",
+      "passed": true,
+      "duration_sec": 147.77,
+      "metrics": {
+        "file": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\physics_verifier\\PhysicsAudit\\MaldacenaPhyslibBridge.lean",
+        "files_scanned": 1,
+        "sorry_count": 0,
+        "custom_axiom_declarations": 0,
+        "exit_code": 0,
+        "printed_axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "errors": [],
+      "stdout_tail": "'PhysicsAudit.Maldacena.causalTransitTimeEq_isDimensionallyCorrect' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysicsAudit.Maldacena.fresnelThroatWaistEq_isDimensionallyCorrect' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysicsAudit.Maldacena.optimalAngularWaistEq_isDimensionallyCorrect' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysicsAudit.Maldacena.photonSphereThresholdEq_isDimensionallyCorrect' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysicsAudit.Maldacena.casimirBindingEnergyEq_isDimensionallyCorrect' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysicsAudit.Maldacena.corruptedBackreactionEq_not_isDimensionallyCorrect' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'PhysicsAudit.Maldacena.minkowski_4d_involution_and_det' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "category": "latex_gate",
+      "name": "latex_and_pdf_compliance",
+      "passed": true,
+      "duration_sec": 0.2,
+      "metrics": {
+        "tex_path": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\Paper with Marco\\Haz de Maldacena\\manuscript_JOSA\\Haz_de_Maldacena_v5.tex",
+        "pdf_path": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\Paper with Marco\\Haz de Maldacena\\Haz_de_Maldacena_v5.pdf",
+        "log_path": "C:\\Users\\sayal\\OneDrive\\Desktop\\Repositorios\\Paper orquesta\\paper-orchestra\\Paper with Marco\\Haz de Maldacena\\manuscript_JOSA\\Haz_de_Maldacena_v5.log",
+        "figure_environments": 2,
+        "pdf_pages": 10,
+        "latex_fatal_errors": 0,
+        "undefined_refs_or_cites": 0,
+        "overfull_hbox_count": 0
+      },
+      "errors": [],
+      "stdout_tail": ""
+    }
+  ]
+}

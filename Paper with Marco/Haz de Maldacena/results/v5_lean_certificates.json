@@ -2,7 +2,9 @@
   "toolchain": "leanprover/lean4:v4.36.0",
   "analytical_theorems_proved": 17,
   "cross_audit_theorems_proved": 7,
-  "total_kernel_theorems": 24,
+  "si_dimensional_theorems_proved": 7,
+  "certified_interval_theorems_proved": 4,
+  "total_kernel_theorems": 35,
   "sorry_count": 0,
   "custom_axioms": 0,
   "analytical_predictions": {
@@ -20,5 +22,5 @@
     "backreaction_ell_Emin_coeff": 0.0625,
     "backreaction_nogo_Nf1_upper_bound": 0.0014285714285714286
   },
-  "lean_audits_python_status": "ALL_7_KERNEL_CHECKS_PASSED"
+  "lean_audits_python_status": "ALL_11_NUMERICAL_AND_INTERVAL_KERNEL_CHECKS_PASSED"
 }

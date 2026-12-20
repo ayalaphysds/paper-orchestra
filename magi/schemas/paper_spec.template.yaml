@@ -1,0 +1,98 @@
+# Plantilla de Contrato MAGI-EGM (`paper_spec.yaml`)
+# Copia este archivo (o usa `python magi/scripts/init_paper_project.py`) para definir
+# tu idea y criterios antes de que trabajen los agentes.
+
+schema_version: "1.0"
+
+project:
+  id: "mi-articulo-v1"
+  title: "Título tentativo del artículo"
+  authors:
+    - "Nombre del autor"
+  project_dir: "Paper Nuevo/Mi Articulo"      # Relativo a la raíz de paper-orchestra
+  reports_dir: "magi_reports"                 # Subcarpeta dentro de project_dir
+
+idea:
+  central_thesis: >
+    Describe en 2-4 frases la pregunta exacta que quieres resolver y el resultado
+    central que esperas demostrar o explorar.
+  governing_equations:
+    - "Ecuación de gobierno 1 (p. ej. Maxwell covariante, Klein-Gordon, Dirac...)"
+  hypotheses:
+    - id: "H1"
+      statement: "Hipótesis falsable o condición matemática/física a verificar."
+  out_of_scope:
+    - "Temas que NO deben mezclarse en este artículo para mantener el foco."
+
+target:
+  venue: "JOSA A"                             # JOSA A | JOSA B | PRD | CQG | arXiv
+  language: "es"                              # es | en
+  latex_class: "optica-article.cls"
+  latex_template_dir: "templates"             # Para PaperOrchestra CLI si se usa
+
+constraints:
+  max_pages: 10
+  max_figures: 4
+  figure_policy: "strict_minimal"             # strict_minimal | standard | rich
+  numeric_density: "minimal_only_essential"   # minimal_only_essential | balanced | heavy
+  max_latex_overfull_warnings: 0
+  require_zero_sorry: true
+  allowed_lean_axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+drafting:
+  engine: "direct_latex"                      # direct_latex | paper_orchestra_cli
+  manuscript_tex: "manuscript.tex"            # Relativo a project_dir
+  manuscript_pdf: "manuscript.pdf"            # Relativo a project_dir
+  manuscript_log: "manuscript.log"            # Relativo a project_dir
+  raw_materials_dir: "raw_materials"          # Usado por paper_writing_cli.py
+
+# Nivel 1 — Compuertas Deterministas (VETO ABSOLUTO si enabled: true)
+gates:
+  python_audits:
+    - name: "certified_interval_audit"
+      enabled: false
+      script: "scripts/certified_audit.py"    # Relativo a project_dir
+      expected_json: "results/certified_intervals.json"
+      timeout_seconds: 180
+
+  lean_projects:
+    - name: "pure_kernel_lean"
+      enabled: false
+      dir: "lean"                             # Relativo a project_dir
+      run_lake_build: true
+      executable: ""                          # Opcional: nombre de exe para `lake exe <name>`
+      forbid_sorry: true
+      forbid_custom_axioms: true
+
+  physlib_files:
+    - name: "physlib_bridge"
+      enabled: false
+      # Relativo a la raíz del repo (verificado dentro de physics_verifier/physlib)
+      file: "physics_verifier/PhysicsAudit/MiPuentePhyslib.lean"
+      forbid_sorry: true
+
+  latex_gate:
+    enabled: true
+    enforce_page_limit: true
+    enforce_zero_errors: true
+    enforce_zero_undefined_refs: true
+    enforce_max_overfulls: true
+
+# Nivel 2 — Consejo Adversarial Goldfish MAGI (MELCHIOR / BALTHASAR / CASPER)
+magi:
+  max_review_rounds: 2                        # Tope duro (1..3) para evitar bucles infinitos
+  standard_file: "magi/standards/scientific_paper_standard.md"
+  chambers:
+    - id: "MELCHIOR-1"
+      persona_file: "magi/personas/melchior_physics_drift.md"
+      focus: "Física teórica, aproximaciones y drift .tex <-> código"
+    - id: "BALTHASAR-2"
+      persona_file: "magi/personas/balthasar_editorial_josa.md"
+      focus: "Criterios editoriales, límite de páginas, estructura y citas"
+    - id: "CASPER-3"
+      persona_file: "magi/personas/casper_devil_advocate.md"
+      focus: "Novedad, abogado del diablo, casos límite y teoremas no-go"
+  extra_context_files: []                     # Archivos adicionales (relativos a project_dir o repo) que los Goldfish deben leer
